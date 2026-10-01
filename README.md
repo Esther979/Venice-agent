@@ -28,13 +28,20 @@ describe places, properties and the event, never each other.
 - `events.json`: the day's event per parish, with sources
 - `agents.py`: prompts (one system prompt for all tasks, shared memory first so it can be cached)
 - `constraints.py`: schedule checks, meeting checks, interview consistency
-- `llm.py`: Gemini backend with explicit cache support, and an offline mock
+- `llm.py`: OpenAI-compatible backend (school server), Gemini backend with explicit cache, offline mock
+- `check_llm.py`: lists the server's models and tests one JSON call
 - `run_day.py`: phases 1 shared memory, 2 plans, 3 conversations, 4 interviews; writes `runs/<name>/`
 
 ## Setup
     git clone https://github.com/epfl-timemachine/venice-1740-landregister.git
     pip install -r requirements.txt
-    cp .env.example .env    # then put your GEMINI_API_KEY in .env (or export it)
+    cp .env.example .env    # fill LLM_BASE_URL and LLM_API_KEY (school server); never commit .env
+    python check_llm.py     # lists the server's models; put one in .env as LLM_MODEL
+    python check_llm.py --model <name>   # gate: RESULT: OK
+
+`--backend openai` talks to any OpenAI-compatible server (the school's model). It has no explicit cache, so
+`--cache explicit` falls back to implicit and `explicit_cache_used` is false in metrics.json.
+`--backend gemini` is kept for comparison with the 2025 runs.
 
 ## Steps and gates (do not start a step before the previous gate passes)
 1. **World.** `python -c "from world import build_world; print(build_world('venice-1740-landregister/1740_Catastici_2026-05-12.tsv','San Boldo').stats)"`
@@ -45,7 +52,7 @@ describe places, properties and the event, never each other.
    `--cache explicit`, `--mode independent`. Gate: every run finishes; `local` shows lower event agreement than `shared`;
    `independent` shows meeting_mutual_rate near 0; `explicit` shows cached tokens > 0. Mock numbers mean nothing else.
 4. **Commit `predictions.md`.** Gate: the commit exists before any real run.
-5. **Small real run.** `python run_day.py --backend gemini --limit 5`. Gate: no `*_parse_failures`; read the three
+5. **Small real run.** `python run_day.py --backend openai --limit 5`. Gate: no `*_parse_failures`; read the three
    `prompt_sample_*.txt`, `dialogues.json` and `interviews.json` by hand; check `explicit_cache_used` with `--cache explicit`.
 6. **Full parish, 3 runs per configuration:** shared-implicit, shared-explicit, local with dialogue on, local with dialogue off
    (all coordinated), plus independent once for P1.
@@ -55,6 +62,13 @@ describe places, properties and the event, never each other.
 
 ## Design decisions to defend in the report
 - Closed answer sets in the interview, so agreement never depends on wording; "unknown" is allowed and reported as coverage.
+  Changed after the first real 5-agent run (2026-10-01), before any full run: "shop" and "workshop" were merged into
+  "bottega" (one word in the register) and "house_and_bottega" was added for mixed parcels, because the two
+  disagreements observed (BLD-0027, BLD-0037) came from the answer set, not from the agents.
+- Instrument changes after the same run: no person may be named in any output (a conversation had named tenants);
+  at most 3 meeting partners per agent per day (`--max-partners`); one conversation per pair per day, at their first
+  meeting (the same pair met at 11, 12, 13 and 19 and produced four conversations); `plans_raw.json` keeps plans before
+  coordination; aborted meetings are split into mismatches and invitations to agents not run (`--limit`).
 - Local knowledge = own parcels + parcels on the same street; an assumption about what an inhabitant knows first-hand.
 - One model call writes both sides of a conversation (cheaper than one call per utterance as in Park et al.).
 - The memory stream is passed whole (one day is short); no retrieval scoring and no reflection in the MVP.

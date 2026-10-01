@@ -20,8 +20,12 @@ from world import World, Agent
 HOURS = list(range(6, 22))            # 06:00 .. 21:00, one slot per hour
 
 # Closed answer sets, so that agreement never depends on wording.
-PARCEL_FIELDS = {"use": ["house", "shop", "warehouse", "workshop", "school", "other", "unknown"],
+# "bottega" = shop OR workshop (one word in the register, two in English); mixed parcels exist
+# ("Casa, e Bottegha da Tentor"). Splitting them created disagreement that was the instrument's, not the agents'.
+PARCEL_FIELDS = {"use": ["house", "bottega", "house_and_bottega", "warehouse", "school", "other", "unknown"],
                  "vacant": ["yes", "no", "unknown"]}
+USE_HELP = ("house = dwelling only; bottega = shop or workshop; house_and_bottega = both on one parcel; "
+            "warehouse = magazzino; school = scuola or place of devotion; other = anything else")
 EVENT_FIELDS = {"location": None,      # a location id or "unknown"
                 "start_hour": None,    # an hour 6..21 or "unknown"
                 "kind": ["mass", "procession", "market", "fair", "other", "unknown"]}

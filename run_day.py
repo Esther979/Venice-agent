@@ -40,15 +40,17 @@ def main() -> None:
     ap.add_argument("--tsv", default="venice-1740-landregister/1740_Catastici_2026-05-12.tsv")
     ap.add_argument("--parish", default="San Boldo")
     ap.add_argument("--events", default="events.json")
-    ap.add_argument("--backend", choices=["mock", "gemini"], default="mock")
-    ap.add_argument("--model", default="gemini-2.5-flash")
+    ap.add_argument("--backend", choices=["mock", "openai", "gemini"], default="mock",
+                    help="openai = any OpenAI-compatible server, e.g. the school gateway (LLM_* in .env)")
+    ap.add_argument("--model", default=None, help="default: LLM_MODEL (openai) or gemini-2.5-flash (gemini)")
     ap.add_argument("--knowledge", choices=["shared", "local"], default="shared")
     ap.add_argument("--cache", choices=["implicit", "explicit"], default="implicit")
     ap.add_argument("--mode", choices=["independent", "coordinated"], default="coordinated")
     ap.add_argument("--dialogue", choices=["on", "off"], default="on")
     ap.add_argument("--questions", type=int, default=8, help="parcels asked about in the interview")
     ap.add_argument("--repairs", type=int, default=1, help="max repair calls per agent (coordinated)")
-    ap.add_argument("--max-dialogues", type=int, default=0, help="0 = every mutual meeting")
+    ap.add_argument("--max-dialogues", type=int, default=0, help="0 = every pair that met")
+    ap.add_argument("--max-partners", type=int, default=3, help="max different people one agent meets per day")
     ap.add_argument("--limit", type=int, default=0, help="only the first N agents (0 = all)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs")
@@ -114,11 +116,12 @@ def main() -> None:
 
     # ---- phase 2: plans ------------------------------------------------------------------------------------
     schedules: dict[str, dict] = {}
+    raw_plans: dict[str, dict] = {}                         # before repair and coordination, for audit
     inbox: dict[str, list[dict]] = defaultdict(list)
     all_viol: list[dict] = []
     for n, agent in enumerate(agents, 1):
         invitations = inbox[agent.id] if coordinated else []
-        prompt = plan_prompt(world, agent, knowledge, shared, invitations, include_shared)
+        prompt = plan_prompt(world, agent, knowledge, shared, invitations, include_shared, args.max_partners)
         if n == 1:
             (out / "prompt_sample_plan.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
         meta = {"task": "plan", "agent_id": agent.id, "home": agent.home_uid, "workplaces": agent.workplaces,
@@ -130,8 +133,14 @@ def main() -> None:
             print(f"  {agent.id}: unparseable output, skipped")
             continue
 
+        raw_plans[agent.id] = json.loads(json.dumps(sched))
+
         def precommit(s: dict) -> list[dict]:
             v = [x.as_dict() for x in check_schedule(s, agent, world) if x.layer != "rule"]
+            partners = {b for slot in s["slots"] for b in (slot.get("meets") or []) if b != agent.id}
+            if args.max_partners and len(partners) > args.max_partners:
+                v.append({"agent_id": agent.id, "layer": "meetings", "kind": "too_many_partners", "hour": None,
+                          "detail": f"{len(partners)} different people; keep at most {args.max_partners}"})
             if coordinated:
                 for slot in s["slots"]:
                     for b in slot.get("meets", []) or []:
@@ -172,7 +181,7 @@ def main() -> None:
                         if meeting_ok(schedules, agent.id, b, s.get("hour"), s.get("location")):
                             keep.append(b)
                         else:
-                            counters["meetings_aborted"] += 1
+                            counters["meetings_aborted_mismatch"] += 1
                     elif b in ag and b != agent.id:
                         inbox[b].append({"from": agent.id, "hour": s.get("hour"), "location": s.get("location")})
                         keep.append(b)
@@ -186,7 +195,7 @@ def main() -> None:
             for inv in invs:
                 for o in schedules.get(inv["from"], {}).get("slots", []):
                     if o.get("hour") == inv["hour"] and aid in (o.get("meets") or []):
-                        o["meets"].remove(aid); counters["meetings_aborted"] += 1
+                        o["meets"].remove(aid); counters["invitations_to_agents_not_run"] += 1
 
     meet_v, meet_stats, pairs = check_meetings(schedules)
     all_viol += [x.as_dict() for x in meet_v]
@@ -202,7 +211,11 @@ def main() -> None:
     talked: set[frozenset] = set()
     dialogues = []
     if args.dialogue == "on":
-        todo = sorted(pairs, key=lambda p: (p[2], p[0], p[1]))
+        first: dict[tuple[str, str], tuple] = {}            # one conversation per pair per day: their first meeting
+        for p in sorted(pairs, key=lambda p: (p[2], p[0], p[1])):
+            first.setdefault((p[0], p[1]), p)
+        counters["repeat_meetings_without_new_conversation"] = len(pairs) - len(first)
+        todo = sorted(first.values(), key=lambda p: (p[2], p[0], p[1]))
         if args.max_dialogues:
             todo = todo[: args.max_dialogues]
         for a, b, h, loc in todo:
@@ -268,7 +281,7 @@ def main() -> None:
         "parish": args.parish, "factors": {"knowledge": knowledge, "cache": args.cache if knowledge == "shared" else None,
                                            "explicit_cache_used": cache is not None, "mode": args.mode,
                                            "dialogue": args.dialogue},
-        "backend": args.backend, "model": args.model if args.backend != "mock" else "mock",
+        "backend": args.backend, "model": getattr(llm, "model", "mock"),
         "population": world.stats | {"agents_run": n_ok,
                                      "share_attested": round(sum(ag[a].attested for a in schedules) / n_ok, 3) if n_ok else None},
         "schedule": {"agents_with_any_violation": len({v["agent_id"] for v in all_viol if v["layer"] == "schedule"}),
@@ -286,6 +299,7 @@ def main() -> None:
                  "calls_per_agent_day": round(total.get("calls", 0) / n_ok, 2) if n_ok else None},
     }
     (out / "world.json").write_text(json.dumps(world.to_json(), ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "plans_raw.json").write_text(json.dumps(raw_plans, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "schedules.json").write_text(json.dumps(schedules, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "dialogues.json").write_text(json.dumps(dialogues, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "memories.json").write_text(json.dumps({a: m.entries for a, m in memories.items()}, ensure_ascii=False, indent=1), encoding="utf-8")

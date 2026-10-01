@@ -20,11 +20,7 @@ class GeminiLLM:
     """Same SDK as FDHSim (2025), so results are comparable with the 2025 runs."""
 
     def __init__(self, model: str, temperature: float = 0.7):
-        try:
-            from dotenv import load_dotenv     # optional: read GEMINI_API_KEY from .env
-            load_dotenv()
-        except ImportError:
-            pass
+        _load_env()
         from google import genai
         from google.genai import types
         if not os.environ.get("GEMINI_API_KEY"):
@@ -79,7 +75,86 @@ class GeminiLLM:
         raise RuntimeError("unreachable")
 
 
-TOP_TO_USE = {"CASA": "house", "BOTTEGA": "shop", "MAGAZZINO": "warehouse", "MIXED": "shop"}
+def _load_env() -> None:
+    try:
+        from dotenv import load_dotenv     # optional: read keys from .env
+        load_dotenv()
+    except ImportError:
+        pass
+
+
+class OpenAICompatLLM:
+    """Any server that speaks the OpenAI chat-completions API (most university gateways, vLLM, Ollama, ...).
+
+    Configured only through the environment (or .env), so no secret is ever written in the code:
+      LLM_BASE_URL   e.g. https://<your school gateway>/v1
+      LLM_API_KEY    the secret
+      LLM_MODEL      model name as the server lists it (python check_llm.py prints the list)
+      LLM_MAX_TOKENS optional, default 4096 (a day plan is about 1-2k tokens; too low truncates the JSON)
+    There is no explicit cache in this API: --cache explicit falls back to implicit, and metrics.json
+    records explicit_cache_used = false. Servers that report prompt_tokens_details.cached_tokens are logged.
+    """
+
+    def __init__(self, model: str | None, temperature: float = 0.7):
+        _load_env()
+        from openai import OpenAI
+        base, key = os.environ.get("LLM_BASE_URL"), os.environ.get("LLM_API_KEY")
+        if not base or not key:
+            raise SystemExit("Set LLM_BASE_URL and LLM_API_KEY in .env first (see .env.example).")
+        self.model = model or os.environ.get("LLM_MODEL")
+        if not self.model:
+            raise SystemExit("No model: pass --model or set LLM_MODEL. `python check_llm.py` lists the server's models.")
+        self.client = OpenAI(base_url=base, api_key=key)
+        self.temperature = temperature
+        self.max_tokens = int(os.environ.get("LLM_MAX_TOKENS", "4096"))
+        self.json_mode = True                      # switched off once if the server rejects it
+
+    def create_cache(self, system: str, text: str, ttl_s: int = 3600) -> str | None:
+        print("  explicit cache not available on an OpenAI-compatible server; using implicit caching")
+        return None
+
+    def delete_cache(self, name: str | None) -> None:
+        pass
+
+    def complete(self, system: str, prompt: str, meta: dict | None = None,
+                 cache: str | None = None) -> tuple[str, dict]:
+        import openai
+        msgs = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+        for attempt in range(5):
+            kw = dict(model=self.model, messages=msgs, temperature=self.temperature, max_tokens=self.max_tokens)
+            if self.json_mode:
+                kw["response_format"] = {"type": "json_object"}
+            try:
+                r = self.client.chat.completions.create(**kw)
+            except openai.BadRequestError as e:
+                if self.json_mode and ("response_format" in str(e) or "json" in str(e).lower()):
+                    print("  server rejects JSON mode; continuing without it (the prompt still asks for JSON)")
+                    self.json_mode = False
+                    continue
+                raise
+            except (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError) as e:
+                if attempt == 4:
+                    raise
+                wait = 2 ** attempt * 5
+                print(f"  API error ({e.__class__.__name__}), retrying in {wait}s")
+                time.sleep(wait)
+                continue
+            u = r.usage
+            det = getattr(u, "prompt_tokens_details", None) if u else None
+            cdet = getattr(u, "completion_tokens_details", None) if u else None
+            if r.choices and r.choices[0].finish_reason == "length":
+                print(f"  output cut at LLM_MAX_TOKENS={self.max_tokens}; raise it in .env if parse failures follow")
+            return (r.choices[0].message.content or "") if r.choices else "", {
+                "calls": 1,
+                "prompt_tokens": getattr(u, "prompt_tokens", 0) or 0,
+                "output_tokens": getattr(u, "completion_tokens", 0) or 0,
+                "cached_tokens": getattr(det, "cached_tokens", 0) or 0,
+                "thinking_tokens": 0,
+                "reasoning_tokens_in_output": getattr(cdet, "reasoning_tokens", 0) or 0}
+        raise RuntimeError("unreachable")
+
+
+TOP_TO_USE = {"CASA": "house", "BOTTEGA": "bottega", "MAGAZZINO": "warehouse", "MIXED": "house_and_bottega"}
 
 
 class MockLLM:
@@ -160,5 +235,9 @@ class MockLLM:
         return {"answers": answers}
 
 
-def make_llm(backend: str, model: str, seed: int):
-    return MockLLM(seed) if backend == "mock" else GeminiLLM(model)
+def make_llm(backend: str, model: str | None, seed: int):
+    if backend == "mock":
+        return MockLLM(seed)
+    if backend == "openai":
+        return OpenAICompatLLM(model)
+    return GeminiLLM(model or "gemini-2.5-flash")

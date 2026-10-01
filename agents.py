@@ -8,14 +8,15 @@ from __future__ import annotations
 import json
 import re
 
-from constraints import PARCEL_FIELDS, EVENT_FIELDS
+from constraints import PARCEL_FIELDS, EVENT_FIELDS, USE_HELP
 from memory import SharedMemory, AgentMemory, local_event_block
 from world import World, Agent
 
 SYSTEM = """You simulate inhabitants of a Venetian parish in 1740, bound by the 1740 land register (Catastici).
 General rules for every task:
 - Use only location ids that appear in the register, or PARISH_CHURCH, or OUTSIDE_PARISH.
-- Refer to other inhabitants only by their directory id. Do not describe other inhabitants (their looks, character, work or life). Describe only places, properties and the day's event.
+- Never write the name of any person (inhabitant, owner, tenant or anyone else). Refer to an inhabitant only by directory id, e.g. A7.
+- Do not describe what other inhabitants look like, do, think or feel. Describe only places, properties and the day's event.
 - Plain, concrete language. No literary flourishes.
 Return JSON only."""
 
@@ -49,7 +50,7 @@ def event_prompt(shared: SharedMemory) -> str:
 
 
 def plan_prompt(world: World, agent: Agent, knowledge: str, shared: SharedMemory, invitations: list[dict],
-                include_shared: bool) -> str:
+                include_shared: bool, max_partners: int = 3) -> str:
     parts = [context_for(world, knowledge, shared, agent, include_shared=include_shared), *_who(agent, None)]
     if invitations:
         parts.append("=== OTHERS EXPECT TO MEET YOU ===")
@@ -57,7 +58,8 @@ def plan_prompt(world: World, agent: Agent, knowledge: str, shared: SharedMemory
                   f"meets [\"{i['from']}\"], or do not list {i['from']} at that hour." for i in invitations]
     parts += ["=== TASK ===",
               f"Plan the day of {agent.id}, hour by hour. A meeting is only real if the other person is at the same "
-              "place at the same hour.", PLAN_FORMAT]
+              f"place at the same hour. List in \"meets\" only people you actually talk to, at most {max_partners} "
+              "different people in the whole day.", PLAN_FORMAT]
     return "\n".join(parts)
 
 
@@ -78,7 +80,8 @@ def dialogue_prompt(world: World, a: Agent, b: Agent, mem_a: AgentMemory, mem_b:
         *_who(a, mem_a), *_who(b, mem_b),
         "=== TASK ===",
         f"At {hour}:00, {a.id} and {b.id} meet at {location}. Write their conversation, 4 to 8 lines. They talk "
-        f"only about parcels of the parish and about today's event ({shared.event['id']}). Each speaker says only "
+        f"only about parcels of the parish (by parcel id) and about today's event ({shared.event['id']}). No person is "
+        "named and nobody's actions are described. Each speaker says only "
         "what that speaker knows: register lines known first-hand, the common event description if given, or "
         "the speaker's memory of today. They do not talk about each other or about other people.",
         "Then list every fact about a parcel or the event that was stated in the conversation, with closed values.",
@@ -102,13 +105,15 @@ def interview_prompt(world: World, agent: Agent, mem: AgentMemory, knowledge: st
         f"The day is over. Answer as {agent.id}, using only what {agent.id} knows: the register lines given, the "
         "common event description if given, and the memory of today, including conversations. Answer unknown "
         "when you do not know. Do not guess to fill a gap.",
+        f"Use categories: {USE_HELP}.",
         *qs,
         'Return {"answers": [{"about": "<parcel id>", "use": "...", "vacant": "..."}, '
         f'{{"about": "{shared.event["id"]}", "location": "...", "start_hour": "...", "kind": "..."}}]}}'])
 
 
 def parse(text: str, key: str = "slots") -> dict | None:
-    text = re.sub(r"^```(?:json)?|```$", "", (text or "").strip(), flags=re.M).strip()
+    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)      # reasoning models
+    text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
     try:
         data = json.loads(text)
     except json.JSONDecodeError:

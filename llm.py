@@ -213,8 +213,12 @@ class MockLLM:
         known = list(m["known_a"].items()) + list(m["known_b"].items())
         self.rng.shuffle(known)
         mentions = [{"about": o, "field": f, "value": v} for (o, f), v in known[:3]]
-        return {"lines": [{"speaker": m["a"], "text": "mock"}, {"speaker": m["b"], "text": "mock"}],
-                "mentions": mentions}
+        say = {"yes": "vacant", "no": "rented", "house_and_bottega": "house and bottega"}
+        lines = [{"speaker": m["a"], "text": f"{x['about']} {x['field']} {say.get(x['value'], x['value'])}"}
+                 for x in mentions]
+        if mentions and self.rng.random() < 0.5:           # like the real model: one fact listed, never said
+            mentions.append({"about": "EV1", "field": "start_hour", "value": "8"})
+        return {"lines": lines or [{"speaker": m["a"], "text": "nothing"}], "mentions": mentions}
 
     def _interview(self, m):
         rng, answers = self.rng, []

@@ -29,7 +29,7 @@ from pathlib import Path
 
 from agents import (SYSTEM, event_prompt, plan_prompt, repair_prompt, dialogue_prompt, interview_prompt, parse)
 from constraints import (check_schedule, check_meetings, meeting_ok, interview_consistency, normalise_answer,
-                         PARCEL_FIELDS, EVENT_FIELDS)
+                         mention_supported, PARCEL_FIELDS, EVENT_FIELDS)
 from llm import Usage, make_llm, TOP_TO_USE
 from memory import SharedMemory, AgentMemory, load_event, EVENT_ID
 from world import build_world, WORK_TOP
@@ -229,7 +229,8 @@ def main() -> None:
             if not d:
                 continue
             talked.add(frozenset((a, b)))
-            facts = []
+            text = " ".join(str(l.get("text", "")) for l in d.get("lines", [])[:8])
+            facts, unsupported = [], []
             for mtn in d.get("mentions", []) or []:
                 obj, fld = mtn.get("about"), mtn.get("field")
                 kind = "event" if obj == EVENT_ID else ("parcel" if obj in world.parcels else None)
@@ -237,14 +238,21 @@ def main() -> None:
                     counters["mentions_dropped"] += 1
                     continue
                 val = normalise_answer(kind, fld, mtn.get("value"), world)
-                if val != "unknown":
-                    facts.append(f"{obj} {fld}={val}")
-                    heard[a][(obj, fld)] = heard[b][(obj, fld)] = val
+                if val == "unknown":
+                    continue
+                if not mention_supported(obj, fld, val, text, EVENT_ID):
+                    counters["mentions_unsupported"] += 1      # listed but never said: kept out of memory
+                    unsupported.append(f"{obj} {fld}={val}")
+                    continue
+                counters["mentions_supported"] += 1
+                facts.append(f"{obj} {fld}={val}")
+                heard[a][(obj, fld)] = heard[b][(obj, fld)] = val
             said = " / ".join(f"{l.get('speaker')}: {l.get('text')}" for l in d.get("lines", [])[:8])
             for x, y in ((a, b), (b, a)):
                 memories[x].add(h, f"talked with {y} at {loc}: {said}" + (f" [facts: {'; '.join(facts)}]" if facts else ""))
-            dialogues.append({"a": a, "b": b, "hour": h, "location": loc, **d})
-            print(f"  dialogue {a}-{b} at {h}:00, {len(facts)} facts")
+            dialogues.append({"a": a, "b": b, "hour": h, "location": loc, **d,
+                              "facts_in_memory": facts, "facts_not_said": unsupported})
+            print(f"  dialogue {a}-{b} at {h}:00, {len(facts)} facts said, {len(unsupported)} listed but not said")
 
     # ---- phase 4: interviews -------------------------------------------------------------------------------
     answers: dict[str, dict[str, dict[str, str]]] = {}
@@ -288,7 +296,9 @@ def main() -> None:
                      "violations_by_kind": dict(Counter(f"{v['layer']}:{v['kind']}" for v in all_viol))},
         "meetings": meet_stats,
         "conversations": {"held": len(dialogues), "pairs_that_talked": len(talked),
-                          "facts_exchanged": sum(len(d.get("mentions", []) or []) for d in dialogues)},
+                          "facts_listed": sum(len(d.get("mentions", []) or []) for d in dialogues),
+                          "facts_said_and_kept": counters.get("mentions_supported", 0),
+                          "facts_listed_but_not_said": counters.get("mentions_unsupported", 0)},
         "interview_consistency": {k: v for k, v in consistency.items() if k != "by_object"},
         "protocol": dict(counters),
         "cost": {"by_phase": {ph: dict(u) | {"tokens": tok(u), "uncached_tokens": fresh(u)} for ph, u in usage.items()},

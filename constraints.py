@@ -11,6 +11,7 @@ coherence, temporal and spatial coherence): https://github.com/NervzZ/FDHSimVeni
 """
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass, asdict
 from itertools import combinations
@@ -156,6 +157,51 @@ def interview_consistency(answers: dict[str, dict[str, dict[str, str]]], objects
             out[f"agreement_{k}"] = round(a / n, 3) if n else None
             out[f"pairs_{k}"] = n
     return out
+
+
+# Words that must appear in a conversation for an extracted fact to count as said.
+_HOUR_WORDS = {6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "noon", 13: "one",
+               14: "two", 15: "three", 16: "four", 17: "five", 18: "six", 19: "seven", 20: "eight", 21: "nine"}
+_VALUE_WORDS = {
+    ("use", "house"): ["house", "home", "casa", "dwelling", "residence", "palazzo", "soler"],
+    ("use", "bottega"): ["shop", "workshop", "bottega", "bottegha"],
+    ("use", "warehouse"): ["warehouse", "magazen", "magazzino", "storehouse", "store"],
+    ("use", "school"): ["school", "scuola", "scola", "devotion"],
+    ("vacant", "yes"): ["vacant", "empty", "vuota", "unoccupied", "unrented"],
+    ("vacant", "no"): ["rented", "occupied", "inhabited", "lives", "tenant", "residence"],
+    ("kind", "mass"): ["mass", "messa", "liturgy"],
+    ("kind", "procession"): ["procession", "processione"],
+    ("kind", "market"): ["market", "mercato"],
+    ("kind", "fair"): ["fair", "fiera"],
+}
+
+
+def mention_supported(obj: str, fld: str, val: str, text: str, event_id: str) -> bool:
+    """True when the conversation text itself states the extracted fact (symbolic check, no model).
+
+    A model asked to write a conversation AND list its facts in one call can list facts nobody said
+    (first real run: start_hour = the hour of the conversation, never spoken). Only facts found in the
+    text enter the agents' memories. A parcel fact must be stated in a sentence that names the parcel id.
+    """
+    sentences = [x for x in re.split(r"(?<=[.!?;])\s+|\n", text.lower()) if x.strip()]
+    if obj != event_id:
+        sentences = [x for x in sentences if obj.lower() in x]
+        if not sentences:
+            return False
+    return any(_stated(fld, val, x) for x in sentences)
+
+
+def _stated(fld: str, val: str, t: str) -> bool:
+    if fld == "location":
+        return val.lower() in t or (val == "PARISH_CHURCH" and "church" in t)
+    if fld == "start_hour":
+        h = int(val)
+        return bool(re.search(rf"(?<![\w-])0?{h}(?::00|h)?(?![\w-])", t)) or bool(
+            re.search(rf"\b{_HOUR_WORDS[h]}\b", t))
+    if val == "house_and_bottega":
+        return _stated(fld, "house", t) and _stated(fld, "bottega", t)
+    words = _VALUE_WORDS.get((fld, val))
+    return bool(words) and any(re.search(rf"\b{w}\b", t) for w in words)
 
 
 def _count(vals) -> dict[str, int]:

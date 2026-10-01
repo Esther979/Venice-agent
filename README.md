@@ -69,6 +69,11 @@ describe places, properties and the event, never each other.
   at most 3 meeting partners per agent per day (`--max-partners`); one conversation per pair per day, at their first
   meeting (the same pair met at 11, 12, 13 and 19 and produced four conversations); `plans_raw.json` keeps plans before
   coordination; aborted meetings are split into mismatches and invitations to agents not run (`--limit`).
+- A fact extracted from a conversation enters memory only if the conversation text states it (`mention_supported`
+  in `constraints.py`, a word check, no model; a parcel fact must sit in a sentence naming the parcel id). Added
+  after the second real 5-agent run (2026-10-01), before any full run: the model listed `EV1 start_hour = 8`, the hour
+  of the conversation, although nobody said it, and this invented fact spread to all five agents.
+  `facts_listed_but_not_said` in metrics.json measures how often this happens.
 - Local knowledge = own parcels + parcels on the same street; an assumption about what an inhabitant knows first-hand.
 - One model call writes both sides of a conversation (cheaper than one call per utterance as in Park et al.).
 - The memory stream is passed whole (one day is short); no retrieval scoring and no reflection in the MVP.

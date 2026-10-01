@@ -1,0 +1,5 @@
+venice-1740-landregister/
+runs/
+__pycache__/
+*.pyc
+.env

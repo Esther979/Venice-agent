@@ -1,17 +1,25 @@
 # Pre-registered predictions (commit this file BEFORE the first real run)
 
-Setup: parish San Boldo (59 records, 52 agents), one day, 06:00-21:00, model as in 2025 (gemini-2.5-flash) unless changed here.
+Setup: parish San Boldo (59 records, 52 agents), one day, 06:00-21:00, event EV1 (events.json), interview on
+8 parcels + EV1, model gemini-2.5-flash unless changed here. 3 runs per configuration.
 Each prediction states what would refute it. Edit the numbers as a group, then `git commit` with a date.
 
-| # | Prediction | Refuted if |
-|---|---|---|
-| P1 | Independent mode: fewer than 20% of declared meetings are mutual | meeting_mutual_rate >= 0.20 |
-| P2 | Independent mode: at least 5 fact conflicts between agents across the parish | fact_conflicts < 5 |
-| P3 | Independent mode: among checkable claims (supported + contradicted), at least 10% are contradicted by the register | contradicted / (supported + contradicted) < 0.10 |
-| P4 | Coordinated mode: one repair round removes at least 70% of pre-commit violations (2025: gains come in round 1) | violations_after_repair / violations_before_repair > 0.30 |
-| P5 | Coordinated mode costs at most 1.6x the tokens per agent-day of independent mode | ratio > 1.6 |
-| P6 | Prompt tokens per agent-day grow linearly with the number of parish records, because every prompt carries the whole register of the parish | San Fantin / San Boldo ratio outside 1.1-1.4 (records ratio 74/59 = 1.25) |
-| P7 | If implicit caching works, cached tokens exceed 50% of prompt tokens after the first agent | cached_tokens / prompt_tokens < 0.5 |
+Consistency means agreement between agents (interview answers), never correctness. Correctness of the
+generated text follows the 2025 evaluator (FDHSim) and is not predicted here.
 
-Consequence of P6 if it holds: the largest parish (1,756 records) would need ~30x the context per agent,
-so a whole-city run needs spatially local context (neighbouring parcels only). That is the scaling result to measure after week 8.
+| # | Prediction | Configuration | Refuted if |
+|---|---|---|---|
+| P1 | Without coordination, fewer than 20% of declared meetings are mutual | independent | meeting_mutual_rate >= 0.20 |
+| P2 | One repair round removes at least 70% of pre-commit violations | coordinated | violations_after_repair / violations_before_repair > 0.30 |
+| P3 | When each agent imagines the event, agents disagree about it | local, dialogue off | agreement_event >= 0.50 |
+| P4 | One shared description makes the event consistent | shared | agreement_event < 0.90 |
+| P5 | Parcels known from the shared register are answered consistently (sanity check of the instrument) | shared | agreement_parcel < 0.95 |
+| P6 | Conversations spread knowledge: pairs that talked agree more about the event than pairs that did not | local, dialogue on | agreement_event.talked - agreement_event.not_talked < 0.15, or pairs_event.talked < 20 (too few to say) |
+| P7 | Conversations raise coverage: agents can answer about more parcels than they know first-hand | local, dialogue on vs off | by_field.parcel.use.coverage rises by less than 0.05 |
+| P8 | Shared memory without explicit cache costs more per agent-day than local knowledge, because every prompt carries the whole register | shared-implicit vs local | tokens_per_agent_day ratio < 1.5 |
+| P9 | The explicit cache removes most of that cost: at least 60% of prompt tokens are served from the cache | shared-explicit | cached_tokens_total / prompt tokens < 0.6, or the provider refuses the cache |
+| P10 | Prompt tokens per agent-day grow linearly with the number of parish records in shared mode | shared-implicit, San Fantin vs San Boldo | ratio outside 1.1-1.4 (records ratio 74/59 = 1.25) |
+
+If P8 and P10 hold, a whole-city run cannot carry the whole register in every prompt: it needs the explicit
+cache (P9) or local knowledge plus conversations (P6, P7). That trade-off between cost and consistency is the
+scaling result of the project.

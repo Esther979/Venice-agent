@@ -1,49 +1,65 @@
 # Venice 1740: one parish as one population (MVP, week 8)
 
-Standalone project 1, FDH 2026. Baseline: the 2025 project (FDHSim, https://github.com/NervzZ/FDHSimVenice).
+Standalone project 1, FDH 2026. Builds on the 2025 single-agent project (FDHSim, https://github.com/NervzZ/FDHSimVenice)
+and asks what changes when one agent becomes a population:
 
-## What changes from 2025
-2025 generated one scene at a time and checked it with a second LLM (evaluator scores varied by up to 45 points).
-Here the checks are symbolic: the register is turned into facts a program verifies without a model, and the
-agents produce a structured day plan (JSON) before any prose. Narrative generation comes after week 8, on top of
-validated plans, reusing the 2025 step-by-step prompts.
+| Question | How it is measured here |
+|---|---|
+| **Consistency**: does every agent hold the same picture of the same object? | After the day, every agent answers the same interview about shared objects (parcels and the day's event) with closed answers. Metric: pairwise agreement between agents. Vague wording is never judged. |
+| **Cost**: can shared memory be generated once for all agents? | `--knowledge shared` builds one shared memory (whole register + ONE generated event description); `--cache explicit` stores it once in the provider cache. `--knowledge local` is the per-agent baseline. Tokens are logged per phase. |
+| **Inter-agent communication** | Coordinated meetings (both agents must agree on place and hour) and, for each meeting, a conversation written into both agents' memories. Metric: agreement of pairs that talked vs pairs that did not. |
 
-Every agent attribute carries provenance (`attested:<uid>` or `synthesized`). The MVP instantiates only attested
-people (tenants, owner-occupiers, non-resident shop tenants), so `share_attested = 1.0`; the synthetic layer
-(servants, children, lodgers) is added later and reported separately.
+**Correctness** of single agents (does the text fit 1740 Venice?) is not re-implemented. It follows the 2025
+method: an LLM evaluator with four criteria (respect of the initial text, narrative quality, historical coherence,
+temporal and spatial coherence), see the evaluation categories and evaluator prompt in
+`json archive/Venice_Chronos_2025-12-11 Blank.json` of the FDHSimVenice repository.
+
+## Agents
+Each agent is a person named in the 1740 register (tenant, owner-occupier, or shop tenant living elsewhere).
+As in Park et al., *Generative Agents* (2023, https://doi.org/10.48550/arXiv.2304.03442), each agent is seeded
+with one paragraph of semicolon-separated statements, including its relationships to other agents. Here every
+statement comes from the register: home, rent, workplaces, landlord, tenants, co-tenants of the same landlord,
+neighbours on the same street. Each agent keeps a memory stream of its day (plan and conversations). Agents
+describe places, properties and the event, never each other.
 
 ## Files
-- `world.py`: register -> parcels, agents, locations, shared prompt context
-- `constraints.py`: schedule checks, claim verdicts (supported / contradicted / unverifiable), inter-agent checks
-- `agents.py`: prompts (shared context first, so the provider can cache it)
-- `llm.py`: Gemini backend (same SDK as FDHSim) and an offline mock that injects errors
-- `run_day.py`: runs one parish for one day in `independent` or `coordinated` mode, writes `runs/<name>/`
+- `world.py`: register -> parcels, agents, identity paragraphs with relations, shared and local context
+- `memory.py`: shared memory (built once) and per-agent memory streams
+- `events.json`: the day's event per parish, with sources
+- `agents.py`: prompts (one system prompt for all tasks, shared memory first so it can be cached)
+- `constraints.py`: schedule checks, meeting checks, interview consistency
+- `llm.py`: Gemini backend with explicit cache support, and an offline mock
+- `run_day.py`: phases 1 shared memory, 2 plans, 3 conversations, 4 interviews; writes `runs/<name>/`
 
 ## Setup
     git clone https://github.com/epfl-timemachine/venice-1740-landregister.git
     pip install -r requirements.txt
-    export GEMINI_API_KEY=...
+    cp .env.example .env    # then put your GEMINI_API_KEY in .env (or export it)
 
 ## Steps and gates (do not start a step before the previous gate passes)
 1. **World.** `python -c "from world import build_world; print(build_world('venice-1740-landregister/1740_Catastici_2026-05-12.tsv','San Boldo').stats)"`
-   Gate: records 59, households_attested 48, non_resident_workers 4, vacant_parcels 3, agents 52.
-2. **Hand-audit the world.** Run step 3 once, open `runs/*/world.json`, compare 20 agents with the TSV
-   (name/occupation split, home, workplaces). Gate: at least 19 of 20 correct; fix `world.py` otherwise.
-3. **Mock runs.** `python run_day.py --backend mock --mode independent` then `--mode coordinated`.
-   Gate: independent shows every injected error type (two_places_at_once, contradicts_trade, meeting_not_mutual);
-   coordinated ends with meeting_mutual_rate 1.0. This proves the checker catches what it should. Mock numbers mean nothing else.
+   Gate: records 59, households_attested 48, non_resident_workers 4, vacant_parcels 3, agents 52, agents_with_relations 42.
+2. **Hand-audit identities.** Run step 3 once, open `runs/*/world.json` and `prompt_sample_plan.txt`. Compare 20 identity
+   paragraphs with the TSV (name/occupation split, home, landlord, neighbours). Gate: at least 19 of 20 correct.
+3. **Mock runs**, all offline: `python run_day.py --backend mock` with `--knowledge local`, `--dialogue off`,
+   `--cache explicit`, `--mode independent`. Gate: every run finishes; `local` shows lower event agreement than `shared`;
+   `independent` shows meeting_mutual_rate near 0; `explicit` shows cached tokens > 0. Mock numbers mean nothing else.
 4. **Commit `predictions.md`.** Gate: the commit exists before any real run.
-5. **Small real run.** `python run_day.py --backend gemini --mode independent --limit 5`.
-   Gate: parse_failures 0, read `prompt_sample.txt` and all 5 schedules by hand, note tokens_per_agent_day.
-6. **Full parish, both modes, 3 runs each** (the 2025 group showed large run-to-run variance).
-7. **Audit the instrument.** Take 30 claim verdicts from `claims.jsonl` at random and judge them by hand.
-   Gate: at least 27 of 30 agree with the checker; otherwise fix `constraints.verdict` before reporting.
-8. **Compare with predictions.** Fill a table: predicted, measured, refuted or not. This is the week 8 MVP.
+5. **Small real run.** `python run_day.py --backend gemini --limit 5`. Gate: no `*_parse_failures`; read the three
+   `prompt_sample_*.txt`, `dialogues.json` and `interviews.json` by hand; check `explicit_cache_used` with `--cache explicit`.
+6. **Full parish, 3 runs per configuration:** shared-implicit, shared-explicit, local with dialogue on, local with dialogue off
+   (all coordinated), plus independent once for P1.
+7. **Audit the instrument.** Take 20 interview answers from `interviews.json` and check by hand that the normalised value
+   is what the model meant. Gate: at least 18 of 20.
+8. **Compare with predictions.** Table: predicted, measured, refuted or not. This is the week 8 MVP.
 
 ## Design decisions to defend in the report
-- A trade claimed at a plain house is `unverifiable`, not `contradicted` (work at home was common). Revisit after the audit.
-- "Home at 06:00 and 21:00" is a modelling rule, reported in its own layer (`rule`), never mixed with register facts.
-- Coordinated mode works like a commit protocol: agents run in register order; a meeting with an agent already
-  committed must match now; a meeting with a later agent becomes an invitation; declined or failed meetings are
-  removed on both sides. Its cost (repairs, aborts, tokens) is the measured price of consistency.
+- Closed answer sets in the interview, so agreement never depends on wording; "unknown" is allowed and reported as coverage.
+- Local knowledge = own parcels + parcels on the same street; an assumption about what an inhabitant knows first-hand.
+- One model call writes both sides of a conversation (cheaper than one call per utterance as in Park et al.).
+- The memory stream is passed whole (one day is short); no retrieval scoring and no reflection in the MVP.
+- Coordinated mode works like a commit protocol; its repairs and aborts are the measured price of consistent meetings.
 - One repair call at most (2025: refinement gains come in the first round, later rounds degrade good texts).
+- Known limits: name matching is exact after normalisation, so family variants ("Giacomo Modena" and
+  "Giacomo e Fratello Modena") stay separate agents; agents are planned in register order, which may bias who gets
+  to propose meetings.

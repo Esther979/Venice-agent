@@ -1,6 +1,5 @@
-"""Language model backends. `mock` runs the whole pipeline offline, with
-deliberate errors, so the checker and the metrics can be tested before any
-token is spent. Its numbers mean nothing about real models."""
+"""Language model backends. `mock` runs the whole pipeline offline, with deliberate errors and noise, so the
+checks and metrics can be tested before any token is spent. Its numbers mean nothing about real models."""
 from __future__ import annotations
 
 import json
@@ -21,21 +20,48 @@ class GeminiLLM:
     """Same SDK as FDHSim (2025), so results are comparable with the 2025 runs."""
 
     def __init__(self, model: str, temperature: float = 0.7):
+        try:
+            from dotenv import load_dotenv     # optional: read GEMINI_API_KEY from .env
+            load_dotenv()
+        except ImportError:
+            pass
         from google import genai
         from google.genai import types
         if not os.environ.get("GEMINI_API_KEY"):
-            raise SystemExit("Set GEMINI_API_KEY first.")
+            raise SystemExit("Set GEMINI_API_KEY in .env or the environment first.")
         self.client, self.types = genai.Client(), types
         self.model, self.temperature = model, temperature
 
-    def complete(self, system: str, prompt: str, meta: dict | None = None) -> tuple[str, dict]:
+    def create_cache(self, system: str, text: str, ttl_s: int = 3600) -> str | None:
+        """Explicit context cache: the shared memory is sent once and referenced by every later call.
+        Returns None (and the run falls back to implicit caching) when the provider refuses, e.g. when the
+        text is below the model's minimum cache size."""
+        t = self.types
+        try:
+            c = self.client.caches.create(model=self.model, config=t.CreateCachedContentConfig(
+                system_instruction=system, ttl=f"{ttl_s}s",
+                contents=[t.Content(role="user", parts=[t.Part(text=text)])]))
+            return c.name
+        except Exception as e:
+            print(f"  explicit cache refused ({e.__class__.__name__}: {str(e)[:160]}); using implicit caching")
+            return None
+
+    def delete_cache(self, name: str | None) -> None:
+        if name:
+            try:
+                self.client.caches.delete(name=name)
+            except Exception:
+                pass
+
+    def complete(self, system: str, prompt: str, meta: dict | None = None,
+                 cache: str | None = None) -> tuple[str, dict]:
+        t = self.types
+        cfg = dict(temperature=self.temperature, response_mime_type="application/json")
+        cfg |= {"cached_content": cache} if cache else {"system_instruction": system}
         for attempt in range(5):
             try:
-                r = self.client.models.generate_content(
-                    model=self.model, contents=prompt,
-                    config=self.types.GenerateContentConfig(
-                        system_instruction=system, temperature=self.temperature,
-                        response_mime_type="application/json"))
+                r = self.client.models.generate_content(model=self.model, contents=prompt,
+                                                        config=t.GenerateContentConfig(**cfg))
                 u = r.usage_metadata
                 return r.text or "", {
                     "calls": 1,
@@ -53,39 +79,85 @@ class GeminiLLM:
         raise RuntimeError("unreachable")
 
 
+TOP_TO_USE = {"CASA": "house", "BOTTEGA": "shop", "MAGAZZINO": "warehouse", "MIXED": "shop"}
+
+
 class MockLLM:
+    """Behaves like a careless model. What it 'knows' comes from meta, filled by run_day.py:
+    visible parcels, the shared event description (if any), facts heard in conversations."""
+
     def __init__(self, seed: int = 0, error_rate: float = 0.3):
         self.rng, self.err = random.Random(seed), error_rate
 
-    def complete(self, system: str, prompt: str, meta: dict | None = None) -> tuple[str, dict]:
+    def create_cache(self, system: str, text: str, ttl_s: int = 3600) -> str | None:
+        return "mock-cache"
+
+    def delete_cache(self, name: str | None) -> None:
+        pass
+
+    def complete(self, system: str, prompt: str, meta: dict | None = None,
+                 cache: str | None = None) -> tuple[str, dict]:
         m = meta or {}
-        rng, err = self.rng, self.err
+        out = getattr(self, f"_{m.get('task', 'plan')}")(m)
+        text = json.dumps(out)
+        ptok = len(prompt) // 4 + len(system) // 4
+        cached = m.get("shared_chars", 0) // 4 if cache else 0
+        return text, {"calls": 1, "prompt_tokens": ptok + cached, "output_tokens": len(text) // 4,
+                      "cached_tokens": cached, "thinking_tokens": 0}
+
+    def _event(self, m):
+        return {"location": CHURCH, "start_hour": 10, "end_hour": 12, "kind": "mass", "description": "mock"}
+
+    def _plan(self, m):
+        rng = self.rng
         home, work = m.get("home") or OUTSIDE, m.get("workplaces") or []
         parcels, others = m["parcels"], [a for a in m["agents"] if a != m["agent_id"]]
+        ev = m.get("event")
         slots = []
         for h in range(6, 22):
             loc = home if h < 8 or h >= 20 else (work[0] if work and 9 <= h <= 17 else rng.choice(parcels + [CHURCH]))
-            slots.append({"hour": h, "location": loc, "activity": "mock activity", "meets": [], "claims": []})
+            if ev and h == ev["start_hour"] and rng.random() < 0.6:
+                loc = ev["location"]
+            slots.append({"hour": h, "location": loc, "activity": "mock activity", "meets": []})
         for inv in m.get("invitations", []):             # accept most invitations
             if rng.random() < 0.7:
                 s = slots[inv["hour"] - 6]
                 s["location"], s["meets"] = inv["location"], [inv["from"]]
-        if rng.random() < err:                           # one-sided meeting
-            s = rng.choice(slots[2:14]); s["meets"] = [rng.choice(others)]
-        if rng.random() < err:                           # wrong claim
-            rng.choice(slots)["claims"].append({"about": rng.choice(parcels), "field": "trade", "value": "vino"})
-        if rng.random() < err:                           # same hour twice
+        for _ in range(2):                               # propose meetings; some are one-sided
+            if rng.random() < 0.6:
+                s = rng.choice(slots[2:14]); s["meets"] = [rng.choice(others)]
+        if rng.random() < self.err:                      # same hour twice
             slots.append(dict(slots[5]))
-        if work and rng.random() < 0.8:                  # correct claim about own premises
-            slots[4]["claims"].append({"about": work[0], "field": "occupant", "value": m["name"]})
-        if m.get("repair"):                              # repair removes what it was told about
-            slots = [s for i, s in enumerate(slots) if i < 16]
+        if m.get("repair"):
+            slots = slots[:16]
             for s in slots:
-                s["claims"] = [c for c in s["claims"] if c.get("value") != "vino"]
                 s["meets"] = [b for b in s["meets"] if b in m.get("allowed_meets", {}).get(s["hour"], [])]
-        text = json.dumps({"slots": slots})
-        return text, {"calls": 1, "prompt_tokens": len(prompt) // 4, "output_tokens": len(text) // 4,
-                      "cached_tokens": 0, "thinking_tokens": 0}
+        return {"slots": slots}
+
+    def _dialogue(self, m):
+        known = list(m["known_a"].items()) + list(m["known_b"].items())
+        self.rng.shuffle(known)
+        mentions = [{"about": o, "field": f, "value": v} for (o, f), v in known[:3]]
+        return {"lines": [{"speaker": m["a"], "text": "mock"}, {"speaker": m["b"], "text": "mock"}],
+                "mentions": mentions}
+
+    def _interview(self, m):
+        rng, answers = self.rng, []
+        for obj, kind in m["objects"].items():
+            fields = ["use", "vacant"] if kind == "parcel" else ["location", "start_hour", "kind"]
+            a = {"about": obj}
+            for f in fields:
+                v = m["known"].get((obj, f))
+                if v is not None and rng.random() < 0.9:
+                    a[f] = v
+                elif kind == "event" and rng.random() < 0.6:      # careless guess about the event
+                    a[f] = {"location": rng.choice([CHURCH] + m["parcels"][:5]),
+                            "start_hour": rng.choice([8, 9, 10, 11, 17]),
+                            "kind": rng.choice(["mass", "procession", "fair"])}[f]
+                else:
+                    a[f] = "unknown"
+            answers.append(a)
+        return {"answers": answers}
 
 
 def make_llm(backend: str, model: str, seed: int):

@@ -4,6 +4,12 @@ Every agent attribute carries its provenance: "attested:<uid>" when a register
 record states it, "synthesized" when a model supplies it. Nothing is synthesized
 in the MVP; the field exists so the synthetic layer can be added without
 changing the data model.
+
+Each agent also gets a one-paragraph identity in natural language, as in
+Park et al., Generative Agents (2023, arXiv:2304.03442): semicolon-separated
+statements, including relationships to other agents. Here every statement is
+written from the register (landlord, tenants, co-tenants, neighbours on the
+same street), so the identity is attested, not invented.
 """
 from __future__ import annotations
 
@@ -93,23 +99,14 @@ class Agent:
     rent: float | None
     workplaces: list[str] = field(default_factory=list)
     provenance: dict[str, str] = field(default_factory=dict)
+    street: str | None = None     # register "place" of the home (or first workplace)
+    relations: dict[str, list[str]] = field(default_factory=dict)
+    identity: str = ""
 
     @property
     def attested(self) -> bool:
         return all(v.startswith("attested") for v in self.provenance.values())
 
-    def facts_block(self) -> str:
-        lines = [f"You are {self.id}, {self.name}."]
-        if self.occupation:
-            lines.append(f"Occupation: {self.occupation} ({OCCUPATIONS.get(self.occupation, '')}).")
-        if self.home_uid:
-            lines.append(f"Home: {self.home_uid}, held as {self.tenure}"
-                         + (f" from {self.landlord}, rent {self.rent:g}" if self.landlord and self.rent else "") + ".")
-        else:
-            lines.append("You live outside the parish.")
-        if self.workplaces:
-            lines.append("You rent these working premises: " + ", ".join(self.workplaces) + ".")
-        return "\n".join(lines)
 
 
 @dataclass
@@ -123,15 +120,31 @@ class World:
     def agent(self, aid: str) -> Agent | None:
         return next((a for a in self.agents if a.id == aid), None)
 
+    def directory(self) -> str:
+        return "\n".join(f"{a.id} | {a.name} | home {a.home_uid or OUTSIDE}" for a in self.agents)
+
     def shared_context(self) -> str:
-        """Identical for every agent of the parish, placed first so the provider can cache it."""
+        """Identical for every agent of the parish: the whole register. Built once, sent or cached once."""
         reg = "\n".join(p.register_line() for p in self.parcels.values())
-        dirs = "\n".join(
-            f"{a.id} | {a.name} | home {a.home_uid or OUTSIDE} | occupation {a.occupation or '-'}"
-            for a in self.agents)
         return (f"=== LAND REGISTER 1740, PARISH OF {self.parish.upper()} ===\n{reg}\n"
                 f"{CHURCH} | the parish church\n{OUTSIDE} | anywhere outside the parish\n\n"
-                f"=== DIRECTORY OF INHABITANTS (attested) ===\n{dirs}\n")
+                f"=== DIRECTORY OF INHABITANTS (attested) ===\n{self.directory()}\n")
+
+    def known_parcels(self, agent: Agent) -> set[str]:
+        """What one inhabitant plausibly knows first-hand: own parcels and the parcels of the same street."""
+        own = set(agent.workplaces) | ({agent.home_uid} if agent.home_uid else set())
+        streets = {self.parcels[u].place for u in own if u in self.parcels} - {None}
+        return {p.uid for p in self.parcels.values() if p.uid in own or p.place in streets}
+
+    def local_context(self, *agents: Agent) -> str:
+        """Register lines known first-hand by the given agent(s), plus the directory."""
+        known = set().union(*(self.known_parcels(a) for a in agents))
+        lines = [p.register_line() for p in self.parcels.values() if p.uid in known]
+        return (f"=== REGISTER LINES KNOWN FIRST-HAND ({len(lines)} of {len(self.parcels)}) ===\n"
+                + "\n".join(lines)
+                + f"\n{CHURCH} | the parish church\n{OUTSIDE} | anywhere outside the parish\n"
+                f"Other parcel ids exist in the parish, but you do not know what they are.\n\n"
+                f"=== DIRECTORY OF INHABITANTS (attested) ===\n{self.directory()}\n")
 
     def to_json(self) -> dict:
         return {"parish": self.parish, "stats": self.stats,
@@ -189,7 +202,8 @@ def build_world(tsv_path: str, parish: str) -> World:
             continue
         a = Agent(id=f"A{len(agents) + 1}", name=name, occupation=occ, home_uid=p.uid,
                   tenure=tenure, landlord=landlord, rent=p.rent if tenure == "tenant" else None,
-                  provenance={"name": f"attested:{p.uid}", "home": f"attested:{p.uid}"})
+                  provenance={"name": f"attested:{p.uid}", "home": f"attested:{p.uid}"},
+                  street=p.place)
         if occ:
             a.provenance["occupation"] = f"attested:{p.uid}"
         if p.top == "MIXED":
@@ -211,7 +225,8 @@ def build_world(tsv_path: str, parish: str) -> World:
         a = Agent(id=f"A{len(agents) + 1}", name=name, occupation=occ, home_uid=None,
                   tenure="shop tenant (non-resident)", landlord=p.owner, rent=p.rent,
                   workplaces=[p.uid], provenance={"name": f"attested:{p.uid}",
-                                                  f"workplace:{p.uid}": f"attested:{p.uid}"})
+                                                  f"workplace:{p.uid}": f"attested:{p.uid}"},
+                  street=p.place)
         agents.append(a)
         by_key[norm_name(name)] = a
         stats["non_resident_workers"] += 1
@@ -225,4 +240,59 @@ def build_world(tsv_path: str, parish: str) -> World:
 
     stats["agents"] = len(agents)
     stats["agents_attested"] = sum(a.attested for a in agents)
-    return World(parish, parcels, agents, locations, stats)
+    world = World(parish, parcels, agents, locations, stats)
+    build_identities(world)
+    stats["agents_with_relations"] = sum(any(a.relations.values()) for a in agents)
+    return world
+
+
+def _who(a: Agent) -> str:
+    return f"{a.id} ({a.name})"
+
+
+def build_identities(world: World, cap: int = 6) -> None:
+    """Relations from the register only: landlord, tenants, co-tenants of one landlord, street neighbours."""
+    by_name = {norm_name(a.name): a for a in world.agents}
+    by_landlord: dict[str, list[Agent]] = {}
+    by_street: dict[str, list[Agent]] = {}
+    for a in world.agents:
+        if a.landlord:
+            by_landlord.setdefault(norm_name(a.landlord), []).append(a)
+        if a.street:
+            by_street.setdefault(a.street, []).append(a)
+
+    for a in world.agents:
+        rel: dict[str, list[str]] = {}
+        if a.landlord and (l := by_name.get(norm_name(a.landlord))) and l is not a:
+            rel["landlord"] = [l.id]
+        rel["tenants"] = [t.id for t in by_landlord.get(norm_name(a.name), []) if t is not a][:cap]
+        if a.landlord:
+            rel["co_tenants"] = [t.id for t in by_landlord.get(norm_name(a.landlord), []) if t is not a][:cap]
+        if a.street:
+            rel["neighbours"] = [n.id for n in by_street.get(a.street, []) if n is not a][:cap]
+        a.relations = {k: v for k, v in rel.items() if v}
+
+        ag = {x.id: x for x in world.agents}
+        parts = [f"{a.name} is an inhabitant of the parish of {world.parish}, Venice, in 1740"]
+        if a.occupation:
+            parts.append(f"the register names {a.name} as {a.occupation} ({OCCUPATIONS.get(a.occupation, '')})")
+        if a.home_uid:
+            p = world.parcels[a.home_uid]
+            held = (f"rented from {a.landlord}" + (f" for a recorded annual rent of {a.rent:g}" if a.rent else "")
+                    if a.tenure == "tenant" else "held by the household itself")
+            parts.append(f"{a.name} lives in {p.uid} ({p.function or 'house'}, {p.place or 'no street given'}), {held}")
+        else:
+            parts.append(f"{a.name} lives outside the parish and comes to {world.parish} to work")
+        for u in a.workplaces:
+            if u != a.home_uid:
+                w = world.parcels[u]
+                parts.append(f"{a.name} rents {u} ({w.function or 'premises'}, {w.place or '-'}) as working premises")
+        if "landlord" in a.relations:
+            parts.append(f"the landlord, {_who(ag[a.relations['landlord'][0]])}, also lives in the parish")
+        if "tenants" in a.relations:
+            parts.append(f"{a.name} lets property to " + ", ".join(_who(ag[i]) for i in a.relations["tenants"]))
+        if "co_tenants" in a.relations:
+            parts.append(f"{a.name} has the same landlord as " + ", ".join(_who(ag[i]) for i in a.relations["co_tenants"]))
+        if "neighbours" in a.relations:
+            parts.append(f"neighbours on {a.street}: " + ", ".join(_who(ag[i]) for i in a.relations["neighbours"]))
+        a.identity = "; ".join(parts) + "."

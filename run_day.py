@@ -1,14 +1,23 @@
-"""Run one parish for one day.
+"""Run one parish for one day: plans, conversations, interviews.
 
-  python run_day.py --parish "San Boldo" --backend mock --mode independent
-  python run_day.py --parish "San Boldo" --backend gemini --model gemini-2.5-flash --mode coordinated
+  python run_day.py --backend mock
+  python run_day.py --backend gemini --knowledge shared --cache explicit --mode coordinated --dialogue on
 
-independent : every agent planned alone, no shared state, no repair (the 2025 scene-by-scene
-              method applied to a population; the baseline)
-coordinated : agents planned in register order against a shared ledger of established facts and
-              an inbox of meeting invitations; one repair call when checks fail (2025 found gains
-              come in the first refinement round and degrade after); meetings that still fail are
-              aborted on both sides, like a transaction that does not commit
+Factors (each run fixes one value of each, metrics.json records them):
+  --knowledge shared : shared memory built once (whole register + ONE generated description of the event)
+              local  : each agent sees only its own street and imagines the event itself (per-agent baseline)
+  --cache     implicit | explicit : with shared knowledge, send the shared memory in every prompt, or put it
+              once in a provider-side cache that every call references
+  --mode      independent : agents planned alone
+              coordinated : agents planned in register order; a meeting with an agent already planned must
+              match now, a meeting with a later agent becomes an invitation, a failed meeting is removed on both
+              sides (like a transaction that does not commit); one repair call when checks fail (2025: gains
+              come in the first refinement round)
+  --dialogue  on : every mutual meeting becomes one conversation, written into both agents' memories
+              off: meetings only
+
+Phases: 1 shared memory -> 2 plans -> 3 conversations -> 4 interviews -> metrics.
+Consistency is measured on the interviews (same questions to every agent about parcels and the event).
 """
 from __future__ import annotations
 
@@ -18,20 +27,28 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from agents import SYSTEM, build_prompt, build_repair_prompt, parse
-from constraints import check_schedule, check_inter_agent, verdict, _consistent
-from llm import Usage, make_llm
-from world import build_world, CHURCH, OUTSIDE
+from agents import (SYSTEM, event_prompt, plan_prompt, repair_prompt, dialogue_prompt, interview_prompt, parse)
+from constraints import (check_schedule, check_meetings, meeting_ok, interview_consistency, normalise_answer,
+                         PARCEL_FIELDS, EVENT_FIELDS)
+from llm import Usage, make_llm, TOP_TO_USE
+from memory import SharedMemory, AgentMemory, load_event, EVENT_ID
+from world import build_world, WORK_TOP
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tsv", default="venice-1740-landregister/1740_Catastici_2026-05-12.tsv")
     ap.add_argument("--parish", default="San Boldo")
+    ap.add_argument("--events", default="events.json")
     ap.add_argument("--backend", choices=["mock", "gemini"], default="mock")
     ap.add_argument("--model", default="gemini-2.5-flash")
-    ap.add_argument("--mode", choices=["independent", "coordinated"], default="independent")
+    ap.add_argument("--knowledge", choices=["shared", "local"], default="shared")
+    ap.add_argument("--cache", choices=["implicit", "explicit"], default="implicit")
+    ap.add_argument("--mode", choices=["independent", "coordinated"], default="coordinated")
+    ap.add_argument("--dialogue", choices=["on", "off"], default="on")
+    ap.add_argument("--questions", type=int, default=8, help="parcels asked about in the interview")
     ap.add_argument("--repairs", type=int, default=1, help="max repair calls per agent (coordinated)")
+    ap.add_argument("--max-dialogues", type=int, default=0, help="0 = every mutual meeting")
     ap.add_argument("--limit", type=int, default=0, help="only the first N agents (0 = all)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs")
@@ -39,148 +56,241 @@ def main() -> None:
 
     world = build_world(args.tsv, args.parish)
     agents = world.agents[: args.limit] if args.limit else world.agents
+    ag = {a.id: a for a in world.agents}
     llm = make_llm(args.backend, args.model, args.seed)
-    coordinated = args.mode == "coordinated"
-    out = Path(args.out) / f"{args.parish.replace(' ', '_')}_{args.mode}_{args.backend}_{time.strftime('%Y%m%d-%H%M%S')}"
+    coordinated, knowledge = args.mode == "coordinated", args.knowledge
+    tag = f"{knowledge}-{args.cache if knowledge == 'shared' else 'nocache'}_{args.mode}_dlg-{args.dialogue}"
+    out = Path(args.out) / f"{args.parish.replace(' ', '_')}_{tag}_{args.backend}_{time.strftime('%Y%m%d-%H%M%S')}"
     out.mkdir(parents=True, exist_ok=True)
-    print(f"{args.parish}: {world.stats}")
+    print(f"{args.parish}: {world.stats}\nrun: {tag}")
 
-    schedules: dict[str, dict] = {}
-    ledger: list[str] = []
-    ledger_vals: dict[tuple[str, str], list[str]] = defaultdict(list)
-    inbox: dict[str, list[dict]] = defaultdict(list)
-    usage = Usage()
-    all_viol, all_claims = [], []
+    usage: dict[str, Usage] = defaultdict(Usage)
     counters = Counter()
 
+    # interview objects: working premises and vacant parcels (deterministic), plus the event
+    cand = [p for p in world.parcels.values() if p.top in WORK_TOP or p.vacant]
+    objects = {p.uid: "parcel" for p in sorted(cand, key=lambda p: p.uid)[: args.questions]}
+    objects[EVENT_ID] = "event"
+
+    # ---- phase 1: shared memory, built once ---------------------------------------------------------------
+    shared = SharedMemory(context=world.shared_context(), event=load_event(args.events, args.parish))
+    cache = None
+    if knowledge == "shared":
+        text, u = llm.complete(SYSTEM, event_prompt(shared), {"task": "event"}); usage["shared"].add(u)
+        desc = parse(text, key=None) or {}
+        desc["location"] = normalise_answer("event", "location", desc.get("location"), world)
+        shared.event_description = desc
+        if args.cache == "explicit":
+            cache = llm.create_cache(SYSTEM, shared.text())
+            counters["explicit_cache_created"] = int(cache is not None)
+    include_shared = cache is None
+    shared_chars = len(shared.text()) if knowledge == "shared" else 0
+    (out / "shared_memory.json").write_text(json.dumps({"event": shared.event, "event_description": shared.event_description,
+                                                        "explicit_cache": cache}, ensure_ascii=False, indent=1), encoding="utf-8")
+    ev_known = shared.event_description if knowledge == "shared" else None
+
+    def call(phase: str, prompt: str, meta: dict, key: str | None) -> dict | None:
+        for _ in range(2):                                  # one retry on unparseable output
+            text, u = llm.complete(SYSTEM, prompt, meta | {"shared_chars": shared_chars}, cache)
+            usage[phase].add(u)
+            data = parse(text, key=key)
+            if data:
+                return data
+            counters[f"{phase}_parse_failures"] += 1
+        return None
+
+    def visible(*xs) -> dict:
+        """mock only: what the agents can read in their prompt"""
+        uids = set(world.parcels) if knowledge == "shared" else set().union(*(world.known_parcels(x) for x in xs))
+        k = {}
+        for u in uids:
+            p = world.parcels[u]
+            k[(u, "use")] = TOP_TO_USE.get(p.top, "other")
+            k[(u, "vacant")] = "yes" if p.vacant else "no"
+        if ev_known:
+            for f in ("location", "start_hour", "kind"):
+                k[(EVENT_ID, f)] = str(ev_known.get(f))
+        return k
+
+    # ---- phase 2: plans ------------------------------------------------------------------------------------
+    schedules: dict[str, dict] = {}
+    inbox: dict[str, list[dict]] = defaultdict(list)
+    all_viol: list[dict] = []
     for n, agent in enumerate(agents, 1):
         invitations = inbox[agent.id] if coordinated else []
-        prompt = build_prompt(world, agent, ledger if coordinated else [], invitations)
+        prompt = plan_prompt(world, agent, knowledge, shared, invitations, include_shared)
         if n == 1:
-            (out / "prompt_sample.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
-        meta = {"agent_id": agent.id, "name": agent.name, "home": agent.home_uid,
-                "workplaces": agent.workplaces, "parcels": list(world.parcels),
-                "agents": [a.id for a in world.agents], "invitations": invitations}
-
-        sched = None
-        for _ in range(2):                                  # one retry on unparseable output
-            text, u = llm.complete(SYSTEM, prompt, meta); usage.add(u)
-            sched = parse(text)
-            if sched:
-                break
-            counters["parse_failures"] += 1
+            (out / "prompt_sample_plan.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
+        meta = {"task": "plan", "agent_id": agent.id, "home": agent.home_uid, "workplaces": agent.workplaces,
+                "parcels": list(world.parcels), "agents": [a.id for a in world.agents],
+                "invitations": invitations, "event": ev_known}
+        sched = call("plan", prompt, meta, "slots")
         if not sched:
             counters["agents_failed"] += 1
             print(f"  {agent.id}: unparseable output, skipped")
             continue
 
-        def precommit_checks(s: dict) -> list[dict]:
-            v, _ = check_schedule(s, agent, world)
-            v = [x.as_dict() for x in v if x.layer != "rule"]
-            if not coordinated:
-                return v
-            for slot in s["slots"]:
-                h = slot.get("hour")
-                for b in slot.get("meets", []) or []:
-                    if b in schedules:                      # b already committed: must match now
-                        other = next((o for o in schedules[b]["slots"] if o.get("hour") == h), None)
-                        if not other or other.get("location") != slot.get("location") or agent.id not in (other.get("meets") or []):
-                            v.append({"agent_id": agent.id, "layer": "inter-agent", "kind": "meeting_not_mutual",
-                                      "hour": h, "detail": f"{b} is at {other.get('location') if other else 'no slot'} at {h}:00"})
-                for c in slot.get("claims", []) or []:
-                    for prev in ledger_vals.get((c.get("about"), c.get("field")), []):
-                        if not _consistent(str(c.get("value", "")), prev):
-                            v.append({"agent_id": agent.id, "layer": "inter-agent", "kind": "fact_conflict",
-                                      "hour": h, "detail": f"{c.get('about')}.{c.get('field')} already established as {prev!r}"})
+        def precommit(s: dict) -> list[dict]:
+            v = [x.as_dict() for x in check_schedule(s, agent, world) if x.layer != "rule"]
+            if coordinated:
+                for slot in s["slots"]:
+                    for b in slot.get("meets", []) or []:
+                        if b in schedules and not meeting_ok(schedules, agent.id, b, slot.get("hour"), slot.get("location")):
+                            v.append({"agent_id": agent.id, "layer": "meetings", "kind": "meeting_not_mutual",
+                                      "hour": slot.get("hour"), "detail": f"{b} is not at {slot.get('location')} then"})
             return v
 
-        before = precommit_checks(sched)
+        before = precommit(sched)
         counters["violations_before_repair"] += len(before)
         if coordinated and before and args.repairs > 0:
-            allowed = defaultdict(list)                     # for the mock only
+            allowed = defaultdict(list)
             for i in invitations:
                 allowed[i["hour"]].append(i["from"])
-            text, u = llm.complete(SYSTEM, build_repair_prompt(json.dumps(sched), before),
-                                   meta | {"repair": True, "allowed_meets": allowed})
-            usage.add(u); counters["repairs"] += 1
-            fixed = parse(text)
+            counters["repairs"] += 1
+            fixed = call("repair", repair_prompt(prompt, json.dumps(sched), before),
+                         meta | {"repair": True, "allowed_meets": allowed}, "slots")
             if fixed:
                 sched = fixed
-        after = precommit_checks(sched)
+        after = precommit(sched)
         counters["violations_after_repair"] += len(after)
 
         if coordinated:
             slot_at = {s.get("hour"): s for s in sched["slots"]}
-            # invitations not honoured: abort on the inviter's side
-            for inv in invitations:
+            for inv in invitations:                         # invitation not honoured: abort on the inviter's side
                 s = slot_at.get(inv["hour"])
-                if not (s and s.get("location") == inv["location"] and inv["from"] in (s.get("meets") or [])):
+                if s and s.get("location") == inv["location"] and inv["from"] in (s.get("meets") or []):
+                    counters["meetings_committed"] += 1
+                else:
                     counters["meetings_declined"] += 1
                     for o in schedules.get(inv["from"], {}).get("slots", []):
                         if o.get("hour") == inv["hour"] and agent.id in (o.get("meets") or []):
                             o["meets"].remove(agent.id)
-                else:
-                    counters["meetings_committed"] += 1
             for s in sched["slots"]:
                 keep = []
                 for b in s.get("meets", []) or []:
                     if b in schedules:
-                        other = next((o for o in schedules[b]["slots"] if o.get("hour") == s.get("hour")), None)
-                        if other and other.get("location") == s.get("location") and agent.id in (other.get("meets") or []):
+                        if meeting_ok(schedules, agent.id, b, s.get("hour"), s.get("location")):
                             keep.append(b)
                         else:
                             counters["meetings_aborted"] += 1
-                    elif b in {a.id for a in world.agents} and b != agent.id:
+                    elif b in ag and b != agent.id:
                         inbox[b].append({"from": agent.id, "hour": s.get("hour"), "location": s.get("location")})
                         keep.append(b)
                 s["meets"] = keep
-            for s in sched["slots"]:                        # commit register-compatible claims
-                for c in s.get("claims", []) or []:
-                    res, _ = verdict(c, world)
-                    if res != "contradicted" and c.get("about") not in (CHURCH, OUTSIDE):
-                        ledger_vals[(c.get("about"), c.get("field"))].append(str(c.get("value", "")))
-                        ledger.append(f"{c.get('about')} {c.get('field')} = {c.get('value')} (said by {agent.id})")
-
-        v, judged = check_schedule(sched, agent, world)
-        all_viol += [x.as_dict() for x in v]
-        all_claims += judged
+        all_viol += [x.as_dict() for x in check_schedule(sched, agent, world)]
         schedules[agent.id] = sched
-        print(f"  [{n}/{len(agents)}] {agent.id} {agent.name}: {len(before)} -> {len(after)} violations, "
-              f"tokens so far {usage.get('prompt_tokens', 0) + usage.get('output_tokens', 0)}")
+        print(f"  plan [{n}/{len(agents)}] {agent.id}: {len(before)} -> {len(after)} violations")
 
-    # invitations to agents that were never run (limit) stay one-sided: abort them
-    for aid, invs in inbox.items():
+    for aid, invs in inbox.items():                         # invitees never run (--limit): abort
         if aid not in schedules:
             for inv in invs:
                 for o in schedules.get(inv["from"], {}).get("slots", []):
                     if o.get("hour") == inv["hour"] and aid in (o.get("meets") or []):
                         o["meets"].remove(aid); counters["meetings_aborted"] += 1
 
-    inter_v, inter_stats = check_inter_agent(schedules)
-    all_viol += [x.as_dict() for x in inter_v]
+    meet_v, meet_stats, pairs = check_meetings(schedules)
+    all_viol += [x.as_dict() for x in meet_v]
 
+    memories = {aid: AgentMemory() for aid in schedules}
+    for aid, sc in schedules.items():
+        for s in sc["slots"]:
+            met = f" (with {', '.join(s['meets'])})" if s.get("meets") else ""
+            memories[aid].add(s.get("hour", 0), f"at {s.get('location')}: {s.get('activity', '')}{met}")
+
+    # ---- phase 3: conversations ----------------------------------------------------------------------------
+    heard: dict[str, dict] = defaultdict(dict)              # agent -> {(object, field): value}, mock and stats
+    talked: set[frozenset] = set()
+    dialogues = []
+    if args.dialogue == "on":
+        todo = sorted(pairs, key=lambda p: (p[2], p[0], p[1]))
+        if args.max_dialogues:
+            todo = todo[: args.max_dialogues]
+        for a, b, h, loc in todo:
+            A, B = ag[a], ag[b]
+            prompt = dialogue_prompt(world, A, B, memories[a], memories[b], h, loc, knowledge, shared, include_shared)
+            if not dialogues:
+                (out / "prompt_sample_dialogue.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
+            meta = {"task": "dialogue", "a": a, "b": b,
+                    "known_a": visible(A) | heard[a], "known_b": visible(B) | heard[b]}
+            d = call("dialogue", prompt, meta, "lines")
+            if not d:
+                continue
+            talked.add(frozenset((a, b)))
+            facts = []
+            for mtn in d.get("mentions", []) or []:
+                obj, fld = mtn.get("about"), mtn.get("field")
+                kind = "event" if obj == EVENT_ID else ("parcel" if obj in world.parcels else None)
+                if not kind or fld not in (PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS):
+                    counters["mentions_dropped"] += 1
+                    continue
+                val = normalise_answer(kind, fld, mtn.get("value"), world)
+                if val != "unknown":
+                    facts.append(f"{obj} {fld}={val}")
+                    heard[a][(obj, fld)] = heard[b][(obj, fld)] = val
+            said = " / ".join(f"{l.get('speaker')}: {l.get('text')}" for l in d.get("lines", [])[:8])
+            for x, y in ((a, b), (b, a)):
+                memories[x].add(h, f"talked with {y} at {loc}: {said}" + (f" [facts: {'; '.join(facts)}]" if facts else ""))
+            dialogues.append({"a": a, "b": b, "hour": h, "location": loc, **d})
+            print(f"  dialogue {a}-{b} at {h}:00, {len(facts)} facts")
+
+    # ---- phase 4: interviews -------------------------------------------------------------------------------
+    answers: dict[str, dict[str, dict[str, str]]] = {}
+    for aid in schedules:
+        A = ag[aid]
+        prompt = interview_prompt(world, A, memories[aid], knowledge, shared, objects, include_shared)
+        if not answers:
+            (out / "prompt_sample_interview.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
+        meta = {"task": "interview", "objects": objects, "parcels": list(world.parcels),
+                "known": visible(A) | heard[aid]}
+        r = call("interview", prompt, meta, "answers")
+        if not r:
+            continue
+        got: dict[str, dict[str, str]] = {}
+        for item in r["answers"]:
+            obj = item.get("about")
+            if obj in objects:
+                kind = objects[obj]
+                fields = PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS
+                got[obj] = {f: normalise_answer(kind, f, item.get(f), world) for f in fields}
+        answers[aid] = got
+    consistency = interview_consistency(answers, objects, talked)
+    llm.delete_cache(cache)
+
+    # ---- metrics -------------------------------------------------------------------------------------------
     n_ok = len(schedules)
-    verdicts = Counter(c["verdict"] for c in all_claims)
-    by_kind = Counter(f"{v['layer']}:{v['kind']}" for v in all_viol)
-    tokens = usage.get("prompt_tokens", 0) + usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0)
+    total = Usage()
+    for u in usage.values():
+        total.add(u)
+    tok = lambda u: u.get("prompt_tokens", 0) + u.get("output_tokens", 0) + u.get("thinking_tokens", 0)
+    # prompt_tokens include cached tokens; cached tokens are billed at a reduced rate, so report both
+    fresh = lambda u: tok(u) - u.get("cached_tokens", 0)
     metrics = {
-        "parish": args.parish, "mode": args.mode, "backend": args.backend,
-        "model": args.model if args.backend != "mock" else "mock",
+        "parish": args.parish, "factors": {"knowledge": knowledge, "cache": args.cache if knowledge == "shared" else None,
+                                           "explicit_cache_used": cache is not None, "mode": args.mode,
+                                           "dialogue": args.dialogue},
+        "backend": args.backend, "model": args.model if args.backend != "mock" else "mock",
         "population": world.stats | {"agents_run": n_ok,
-                                     "share_attested": round(sum(world.agent(a).attested for a in schedules) / n_ok, 3) if n_ok else None},
-        "schedule_and_register": {
-            "agents_with_any_violation": len({v["agent_id"] for v in all_viol if v["layer"] in ("schedule", "register")}),
-            "violations_by_kind": dict(by_kind)},
-        "claims": {"total": len(all_claims), **{k: verdicts.get(k, 0) for k in ("supported", "contradicted", "unverifiable")}},
-        "inter_agent": inter_stats,
+                                     "share_attested": round(sum(ag[a].attested for a in schedules) / n_ok, 3) if n_ok else None},
+        "schedule": {"agents_with_any_violation": len({v["agent_id"] for v in all_viol if v["layer"] == "schedule"}),
+                     "violations_by_kind": dict(Counter(f"{v['layer']}:{v['kind']}" for v in all_viol))},
+        "meetings": meet_stats,
+        "conversations": {"held": len(dialogues), "pairs_that_talked": len(talked),
+                          "facts_exchanged": sum(len(d.get("mentions", []) or []) for d in dialogues)},
+        "interview_consistency": {k: v for k, v in consistency.items() if k != "by_object"},
         "protocol": dict(counters),
-        "cost": dict(usage) | {"tokens_total": tokens,
-                               "tokens_per_agent_day": round(tokens / n_ok) if n_ok else None,
-                               "calls_per_agent_day": round(usage.get("calls", 0) / n_ok, 2) if n_ok else None},
+        "cost": {"by_phase": {ph: dict(u) | {"tokens": tok(u), "uncached_tokens": fresh(u)} for ph, u in usage.items()},
+                 "tokens_total": tok(total), "cached_tokens_total": total.get("cached_tokens", 0),
+                 "uncached_tokens_total": fresh(total),
+                 "uncached_tokens_per_agent_day": round(fresh(total) / n_ok) if n_ok else None,
+                 "tokens_per_agent_day": round(tok(total) / n_ok) if n_ok else None,
+                 "calls_per_agent_day": round(total.get("calls", 0) / n_ok, 2) if n_ok else None},
     }
     (out / "world.json").write_text(json.dumps(world.to_json(), ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "schedules.json").write_text(json.dumps(schedules, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / "claims.jsonl").write_text("\n".join(json.dumps(c, ensure_ascii=False) for c in all_claims), encoding="utf-8")
+    (out / "dialogues.json").write_text(json.dumps(dialogues, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "memories.json").write_text(json.dumps({a: m.entries for a, m in memories.items()}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "interviews.json").write_text(json.dumps({"objects": objects, "answers": answers,
+                                                     "by_object": consistency["by_object"]}, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "violations.jsonl").write_text("\n".join(json.dumps(v, ensure_ascii=False) for v in all_viol), encoding="utf-8")
     (out / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(metrics, ensure_ascii=False, indent=2))

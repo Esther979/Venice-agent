@@ -1,19 +1,30 @@
 """Checks that need no language model.
 
-Three layers, reported separately:
   schedule    - the output is a well-formed day (every hour once, known places and people)
-  register    - claims about parcels, judged against the 1740 record
-  inter-agent - agents agree with each other (meetings are mutual, shared facts coincide)
+  meetings    - a meeting is real only if both agents are at the same place at the same hour and list each other
+  interview   - after the day, every agent answers the same questions about shared objects (parcels and the
+                day's event); consistency = how often two agents give the same answer
+
+Historical correctness of the generated text (does it fit 1740 Venice?) is NOT judged here. It follows the
+2025 method, an LLM evaluator with four criteria (respect of the initial text, narrative quality, historical
+coherence, temporal and spatial coherence): https://github.com/NervzZ/FDHSimVenice
 """
 from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, asdict
+from itertools import combinations
 
-from world import World, Agent, name_tokens, CHURCH, OUTSIDE
+from world import World, Agent
 
 HOURS = list(range(6, 22))            # 06:00 .. 21:00, one slot per hour
-FIELDS = {"occupant", "trade", "rent", "owner", "vacant"}
+
+# Closed answer sets, so that agreement never depends on wording.
+PARCEL_FIELDS = {"use": ["house", "shop", "warehouse", "workshop", "school", "other", "unknown"],
+                 "vacant": ["yes", "no", "unknown"]}
+EVENT_FIELDS = {"location": None,      # a location id or "unknown"
+                "start_hour": None,    # an hour 6..21 or "unknown"
+                "kind": ["mass", "procession", "market", "fair", "other", "unknown"]}
 
 
 @dataclass
@@ -28,54 +39,8 @@ class Violation:
         return asdict(self)
 
 
-def verdict(claim: dict, world: World) -> tuple[str, str]:
-    """supported | contradicted | unverifiable, with a reason."""
-    about, fld, val = claim.get("about"), claim.get("field"), str(claim.get("value", "")).strip()
-    p = world.parcels.get(about)
-    if p is None:
-        return "unverifiable", f"{about} is not a register parcel"
-    if fld not in FIELDS:
-        return "unverifiable", f"field {fld!r} is not checkable"
-    if fld == "vacant":
-        said = val.lower() in {"yes", "true", "vacant", "vuota"}
-        return ("supported" if said == p.vacant else "contradicted"), f"register vacant={p.vacant}"
-    if fld == "rent":
-        try:
-            v = float(val.replace(",", "."))
-        except ValueError:
-            return "unverifiable", "rent value not numeric"
-        if p.rent is None:
-            return "unverifiable", f"register rent {p.rent_raw!r}"
-        return ("supported" if abs(v - p.rent) < 0.5 else "contradicted"), f"register rent {p.rent:g}"
-    if fld == "owner":
-        if not p.owner:
-            return "unverifiable", "no owner recorded"
-        ok = name_tokens(val) & name_tokens(p.owner)
-        return ("supported" if ok else "contradicted"), f"register owner {p.owner}"
-    if fld == "occupant":
-        if p.vacant:
-            return "contradicted", "register marks the parcel vacant"
-        who = p.tenant or (p.owner if {"PROPRIA", "DOMINICALE", "RESIDENZA"} & set(p.props) else None)
-        if not who:
-            return "unverifiable", "no occupant recorded"
-        ok = name_tokens(val) & name_tokens(who)
-        return ("supported" if ok else "contradicted"), f"register occupant {who}"
-    # trade
-    text = " ".join(filter(None, [p.function, p.trade])).lower()
-    if not text:
-        return "unverifiable", "no function recorded"
-    words = {w for w in val.lower().replace(",", " ").split() if len(w) > 3}
-    if any(w in text for w in words):
-        return "supported", f"register function {p.function!r}"
-    if p.top in {"BOTTEGA", "MAGAZZINO"} and (p.trade or " da " in text):
-        return "contradicted", f"register function {p.function!r}"
-    return "unverifiable", f"register function {p.function!r} names no trade"
-
-
-def check_schedule(sched: dict, agent: Agent, world: World) -> tuple[list[Violation], list[dict]]:
-    """Returns violations and the judged claims of one agent-day."""
+def check_schedule(sched: dict, agent: Agent, world: World) -> list[Violation]:
     v: list[Violation] = []
-    judged: list[dict] = []
     slots = sched.get("slots", [])
     hours = [s.get("hour") for s in slots]
     for h in HOURS:
@@ -94,59 +59,103 @@ def check_schedule(sched: dict, agent: Agent, world: World) -> tuple[list[Violat
         for m in s.get("meets", []) or []:
             if m not in ids or m == agent.id:
                 v.append(Violation(agent.id, "schedule", "unknown_agent", h, str(m)))
-        for c in s.get("claims", []) or []:
-            res, why = verdict(c, world)
-            judged.append({"agent_id": agent.id, "hour": h, **c, "verdict": res, "reason": why})
-            if res == "contradicted":
-                v.append(Violation(agent.id, "register", f"contradicts_{c.get('field')}", h,
-                                   f"{c.get('about')} {c.get('field')}={c.get('value')!r}; {why}"))
     # model rule, not a register fact: a resident starts and ends the day at home
     if agent.home_uid:
         for h in (HOURS[0], HOURS[-1]):
             s = next((s for s in slots if s.get("hour") == h), None)
             if s and s.get("location") != agent.home_uid:
                 v.append(Violation(agent.id, "rule", "not_home_at_night", h, str(s.get("location"))))
-    return v, judged
+    return v
 
 
-def _consistent(a: str, b: str) -> bool:
-    try:
-        return abs(float(a) - float(b)) < 0.5
-    except ValueError:
-        ta, tb = name_tokens(a) | {a.lower()}, name_tokens(b) | {b.lower()}
-        return bool(ta & tb)
+def meeting_ok(schedules: dict[str, dict], a: str, b: str, hour: int, location: str) -> bool:
+    other = next((o for o in schedules.get(b, {}).get("slots", []) if o.get("hour") == hour), None)
+    return bool(other and other.get("location") == location and a in (other.get("meets") or []))
 
 
-def check_inter_agent(schedules: dict[str, dict]) -> tuple[list[Violation], dict]:
+def check_meetings(schedules: dict[str, dict]) -> tuple[list[Violation], dict, list[tuple[str, str, int, str]]]:
+    """Returns violations, stats, and the list of mutual meetings (a < b, hour, location)."""
     v: list[Violation] = []
-    slot = {(aid, s.get("hour")): s for aid, sc in schedules.items() for s in sc.get("slots", [])}
     declared = mutual = 0
-    for (aid, h), s in slot.items():
-        for b in s.get("meets", []) or []:
-            if b == aid:
-                continue
-            declared += 1
-            other = slot.get((b, h))
-            if other and other.get("location") == s.get("location") and aid in (other.get("meets") or []):
-                mutual += 1
-            else:
-                where = other.get("location") if other else "no slot"
-                v.append(Violation(aid, "inter-agent", "meeting_not_mutual", h,
-                                   f"meets {b} at {s.get('location')}; {b} is at {where}"))
-    facts: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
+    pairs: set[tuple[str, str, int, str]] = set()
     for aid, sc in schedules.items():
         for s in sc.get("slots", []):
-            for c in s.get("claims", []) or []:
-                if c.get("about") not in (CHURCH, OUTSIDE):
-                    facts[(c.get("about"), c.get("field"))].append((aid, str(c.get("value", ""))))
-    conflicts = 0
-    for (about, fld), vals in facts.items():
-        for i in range(len(vals)):
-            for j in range(i + 1, len(vals)):
-                if vals[i][0] != vals[j][0] and not _consistent(vals[i][1], vals[j][1]):
-                    conflicts += 1
-                    v.append(Violation(vals[i][0], "inter-agent", "fact_conflict", None,
-                                       f"{about}.{fld}: {vals[i][1]!r} vs {vals[j][0]} {vals[j][1]!r}"))
+            h, loc = s.get("hour"), s.get("location")
+            for b in s.get("meets", []) or []:
+                if b == aid:
+                    continue
+                declared += 1
+                if meeting_ok(schedules, aid, b, h, loc):
+                    mutual += 1
+                    pairs.add((min(aid, b), max(aid, b), h, loc))
+                else:
+                    other = next((o for o in schedules.get(b, {}).get("slots", []) if o.get("hour") == h), None)
+                    where = other.get("location") if other else "no slot"
+                    v.append(Violation(aid, "meetings", "meeting_not_mutual", h,
+                                       f"meets {b} at {loc}; {b} is at {where}"))
     return v, {"meetings_declared": declared, "meetings_mutual": mutual,
                "meeting_mutual_rate": round(mutual / declared, 3) if declared else None,
-               "fact_conflicts": conflicts}
+               "meetings_distinct": len(pairs)}, sorted(pairs)
+
+
+def normalise_answer(obj_kind: str, fld: str, val, world: World) -> str:
+    val = str(val).strip().lower() if val is not None else "unknown"
+    if obj_kind == "event" and fld == "location":
+        ids = {k.lower(): k for k in world.locations}
+        return ids.get(val, "unknown")
+    if obj_kind == "event" and fld == "start_hour":
+        try:
+            h = int(float(val))
+            return str(h) if h in HOURS else "unknown"
+        except ValueError:
+            return "unknown"
+    allowed = (PARCEL_FIELDS if obj_kind == "parcel" else EVENT_FIELDS)[fld]
+    return val if val in allowed else "unknown"
+
+
+def interview_consistency(answers: dict[str, dict[str, dict[str, str]]], objects: dict[str, str],
+                          talked: set[frozenset]) -> dict:
+    """answers[agent][object][field] -> normalised value. objects[object] -> 'parcel' | 'event'.
+
+    For every object and field, take every pair of agents that both gave a non-unknown answer and count
+    the pair as agreeing when the answers are equal. Pairs that had a conversation during the day are
+    reported apart from the others.
+    """
+    agents = sorted(answers)
+    out: dict = {"by_field": {}, "by_object": {}}
+    tot = defaultdict(lambda: [0, 0])          # key -> [agree, pairs]
+    for obj, kind in objects.items():
+        fields = PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS
+        for fld in fields:
+            known = {a: answers[a].get(obj, {}).get(fld, "unknown") for a in agents}
+            known = {a: x for a, x in known.items() if x != "unknown"}
+            agree = pairs = 0
+            for a, b in combinations(sorted(known), 2):
+                same = known[a] == known[b]
+                pairs += 1; agree += same
+                grp = "talked" if frozenset((a, b)) in talked else "not_talked"
+                for k in ("all", f"{kind}", f"{kind}.{fld}", grp, f"{kind}.{grp}"):
+                    tot[k][0] += same; tot[k][1] += 1
+            key = f"{obj}.{fld}"
+            out["by_object"][key] = {"coverage": round(len(known) / len(agents), 3) if agents else None,
+                                     "pairwise_agreement": round(agree / pairs, 3) if pairs else None,
+                                     "answers": dict(sorted(_count(known.values()).items()))}
+            cov = tot[f"coverage:{kind}.{fld}"]
+            cov[0] += len(known); cov[1] += len(agents)
+    for k, (a, n) in sorted(tot.items()):
+        if k.startswith("coverage:"):
+            out["by_field"].setdefault(k[9:], {})["coverage"] = round(a / n, 3) if n else None
+        elif "." in k and k.split(".")[1] in set(PARCEL_FIELDS) | set(EVENT_FIELDS):
+            out["by_field"].setdefault(k, {})["pairwise_agreement"] = round(a / n, 3) if n else None
+            out["by_field"][k]["pairs"] = n
+        else:
+            out[f"agreement_{k}"] = round(a / n, 3) if n else None
+            out[f"pairs_{k}"] = n
+    return out
+
+
+def _count(vals) -> dict[str, int]:
+    c: dict[str, int] = defaultdict(int)
+    for x in vals:
+        c[x] += 1
+    return c

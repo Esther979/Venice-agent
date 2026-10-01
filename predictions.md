@@ -3,6 +3,9 @@
 Setup: parish San Boldo (59 records, 52 agents), one day, 06:00-21:00, event EV1 (events.json), interview on
 8 parcels + EV1, model gemini-2.5-flash unless changed here. 3 runs per configuration.
 Each prediction states what would refute it. Edit the numbers as a group, then `git commit` with a date.
+Model: mistralai/Mistral-Small-3.2-24B-Instruct-2506 on EPFL RCP (https://inference.rcp.epfl.ch/v1), chosen on 2026-10-01 by a format check (JSON accepted, fewest output tokens; Qwen3.6-35B-A3B used about 5x more output tokens).
+P9 is not applicable: the RCP server is OpenAI-compatible and has no explicit cache.
+
 
 Consistency means agreement between agents (interview answers), never correctness. Correctness of the
 generated text follows the 2025 evaluator (FDHSim) and is not predicted here.

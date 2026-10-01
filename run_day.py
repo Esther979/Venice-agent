@@ -29,7 +29,7 @@ from pathlib import Path
 
 from agents import (SYSTEM, event_prompt, plan_prompt, repair_prompt, dialogue_prompt, interview_prompt, parse)
 from constraints import (check_schedule, check_meetings, meeting_ok, interview_consistency, normalise_answer,
-                         mention_supported, PARCEL_FIELDS, EVENT_FIELDS)
+                         mention_supported, choices, PARCEL_FIELDS, EVENT_FIELDS, MULTI_FIELDS)
 from llm import Usage, make_llm, TOP_TO_USE
 from memory import SharedMemory, AgentMemory, load_event, EVENT_ID
 from world import build_world, WORK_TOP
@@ -81,6 +81,7 @@ def main() -> None:
         text, u = llm.complete(SYSTEM, event_prompt(shared), {"task": "event"}); usage["shared"].add(u)
         desc = parse(text, key=None) or {}
         desc["location"] = normalise_answer("event", "location", desc.get("location"), world)
+        desc["kind"] = normalise_answer("event", "kind", desc.get("kind"), world)
         shared.event_description = desc
         if args.cache == "explicit":
             cache = llm.create_cache(SYSTEM, shared.text())
@@ -246,7 +247,12 @@ def main() -> None:
                     continue
                 counters["mentions_supported"] += 1
                 facts.append(f"{obj} {fld}={val}")
-                heard[a][(obj, fld)] = heard[b][(obj, fld)] = val
+                for x in (a, b):
+                    if (kind, fld) in MULTI_FIELDS:            # activities heard add up
+                        val_x = "+".join(sorted(choices(heard[x].get((obj, fld), "unknown")) | choices(val)))
+                    else:
+                        val_x = val
+                    heard[x][(obj, fld)] = val_x
             said = " / ".join(f"{l.get('speaker')}: {l.get('text')}" for l in d.get("lines", [])[:8])
             for x, y in ((a, b), (b, a)):
                 memories[x].add(h, f"talked with {y} at {loc}: {said}" + (f" [facts: {'; '.join(facts)}]" if facts else ""))

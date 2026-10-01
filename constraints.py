@@ -30,6 +30,13 @@ USE_HELP = ("house = dwelling only; bottega = shop or workshop; house_and_botteg
 EVENT_FIELDS = {"location": None,      # a location id or "unknown"
                 "start_hour": None,    # an hour 6..21 or "unknown"
                 "kind": ["mass", "procession", "market", "fair", "other", "unknown"]}
+# Multi-choice fields: a feast can be a mass AND a procession, so a partial answer is not a contradiction.
+# A multi answer is stored as its sorted choices joined by "+", e.g. "mass+procession".
+MULTI_FIELDS = {("event", "kind")}
+
+
+def choices(val: str) -> set[str]:
+    return set() if val == "unknown" else set(val.split("+"))
 
 
 @dataclass
@@ -104,6 +111,11 @@ def check_meetings(schedules: dict[str, dict]) -> tuple[list[Violation], dict, l
 
 
 def normalise_answer(obj_kind: str, fld: str, val, world: World) -> str:
+    if (obj_kind, fld) in MULTI_FIELDS:
+        items = val if isinstance(val, (list, tuple, set)) else re.split(r"[+,;/]|\band\b", str(val or ""))
+        allowed = set(EVENT_FIELDS[fld]) - {"unknown"}
+        picked = sorted({str(x).strip().lower() for x in items} & allowed)
+        return "+".join(picked) if picked else "unknown"
     val = str(val).strip().lower() if val is not None else "unknown"
     if obj_kind == "event" and fld == "location":
         ids = {k.lower(): k for k in world.locations}
@@ -135,9 +147,14 @@ def interview_consistency(answers: dict[str, dict[str, dict[str, str]]], objects
             known = {a: answers[a].get(obj, {}).get(fld, "unknown") for a in agents}
             known = {a: x for a, x in known.items() if x != "unknown"}
             agree = pairs = 0
+            multi = (kind, fld) in MULTI_FIELDS
             for a, b in combinations(sorted(known), 2):
-                same = known[a] == known[b]
+                same = known[a] == known[b]          # multi: identical sets (strict)
                 pairs += 1; agree += same
+                if multi:                             # multi: Jaccard = |A and B| / |A or B| (partial credit)
+                    sa, sb = choices(known[a]), choices(known[b])
+                    jac = tot[f"jaccard:{kind}.{fld}"]
+                    jac[0] += len(sa & sb) / len(sa | sb); jac[1] += 1
                 grp = "talked" if frozenset((a, b)) in talked else "not_talked"
                 for k in ("all", f"{kind}", f"{kind}.{fld}", grp, f"{kind}.{grp}"):
                     tot[k][0] += same; tot[k][1] += 1
@@ -147,9 +164,16 @@ def interview_consistency(answers: dict[str, dict[str, dict[str, str]]], objects
                                      "answers": dict(sorted(_count(known.values()).items()))}
             cov = tot[f"coverage:{kind}.{fld}"]
             cov[0] += len(known); cov[1] += len(agents)
+            if multi:
+                n_ch = tot[f"choices:{kind}.{fld}"]
+                n_ch[0] += sum(len(choices(x)) for x in known.values()); n_ch[1] += len(known)
     for k, (a, n) in sorted(tot.items()):
         if k.startswith("coverage:"):
             out["by_field"].setdefault(k[9:], {})["coverage"] = round(a / n, 3) if n else None
+        elif k.startswith("jaccard:"):
+            out["by_field"].setdefault(k[8:], {})["mean_jaccard"] = round(a / n, 3) if n else None
+        elif k.startswith("choices:"):
+            out["by_field"].setdefault(k[8:], {})["mean_choices_per_answer"] = round(a / n, 2) if n else None
         elif "." in k and k.split(".")[1] in set(PARCEL_FIELDS) | set(EVENT_FIELDS):
             out["by_field"].setdefault(k, {})["pairwise_agreement"] = round(a / n, 3) if n else None
             out["by_field"][k]["pairs"] = n
@@ -200,6 +224,8 @@ def _stated(fld: str, val: str, t: str) -> bool:
             re.search(rf"\b{_HOUR_WORDS[h]}\b", t))
     if val == "house_and_bottega":
         return _stated(fld, "house", t) and _stated(fld, "bottega", t)
+    if "+" in val:                                    # multi-choice: every choice must be said
+        return all(_stated(fld, v, t) for v in val.split("+"))
     words = _VALUE_WORDS.get((fld, val))
     return bool(words) and any(re.search(rf"\b{w}\b", t) for w in words)
 

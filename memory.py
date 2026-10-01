@@ -38,7 +38,7 @@ class SharedMemory:
             return head + "\n"
         return (head + " (common description, written once for the whole parish)\n"
                 f"location: {d.get('location')}; from {d.get('start_hour')}:00 to {d.get('end_hour')}:00; "
-                f"kind: {d.get('kind')}\n{d.get('description', '')}\n")
+                f"kind: {str(d.get('kind')).replace('+', ' and ')}\n{d.get('description', '')}\n")
 
     def text(self) -> str:
         return self.context + "\n" + self.event_block()

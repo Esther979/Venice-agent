@@ -74,6 +74,12 @@ describe places, properties and the event, never each other.
   after the second real 5-agent run (2026-10-01), before any full run: the model listed `EV1 start_hour = 8`, the hour
   of the conversation, although nobody said it, and this invented fact spread to all five agents.
   `facts_listed_but_not_said` in metrics.json measures how often this happens.
+- The event's `kind` is multi-choice (mass, procession, market, fair, other), decided on 2026-10-01 before any full
+  run: a feast can be a mass and a procession, and a single choice counted "mass and procession" vs "mass" as a
+  contradiction (observed: 3 procession vs 2 mass after a conversation that named both). Reported per field:
+  `pairwise_agreement` = identical sets (strict; this is the value inside `agreement_event` used by the
+  predictions, unchanged), `mean_jaccard` = shared choices / all choices of the pair (partial credit), and
+  `mean_choices_per_answer` (a model that ticks everything would inflate agreement; this shows it).
 - Local knowledge = own parcels + parcels on the same street; an assumption about what an inhabitant knows first-hand.
 - One model call writes both sides of a conversation (cheaper than one call per utterance as in Park et al.).
 - The memory stream is passed whole (one day is short); no retrieval scoring and no reflection in the MVP.

@@ -181,7 +181,8 @@ class MockLLM:
                       "cached_tokens": cached, "thinking_tokens": 0}
 
     def _event(self, m):
-        return {"location": CHURCH, "start_hour": 10, "end_hour": 12, "kind": "mass", "description": "mock"}
+        return {"location": CHURCH, "start_hour": 10, "end_hour": 12, "kind": ["mass", "procession"],
+                "description": "mock"}
 
     def _plan(self, m):
         rng = self.rng
@@ -213,7 +214,8 @@ class MockLLM:
         known = list(m["known_a"].items()) + list(m["known_b"].items())
         self.rng.shuffle(known)
         mentions = [{"about": o, "field": f, "value": v} for (o, f), v in known[:3]]
-        say = {"yes": "vacant", "no": "rented", "house_and_bottega": "house and bottega"}
+        say = {"yes": "vacant", "no": "rented", "house_and_bottega": "house and bottega",
+               "mass+procession": "mass and procession"}
         lines = [{"speaker": m["a"], "text": f"{x['about']} {x['field']} {say.get(x['value'], x['value'])}"}
                  for x in mentions]
         if mentions and self.rng.random() < 0.5:           # like the real model: one fact listed, never said
@@ -232,7 +234,7 @@ class MockLLM:
                 elif kind == "event" and rng.random() < 0.6:      # careless guess about the event
                     a[f] = {"location": rng.choice([CHURCH] + m["parcels"][:5]),
                             "start_hour": rng.choice([8, 9, 10, 11, 17]),
-                            "kind": rng.choice(["mass", "procession", "fair"])}[f]
+                            "kind": rng.sample(["mass", "procession", "fair"], rng.choice([1, 2]))}[f]
                 else:
                     a[f] = "unknown"
             answers.append(a)

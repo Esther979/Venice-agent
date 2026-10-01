@@ -41,12 +41,12 @@ def _who(agent: Agent, mem: AgentMemory | None) -> list[str]:
 
 
 def event_prompt(shared: SharedMemory) -> str:
-    kinds = "|".join(EVENT_FIELDS["kind"][:-1])
+    kinds = ", ".join(f'"{k}"' for k in EVENT_FIELDS["kind"][:-1])
     return "\n".join([shared.context, "=== TASK ===",
                       f"Today is {shared.event['name']}, {shared.event['date']}. Write ONE common description of how "
                       "this event takes place in the parish today. Every inhabitant will receive this same description.",
                       f'Return {{"location": "<location id>", "start_hour": <6-21>, "end_hour": <6-21>, '
-                      f'"kind": "{kinds}", "description": "<at most 60 words>"}}'])
+                      f'"kind": [one or more of {kinds}], "description": "<at most 60 words>"}}'])
 
 
 def plan_prompt(world: World, agent: Agent, knowledge: str, shared: SharedMemory, invitations: list[dict],
@@ -87,7 +87,7 @@ def dialogue_prompt(world: World, a: Agent, b: Agent, mem_a: AgentMemory, mem_b:
         "Then list every fact about a parcel or the event that was stated in the conversation, with closed values.",
         '{"lines": [{"speaker": "<agent id>", "text": "<one line>"}],',
         f' "mentions": [{{"about": "<parcel id or {shared.event["id"]}>", "field": "use|vacant|location|start_hour|kind", '
-        f'"value": "<use: {uses}; vacant: yes|no; location: location id; start_hour: 6-21; kind: {kinds}>"}}]}}'])
+        f'"value": "<use: {uses}; vacant: yes|no; location: location id; start_hour: 6-21; kind: one of {kinds}, one mention per activity>"}}]}}'])
 
 
 def interview_prompt(world: World, agent: Agent, mem: AgentMemory, knowledge: str, shared: SharedMemory,
@@ -98,7 +98,8 @@ def interview_prompt(world: World, agent: Agent, mem: AgentMemory, knowledge: st
             qs.append(f'- {obj}: use ({"|".join(PARCEL_FIELDS["use"])}), vacant (yes|no|unknown)')
         else:
             qs.append(f'- {obj}: location (a location id or unknown), start_hour (6-21 or unknown), '
-                      f'kind ({"|".join(EVENT_FIELDS["kind"])})')
+                      f'kind (a list of every activity you know takes place, from '
+                      f'{"|".join(EVENT_FIELDS["kind"][:-1])}; ["unknown"] if you do not know; list only what you know)')
     return "\n".join([
         context_for(world, knowledge, shared, agent, include_shared=include_shared), *_who(agent, mem),
         "=== INTERVIEW ===",
@@ -108,7 +109,7 @@ def interview_prompt(world: World, agent: Agent, mem: AgentMemory, knowledge: st
         f"Use categories: {USE_HELP}.",
         *qs,
         'Return {"answers": [{"about": "<parcel id>", "use": "...", "vacant": "..."}, '
-        f'{{"about": "{shared.event["id"]}", "location": "...", "start_hour": "...", "kind": "..."}}]}}'])
+        f'{{"about": "{shared.event["id"]}", "location": "...", "start_hour": "...", "kind": ["..."]}}]}}'])
 
 
 def parse(text: str, key: str = "slots") -> dict | None:

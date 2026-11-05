@@ -35,6 +35,11 @@ describe places, properties and the event, never each other.
     commits, declines, aborts), written as the run goes. The record for replaying and visualising the protocol.
   - `state.json`: snapshot after every unit of work (one agent planned, one conversation, one interview).
     `python run_day.py --resume runs/<name>` continues an interrupted run; `--crash-after N` tests it offline.
+  - `--workers N` (default 4): conversations and interviews call the model from a thread pool; plans stay
+    sequential. Results are applied in the main thread in a fixed order, so outputs do not depend on timing.
+    A conversation waits for every earlier-hour conversation of either speaker (its prompt carries their
+    memory); same-hour conversations are simultaneous. `MOCK_LATENCY_S=0.05 python run_day.py --backend mock`
+    simulates server latency to see the speed-up offline. Lower `--workers` if the server rate-limits.
 
 ## Setup
     git clone https://github.com/epfl-timemachine/venice-1740-landregister.git

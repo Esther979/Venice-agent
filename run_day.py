@@ -20,6 +20,13 @@ Factors (each run fixes one value of each, metrics.json records them):
 Phases: 1 shared memory -> 2 plans -> 3 conversations -> 4 interviews -> metrics.
 Consistency is measured on the interviews (same questions to every agent about parcels and the event).
 
+Plans are sequential (in coordinated mode each agent sees the agents planned before it). Conversations and
+interviews run on a thread pool (`--workers`, default 4): model calls happen in worker threads, every result
+is applied in the main thread in a fixed order, so memories, counters, trace and snapshots do not depend on
+thread timing. A conversation starts only when every earlier-hour conversation of either speaker is done,
+because its prompt carries the speakers' memory of the day so far; conversations of the same hour are
+simultaneous and do not see each other. Interviews are independent and all go to the pool at once.
+
 Two files are written while the run goes, not only at the end:
   trace.jsonl  one line per event: every model call with its tokens, violation counts before and after
                repair, every invitation, commit, decline and abort. Nothing in the run reads it back; it is
@@ -35,8 +42,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import threading
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from agents import (SYSTEM, event_prompt, plan_prompt, repair_prompt, dialogue_prompt, interview_prompt, parse)
@@ -57,14 +66,16 @@ class Trace:
     def __init__(self, path: Path):
         self.seq = sum(1 for _ in path.open(encoding="utf-8")) if path.exists() else 0
         self.f = path.open("a", encoding="utf-8")
+        self.lock = threading.Lock()
 
     def log(self, phase: str, kind: str, agent: str | None = None, hour: int | None = None,
             detail: dict | None = None, tokens: int | None = None) -> None:
         self.seq += 1
         rec = {"seq": self.seq, "t": round(time.time(), 3), "phase": phase, "agent": agent, "kind": kind,
                "hour": hour, "detail": detail or {}, "tokens": tokens}
-        self.f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        self.f.flush()
+        with self.lock:
+            self.f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            self.f.flush()
 
 
 def save_state(path: Path, state: dict) -> None:
@@ -92,6 +103,8 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="only the first N agents (0 = all)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs")
+    ap.add_argument("--workers", type=int, default=4,
+                    help="parallel model calls in the conversation and interview phases (1 = sequential)")
     ap.add_argument("--resume", default=None, metavar="DIR",
                     help="continue an interrupted run from DIR/state.json; the run's own arguments are reloaded")
     ap.add_argument("--crash-after", type=int, default=0, metavar="N",
@@ -199,27 +212,44 @@ def main() -> None:
     snapshot(saved.get("phase", "shared"))
 
     ncalls = [0]
+    elapsed: dict[str, float] = {}
 
-    def call(phase: str, prompt: str, meta: dict, key: str | None, agent: str | None = None,
-             detail: dict | None = None) -> dict | None:
-        for attempt in range(2):                                  # one retry on unparseable output
+    def complete(prompt: str, meta: dict, key: str | None) -> tuple[dict | None, list[tuple[dict, bool]]]:
+        """One model call with one retry on unparseable output. Safe to run in a worker thread: it touches
+        no run state. Returns (parsed data or None, [(usage, parsed) per attempt])."""
+        attempts = []
+        for _ in range(2):
             text, u = llm.complete(SYSTEM, prompt, meta | {"shared_chars": shared_chars}, cache)
+            data = parse(text, key=key)
+            attempts.append((u, bool(data)))
+            if data:
+                return data, attempts
+        return None, attempts
+
+    def account(phase: str, attempts: list[tuple[dict, bool]], agent: str | None = None,
+                detail: dict | None = None) -> None:
+        """Main thread only: tokens, parse-failure counters, trace events, --crash-after."""
+        for i, (u, ok) in enumerate(attempts):
             usage[phase].add(u)
             ncalls[0] += 1
-            data = parse(text, key=key)
             trace.log(phase, f"{phase}_called", agent=agent, tokens=tok(u),
-                      detail=(detail or {}) | {"attempt": attempt + 1, "parsed": bool(data),
+                      detail=(detail or {}) | {"attempt": i + 1, "parsed": ok,
                                                "prompt_tokens": u.get("prompt_tokens", 0),
                                                "output_tokens": u.get("output_tokens", 0),
                                                "cached_tokens": u.get("cached_tokens", 0)})
+            if not ok:
+                counters[f"{phase}_parse_failures"] += 1
             if args.crash_after and ncalls[0] >= args.crash_after:
                 trace.log("run", "crashed_on_purpose", detail={"calls": ncalls[0]})
                 raise SystemExit(f"--crash-after {args.crash_after}: stopped. Continue with: "
                                  f"python run_day.py --resume {out}")
-            if data:
-                return data
-            counters[f"{phase}_parse_failures"] += 1
-        return None
+
+    def call(phase: str, prompt: str, meta: dict, key: str | None, agent: str | None = None,
+             detail: dict | None = None) -> dict | None:
+        """Sequential call (plan phase): complete, then account, in the main thread."""
+        data, attempts = complete(prompt, meta, key)
+        account(phase, attempts, agent, detail)
+        return data
 
     def visible(*xs) -> dict:
         """mock only: what the agents can read in their prompt"""
@@ -235,6 +265,7 @@ def main() -> None:
         return k
 
     # ---- phase 2: plans ------------------------------------------------------------------------------------
+    t_mark = time.time()
     for n, agent in enumerate(agents, 1):
         if agent.id in plan_done:
             continue
@@ -339,6 +370,7 @@ def main() -> None:
         flags["plan_complete"] = True
         snapshot("plan")
 
+    elapsed["plan"] = round(time.time() - t_mark, 1)
     meet_v, meet_stats, pairs = check_meetings(schedules)   # deterministic: recomputed, never stored
 
     memories = {aid: AgentMemory() for aid in schedules}
@@ -351,6 +383,10 @@ def main() -> None:
             memories[aid] = AgentMemory([tuple(e) for e in ents])
 
     # ---- phase 3: conversations ----------------------------------------------------------------------------
+    # Waves on a thread pool: a conversation is ready when every earlier-hour conversation of either speaker
+    # is done (its prompt carries their memory of the day so far). Same-hour conversations are simultaneous.
+    # Model calls run in workers; results are applied here, in a fixed order, one snapshot per conversation.
+    t_mark = time.time()
     if args.dialogue == "on":
         first: dict[tuple[str, str], tuple] = {}            # one conversation per pair per day: their first meeting
         for p in sorted(pairs, key=lambda p: (p[2], p[0], p[1])):
@@ -359,83 +395,106 @@ def main() -> None:
         todo = sorted(first.values(), key=lambda p: (p[2], p[0], p[1]))
         if args.max_dialogues:
             todo = todo[: args.max_dialogues]
-        for a, b, h, loc in todo:
-            if (a, b) in dialogues_attempted:
-                continue
-            A, B = ag[a], ag[b]
-            prompt = dialogue_prompt(world, A, B, memories[a], memories[b], h, loc, knowledge, shared, include_shared)
-            if not dialogues:
-                (out / "prompt_sample_dialogue.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
-            meta = {"task": "dialogue", "a": a, "b": b,
-                    "known_a": visible(A) | heard[a], "known_b": visible(B) | heard[b]}
-            d = call("dialogue", prompt, meta, "lines", agent=a, detail={"with": b, "hour": h, "location": loc})
-            dialogues_attempted.add((a, b))
-            if not d:
-                trace.log("dialogue", "conversation_failed", agent=a, hour=h, detail={"with": b, "location": loc})
-                snapshot("dialogue")
-                continue
-            talked.add(frozenset((a, b)))
-            text = " ".join(str(l.get("text", "")) for l in d.get("lines", [])[:8])
-            facts, unsupported = [], []
-            for mtn in d.get("mentions", []) or []:
-                obj, fld = mtn.get("about"), mtn.get("field")
-                kind = "event" if obj == EVENT_ID else ("parcel" if obj in world.parcels else None)
-                if not kind or fld not in (PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS):
-                    counters["mentions_dropped"] += 1
-                    continue
-                val = normalise_answer(kind, fld, mtn.get("value"), world)
-                if val == "unknown":
-                    continue
-                if not mention_supported(obj, fld, val, text, EVENT_ID):
-                    counters["mentions_unsupported"] += 1      # listed but never said: kept out of memory
-                    unsupported.append(f"{obj} {fld}={val}")
-                    continue
-                counters["mentions_supported"] += 1
-                facts.append(f"{obj} {fld}={val}")
-                for x in (a, b):
-                    if (kind, fld) in MULTI_FIELDS:            # activities heard add up
-                        val_x = "+".join(sorted(choices(heard[x].get((obj, fld), "unknown")) | choices(val)))
-                    else:
-                        val_x = val
-                    heard[x][(obj, fld)] = val_x
-            said = " / ".join(f"{l.get('speaker')}: {l.get('text')}" for l in d.get("lines", [])[:8])
-            for x, y in ((a, b), (b, a)):
-                memories[x].add(h, f"talked with {y} at {loc}: {said}" + (f" [facts: {'; '.join(facts)}]" if facts else ""))
-            dialogues.append({"a": a, "b": b, "hour": h, "location": loc, **d,
-                              "facts_in_memory": facts, "facts_not_said": unsupported})
-            trace.log("dialogue", "conversation_held", agent=a, hour=h,
-                      detail={"with": b, "location": loc, "lines": len(d.get("lines", [])),
-                              "facts_kept": facts, "facts_not_said": unsupported})
-            snapshot("dialogue")
-            print(f"  dialogue {a}-{b} at {h}:00, {len(facts)} facts said, {len(unsupported)} listed but not said")
+        done_pairs: set[tuple[str, str]] = set(dialogues_attempted)
+        pending = [p for p in todo if (p[0], p[1]) not in done_pairs]
+
+        def ready(item: tuple) -> bool:
+            a, b, h, _ = item
+            return all((x[0], x[1]) in done_pairs for x in todo if x[2] < h and {x[0], x[1]} & {a, b})
+
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            while pending:
+                wave = [p for p in pending if ready(p)]   # never empty: the earliest pending hour is ready
+                futs = {}
+                for a, b, h, loc in wave:
+                    A, B = ag[a], ag[b]
+                    prompt = dialogue_prompt(world, A, B, memories[a], memories[b], h, loc, knowledge, shared, include_shared)
+                    if not dialogues and not futs:
+                        (out / "prompt_sample_dialogue.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
+                    meta = {"task": "dialogue", "a": a, "b": b,
+                            "known_a": visible(A) | heard[a], "known_b": visible(B) | heard[b]}
+                    futs[(a, b)] = pool.submit(complete, prompt, meta, "lines")
+                counters["dialogue_waves"] += 1
+                for item in wave:
+                    a, b, h, loc = item
+                    d, attempts = futs[(a, b)].result()
+                    account("dialogue", attempts, agent=a, detail={"with": b, "hour": h, "location": loc,
+                                                                   "wave": counters["dialogue_waves"]})
+                    dialogues_attempted.add((a, b)); done_pairs.add((a, b)); pending.remove(item)
+                    if not d:
+                        trace.log("dialogue", "conversation_failed", agent=a, hour=h, detail={"with": b, "location": loc})
+                        snapshot("dialogue")
+                        continue
+                    talked.add(frozenset((a, b)))
+                    text = " ".join(str(l.get("text", "")) for l in d.get("lines", [])[:8])
+                    facts, unsupported = [], []
+                    for mtn in d.get("mentions", []) or []:
+                        obj, fld = mtn.get("about"), mtn.get("field")
+                        kind = "event" if obj == EVENT_ID else ("parcel" if obj in world.parcels else None)
+                        if not kind or fld not in (PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS):
+                            counters["mentions_dropped"] += 1
+                            continue
+                        val = normalise_answer(kind, fld, mtn.get("value"), world)
+                        if val == "unknown":
+                            continue
+                        if not mention_supported(obj, fld, val, text, EVENT_ID):
+                            counters["mentions_unsupported"] += 1      # listed but never said: kept out of memory
+                            unsupported.append(f"{obj} {fld}={val}")
+                            continue
+                        counters["mentions_supported"] += 1
+                        facts.append(f"{obj} {fld}={val}")
+                        for x in (a, b):
+                            if (kind, fld) in MULTI_FIELDS:            # activities heard add up
+                                val_x = "+".join(sorted(choices(heard[x].get((obj, fld), "unknown")) | choices(val)))
+                            else:
+                                val_x = val
+                            heard[x][(obj, fld)] = val_x
+                    said = " / ".join(f"{l.get('speaker')}: {l.get('text')}" for l in d.get("lines", [])[:8])
+                    for x, y in ((a, b), (b, a)):
+                        memories[x].add(h, f"talked with {y} at {loc}: {said}" + (f" [facts: {'; '.join(facts)}]" if facts else ""))
+                    dialogues.append({"a": a, "b": b, "hour": h, "location": loc, **d,
+                                      "facts_in_memory": facts, "facts_not_said": unsupported})
+                    trace.log("dialogue", "conversation_held", agent=a, hour=h,
+                              detail={"with": b, "location": loc, "lines": len(d.get("lines", [])),
+                                      "facts_kept": facts, "facts_not_said": unsupported})
+                    snapshot("dialogue")
+                    print(f"  dialogue {a}-{b} at {h}:00, {len(facts)} facts said, {len(unsupported)} listed but not said")
+    elapsed["dialogue"] = round(time.time() - t_mark, 1)
 
     # ---- phase 4: interviews -------------------------------------------------------------------------------
-    for aid in schedules:
-        if aid in interviews_attempted:
-            continue
-        A = ag[aid]
-        prompt = interview_prompt(world, A, memories[aid], knowledge, shared, objects, include_shared)
-        if not answers:
-            (out / "prompt_sample_interview.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
-        meta = {"task": "interview", "objects": objects, "parcels": list(world.parcels),
-                "known": visible(A) | heard[aid]}
-        r = call("interview", prompt, meta, "answers", agent=aid)
-        interviews_attempted.add(aid)
-        if not r:
-            trace.log("interview", "interview_failed", agent=aid)
+    # Independent (memories are final): every interview goes to the pool at once; results applied in agent order.
+    t_mark = time.time()
+    todo_iv = [aid for aid in schedules if aid not in interviews_attempted]
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        futs = {}
+        for aid in todo_iv:
+            A = ag[aid]
+            prompt = interview_prompt(world, A, memories[aid], knowledge, shared, objects, include_shared)
+            if not answers and not futs:
+                (out / "prompt_sample_interview.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
+            meta = {"task": "interview", "objects": objects, "parcels": list(world.parcels),
+                    "known": visible(A) | heard[aid]}
+            futs[aid] = pool.submit(complete, prompt, meta, "answers")
+        for aid in todo_iv:
+            r, attempts = futs[aid].result()
+            account("interview", attempts, agent=aid)
+            interviews_attempted.add(aid)
+            if not r:
+                trace.log("interview", "interview_failed", agent=aid)
+                snapshot("interview")
+                continue
+            got: dict[str, dict[str, str]] = {}
+            for item in r["answers"]:
+                obj = item.get("about")
+                if obj in objects:
+                    kind = objects[obj]
+                    fields = PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS
+                    got[obj] = {f: normalise_answer(kind, f, item.get(f), world) for f in fields}
+            answers[aid] = got
+            trace.log("interview", "interview_answered", agent=aid,
+                      detail={"objects": len(got), "known": sum(v != "unknown" for o in got.values() for v in o.values())})
             snapshot("interview")
-            continue
-        got: dict[str, dict[str, str]] = {}
-        for item in r["answers"]:
-            obj = item.get("about")
-            if obj in objects:
-                kind = objects[obj]
-                fields = PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS
-                got[obj] = {f: normalise_answer(kind, f, item.get(f), world) for f in fields}
-        answers[aid] = got
-        trace.log("interview", "interview_answered", agent=aid,
-                  detail={"objects": len(got), "known": sum(v != "unknown" for o in got.values() for v in o.values())})
-        snapshot("interview")
+    elapsed["interview"] = round(time.time() - t_mark, 1)
     consistency = interview_consistency(answers, objects, talked)
     llm.delete_cache(cache)
 
@@ -453,7 +512,8 @@ def main() -> None:
                                            "explicit_cache_used": cache is not None, "mode": args.mode,
                                            "dialogue": args.dialogue},
         "backend": args.backend, "model": getattr(llm, "model", "mock"),
-        "run": {"resumed": bool(saved), "trace_events": trace.seq},
+        "run": {"resumed": bool(saved), "trace_events": trace.seq, "workers": args.workers,
+                "seconds_by_phase_this_process": elapsed},
         "population": world.stats | {"agents_run": n_ok,
                                      "share_attested": round(sum(ag[a].attested for a in schedules) / n_ok, 3) if n_ok else None},
         "schedule": {"agents_with_any_violation": len({v["agent_id"] for v in all_viol if v["layer"] == "schedule"}),

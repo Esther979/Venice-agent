@@ -173,6 +173,8 @@ class MockLLM:
     def complete(self, system: str, prompt: str, meta: dict | None = None,
                  cache: str | None = None) -> tuple[str, dict]:
         m = meta or {}
+        if os.environ.get("MOCK_LATENCY_S"):              # simulate server latency, to measure --workers
+            time.sleep(float(os.environ["MOCK_LATENCY_S"]))
         out = getattr(self, f"_{m.get('task', 'plan')}")(m)
         text = json.dumps(out)
         ptok = len(prompt) // 4 + len(system) // 4

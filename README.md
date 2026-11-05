@@ -31,6 +31,10 @@ describe places, properties and the event, never each other.
 - `llm.py`: OpenAI-compatible backend (school server), Gemini backend with explicit cache, offline mock
 - `check_llm.py`: lists the server's models and tests one JSON call
 - `run_day.py`: phases 1 shared memory, 2 plans, 3 conversations, 4 interviews; writes `runs/<name>/`
+  - `trace.jsonl`: one line per event (every model call with tokens, violations before/after repair, invitations,
+    commits, declines, aborts), written as the run goes. The record for replaying and visualising the protocol.
+  - `state.json`: snapshot after every unit of work (one agent planned, one conversation, one interview).
+    `python run_day.py --resume runs/<name>` continues an interrupted run; `--crash-after N` tests it offline.
 
 ## Setup
     git clone https://github.com/epfl-timemachine/venice-1740-landregister.git
@@ -42,6 +46,16 @@ describe places, properties and the event, never each other.
 `--backend openai` talks to any OpenAI-compatible server (the school's model). It has no explicit cache, so
 `--cache explicit` falls back to implicit and `explicit_cache_used` is false in metrics.json.
 `--backend gemini` is kept for comparison with the 2025 runs.
+
+## Interrupted runs
+A full parish is one or two hundred model calls. If the server or the network fails, run
+`python run_day.py --resume runs/<name>`: the run's arguments are reloaded from `state.json`, finished agents,
+conversations and interviews are skipped, and the trace continues in the same `trace.jsonl` (a `resumed` event marks
+the join). An agent whose plan could not be parsed is not retried, because later agents were already planned as if
+it were absent. The shared event description is never regenerated. Test offline:
+
+    python run_day.py --backend mock --crash-after 7      # exits after 7 calls
+    python run_day.py --resume runs/<the dir it printed>
 
 ## Steps and gates (do not start a step before the previous gate passes)
 1. **World.** `python -c "from world import build_world; print(build_world('venice-1740-landregister/1740_Catastici_2026-05-12.tsv','San Boldo').stats)"`

@@ -2,6 +2,7 @@
 
   python run_day.py --backend mock
   python run_day.py --backend gemini --knowledge shared --cache explicit --mode coordinated --dialogue on
+  python run_day.py --resume runs/<name>          # continue an interrupted run where it stopped
 
 Factors (each run fixes one value of each, metrics.json records them):
   --knowledge shared : shared memory built once (whole register + ONE generated description of the event)
@@ -18,11 +19,22 @@ Factors (each run fixes one value of each, metrics.json records them):
 
 Phases: 1 shared memory -> 2 plans -> 3 conversations -> 4 interviews -> metrics.
 Consistency is measured on the interviews (same questions to every agent about parcels and the event).
+
+Two files are written while the run goes, not only at the end:
+  trace.jsonl  one line per event: every model call with its tokens, violation counts before and after
+               repair, every invitation, commit, decline and abort. Nothing in the run reads it back; it is
+               the record from which the coordination protocol can be replayed and visualised.
+  state.json   a snapshot after every unit of work (one agent planned, one conversation, one interview),
+               written atomically. `--resume <dir>` reloads it and skips what is done, so a crash (server
+               down, parse error, network) costs one unit, not the run. An agent whose plan could not be
+               parsed is not retried on resume: later agents were already planned as if it were absent, and
+               retrying it would change the protocol's history.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -33,6 +45,32 @@ from constraints import (check_schedule, check_meetings, meeting_ok, interview_c
 from llm import Usage, make_llm, TOP_TO_USE
 from memory import SharedMemory, AgentMemory, load_event, EVENT_ID
 from world import build_world, WORK_TOP
+
+# Arguments that define a run. --resume takes them from state.json and refuses conflicting values.
+RUN_ARGS = ("tsv", "parish", "events", "backend", "model", "knowledge", "cache", "mode", "dialogue",
+            "questions", "repairs", "max_dialogues", "max_partners", "limit", "seed")
+
+
+class Trace:
+    """Append-only event log, one JSON object per line, flushed after every event."""
+
+    def __init__(self, path: Path):
+        self.seq = sum(1 for _ in path.open(encoding="utf-8")) if path.exists() else 0
+        self.f = path.open("a", encoding="utf-8")
+
+    def log(self, phase: str, kind: str, agent: str | None = None, hour: int | None = None,
+            detail: dict | None = None, tokens: int | None = None) -> None:
+        self.seq += 1
+        rec = {"seq": self.seq, "t": round(time.time(), 3), "phase": phase, "agent": agent, "kind": kind,
+               "hour": hour, "detail": detail or {}, "tokens": tokens}
+        self.f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        self.f.flush()
+
+
+def save_state(path: Path, state: dict) -> None:
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)        # atomic: a crash during the write leaves the previous snapshot intact
 
 
 def main() -> None:
@@ -54,7 +92,25 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="only the first N agents (0 = all)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs")
+    ap.add_argument("--resume", default=None, metavar="DIR",
+                    help="continue an interrupted run from DIR/state.json; the run's own arguments are reloaded")
+    ap.add_argument("--crash-after", type=int, default=0, metavar="N",
+                    help="debug: exit after N model calls, to test --resume")
     args = ap.parse_args()
+
+    saved: dict = {}
+    if args.resume:
+        out = Path(args.resume)
+        if not (out / "state.json").exists():
+            raise SystemExit(f"{out / 'state.json'} not found: nothing to resume")
+        saved = json.loads((out / "state.json").read_text(encoding="utf-8"))
+        if saved.get("phase") == "done":
+            raise SystemExit(f"{out} is already complete")
+        for k in RUN_ARGS:                           # reload the run's arguments; refuse explicit conflicts
+            v, s = getattr(args, k), saved["args"].get(k)
+            if v != ap.get_default(k) and v != s:
+                raise SystemExit(f"--{k.replace('_', '-')}={v!r} differs from the run being resumed ({s!r})")
+            setattr(args, k, s)
 
     world = build_world(args.tsv, args.parish)
     agents = world.agents[: args.limit] if args.limit else world.agents
@@ -62,12 +118,44 @@ def main() -> None:
     llm = make_llm(args.backend, args.model, args.seed)
     coordinated, knowledge = args.mode == "coordinated", args.knowledge
     tag = f"{knowledge}-{args.cache if knowledge == 'shared' else 'nocache'}_{args.mode}_dlg-{args.dialogue}"
-    out = Path(args.out) / f"{args.parish.replace(' ', '_')}_{tag}_{args.backend}_{time.strftime('%Y%m%d-%H%M%S')}"
-    out.mkdir(parents=True, exist_ok=True)
+    if not args.resume:
+        out = Path(args.out) / f"{args.parish.replace(' ', '_')}_{tag}_{args.backend}_{time.strftime('%Y%m%d-%H%M%S')}"
+        out.mkdir(parents=True, exist_ok=True)
     print(f"{args.parish}: {world.stats}\nrun: {tag}")
 
+    tok = lambda u: u.get("prompt_tokens", 0) + u.get("output_tokens", 0) + u.get("thinking_tokens", 0)
+    trace = Trace(out / "trace.jsonl")
     usage: dict[str, Usage] = defaultdict(Usage)
-    counters = Counter()
+    for ph, u in saved.get("usage", {}).items():
+        usage[ph].add(u)
+    counters = Counter(saved.get("counters", {}))
+
+    # ---- run state: restored from state.json on --resume, snapshotted after every unit of work -------------
+    schedules: dict[str, dict] = saved.get("schedules", {})
+    raw_plans: dict[str, dict] = saved.get("raw_plans", {})        # before repair and coordination, for audit
+    inbox: dict[str, list[dict]] = defaultdict(list, saved.get("inbox", {}))
+    sched_viol: list[dict] = saved.get("violations", [])
+    plan_done: list[str] = saved.get("plan_done", [])
+    flags = {"plan_complete": saved.get("plan_complete", False)}
+    memories: dict[str, AgentMemory] = {}
+    heard: dict[str, dict] = defaultdict(dict)                      # agent -> {(object, field): value}
+    for a, h in saved.get("heard", {}).items():
+        for k, v in h.items():
+            o, f = k.split("|", 1)
+            heard[a][(o, f)] = v
+    talked: set[frozenset] = {frozenset(p) for p in saved.get("talked", [])}
+    dialogues: list[dict] = saved.get("dialogues", [])
+    dialogues_attempted: set[tuple[str, str]] = {tuple(p) for p in saved.get("dialogues_attempted", [])}
+    answers: dict[str, dict[str, dict[str, str]]] = saved.get("answers", {})
+    interviews_attempted: set[str] = set(saved.get("interviews_attempted", []))
+
+    if saved:
+        info = {"phase": saved["phase"], "agents_planned": len(plan_done), "dialogues": len(dialogues),
+                "interviews": len(answers)}
+        trace.log("run", "resumed", detail=info)
+        print(f"resuming {out}: {info}")
+    else:
+        trace.log("run", "started", detail={"tag": tag, "agents": len(agents)})
 
     # interview objects: working premises and vacant parcels (deterministic), plus the event
     cand = [p for p in world.parcels.values() if p.top in WORK_TOP or p.vacant]
@@ -78,11 +166,15 @@ def main() -> None:
     shared = SharedMemory(context=world.shared_context(), event=load_event(args.events, args.parish))
     cache = None
     if knowledge == "shared":
-        text, u = llm.complete(SYSTEM, event_prompt(shared), {"task": "event"}); usage["shared"].add(u)
-        desc = parse(text, key=None) or {}
-        desc["location"] = normalise_answer("event", "location", desc.get("location"), world)
-        desc["kind"] = normalise_answer("event", "kind", desc.get("kind"), world)
-        shared.event_description = desc
+        if saved.get("event_description"):
+            shared.event_description = saved["event_description"]  # never regenerated: it is the common memory
+        else:
+            text, u = llm.complete(SYSTEM, event_prompt(shared), {"task": "event"}); usage["shared"].add(u)
+            desc = parse(text, key=None) or {}
+            desc["location"] = normalise_answer("event", "location", desc.get("location"), world)
+            desc["kind"] = normalise_answer("event", "kind", desc.get("kind"), world)
+            shared.event_description = desc
+            trace.log("shared", "event_described", tokens=tok(u), detail=desc)
         if args.cache == "explicit":
             cache = llm.create_cache(SYSTEM, shared.text())
             counters["explicit_cache_created"] = int(cache is not None)
@@ -92,11 +184,38 @@ def main() -> None:
                                                         "explicit_cache": cache}, ensure_ascii=False, indent=1), encoding="utf-8")
     ev_known = shared.event_description if knowledge == "shared" else None
 
-    def call(phase: str, prompt: str, meta: dict, key: str | None) -> dict | None:
-        for _ in range(2):                                  # one retry on unparseable output
+    def snapshot(phase: str) -> None:
+        save_state(out / "state.json", {
+            "args": {k: getattr(args, k) for k in RUN_ARGS}, "phase": phase, "saved_at": round(time.time(), 3),
+            "event_description": shared.event_description,
+            "plan_done": plan_done, "plan_complete": flags["plan_complete"],
+            "schedules": schedules, "raw_plans": raw_plans, "inbox": dict(inbox), "violations": sched_viol,
+            "memories": {a: m.entries for a, m in memories.items()},
+            "heard": {a: {f"{o}|{f}": v for (o, f), v in h.items()} for a, h in heard.items()},
+            "talked": sorted(sorted(p) for p in talked),
+            "dialogues": dialogues, "dialogues_attempted": sorted(dialogues_attempted),
+            "answers": answers, "interviews_attempted": sorted(interviews_attempted),
+            "counters": dict(counters), "usage": {ph: dict(u) for ph, u in usage.items()}})
+    snapshot(saved.get("phase", "shared"))
+
+    ncalls = [0]
+
+    def call(phase: str, prompt: str, meta: dict, key: str | None, agent: str | None = None,
+             detail: dict | None = None) -> dict | None:
+        for attempt in range(2):                                  # one retry on unparseable output
             text, u = llm.complete(SYSTEM, prompt, meta | {"shared_chars": shared_chars}, cache)
             usage[phase].add(u)
+            ncalls[0] += 1
             data = parse(text, key=key)
+            trace.log(phase, f"{phase}_called", agent=agent, tokens=tok(u),
+                      detail=(detail or {}) | {"attempt": attempt + 1, "parsed": bool(data),
+                                               "prompt_tokens": u.get("prompt_tokens", 0),
+                                               "output_tokens": u.get("output_tokens", 0),
+                                               "cached_tokens": u.get("cached_tokens", 0)})
+            if args.crash_after and ncalls[0] >= args.crash_after:
+                trace.log("run", "crashed_on_purpose", detail={"calls": ncalls[0]})
+                raise SystemExit(f"--crash-after {args.crash_after}: stopped. Continue with: "
+                                 f"python run_day.py --resume {out}")
             if data:
                 return data
             counters[f"{phase}_parse_failures"] += 1
@@ -116,11 +235,9 @@ def main() -> None:
         return k
 
     # ---- phase 2: plans ------------------------------------------------------------------------------------
-    schedules: dict[str, dict] = {}
-    raw_plans: dict[str, dict] = {}                         # before repair and coordination, for audit
-    inbox: dict[str, list[dict]] = defaultdict(list)
-    all_viol: list[dict] = []
     for n, agent in enumerate(agents, 1):
+        if agent.id in plan_done:
+            continue
         invitations = inbox[agent.id] if coordinated else []
         prompt = plan_prompt(world, agent, knowledge, shared, invitations, include_shared, args.max_partners)
         if n == 1:
@@ -128,9 +245,12 @@ def main() -> None:
         meta = {"task": "plan", "agent_id": agent.id, "home": agent.home_uid, "workplaces": agent.workplaces,
                 "parcels": list(world.parcels), "agents": [a.id for a in world.agents],
                 "invitations": invitations, "event": ev_known}
-        sched = call("plan", prompt, meta, "slots")
+        sched = call("plan", prompt, meta, "slots", agent=agent.id, detail={"invitations": len(invitations)})
         if not sched:
             counters["agents_failed"] += 1
+            trace.log("plan", "agent_skipped", agent=agent.id, detail={"reason": "unparseable output after retry"})
+            plan_done.append(agent.id)
+            snapshot("plan")
             print(f"  {agent.id}: unparseable output, skipped")
             continue
 
@@ -152,17 +272,22 @@ def main() -> None:
 
         before = precommit(sched)
         counters["violations_before_repair"] += len(before)
+        trace.log("plan", "violations_before", agent=agent.id,
+                  detail={"n": len(before), "kinds": dict(Counter(v["kind"] for v in before))})
         if coordinated and before and args.repairs > 0:
             allowed = defaultdict(list)
             for i in invitations:
                 allowed[i["hour"]].append(i["from"])
             counters["repairs"] += 1
             fixed = call("repair", repair_prompt(prompt, json.dumps(sched), before),
-                         meta | {"repair": True, "allowed_meets": allowed}, "slots")
+                         meta | {"repair": True, "allowed_meets": allowed}, "slots", agent=agent.id)
             if fixed:
                 sched = fixed
         after = precommit(sched)
         counters["violations_after_repair"] += len(after)
+        trace.log("plan", "violations_after", agent=agent.id,
+                  detail={"n": len(after), "kinds": dict(Counter(v["kind"] for v in after)),
+                          "repaired": bool(coordinated and before and args.repairs > 0)})
 
         if coordinated:
             slot_at = {s.get("hour"): s for s in sched["slots"]}
@@ -170,8 +295,13 @@ def main() -> None:
                 s = slot_at.get(inv["hour"])
                 if s and s.get("location") == inv["location"] and inv["from"] in (s.get("meets") or []):
                     counters["meetings_committed"] += 1
+                    trace.log("plan", "meeting_committed", agent=agent.id, hour=inv["hour"],
+                              detail={"with": inv["from"], "location": inv["location"]})
                 else:
                     counters["meetings_declined"] += 1
+                    trace.log("plan", "meeting_declined", agent=agent.id, hour=inv["hour"],
+                              detail={"with": inv["from"], "location": inv["location"],
+                                      "was_at": s.get("location") if s else None})
                     for o in schedules.get(inv["from"], {}).get("slots", []):
                         if o.get("hour") == inv["hour"] and agent.id in (o.get("meets") or []):
                             o["meets"].remove(agent.id)
@@ -183,34 +313,44 @@ def main() -> None:
                             keep.append(b)
                         else:
                             counters["meetings_aborted_mismatch"] += 1
+                            trace.log("plan", "meeting_aborted_mismatch", agent=agent.id, hour=s.get("hour"),
+                                      detail={"with": b, "location": s.get("location")})
                     elif b in ag and b != agent.id:
                         inbox[b].append({"from": agent.id, "hour": s.get("hour"), "location": s.get("location")})
                         keep.append(b)
+                        trace.log("plan", "invitation_sent", agent=agent.id, hour=s.get("hour"),
+                                  detail={"to": b, "location": s.get("location")})
                 s["meets"] = keep
-        all_viol += [x.as_dict() for x in check_schedule(sched, agent, world)]
+        sched_viol += [x.as_dict() for x in check_schedule(sched, agent, world)]
         schedules[agent.id] = sched
+        plan_done.append(agent.id)
+        snapshot("plan")
         print(f"  plan [{n}/{len(agents)}] {agent.id}: {len(before)} -> {len(after)} violations")
 
-    for aid, invs in inbox.items():                         # invitees never run (--limit): abort
-        if aid not in schedules:
-            for inv in invs:
-                for o in schedules.get(inv["from"], {}).get("slots", []):
-                    if o.get("hour") == inv["hour"] and aid in (o.get("meets") or []):
-                        o["meets"].remove(aid); counters["invitations_to_agents_not_run"] += 1
+    if not flags["plan_complete"]:
+        for aid, invs in inbox.items():                     # invitees never run (--limit or skipped): abort
+            if aid not in schedules:
+                for inv in invs:
+                    for o in schedules.get(inv["from"], {}).get("slots", []):
+                        if o.get("hour") == inv["hour"] and aid in (o.get("meets") or []):
+                            o["meets"].remove(aid); counters["invitations_to_agents_not_run"] += 1
+                            trace.log("plan", "invitation_to_agent_not_run", agent=inv["from"], hour=inv["hour"],
+                                      detail={"to": aid, "location": inv["location"]})
+        flags["plan_complete"] = True
+        snapshot("plan")
 
-    meet_v, meet_stats, pairs = check_meetings(schedules)
-    all_viol += [x.as_dict() for x in meet_v]
+    meet_v, meet_stats, pairs = check_meetings(schedules)   # deterministic: recomputed, never stored
 
     memories = {aid: AgentMemory() for aid in schedules}
     for aid, sc in schedules.items():
         for s in sc["slots"]:
             met = f" (with {', '.join(s['meets'])})" if s.get("meets") else ""
             memories[aid].add(s.get("hour", 0), f"at {s.get('location')}: {s.get('activity', '')}{met}")
+    if saved.get("plan_complete") and saved.get("memories"):      # resumed after conversations began
+        for aid, ents in saved["memories"].items():
+            memories[aid] = AgentMemory([tuple(e) for e in ents])
 
     # ---- phase 3: conversations ----------------------------------------------------------------------------
-    heard: dict[str, dict] = defaultdict(dict)              # agent -> {(object, field): value}, mock and stats
-    talked: set[frozenset] = set()
-    dialogues = []
     if args.dialogue == "on":
         first: dict[tuple[str, str], tuple] = {}            # one conversation per pair per day: their first meeting
         for p in sorted(pairs, key=lambda p: (p[2], p[0], p[1])):
@@ -220,14 +360,19 @@ def main() -> None:
         if args.max_dialogues:
             todo = todo[: args.max_dialogues]
         for a, b, h, loc in todo:
+            if (a, b) in dialogues_attempted:
+                continue
             A, B = ag[a], ag[b]
             prompt = dialogue_prompt(world, A, B, memories[a], memories[b], h, loc, knowledge, shared, include_shared)
             if not dialogues:
                 (out / "prompt_sample_dialogue.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
             meta = {"task": "dialogue", "a": a, "b": b,
                     "known_a": visible(A) | heard[a], "known_b": visible(B) | heard[b]}
-            d = call("dialogue", prompt, meta, "lines")
+            d = call("dialogue", prompt, meta, "lines", agent=a, detail={"with": b, "hour": h, "location": loc})
+            dialogues_attempted.add((a, b))
             if not d:
+                trace.log("dialogue", "conversation_failed", agent=a, hour=h, detail={"with": b, "location": loc})
+                snapshot("dialogue")
                 continue
             talked.add(frozenset((a, b)))
             text = " ".join(str(l.get("text", "")) for l in d.get("lines", [])[:8])
@@ -258,19 +403,27 @@ def main() -> None:
                 memories[x].add(h, f"talked with {y} at {loc}: {said}" + (f" [facts: {'; '.join(facts)}]" if facts else ""))
             dialogues.append({"a": a, "b": b, "hour": h, "location": loc, **d,
                               "facts_in_memory": facts, "facts_not_said": unsupported})
+            trace.log("dialogue", "conversation_held", agent=a, hour=h,
+                      detail={"with": b, "location": loc, "lines": len(d.get("lines", [])),
+                              "facts_kept": facts, "facts_not_said": unsupported})
+            snapshot("dialogue")
             print(f"  dialogue {a}-{b} at {h}:00, {len(facts)} facts said, {len(unsupported)} listed but not said")
 
     # ---- phase 4: interviews -------------------------------------------------------------------------------
-    answers: dict[str, dict[str, dict[str, str]]] = {}
     for aid in schedules:
+        if aid in interviews_attempted:
+            continue
         A = ag[aid]
         prompt = interview_prompt(world, A, memories[aid], knowledge, shared, objects, include_shared)
         if not answers:
             (out / "prompt_sample_interview.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
         meta = {"task": "interview", "objects": objects, "parcels": list(world.parcels),
                 "known": visible(A) | heard[aid]}
-        r = call("interview", prompt, meta, "answers")
+        r = call("interview", prompt, meta, "answers", agent=aid)
+        interviews_attempted.add(aid)
         if not r:
+            trace.log("interview", "interview_failed", agent=aid)
+            snapshot("interview")
             continue
         got: dict[str, dict[str, str]] = {}
         for item in r["answers"]:
@@ -280,6 +433,9 @@ def main() -> None:
                 fields = PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS
                 got[obj] = {f: normalise_answer(kind, f, item.get(f), world) for f in fields}
         answers[aid] = got
+        trace.log("interview", "interview_answered", agent=aid,
+                  detail={"objects": len(got), "known": sum(v != "unknown" for o in got.values() for v in o.values())})
+        snapshot("interview")
     consistency = interview_consistency(answers, objects, talked)
     llm.delete_cache(cache)
 
@@ -288,14 +444,16 @@ def main() -> None:
     total = Usage()
     for u in usage.values():
         total.add(u)
-    tok = lambda u: u.get("prompt_tokens", 0) + u.get("output_tokens", 0) + u.get("thinking_tokens", 0)
     # prompt_tokens include cached tokens; cached tokens are billed at a reduced rate, so report both
     fresh = lambda u: tok(u) - u.get("cached_tokens", 0)
+    all_viol = sched_viol + [x.as_dict() for x in meet_v]
+    trace.log("run", "finished", detail={"agents_run": n_ok, "tokens_total": tok(total)})
     metrics = {
         "parish": args.parish, "factors": {"knowledge": knowledge, "cache": args.cache if knowledge == "shared" else None,
                                            "explicit_cache_used": cache is not None, "mode": args.mode,
                                            "dialogue": args.dialogue},
         "backend": args.backend, "model": getattr(llm, "model", "mock"),
+        "run": {"resumed": bool(saved), "trace_events": trace.seq},
         "population": world.stats | {"agents_run": n_ok,
                                      "share_attested": round(sum(ag[a].attested for a in schedules) / n_ok, 3) if n_ok else None},
         "schedule": {"agents_with_any_violation": len({v["agent_id"] for v in all_viol if v["layer"] == "schedule"}),
@@ -323,6 +481,7 @@ def main() -> None:
                                                      "by_object": consistency["by_object"]}, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "violations.jsonl").write_text("\n".join(json.dumps(v, ensure_ascii=False) for v in all_viol), encoding="utf-8")
     (out / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    snapshot("done")
     print(json.dumps(metrics, ensure_ascii=False, indent=2))
     print(f"\nWritten to {out}")
 

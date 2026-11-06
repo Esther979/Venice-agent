@@ -1,0 +1,259 @@
+[
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 8,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0002 is above the bridge near the church."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is a house in two floors. Today is the Feast of Sant'Ubaldo."
+   },
+   {
+    "speaker": "A1",
+    "text": "The morning mass for Sant'Ubaldo starts at 8:00 at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0001 is near the church."
+   },
+   {
+    "speaker": "A1",
+    "text": "PARISH_CHURCH is the parish church. The procession for Sant'Ubaldo starts at 16:00."
+   },
+   {
+    "speaker": "A2",
+    "text": "The afternoon mass for Sant'Ubaldo starts at 15:00 at PARISH_CHURCH."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "sopra il Ponte vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house in two soleri"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "Feast of Sant'Ubaldo"
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "use",
+    "value": "parish church"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "16"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "15"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=8",
+   "EV1 start_hour=16",
+   "EV1 start_hour=15"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A4",
+  "b": "A5",
+  "hour": 8,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is a casa in due soleri in Nella Calesella."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is also a casa in due soleri, but in the same location."
+   },
+   {
+    "speaker": "A4",
+    "text": "Today is the Feast of Sant'Ubaldo, the titular saint of the parish church."
+   },
+   {
+    "speaker": "A5",
+    "text": "There will be a procession at the parish church at 12:00."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is rented from Eredi Cotelli."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is rented from Scola de Mercanti alla Madonna dell'Orto."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "feast"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "owner",
+    "value": "Eredi Cotelli"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "owner",
+    "value": "Scola de Mercanti alla Madonna dell'Orto"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0004 use=house",
+   "BLD-0006 use=house",
+   "EV1 start_hour=12",
+   "EV1 kind=procession"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A2",
+  "b": "A5",
+  "hour": 19,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is a house in two floors."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is a house in two floors."
+   },
+   {
+    "speaker": "A2",
+    "text": "Today is the Feast of Sant'Ubaldo. The procession starts at 16:00."
+   },
+   {
+    "speaker": "A5",
+    "text": "The procession starts at 12:00."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is above the bridge near the church."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is in Nella Calesella."
+   },
+   {
+    "speaker": "A2",
+    "text": "The afternoon mass starts at 15:00."
+   },
+   {
+    "speaker": "A5",
+    "text": "The morning mass starts at 8:00."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "sopra il Ponte vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "16"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "15"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0002 use=house",
+   "BLD-0006 use=house",
+   "EV1 start_hour=16",
+   "EV1 start_hour=12",
+   "EV1 start_hour=15",
+   "EV1 start_hour=8"
+  ],
+  "facts_not_said": []
+ }
+]

@@ -1,0 +1,396 @@
+{
+ "A1": [
+  [
+   6,
+   "at BLD-0001: Morning prayers and breakfast"
+  ],
+  [
+   7,
+   "at BLD-0001: Preparing for the feast"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Preparing the church for mass"
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Finalizing preparations for mass"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Pre-mass prayers"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Celebrating mass (with A2, A4)"
+  ],
+  [
+   11,
+   "talked with A2 at PARISH_CHURCH: A1: The church is beautifully decorated for the feast of Sant'Ubaldo today. / A2: Yes, it's quite impressive. I've seen the flowers and candles being arranged. / A1: The mass will start at 11:00. Many parishioners are expected to attend. / A2: I passed by BLD-0004 this morning. Andrea Pasta was preparing something there. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: The church looks full. It's a good turnout for the feast. / A1: The event is a mass, celebrating Sant'Ubaldo. It will continue until 13:00. [facts: EV1 kind=mass; EV1 start_hour=11; BLD-0004 use=house; BLD-0004 vacant=no; EV1 start_hour=11; EV1 kind=mass]"
+  ],
+  [
+   11,
+   "talked with A4 at PARISH_CHURCH: A1: The church is beautifully decorated for the feast of Sant'Ubaldo today. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: The mass will start at 11:00. It is expected to continue until 13:00. / A4: I passed by BLD-0007 this morning. It is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Continuing mass (with A2, A4)"
+  ],
+  [
+   12,
+   "talked with A2 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A2: I noticed BLD-0002 is a casa in due soleri, rented for 80. It's my home. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A2: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: BLD-0002 use=house; BLD-0002 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   12,
+   "talked with A4 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A4: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: Concluding mass (with A2, A4)"
+  ],
+  [
+   13,
+   "talked with A2 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A2: I noticed BLD-0002 is a casa in due soleri, rented for 80. It's my home. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A2: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: BLD-0002 use=house; BLD-0002 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   13,
+   "talked with A4 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A4: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Post-mass prayers and cleanup"
+  ],
+  [
+   15,
+   "at BLD-0001: Lunch and rest"
+  ],
+  [
+   16,
+   "at BLD-0001: Reading and writing"
+  ],
+  [
+   17,
+   "at PARISH_CHURCH: Evening prayers"
+  ],
+  [
+   18,
+   "at BLD-0001: Dinner"
+  ],
+  [
+   19,
+   "at BLD-0001: Visiting with parishioners (with A2, A4)"
+  ],
+  [
+   19,
+   "talked with A2 at BLD-0001: A1: BLD-0001 is the pievano's house, close to the church. / A2: BLD-0002 is a casa in due soleri, rented for 80. It's my home. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. / A1: The mass today started at 11:00 and finished at 13:00. [facts: BLD-0001 use=house; BLD-0001 vacant=no; BLD-0002 use=house; BLD-0002 vacant=no; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no; EV1 kind=mass; EV1 start_hour=11]"
+  ],
+  [
+   19,
+   "talked with A4 at BLD-0001: A1: BLD-0001 is the pievano's house, close to the church. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. / A4: The mass today started at 11:00 and finished at 13:00. [facts: BLD-0001 use=house; BLD-0001 vacant=no; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no; EV1 start_hour=11; EV1 kind=mass]"
+  ],
+  [
+   20,
+   "at BLD-0001: Reading and writing"
+  ],
+  [
+   21,
+   "at BLD-0001: Preparing for bed"
+  ]
+ ],
+ "A2": [
+  [
+   6,
+   "at BLD-0002: waking up and having breakfast"
+  ],
+  [
+   7,
+   "at BLD-0002: preparing for the day"
+  ],
+  [
+   8,
+   "at BLD-0002: working on personal tasks"
+  ],
+  [
+   9,
+   "at BLD-0002: preparing to attend mass"
+  ],
+  [
+   10,
+   "at BLD-0002: walking to the parish church"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: attending mass for Sant'Ubaldo's feast (with A1)"
+  ],
+  [
+   11,
+   "talked with A1 at PARISH_CHURCH: A1: The church is beautifully decorated for the feast of Sant'Ubaldo today. / A2: Yes, it's quite impressive. I've seen the flowers and candles being arranged. / A1: The mass will start at 11:00. Many parishioners are expected to attend. / A2: I passed by BLD-0004 this morning. Andrea Pasta was preparing something there. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: The church looks full. It's a good turnout for the feast. / A1: The event is a mass, celebrating Sant'Ubaldo. It will continue until 13:00. [facts: EV1 kind=mass; EV1 start_hour=11; BLD-0004 use=house; BLD-0004 vacant=no; EV1 start_hour=11; EV1 kind=mass]"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: continuing to attend mass (with A1)"
+  ],
+  [
+   12,
+   "talked with A1 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A2: I noticed BLD-0002 is a casa in due soleri, rented for 80. It's my home. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A2: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: BLD-0002 use=house; BLD-0002 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: finishing mass and socializing (with A1)"
+  ],
+  [
+   13,
+   "talked with A1 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A2: I noticed BLD-0002 is a casa in due soleri, rented for 80. It's my home. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A2: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: BLD-0002 use=house; BLD-0002 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   14,
+   "at BLD-0002: having lunch"
+  ],
+  [
+   15,
+   "at BLD-0002: resting and relaxing"
+  ],
+  [
+   16,
+   "at BLD-0002: working on personal tasks"
+  ],
+  [
+   17,
+   "at BLD-0002: preparing dinner"
+  ],
+  [
+   18,
+   "at BLD-0002: having dinner"
+  ],
+  [
+   19,
+   "at BLD-0001: visiting A1 (with A1)"
+  ],
+  [
+   19,
+   "talked with A1 at BLD-0001: A1: BLD-0001 is the pievano's house, close to the church. / A2: BLD-0002 is a casa in due soleri, rented for 80. It's my home. / A1: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta. / A2: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. / A1: The mass today started at 11:00 and finished at 13:00. [facts: BLD-0001 use=house; BLD-0001 vacant=no; BLD-0002 use=house; BLD-0002 vacant=no; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no; EV1 kind=mass; EV1 start_hour=11]"
+  ],
+  [
+   20,
+   "at BLD-0002: returning home and relaxing"
+  ],
+  [
+   21,
+   "at BLD-0002: preparing for bed"
+  ]
+ ],
+ "A3": [
+  [
+   6,
+   "at BLD-0003: Wake up and have breakfast"
+  ],
+  [
+   7,
+   "at BLD-0003: Pray and prepare for the day"
+  ],
+  [
+   8,
+   "at BLD-0005: Discuss business with tenant Giacomo Modena"
+  ],
+  [
+   9,
+   "at BLD-0003: Review property records and accounts"
+  ],
+  [
+   10,
+   "at BLD-0003: Prepare for the feast of Sant'Ubaldo"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Attend the solemn mass for Sant'Ubaldo"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Socialize with fellow parishioners after mass"
+  ],
+  [
+   13,
+   "at BLD-0003: Have lunch"
+  ],
+  [
+   14,
+   "at BLD-0003: Rest and relax"
+  ],
+  [
+   15,
+   "at BLD-0003: Attend to personal matters"
+  ],
+  [
+   16,
+   "at BLD-0003: Review property records and accounts"
+  ],
+  [
+   17,
+   "at BLD-0003: Plan for upcoming week"
+  ],
+  [
+   18,
+   "at BLD-0003: Have dinner"
+  ],
+  [
+   19,
+   "at BLD-0003: Pray and prepare for bed"
+  ],
+  [
+   20,
+   "at BLD-0003: Read or write letters"
+  ],
+  [
+   21,
+   "at BLD-0003: Go to sleep"
+  ]
+ ],
+ "A4": [
+  [
+   6,
+   "at BLD-0004: Andrea Pasta wakes up and has breakfast."
+  ],
+  [
+   7,
+   "at BLD-0004: Andrea Pasta tends to household chores."
+  ],
+  [
+   8,
+   "at BLD-0004: Andrea Pasta prepares for the day."
+  ],
+  [
+   9,
+   "at BLD-0004: Andrea Pasta has a light meal."
+  ],
+  [
+   10,
+   "at BLD-0004: Andrea Pasta visits the well in Nella Calesella."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Andrea Pasta attends the morning mass. (with A1)"
+  ],
+  [
+   11,
+   "talked with A1 at PARISH_CHURCH: A1: The church is beautifully decorated for the feast of Sant'Ubaldo today. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: The mass will start at 11:00. It is expected to continue until 13:00. / A4: I passed by BLD-0007 this morning. It is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Andrea Pasta continues attending mass. (with A1)"
+  ],
+  [
+   12,
+   "talked with A1 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A4: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: Andrea Pasta leaves the church after mass. (with A1)"
+  ],
+  [
+   13,
+   "talked with A1 at PARISH_CHURCH: A1: The mass is going well. The church is filled with parishioners. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: BLD-0001 is my residence. It's the pievano's house, close to the church. / A4: The mass started at 11:00 and will continue until 13:00. / A1: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. [facts: EV1 start_hour=11; EV1 kind=mass; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0001 use=house; BLD-0001 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no]"
+  ],
+  [
+   14,
+   "at BLD-0004: Andrea Pasta has lunch."
+  ],
+  [
+   15,
+   "at BLD-0004: Andrea Pasta rests during the hottest part of the day."
+  ],
+  [
+   16,
+   "at BLD-0004: Andrea Pasta tends to personal tasks."
+  ],
+  [
+   17,
+   "at BLD-0004: Andrea Pasta prepares dinner."
+  ],
+  [
+   18,
+   "at BLD-0004: Andrea Pasta has dinner."
+  ],
+  [
+   19,
+   "at BLD-0001: Andrea Pasta meets with Giovanni Maria Gregorin. (with A1)"
+  ],
+  [
+   19,
+   "talked with A1 at BLD-0001: A1: BLD-0001 is the pievano's house, close to the church. / A4: BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there. / A1: BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli. / A4: The mass today started at 11:00 and finished at 13:00. [facts: BLD-0001 use=house; BLD-0001 vacant=no; BLD-0004 use=house; BLD-0004 vacant=no; BLD-0007 use=house; BLD-0007 vacant=no; EV1 start_hour=11; EV1 kind=mass]"
+  ],
+  [
+   20,
+   "at BLD-0004: Andrea Pasta reads and prays."
+  ],
+  [
+   21,
+   "at BLD-0004: Andrea Pasta prepares for bed."
+  ]
+ ],
+ "A5": [
+  [
+   6,
+   "at BLD-0006: Wakes up and prepares for the day"
+  ],
+  [
+   7,
+   "at BLD-0006: Has breakfast"
+  ],
+  [
+   8,
+   "at BLD-0006: Works on daily chores"
+  ],
+  [
+   9,
+   "at BLD-0006: Continues with daily chores"
+  ],
+  [
+   10,
+   "at BLD-0006: Finishes chores and prepares for the feast"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Attends the solemn mass for Sant'Ubaldo"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Continues attending the mass"
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: Finishes mass and greets fellow parishioners"
+  ],
+  [
+   14,
+   "at BLD-0006: Has lunch"
+  ],
+  [
+   15,
+   "at BLD-0006: Rests after lunch"
+  ],
+  [
+   16,
+   "at BLD-0006: Works on personal projects"
+  ],
+  [
+   17,
+   "at BLD-0006: Continues working on projects"
+  ],
+  [
+   18,
+   "at BLD-0006: Prepares dinner"
+  ],
+  [
+   19,
+   "at BLD-0006: Has dinner"
+  ],
+  [
+   20,
+   "at BLD-0006: Spends time with family"
+  ],
+  [
+   21,
+   "at BLD-0006: Prepares for bed"
+  ]
+ ]
+}

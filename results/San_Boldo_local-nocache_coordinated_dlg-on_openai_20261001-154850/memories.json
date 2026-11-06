@@ -1,0 +1,356 @@
+{
+ "A1": [
+  [
+   6,
+   "at BLD-0001: Morning prayer and breakfast"
+  ],
+  [
+   7,
+   "at PARISH_CHURCH: Prepare for morning mass"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Celebrate morning mass for the Feast of Sant'Ubaldo (with A2)"
+  ],
+  [
+   8,
+   "talked with A2 at PARISH_CHURCH: A1: BLD-0002 is above the bridge near the church. / A2: BLD-0002 is a house in two floors. Today is the Feast of Sant'Ubaldo. / A1: The morning mass for Sant'Ubaldo starts at 8:00 at PARISH_CHURCH. / A2: BLD-0001 is near the church. / A1: PARISH_CHURCH is the parish church. The procession for Sant'Ubaldo starts at 16:00. / A2: The afternoon mass for Sant'Ubaldo starts at 15:00 at PARISH_CHURCH. [facts: EV1 start_hour=8; EV1 start_hour=16; EV1 start_hour=15]"
+  ],
+  [
+   9,
+   "at BLD-0001: Review parish records and correspondence"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Meet with parishioners for feast day preparations"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Organize feast day procession route and logistics"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Attend midday prayer with parishioners"
+  ],
+  [
+   13,
+   "at BLD-0001: Lunch"
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Prepare for afternoon mass"
+  ],
+  [
+   15,
+   "at PARISH_CHURCH: Celebrate afternoon mass for the Feast of Sant'Ubaldo"
+  ],
+  [
+   16,
+   "at PARISH_CHURCH: Lead procession through the parish for the feast day"
+  ],
+  [
+   17,
+   "at PARISH_CHURCH: Conduct evening prayer service"
+  ],
+  [
+   18,
+   "at BLD-0001: Dinner"
+  ],
+  [
+   19,
+   "at PARISH_CHURCH: Final evening prayers and reflections"
+  ],
+  [
+   20,
+   "at BLD-0001: Prepare for the next day"
+  ],
+  [
+   21,
+   "at BLD-0001: Retire for the night"
+  ]
+ ],
+ "A2": [
+  [
+   6,
+   "at BLD-0002: Wake up and prepare for the day"
+  ],
+  [
+   7,
+   "at BLD-0002: Have breakfast"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attend morning mass for Sant'Ubaldo feast (with A1)"
+  ],
+  [
+   8,
+   "talked with A1 at PARISH_CHURCH: A1: BLD-0002 is above the bridge near the church. / A2: BLD-0002 is a house in two floors. Today is the Feast of Sant'Ubaldo. / A1: The morning mass for Sant'Ubaldo starts at 8:00 at PARISH_CHURCH. / A2: BLD-0001 is near the church. / A1: PARISH_CHURCH is the parish church. The procession for Sant'Ubaldo starts at 16:00. / A2: The afternoon mass for Sant'Ubaldo starts at 15:00 at PARISH_CHURCH. [facts: EV1 start_hour=8; EV1 start_hour=16; EV1 start_hour=15]"
+  ],
+  [
+   9,
+   "at BLD-0002: Return home and tend to personal business"
+  ],
+  [
+   10,
+   "at BLD-0002: Work on personal crafts or trade"
+  ],
+  [
+   11,
+   "at BLD-0002: Continue working"
+  ],
+  [
+   12,
+   "at BLD-0002: Prepare for lunch"
+  ],
+  [
+   13,
+   "at BLD-0002: Have lunch"
+  ],
+  [
+   14,
+   "at BLD-0002: Rest and relax"
+  ],
+  [
+   15,
+   "at PARISH_CHURCH: Attend afternoon prayers"
+  ],
+  [
+   16,
+   "at BLD-0002: Visit with neighbors or family"
+  ],
+  [
+   17,
+   "at BLD-0002: Prepare for evening meal"
+  ],
+  [
+   18,
+   "at BLD-0002: Have dinner"
+  ],
+  [
+   19,
+   "at PARISH_CHURCH: Attend evening mass for Sant'Ubaldo feast (with A5)"
+  ],
+  [
+   19,
+   "talked with A5 at PARISH_CHURCH: A2: BLD-0002 is a house in two floors. / A5: BLD-0006 is a house in two floors. / A2: Today is the Feast of Sant'Ubaldo. The procession starts at 16:00. / A5: The procession starts at 12:00. / A2: BLD-0002 is above the bridge near the church. / A5: BLD-0006 is in Nella Calesella. / A2: The afternoon mass starts at 15:00. / A5: The morning mass starts at 8:00. [facts: BLD-0002 use=house; BLD-0006 use=house; EV1 start_hour=16; EV1 start_hour=12; EV1 start_hour=15; EV1 start_hour=8]"
+  ],
+  [
+   20,
+   "at BLD-0002: Return home and prepare for bed"
+  ],
+  [
+   21,
+   "at BLD-0002: Go to sleep"
+  ]
+ ],
+ "A3": [
+  [
+   6,
+   "at BLD-0003: Wake up and have breakfast"
+  ],
+  [
+   7,
+   "at BLD-0003: Review household accounts"
+  ],
+  [
+   8,
+   "at BLD-0003: Correspondence with business partners"
+  ],
+  [
+   9,
+   "at BLD-0003: Discuss property management with A49"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Attend morning mass for Sant'Ubaldo"
+  ],
+  [
+   11,
+   "at BLD-0003: Supervise household staff"
+  ],
+  [
+   12,
+   "at BLD-0003: Lunch with family"
+  ],
+  [
+   13,
+   "at BLD-0003: Rest and read"
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Attend vespers for Sant'Ubaldo"
+  ],
+  [
+   15,
+   "at BLD-0003: Discuss neighborhood matters with A38"
+  ],
+  [
+   16,
+   "at BLD-0003: Plan next day's activities"
+  ],
+  [
+   17,
+   "at BLD-0003: Dinner with family"
+  ],
+  [
+   18,
+   "at BLD-0003: Evening walk around the neighborhood"
+  ],
+  [
+   19,
+   "at BLD-0003: Review business ledgers"
+  ],
+  [
+   20,
+   "at BLD-0003: Prepare for bed"
+  ],
+  [
+   21,
+   "at BLD-0003: Retire for the night"
+  ]
+ ],
+ "A4": [
+  [
+   6,
+   "at BLD-0004: Waking up and preparing for the day"
+  ],
+  [
+   7,
+   "at BLD-0004: Eating breakfast"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attending morning mass for the Feast of Sant'Ubaldo (with A5)"
+  ],
+  [
+   8,
+   "talked with A5 at PARISH_CHURCH: A4: BLD-0004 is a casa in due soleri in Nella Calesella. / A5: BLD-0006 is also a casa in due soleri, but in the same location. / A4: Today is the Feast of Sant'Ubaldo, the titular saint of the parish church. / A5: There will be a procession at the parish church at 12:00. / A4: BLD-0004 is rented from Eredi Cotelli. / A5: BLD-0006 is rented from Scola de Mercanti alla Madonna dell'Orto. [facts: BLD-0004 use=house; BLD-0006 use=house; EV1 start_hour=12; EV1 kind=procession]"
+  ],
+  [
+   9,
+   "at BLD-0004: Reading and reflecting on the feast"
+  ],
+  [
+   10,
+   "at BLD-0004: Working on household chores"
+  ],
+  [
+   11,
+   "at BLD-0004: Preparing for the feast celebrations"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Participating in the feast procession"
+  ],
+  [
+   13,
+   "at BLD-0004: Eating lunch at home"
+  ],
+  [
+   14,
+   "at BLD-0004: Resting after lunch"
+  ],
+  [
+   15,
+   "at PARISH_CHURCH: Attending afternoon prayers"
+  ],
+  [
+   16,
+   "at BLD-0004: Discussing the feast with neighbors"
+  ],
+  [
+   17,
+   "at BLD-0004: Preparing dinner"
+  ],
+  [
+   18,
+   "at BLD-0004: Eating dinner"
+  ],
+  [
+   19,
+   "at PARISH_CHURCH: Attending evening mass"
+  ],
+  [
+   20,
+   "at BLD-0004: Reflecting on the day's events"
+  ],
+  [
+   21,
+   "at BLD-0004: Going to bed"
+  ]
+ ],
+ "A5": [
+  [
+   6,
+   "at BLD-0006: Wake up and have breakfast"
+  ],
+  [
+   7,
+   "at BLD-0006: Prepare for the day"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attend morning mass (with A4)"
+  ],
+  [
+   8,
+   "talked with A4 at PARISH_CHURCH: A4: BLD-0004 is a casa in due soleri in Nella Calesella. / A5: BLD-0006 is also a casa in due soleri, but in the same location. / A4: Today is the Feast of Sant'Ubaldo, the titular saint of the parish church. / A5: There will be a procession at the parish church at 12:00. / A4: BLD-0004 is rented from Eredi Cotelli. / A5: BLD-0006 is rented from Scola de Mercanti alla Madonna dell'Orto. [facts: BLD-0004 use=house; BLD-0006 use=house; EV1 start_hour=12; EV1 kind=procession]"
+  ],
+  [
+   9,
+   "at BLD-0004: Walk through the neighborhood"
+  ],
+  [
+   10,
+   "at BLD-0006: Work on personal projects"
+  ],
+  [
+   11,
+   "at BLD-0006: Prepare lunch"
+  ],
+  [
+   12,
+   "at BLD-0006: Eat lunch"
+  ],
+  [
+   13,
+   "at BLD-0007: Visit neighbors"
+  ],
+  [
+   14,
+   "at BLD-0006: Rest and relax"
+  ],
+  [
+   15,
+   "at BLD-0004: Run errands"
+  ],
+  [
+   16,
+   "at PARISH_CHURCH: Attend evening prayers"
+  ],
+  [
+   17,
+   "at BLD-0007: Walk through the neighborhood"
+  ],
+  [
+   18,
+   "at BLD-0006: Prepare dinner"
+  ],
+  [
+   19,
+   "at PARISH_CHURCH: Attend feast celebrations (with A2)"
+  ],
+  [
+   19,
+   "talked with A2 at PARISH_CHURCH: A2: BLD-0002 is a house in two floors. / A5: BLD-0006 is a house in two floors. / A2: Today is the Feast of Sant'Ubaldo. The procession starts at 16:00. / A5: The procession starts at 12:00. / A2: BLD-0002 is above the bridge near the church. / A5: BLD-0006 is in Nella Calesella. / A2: The afternoon mass starts at 15:00. / A5: The morning mass starts at 8:00. [facts: BLD-0002 use=house; BLD-0006 use=house; EV1 start_hour=16; EV1 start_hour=12; EV1 start_hour=15; EV1 start_hour=8]"
+  ],
+  [
+   20,
+   "at BLD-0006: Eat dinner"
+  ],
+  [
+   21,
+   "at BLD-0006: Get ready for bed"
+  ]
+ ]
+}

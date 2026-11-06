@@ -1,0 +1,173 @@
+You simulate inhabitants of a Venetian parish in 1740, bound by the 1740 land register (Catastici).
+General rules for every task:
+- Use only location ids that appear in the register, or PARISH_CHURCH, or OUTSIDE_PARISH.
+- Never write the name of any person (inhabitant, owner, tenant or anyone else). Refer to an inhabitant only by directory id, e.g. A7.
+- Do not describe what other inhabitants look like, do, think or feel. Describe only places, properties and the day's event.
+- Plain, concrete language. No literary flourishes.
+Return JSON only.
+
+=== LAND REGISTER 1740, PARISH OF SAN BOLDO ===
+BLD-0001 | Vicin alla Chiesa | Casa di residenza del pievano | owner: Giovanni Maria Gregorin Pievano | tenant: - | rent: -
+BLD-0002 | sopra il Ponte vicin alla Chiesa | Casa in due soleri | owner: Serenissimo Alvise Pisani | tenant: Agostin Mauro | rent: 80
+BLD-0003 | sopra il Ponte | Palazzo Dominical | owner: Girolamo e Fratelli Zorzi | tenant: - | rent: -
+BLD-0004 | Nella Calesella | Casa in due soleri | owner: Eredi Cotelli | tenant: Andrea Pasta | rent: 50
+BLD-0005 | Nella Calesella | Magazen da Salumi | owner: Girolamo e Fratelli Zorzi | tenant: Giacomo Modena | rent: 30
+BLD-0006 | Nella Calesella | Casa in due soleri | owner: Scola de Mercanti alla Madonna dell'Orto | tenant: Giacomo e Fratello Modena | rent: 116
+BLD-0007 | Nella Calesella | Casa in due soleri | owner: Piero Zuanne Capello | tenant: Antonio Tavelli | rent: 85
+BLD-0008 | Nella Calesella a man sinistra | Casa in due soleri | owner: Monache d'Ogni Santi di questa città | tenant: Alessandro Basi casariol | rent: 48
+BLD-0009 | Nella Calesella a man sinistra | Casa in due soleri | owner: Silvan Capello | tenant: Francesco Battaglini | rent: 48
+BLD-0010 | In Campo vicin alla Chiesa | Palazzo | owner: Giacomo e Fratelli Businelli | tenant: Christoforo Scarello | rent: 250
+BLD-0011 | Zo del Ponte Storto | Casa in due soleri | owner: Tomaso Querini | tenant: Comin Giacomo Gregorin | rent: 56
+BLD-0012 | Zo del Ponte Storto | Magazen da Legne | owner: Michiel Priuli | tenant: Giacomo Gregorin | rent: 10
+BLD-0013 | Zo del Ponte Storto | Casa in due soleri | owner: Gabriel Rombenchi | tenant: Salvador Orselli | rent: 90
+BLD-0014 | Nella Calesella giù del detto Ponte | Palazzo Dominical | owner: Gabriel Rombenchi | tenant: - | rent: -
+BLD-0015 | Nella Calesella giù del detto Ponte | Casa in due soleri | owner: Agostin Correggio da Napoli | tenant: Cattarina Rossi | rent: 38
+BLD-0016 | Nella Calesella giù del detto Ponte | Casa in due soleri | owner: Angela Pauli relita di Francesco Terzi abitante in Colbertaldo | tenant: Domenico Farbis | rent: 65
+BLD-0017 | Nella Calesella giù del detto Ponte | Casa Dominical | owner: Michiel Pianton | tenant: - | rent: -
+BLD-0018 | Nella Calesella giù del detto Ponte | Casa in due soleri | owner: Martin Garelli | tenant: Francesco Ferandini | rent: 64
+BLD-0019 | In fondo al campo di S. Agostin | Magazeni da Oglio | owner: Maria Zane Venier | tenant: Zuanne e Giulio Fratelli Roselli | rent: 80
+BLD-0020 | In fondo al campo di S. Agostin | Casa con orto | owner: Lunardo Venier | tenant: Zamaria Fontana Fenestrer | rent: 60
+BLD-0021 | Nella Calesella in fondo al Campo di S. Agostin | Casa in due soleri | owner: Maria Zane Venier | tenant: Isabetta Michieli Poma | rent: 64
+BLD-0022 | Nella Calesella in fondo al Campo di S. Agostin | Casa in più solari | owner: Scola de Mercanti di S. Maria e S. Christofolo alla Madonna dell'Orto | tenant: Zuanne Valle | rent: 73
+BLD-0023 | Zo dal Ponte del Calice nel campiello | Luoco a pepian serve per scuola di devozione | owner: Antonio Grimani | tenant: Il Guardian del Sovegno della Beata Vergine de 7 Dolori nella Chiesa di S. Boldo | rent: 12
+BLD-0024 | Nella Calesella in detto luoco vicin alla Riva | Casa a pepian vuota | owner: Antonio Grimani | tenant: - | rent: 20
+BLD-0025 | Nella Calle vicin alla Chiesa | Palazzo Dominical | owner: Antonio e Fratelli Grimani | tenant: - | rent: -
+BLD-0026 | Zo dal Ponte per andar a S. Giacomo dall'Orio | Palazzo soler di sopra | owner: Antonio Grimani | tenant: Paolo Emilio Marcobruni | rent: 105
+BLD-0027 | Corte di Ca' da Mula | Bottegha vuota | owner: Costantin Loredan | tenant: - | rent: 12
+BLD-0028 | Corte di Ca' da Mula | Casetta a pepian | owner: Polo Donà | tenant: Giacomo Zuffolutto | rent: 14
+BLD-0029 | Corte di Ca' da Mula | Casa a pepian | owner: Costantin Loredan | tenant: Antonio Rossi | rent: 24
+BLD-0030 | Corte di Ca' da Mula | Casa a pepian | owner: Zuanne Vidiman | tenant: Paula Zalivani | rent: 16
+BLD-0031 | Corte di Ca' da Mula | Casa in soler | owner: Zuanne Vidiman | tenant: Giovanni Battista dal Polo | rent: 20
+BLD-0032 | Corte di Ca' da Mula | Casa in due soleri | owner: Zuanne Vidiman | tenant: Carlo Zane | rent: 56
+BLD-0033 | Corte di Ca' da Mula | Casetta a pepian | owner: Nadal Loredan | tenant: Battista Cosmo | rent: 10
+BLD-0034 | Corte di Ca' da Mula | Casa in due soleri | owner: Giacomo Corner | tenant: Lorenzo Piccioni | rent: 40
+BLD-0035 | Corte di Ca' da Mula | Casa a pepian | owner: Giacomo Corner | tenant: Andrea Michieli | rent: 12
+BLD-0036 | Corte di Ca' da Mula | Casa in due soleri | owner: Alvise e Fratelli Civran | tenant: Giacomo Cavaletti murer | rent: 44
+BLD-0037 | Salizada per andar a S. Giacomo dall'Orio | Casa, e Bottegha da Tentor | owner: Paulina Civran | tenant: Nicolò Panciera | rent: 60
+BLD-0038 | Calle delle Ocche | Casa in due soleri | owner: Alvise e Fratelli Civrani | tenant: Francesco Battagia | rent: 36
+BLD-0039 | Calle delle Ocche | Casa vuota | owner: Alvise e Fratelli Civrani | tenant: - | rent: 36
+BLD-0040 | Calle delle Ocche | Casa in soler | owner: Giacomo Corner | tenant: Cattarina Bosella | rent: 40
+BLD-0041 | Corte di Ca' Manolesso | Casa a pepian | owner: Pio Ospital degl'Incurabili di questa Città | tenant: Andrea Folin | rent: 12
+BLD-0042 | Sopra la scala in Corte di Ca' Manolesso | Casetta | owner: Pio Ospital degl'Incurabili di questa Città | tenant: Domenico Cleani | rent: 13
+BLD-0043 | Corte di Ca' Manolesso | Casetta | owner: Pio Ospital degl'Incurabili di questa città e Celeste Cattaneo | tenant: Lunardo Bernardi | rent: 13
+BLD-0044 | Corte di Ca' Manolesso | Magazen e mezadi | owner: Lodovico, e Celeste Fratelli Cattaneo | tenant: Zuanne Battagia | rent: 66
+BLD-0045 | Fuori di detta Corte | Casa Grande in due soleri | owner: Agostin Correggio | tenant: Zuanne Battagia | rent: 100
+BLD-0046 | Sopra il Ponte in fazza Ca' Zini | - | owner: Maria Pavi Roselli acquistata da Giovanni Battista Dente | tenant: Maria Pavi Roselli | rent: 100
+BLD-0047 | Giù dal Ponte in Calle dell'ocche | Casa in soler | owner: Fratelli et Eredi | tenant: Giovanni Andrea Cornello | rent: 36
+BLD-0048 | Calle dell'ocche | Casa dominical | owner: Giovanni Andrea, Fratelli e Sorelle Cornello | tenant: - | rent: -
+BLD-0049 | Calle dell'ocche | Casa in soler | owner: Lodovico Zini | tenant: Giovanni Battista Bonatello | rent: 26
+BLD-0050 | Calle dell'ocche | Casa in soler | owner: Lodovico Gaetano Albergoni | tenant: Domenico Zender | rent: 34
+BLD-0051 | Calle dell'ocche | Casa in soler | owner: Giovanni Antonio Albergoni | tenant: Zuanne Bellatto | rent: 38
+BLD-0052 | Calle dell'ocche | Casa in soler | owner: Francesco Moro | tenant: Francesco Carrara | rent: 26
+BLD-0053 | Calle dell'ocche sotto il Portico | Casa a pepian e in soler | owner: Pietro Albergoni | tenant: Silvestro Ricci | rent: 20
+BLD-0054 | Calle dell'ocche sotto il Portico | Casa a pepian e in soler | owner: Zuanne Negri segretario | tenant: Antonio Rodea murer | rent: 45
+BLD-0055 | Calle dell'ocche sotto il Portico | Magazen | owner: Antonio Albergoni | tenant: Pietro Salamon | rent: 80
+BLD-0056 | Fuori del detto sottoportico | Casa in soler | owner: Giovanni Antonio Fratelli e Sorelle Albergoni | tenant: Giacomo Lavagi | rent: 56
+BLD-0057 | Campiel delle Stroppe | Casa vuota | owner: Francesco Moro sta a S. Barnaba | tenant: Zuanne Battagin | rent: 65
+BLD-0058 | Campiel delle Stroppe | casa in soler | owner: Francesco Moro uxorio nomine | tenant: Gasparo Montan | rent: 60
+BLD-0059 | Nel campiello retrostante appresso la Riva | Casa Grande | owner: Paolo, Laura, Foscarina Donà | tenant: Cattarina e Sorelle Rossi | rent: 70
+PARISH_CHURCH | the parish church
+OUTSIDE_PARISH | anywhere outside the parish
+
+=== DIRECTORY OF INHABITANTS (attested) ===
+A1 | Giovanni Maria Gregorin | home BLD-0001
+A2 | Agostin Mauro | home BLD-0002
+A3 | Girolamo e Fratelli Zorzi | home BLD-0003
+A4 | Andrea Pasta | home BLD-0004
+A5 | Giacomo e Fratello Modena | home BLD-0006
+A6 | Antonio Tavelli | home BLD-0007
+A7 | Alessandro Basi | home BLD-0008
+A8 | Francesco Battaglini | home BLD-0009
+A9 | Christoforo Scarello | home BLD-0010
+A10 | Comin Giacomo Gregorin | home BLD-0011
+A11 | Salvador Orselli | home BLD-0013
+A12 | Gabriel Rombenchi | home BLD-0014
+A13 | Cattarina Rossi | home BLD-0015
+A14 | Domenico Farbis | home BLD-0016
+A15 | Michiel Pianton | home BLD-0017
+A16 | Francesco Ferandini | home BLD-0018
+A17 | Zamaria Fontana | home BLD-0020
+A18 | Isabetta Michieli Poma | home BLD-0021
+A19 | Zuanne Valle | home BLD-0022
+A20 | Antonio e Fratelli Grimani | home BLD-0025
+A21 | Paolo Emilio Marcobruni | home BLD-0026
+A22 | Giacomo Zuffolutto | home BLD-0028
+A23 | Antonio Rossi | home BLD-0029
+A24 | Paula Zalivani | home BLD-0030
+A25 | Giovanni Battista dal Polo | home BLD-0031
+A26 | Carlo Zane | home BLD-0032
+A27 | Battista Cosmo | home BLD-0033
+A28 | Lorenzo Piccioni | home BLD-0034
+A29 | Andrea Michieli | home BLD-0035
+A30 | Giacomo Cavaletti | home BLD-0036
+A31 | Nicolò Panciera | home BLD-0037
+A32 | Francesco Battagia | home BLD-0038
+A33 | Cattarina Bosella | home BLD-0040
+A34 | Andrea Folin | home BLD-0041
+A35 | Domenico Cleani | home BLD-0042
+A36 | Lunardo Bernardi | home BLD-0043
+A37 | Zuanne Battagia | home BLD-0044
+A38 | Giovanni Andrea Cornello | home BLD-0047
+A39 | Giovanni Andrea, Fratelli e Sorelle Cornello | home BLD-0048
+A40 | Giovanni Battista Bonatello | home BLD-0049
+A41 | Domenico Zender | home BLD-0050
+A42 | Zuanne Bellatto | home BLD-0051
+A43 | Francesco Carrara | home BLD-0052
+A44 | Silvestro Ricci | home BLD-0053
+A45 | Antonio Rodea | home BLD-0054
+A46 | Giacomo Lavagi | home BLD-0056
+A47 | Gasparo Montan | home BLD-0058
+A48 | Cattarina e Sorelle Rossi | home BLD-0059
+A49 | Giacomo Modena | home OUTSIDE_PARISH
+A50 | Giacomo Gregorin | home OUTSIDE_PARISH
+A51 | Zuanne e Giulio Fratelli Roselli | home OUTSIDE_PARISH
+A52 | Pietro Salamon | home OUTSIDE_PARISH
+
+=== TODAY'S EVENT ===
+EV1: Feast of Sant'Ubaldo (San Boldo), titular saint of the parish church, 1740-05-16 (common description, written once for the whole parish)
+location: PARISH_CHURCH; from 11:00 to 12:00; kind: mass
+The parish church is filled with inhabitants for the mass in honor of Sant'Ubaldo. The pievano, Giovanni Maria Gregorin, presides over the ceremony, celebrating the titular saint's feast day with solemn rituals and prayers.
+
+=== A1: IDENTITY (from the register) ===
+Giovanni Maria Gregorin is an inhabitant of the parish of San Boldo, Venice, in 1740; the register names Giovanni Maria Gregorin as pievano (parish priest); Giovanni Maria Gregorin lives in BLD-0001 (Casa di residenza del pievano, Vicin alla Chiesa), held by the household itself.
+=== A1: MEMORY OF TODAY ===
+06:00 at BLD-0001: Wakes up and prepares for the day
+07:00 at BLD-0001: Studies religious texts in his private quarters
+08:00 at BLD-0001: Prays in solitude before the day's events
+09:00 at BLD-0001: Prepares for the mass, organizing religious items
+10:00 at PARISH_CHURCH: Arrives at the church to finalize preparations
+11:00 at PARISH_CHURCH: Presides over the mass for Sant'Ubaldo (with A2)
+12:00 at PARISH_CHURCH: Concludes the mass and greets parishioners
+13:00 at BLD-0001: Returns home for a quick meal
+14:00 at BLD-0001: Rest and personal contemplation
+15:00 at PARISH_CHURCH: Meets with parishioners for confessions
+16:00 at PARISH_CHURCH: Continues hearing confessions and providing guidance
+17:00 at BLD-0001: Returns home and attends to administrative tasks
+18:00 at BLD-0001: Writes in his journal and reflects on the day
+19:00 at BLD-0001: Prepares for the evening prayers
+20:00 at PARISH_CHURCH: Leads evening prayers for the parish
+21:00 at BLD-0001: Retires for the night
+=== A2: IDENTITY (from the register) ===
+Agostin Mauro is an inhabitant of the parish of San Boldo, Venice, in 1740; Agostin Mauro lives in BLD-0002 (Casa in due soleri, sopra il Ponte vicin alla Chiesa), rented from Serenissimo Alvise Pisani for a recorded annual rent of 80.
+=== A2: MEMORY OF TODAY ===
+06:00 at BLD-0002: waking up and starting the day
+07:00 at BLD-0002: preparing for the feast
+08:00 at BLD-0002: having breakfast
+09:00 at BLD-0002: final preparations for the feast
+10:00 at BLD-0002: walking to the parish church
+11:00 at PARISH_CHURCH: attending mass (with A1)
+12:00 at PARISH_CHURCH: participating in feast activities
+13:00 at BLD-0002: having lunch
+14:00 at BLD-0002: resting after lunch
+15:00 at BLD-0002: visiting with neighbors
+16:00 at BLD-0002: preparing dinner
+17:00 at BLD-0002: having dinner
+18:00 at BLD-0002: spending time with family
+19:00 at BLD-0002: evening prayers
+20:00 at BLD-0002: getting ready for bed
+21:00 at BLD-0002: sleeping
+=== TASK ===
+At 11:00, A1 and A2 meet at PARISH_CHURCH. Write their conversation, 4 to 8 lines. They talk only about parcels of the parish (by parcel id) and about today's event (EV1). No person is named and nobody's actions are described. Each speaker says only what that speaker knows: register lines known first-hand, the common event description if given, or the speaker's memory of today. They do not talk about each other or about other people.
+Then list every fact about a parcel or the event that was stated in the conversation, with closed values.
+{"lines": [{"speaker": "<agent id>", "text": "<one line>"}],
+ "mentions": [{"about": "<parcel id or EV1>", "field": "use|vacant|location|start_hour|kind", "value": "<use: house|bottega|house_and_bottega|warehouse|school|other; vacant: yes|no; location: location id; start_hour: 6-21; kind: mass|procession|market|fair|other>"}]}

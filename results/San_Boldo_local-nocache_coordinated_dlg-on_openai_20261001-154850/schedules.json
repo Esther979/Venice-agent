@@ -1,0 +1,514 @@
+{
+ "A1": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0001",
+    "activity": "Morning prayer and breakfast",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "PARISH_CHURCH",
+    "activity": "Prepare for morning mass",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Celebrate morning mass for the Feast of Sant'Ubaldo",
+    "meets": [
+     "A2"
+    ]
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0001",
+    "activity": "Review parish records and correspondence",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Meet with parishioners for feast day preparations",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Organize feast day procession route and logistics",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend midday prayer with parishioners",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0001",
+    "activity": "Lunch",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "PARISH_CHURCH",
+    "activity": "Prepare for afternoon mass",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "PARISH_CHURCH",
+    "activity": "Celebrate afternoon mass for the Feast of Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "PARISH_CHURCH",
+    "activity": "Lead procession through the parish for the feast day",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "PARISH_CHURCH",
+    "activity": "Conduct evening prayer service",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0001",
+    "activity": "Dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "PARISH_CHURCH",
+    "activity": "Final evening prayers and reflections",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0001",
+    "activity": "Prepare for the next day",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0001",
+    "activity": "Retire for the night",
+    "meets": []
+   }
+  ]
+ },
+ "A2": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0002",
+    "activity": "Wake up and prepare for the day",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0002",
+    "activity": "Have breakfast",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend morning mass for Sant'Ubaldo feast",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0002",
+    "activity": "Return home and tend to personal business",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0002",
+    "activity": "Work on personal crafts or trade",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0002",
+    "activity": "Continue working",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0002",
+    "activity": "Prepare for lunch",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0002",
+    "activity": "Have lunch",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0002",
+    "activity": "Rest and relax",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend afternoon prayers",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0002",
+    "activity": "Visit with neighbors or family",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0002",
+    "activity": "Prepare for evening meal",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0002",
+    "activity": "Have dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend evening mass for Sant'Ubaldo feast",
+    "meets": [
+     "A5"
+    ]
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0002",
+    "activity": "Return home and prepare for bed",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0002",
+    "activity": "Go to sleep",
+    "meets": []
+   }
+  ]
+ },
+ "A3": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0003",
+    "activity": "Wake up and have breakfast",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0003",
+    "activity": "Review household accounts",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0003",
+    "activity": "Correspondence with business partners",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0003",
+    "activity": "Discuss property management with A49",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend morning mass for Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0003",
+    "activity": "Supervise household staff",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0003",
+    "activity": "Lunch with family",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0003",
+    "activity": "Rest and read",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend vespers for Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0003",
+    "activity": "Discuss neighborhood matters with A38",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0003",
+    "activity": "Plan next day's activities",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0003",
+    "activity": "Dinner with family",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0003",
+    "activity": "Evening walk around the neighborhood",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0003",
+    "activity": "Review business ledgers",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0003",
+    "activity": "Prepare for bed",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0003",
+    "activity": "Retire for the night",
+    "meets": []
+   }
+  ]
+ },
+ "A4": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0004",
+    "activity": "Waking up and preparing for the day",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0004",
+    "activity": "Eating breakfast",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending morning mass for the Feast of Sant'Ubaldo",
+    "meets": [
+     "A5"
+    ]
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0004",
+    "activity": "Reading and reflecting on the feast",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0004",
+    "activity": "Working on household chores",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0004",
+    "activity": "Preparing for the feast celebrations",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "Participating in the feast procession",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0004",
+    "activity": "Eating lunch at home",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0004",
+    "activity": "Resting after lunch",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending afternoon prayers",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0004",
+    "activity": "Discussing the feast with neighbors",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0004",
+    "activity": "Preparing dinner",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0004",
+    "activity": "Eating dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending evening mass",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0004",
+    "activity": "Reflecting on the day's events",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0004",
+    "activity": "Going to bed",
+    "meets": []
+   }
+  ]
+ },
+ "A5": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0006",
+    "activity": "Wake up and have breakfast",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0006",
+    "activity": "Prepare for the day",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend morning mass",
+    "meets": [
+     "A4"
+    ]
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0004",
+    "activity": "Walk through the neighborhood",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0006",
+    "activity": "Work on personal projects",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0006",
+    "activity": "Prepare lunch",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0006",
+    "activity": "Eat lunch",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0007",
+    "activity": "Visit neighbors",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0006",
+    "activity": "Rest and relax",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0004",
+    "activity": "Run errands",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend evening prayers",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0007",
+    "activity": "Walk through the neighborhood",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0006",
+    "activity": "Prepare dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend feast celebrations",
+    "meets": [
+     "A2"
+    ]
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0006",
+    "activity": "Eat dinner",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0006",
+    "activity": "Get ready for bed",
+    "meets": []
+   }
+  ]
+ }
+}

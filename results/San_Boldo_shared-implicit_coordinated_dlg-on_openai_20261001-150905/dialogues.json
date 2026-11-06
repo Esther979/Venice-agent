@@ -1,0 +1,605 @@
+[
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 11,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "The church is beautifully decorated for the feast of Sant'Ubaldo today."
+   },
+   {
+    "speaker": "A2",
+    "text": "Yes, it's quite impressive. I've seen the flowers and candles being arranged."
+   },
+   {
+    "speaker": "A1",
+    "text": "The mass will start at 11:00. Many parishioners are expected to attend."
+   },
+   {
+    "speaker": "A2",
+    "text": "I passed by BLD-0004 this morning. Andrea Pasta was preparing something there."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta."
+   },
+   {
+    "speaker": "A2",
+    "text": "The church looks full. It's a good turnout for the feast."
+   },
+   {
+    "speaker": "A1",
+    "text": "The event is a mass, celebrating Sant'Ubaldo. It will continue until 13:00."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "PARISH_CHURCH",
+    "field": "use",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "end_hour",
+    "value": "13"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A4",
+  "hour": 11,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "The church is beautifully decorated for the feast of Sant'Ubaldo today."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there."
+   },
+   {
+    "speaker": "A1",
+    "text": "The mass will start at 11:00. It is expected to continue until 13:00."
+   },
+   {
+    "speaker": "A4",
+    "text": "I passed by BLD-0007 this morning. It is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "PARISH_CHURCH",
+    "field": "use",
+    "value": "church"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "vacant",
+    "value": "no"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 12,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "The mass is going well. The church is filled with parishioners."
+   },
+   {
+    "speaker": "A2",
+    "text": "I noticed BLD-0002 is a casa in due soleri, rented for 80. It's my home."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is my residence. It's the pievano's house, close to the church."
+   },
+   {
+    "speaker": "A2",
+    "text": "The mass started at 11:00 and will continue until 13:00."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "vacant",
+    "value": "no"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A4",
+  "hour": 12,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "The mass is going well. The church is filled with parishioners."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is my residence. It's the pievano's house, close to the church."
+   },
+   {
+    "speaker": "A4",
+    "text": "The mass started at 11:00 and will continue until 13:00."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "vacant",
+    "value": "no"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 13,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "The mass is going well. The church is filled with parishioners."
+   },
+   {
+    "speaker": "A2",
+    "text": "I noticed BLD-0002 is a casa in due soleri, rented for 80. It's my home."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is my residence. It's the pievano's house, close to the church."
+   },
+   {
+    "speaker": "A2",
+    "text": "The mass started at 11:00 and will continue until 13:00."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "vacant",
+    "value": "no"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A4",
+  "hour": 13,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "The mass is going well. The church is filled with parishioners."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is my residence. It's the pievano's house, close to the church."
+   },
+   {
+    "speaker": "A4",
+    "text": "The mass started at 11:00 and will continue until 13:00."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "vacant",
+    "value": "no"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 19,
+  "location": "BLD-0001",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is the pievano's house, close to the church."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is a casa in due soleri, rented for 80. It's my home."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli and rented by Andrea Pasta."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli."
+   },
+   {
+    "speaker": "A1",
+    "text": "The mass today started at 11:00 and finished at 13:00."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "end_hour",
+    "value": "13"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A4",
+  "hour": 19,
+  "location": "BLD-0001",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is the pievano's house, close to the church."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is a casa in due soleri, owned by Eredi Cotelli. I live there."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0007 is a casa in due soleri, owned by Piero Zuanne Capello and rented by Antonio Tavelli."
+   },
+   {
+    "speaker": "A4",
+    "text": "The mass today started at 11:00 and finished at 13:00."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   }
+  ]
+ }
+]

@@ -1,0 +1,332 @@
+{
+ "A1": [
+  [
+   6,
+   "at BLD-0001: Wake up and prepare for the day"
+  ],
+  [
+   7,
+   "at BLD-0001: Morning prayer and breakfast"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Prepare for the mass"
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Celebrate mass for the Feast of Sant'Ubaldo (with A2, A3)"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Meet with parishioners after mass (with A2)"
+  ],
+  [
+   11,
+   "at BLD-0001: Study and prepare sermons"
+  ],
+  [
+   12,
+   "at BLD-0001: Lunch"
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: Visit the parish church for midday prayers"
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Catechism class for the children of the parish (with A3)"
+  ],
+  [
+   15,
+   "at BLD-0001: Administration work for the parish"
+  ],
+  [
+   16,
+   "at PARISH_CHURCH: Evening prayer and vespers (with A2)"
+  ],
+  [
+   17,
+   "at BLD-0001: Dinner"
+  ],
+  [
+   18,
+   "at BLD-0001: Read and reflect on religious texts"
+  ],
+  [
+   19,
+   "at PARISH_CHURCH: Night prayer"
+  ],
+  [
+   20,
+   "at BLD-0001: Prepare for the next day"
+  ],
+  [
+   21,
+   "at BLD-0001: Retire for the night"
+  ]
+ ],
+ "A2": [
+  [
+   6,
+   "at BLD-0002: Wake up and prepare for the day."
+  ],
+  [
+   7,
+   "at BLD-0002: Have breakfast at home."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attend early mass."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Participate in the feast festivities. (with A1)"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Listen to the sermon about Sant'Ubaldo. (with A1)"
+  ],
+  [
+   11,
+   "at BLD-0002: Return home and tend to personal matters."
+  ],
+  [
+   12,
+   "at BLD-0002: Prepare and have lunch."
+  ],
+  [
+   13,
+   "at BLD-0002: Rest and relax after lunch."
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Join the afternoon processions."
+  ],
+  [
+   15,
+   "at PARISH_CHURCH: Participate in the feast festivities."
+  ],
+  [
+   16,
+   "at PARISH_CHURCH: Attend the evening mass. (with A1)"
+  ],
+  [
+   17,
+   "at BLD-0002: Return home and have dinner."
+  ],
+  [
+   18,
+   "at BLD-0002: Spend time with family or neighbors."
+  ],
+  [
+   19,
+   "at BLD-0002: Prepare for the next day."
+  ],
+  [
+   20,
+   "at BLD-0002: Have a light supper."
+  ],
+  [
+   21,
+   "at BLD-0002: Go to bed."
+  ]
+ ],
+ "A3": [
+  [
+   6,
+   "at BLD-0003: Wake up and have breakfast."
+  ],
+  [
+   7,
+   "at BLD-0003: Manage household affairs."
+  ],
+  [
+   8,
+   "at BLD-0003: Discuss business with tenant Giacomo Modena."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attend morning mass for the feast. (with A1)"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Proceeding of the Saint."
+  ],
+  [
+   11,
+   "at BLD-0003: Review rental agreements and contracts."
+  ],
+  [
+   12,
+   "at BLD-0003: Eat lunch."
+  ],
+  [
+   13,
+   "at BLD-0003: Rest and prepare for the afternoon."
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Attend afternoon mass for the feast. (with A1)"
+  ],
+  [
+   15,
+   "at BLD-0003: Conduct business meetings with other property owners."
+  ],
+  [
+   16,
+   "at BLD-0003: Conduct business meetings with other property owners."
+  ],
+  [
+   17,
+   "at OUTSIDE_PARISH: Visit properties outside the parish."
+  ],
+  [
+   18,
+   "at BLD-0003: Return home and discuss the day's events with family."
+  ],
+  [
+   19,
+   "at BLD-0003: Have dinner."
+  ],
+  [
+   20,
+   "at BLD-0003: Relax and spend time with family."
+  ],
+  [
+   21,
+   "at BLD-0003: Prepare for bed."
+  ]
+ ],
+ "A4": [
+  [
+   6,
+   "at BLD-0004: Wake up and have breakfast"
+  ],
+  [
+   7,
+   "at BLD-0004: Clean the house"
+  ],
+  [
+   8,
+   "at BLD-0005: Visit Giacomo Modena at the salumi shop"
+  ],
+  [
+   9,
+   "at BLD-0004: Prepare for the feast"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Attend morning mass"
+  ],
+  [
+   11,
+   "at BLD-0004: Have lunch"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Help with feast preparations"
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: Participate in the feast"
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Enjoy the feast with fellow parishioners"
+  ],
+  [
+   15,
+   "at BLD-0006: Visit Giacomo e Fratello Modena (with A5)"
+  ],
+  [
+   16,
+   "at BLD-0004: Rest at home"
+  ],
+  [
+   17,
+   "at BLD-0007: Visit Antonio Tavelli"
+  ],
+  [
+   18,
+   "at BLD-0004: Prepare dinner"
+  ],
+  [
+   19,
+   "at BLD-0004: Have dinner"
+  ],
+  [
+   20,
+   "at BLD-0004: Relax and reflect on the day"
+  ],
+  [
+   21,
+   "at BLD-0004: Go to bed"
+  ]
+ ],
+ "A5": [
+  [
+   6,
+   "at BLD-0006: Wake up and have breakfast"
+  ],
+  [
+   7,
+   "at BLD-0006: Prepare for the day"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attend morning mass"
+  ],
+  [
+   9,
+   "at BLD-0006: Work on personal crafts"
+  ],
+  [
+   10,
+   "at BLD-0006: Continue working on crafts"
+  ],
+  [
+   11,
+   "at BLD-0006: Prepare for the feast"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Join the feast preparations"
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: Participate in the feast"
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Enjoy the feast with the community"
+  ],
+  [
+   15,
+   "at BLD-0006: Meet with A4 to discuss neighborhood matters (with A4)"
+  ],
+  [
+   16,
+   "at BLD-0006: Rest and relax after the feast"
+  ],
+  [
+   17,
+   "at BLD-0006: Have dinner"
+  ],
+  [
+   18,
+   "at BLD-0006: Spend time with family"
+  ],
+  [
+   19,
+   "at BLD-0006: Evening prayers"
+  ],
+  [
+   20,
+   "at BLD-0006: Prepare for bed"
+  ],
+  [
+   21,
+   "at BLD-0006: Sleep"
+  ]
+ ]
+}

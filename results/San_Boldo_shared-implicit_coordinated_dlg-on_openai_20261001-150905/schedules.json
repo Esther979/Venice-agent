@@ -1,0 +1,530 @@
+{
+ "A1": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0001",
+    "activity": "Morning prayers and breakfast",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0001",
+    "activity": "Preparing for the feast",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Preparing the church for mass",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Finalizing preparations for mass",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Pre-mass prayers",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Celebrating mass",
+    "meets": [
+     "A2",
+     "A4"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "Continuing mass",
+    "meets": [
+     "A2",
+     "A4"
+    ]
+   },
+   {
+    "hour": 13,
+    "location": "PARISH_CHURCH",
+    "activity": "Concluding mass",
+    "meets": [
+     "A2",
+     "A4"
+    ]
+   },
+   {
+    "hour": 14,
+    "location": "PARISH_CHURCH",
+    "activity": "Post-mass prayers and cleanup",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0001",
+    "activity": "Lunch and rest",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0001",
+    "activity": "Reading and writing",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "PARISH_CHURCH",
+    "activity": "Evening prayers",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0001",
+    "activity": "Dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0001",
+    "activity": "Visiting with parishioners",
+    "meets": [
+     "A2",
+     "A4"
+    ]
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0001",
+    "activity": "Reading and writing",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0001",
+    "activity": "Preparing for bed",
+    "meets": []
+   }
+  ]
+ },
+ "A2": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0002",
+    "activity": "waking up and having breakfast",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0002",
+    "activity": "preparing for the day",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0002",
+    "activity": "working on personal tasks",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0002",
+    "activity": "preparing to attend mass",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0002",
+    "activity": "walking to the parish church",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "attending mass for Sant'Ubaldo's feast",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "continuing to attend mass",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 13,
+    "location": "PARISH_CHURCH",
+    "activity": "finishing mass and socializing",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0002",
+    "activity": "having lunch",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0002",
+    "activity": "resting and relaxing",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0002",
+    "activity": "working on personal tasks",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0002",
+    "activity": "preparing dinner",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0002",
+    "activity": "having dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0001",
+    "activity": "visiting A1",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0002",
+    "activity": "returning home and relaxing",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0002",
+    "activity": "preparing for bed",
+    "meets": []
+   }
+  ]
+ },
+ "A3": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0003",
+    "activity": "Wake up and have breakfast",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0003",
+    "activity": "Pray and prepare for the day",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0005",
+    "activity": "Discuss business with tenant Giacomo Modena",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0003",
+    "activity": "Review property records and accounts",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0003",
+    "activity": "Prepare for the feast of Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend the solemn mass for Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "Socialize with fellow parishioners after mass",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0003",
+    "activity": "Have lunch",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0003",
+    "activity": "Rest and relax",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0003",
+    "activity": "Attend to personal matters",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0003",
+    "activity": "Review property records and accounts",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0003",
+    "activity": "Plan for upcoming week",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0003",
+    "activity": "Have dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0003",
+    "activity": "Pray and prepare for bed",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0003",
+    "activity": "Read or write letters",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0003",
+    "activity": "Go to sleep",
+    "meets": []
+   }
+  ]
+ },
+ "A4": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta wakes up and has breakfast.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta tends to household chores.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta prepares for the day.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta has a light meal.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta visits the well in Nella Calesella.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Andrea Pasta attends the morning mass.",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "Andrea Pasta continues attending mass.",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 13,
+    "location": "PARISH_CHURCH",
+    "activity": "Andrea Pasta leaves the church after mass.",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta has lunch.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta rests during the hottest part of the day.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta tends to personal tasks.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta prepares dinner.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta has dinner.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0001",
+    "activity": "Andrea Pasta meets with Giovanni Maria Gregorin.",
+    "meets": [
+     "A1"
+    ]
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta reads and prays.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0004",
+    "activity": "Andrea Pasta prepares for bed.",
+    "meets": []
+   }
+  ]
+ },
+ "A5": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0006",
+    "activity": "Wakes up and prepares for the day",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0006",
+    "activity": "Has breakfast",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0006",
+    "activity": "Works on daily chores",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0006",
+    "activity": "Continues with daily chores",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0006",
+    "activity": "Finishes chores and prepares for the feast",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Attends the solemn mass for Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "Continues attending the mass",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "PARISH_CHURCH",
+    "activity": "Finishes mass and greets fellow parishioners",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0006",
+    "activity": "Has lunch",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0006",
+    "activity": "Rests after lunch",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0006",
+    "activity": "Works on personal projects",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0006",
+    "activity": "Continues working on projects",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0006",
+    "activity": "Prepares dinner",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0006",
+    "activity": "Has dinner",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0006",
+    "activity": "Spends time with family",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0006",
+    "activity": "Prepares for bed",
+    "meets": []
+   }
+  ]
+ }
+}

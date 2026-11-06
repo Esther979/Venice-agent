@@ -1,0 +1,266 @@
+[
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 9,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is Vicin alla Chiesa."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is sopra il Ponte vicin alla Chiesa."
+   },
+   {
+    "speaker": "A1",
+    "text": "Today, EV1 is celebrated at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is a Casa in due soleri."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "sopra il Ponte vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "location",
+    "value": "PARISH_CHURCH"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 9
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0002 use=house",
+   "EV1 location=PARISH_CHURCH"
+  ],
+  "facts_not_said": [
+   "EV1 kind=mass",
+   "EV1 start_hour=9"
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A3",
+  "hour": 9,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is Vicin alla Chiesa."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003 is sopra il Ponte."
+   },
+   {
+    "speaker": "A1",
+    "text": "Today, EV1 is celebrated at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003 is a Palazzo Dominical."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "location",
+    "value": "sopra il Ponte"
+   },
+   {
+    "about": "EV1",
+    "field": "location",
+    "value": "PARISH_CHURCH"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "use",
+    "value": "Palazzo Dominical"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 location=PARISH_CHURCH"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A4",
+  "b": "A5",
+  "hour": 9,
+  "location": "BLD-0006",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "BLD-0006 is a casa in due soleri."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is rented from Scola de Mercanti alla Madonna dell'Orto for 116."
+   },
+   {
+    "speaker": "A4",
+    "text": "The parish church is celebrating Sant'Ubaldo's feast today."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0005 is a magazen da salumi nearby."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0007 is another casa in due soleri nearby."
+   },
+   {
+    "speaker": "A5",
+    "text": "The mass for Sant'Ubaldo's feast starts at 7:00 at the parish church."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "rent",
+    "value": "116"
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "start_hour",
+    "value": "7"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0006 use=house",
+   "BLD-0005 use=warehouse",
+   "BLD-0007 use=house",
+   "EV1 kind=mass"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A2",
+  "b": "A3",
+  "hour": 12,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is a casa in due soleri sopra il Ponte vicin alla Chiesa."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003 is a palazzo dominical sopra il Ponte."
+   },
+   {
+    "speaker": "A2",
+    "text": "EV1 is celebrated at PARISH_CHURCH today."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0001 is vicin alla Chiesa."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is rented from Serenissimo Alvise Pisani."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003 is held by the household itself."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "sopra il Ponte vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "use",
+    "value": "palace"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "location",
+    "value": "sopra il Ponte"
+   },
+   {
+    "about": "EV1",
+    "field": "location",
+    "value": "PARISH_CHURCH"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "feast"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0002 use=house",
+   "EV1 location=PARISH_CHURCH"
+  ],
+  "facts_not_said": []
+ }
+]

@@ -1,0 +1,127 @@
+{
+  "parish": "San Boldo",
+  "factors": {
+    "knowledge": "local",
+    "cache": null,
+    "explicit_cache_used": false,
+    "mode": "coordinated",
+    "dialogue": "off"
+  },
+  "backend": "openai",
+  "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "population": {
+    "records": 59,
+    "vacant_parcels": 3,
+    "occupied_unknown_occupant": 0,
+    "households_attested": 48,
+    "non_resident_workers": 4,
+    "agents": 52,
+    "agents_attested": 52,
+    "agents_with_relations": 42,
+    "agents_run": 5,
+    "share_attested": 1.0
+  },
+  "schedule": {
+    "agents_with_any_violation": 0,
+    "violations_by_kind": {}
+  },
+  "meetings": {
+    "meetings_declared": 12,
+    "meetings_mutual": 12,
+    "meeting_mutual_rate": 1.0,
+    "meetings_distinct": 6
+  },
+  "conversations": {
+    "held": 0,
+    "pairs_that_talked": 0,
+    "facts_exchanged": 0
+  },
+  "interview_consistency": {
+    "by_field": {
+      "event.kind": {
+        "coverage": 1.0,
+        "pairwise_agreement": 0.2,
+        "pairs": 10
+      },
+      "event.location": {
+        "coverage": 1.0,
+        "pairwise_agreement": 1.0,
+        "pairs": 10
+      },
+      "event.start_hour": {
+        "coverage": 1.0,
+        "pairwise_agreement": 0.1,
+        "pairs": 10
+      },
+      "parcel.use": {
+        "coverage": 0.275,
+        "pairwise_agreement": 0.941,
+        "pairs": 17
+      },
+      "parcel.vacant": {
+        "coverage": 0.275,
+        "pairwise_agreement": 1.0,
+        "pairs": 17
+      }
+    },
+    "agreement_all": 0.719,
+    "pairs_all": 64,
+    "agreement_event": 0.433,
+    "pairs_event": 30,
+    "agreement_event.not_talked": 0.433,
+    "pairs_event.not_talked": 30,
+    "agreement_not_talked": 0.719,
+    "pairs_not_talked": 64,
+    "agreement_parcel": 0.971,
+    "pairs_parcel": 34,
+    "agreement_parcel.not_talked": 0.971,
+    "pairs_parcel.not_talked": 34
+  },
+  "protocol": {
+    "violations_before_repair": 2,
+    "violations_after_repair": 0,
+    "meetings_committed": 6,
+    "repairs": 1,
+    "invitations_to_agents_not_run": 4
+  },
+  "cost": {
+    "by_phase": {
+      "plan": {
+        "calls": 5,
+        "prompt_tokens": 7937,
+        "output_tokens": 3031,
+        "cached_tokens": 0,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 10968,
+        "uncached_tokens": 10968
+      },
+      "repair": {
+        "calls": 1,
+        "prompt_tokens": 2280,
+        "output_tokens": 598,
+        "cached_tokens": 0,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 2878,
+        "uncached_tokens": 2878
+      },
+      "interview": {
+        "calls": 5,
+        "prompt_tokens": 11318,
+        "output_tokens": 1427,
+        "cached_tokens": 0,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 12745,
+        "uncached_tokens": 12745
+      }
+    },
+    "tokens_total": 26591,
+    "cached_tokens_total": 0,
+    "uncached_tokens_total": 26591,
+    "uncached_tokens_per_agent_day": 5318,
+    "tokens_per_agent_day": 5318,
+    "calls_per_agent_day": 2.2
+  }
+}

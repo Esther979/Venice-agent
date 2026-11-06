@@ -1,0 +1,321 @@
+[
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 8,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is my home, right next to the church. It's where I reside as the parish priest."
+   },
+   {
+    "speaker": "A2",
+    "text": "BLD-0002 is my home, above the bridge near the church. I rent it from a noble family."
+   },
+   {
+    "speaker": "A1",
+    "text": "Today is the feast of Sant'Ubaldo, our parish's titular saint. The church is being prepared for the celebrations."
+   },
+   {
+    "speaker": "A2",
+    "text": "The morning mass will be held at the parish church. It's a special day for all of us."
+   },
+   {
+    "speaker": "A1",
+    "text": "The church will be decorated and arranged for the feast. The procession will start here."
+   },
+   {
+    "speaker": "A2",
+    "text": "The main feast mass will be celebrated at the parish church. It's the highlight of the day."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "sopra il Ponte vicin alla Chiesa"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "use",
+    "value": "church"
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "location",
+    "value": "PARISH_CHURCH"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A3",
+  "hour": 8,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is near the church. It's where I reside as the parish priest."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003 is above the bridge. It's our family's home."
+   },
+   {
+    "speaker": "A1",
+    "text": "Today is the feast of Sant'Ubaldo. The church is being prepared for the celebrations."
+   },
+   {
+    "speaker": "A3",
+    "text": "The main feast mass will be celebrated at the parish church."
+   },
+   {
+    "speaker": "A1",
+    "text": "The church will be decorated and arranged for the feast. The procession will start here."
+   },
+   {
+    "speaker": "A3",
+    "text": "The morning mass is held at the parish church. It's a special day for all of us."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "location",
+    "value": "sopra il Ponte"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   }
+  ]
+ },
+ {
+  "a": "A4",
+  "b": "A5",
+  "hour": 9,
+  "location": "BLD-0006",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "BLD-0006 is a casa in due soleri in Nella Calesella."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is rented from Scola de Mercanti alla Madonna dell'Orto."
+   },
+   {
+    "speaker": "A4",
+    "text": "The feast of Sant'Ubaldo is being celebrated today at the parish church."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0004 is a casa in due soleri in Nella Calesella."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is rented from Eredi Cotelli."
+   },
+   {
+    "speaker": "A5",
+    "text": "EV1 is a feast with a morning mass."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0007 is a casa in due soleri in Nella Calesella."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0007 is rented from Piero Zuanne Capello."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "owner",
+    "value": "Scola de Mercanti alla Madonna dell'Orto"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "08"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "owner",
+    "value": "Eredi Cotelli"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "owner",
+    "value": "Piero Zuanne Capello"
+   }
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A5",
+  "hour": 10,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is a casa di residenza del pievano, vicin alla Chiesa."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is a casa in due soleri, nella Calesella."
+   },
+   {
+    "speaker": "A1",
+    "text": "EV1 is a feast with a morning mass and a procession."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0004 is a casa in due soleri, nella Calesella."
+   },
+   {
+    "speaker": "A1",
+    "text": "The procession starts at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A5",
+    "text": "EV1 starts at 8."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   }
+  ]
+ }
+]

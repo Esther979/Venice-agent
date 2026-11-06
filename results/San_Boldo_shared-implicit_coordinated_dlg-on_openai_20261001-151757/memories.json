@@ -1,0 +1,348 @@
+{
+ "A1": [
+  [
+   6,
+   "at BLD-0001: Wakes up and prepares for the day"
+  ],
+  [
+   7,
+   "at BLD-0001: Studies religious texts in his private quarters"
+  ],
+  [
+   8,
+   "at BLD-0001: Prays in solitude before the day's events"
+  ],
+  [
+   9,
+   "at BLD-0001: Prepares for the mass, organizing religious items"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Arrives at the church to finalize preparations"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Presides over the mass for Sant'Ubaldo (with A2)"
+  ],
+  [
+   11,
+   "talked with A2 at PARISH_CHURCH: A1: BLD-0001 is my residence. Today is the feast of Sant'Ubaldo. / A2: BLD-0002 is my residence. I see BLD-0025 is vacant. / A1: BLD-0025 is a palazzo dominical. Today's event is a mass at PARISH_CHURCH. / A2: BLD-0002 is located sopra il Ponte vicin alla Chiesa. / A1: BLD-0001 is located vicin alla Chiesa. Today's mass starts at 11:00. [facts: BLD-0001 use=house; EV1 kind=mass; EV1 location=PARISH_CHURCH; EV1 start_hour=11; BLD-0002 use=house; BLD-0025 vacant=yes; BLD-0025 use=house]"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Concludes the mass and greets parishioners"
+  ],
+  [
+   13,
+   "at BLD-0001: Returns home for a quick meal"
+  ],
+  [
+   14,
+   "at BLD-0001: Rest and personal contemplation"
+  ],
+  [
+   15,
+   "at PARISH_CHURCH: Meets with parishioners for confessions"
+  ],
+  [
+   16,
+   "at PARISH_CHURCH: Continues hearing confessions and providing guidance"
+  ],
+  [
+   17,
+   "at BLD-0001: Returns home and attends to administrative tasks"
+  ],
+  [
+   18,
+   "at BLD-0001: Writes in his journal and reflects on the day"
+  ],
+  [
+   19,
+   "at BLD-0001: Prepares for the evening prayers"
+  ],
+  [
+   20,
+   "at PARISH_CHURCH: Leads evening prayers for the parish"
+  ],
+  [
+   21,
+   "at BLD-0001: Retires for the night"
+  ]
+ ],
+ "A2": [
+  [
+   6,
+   "at BLD-0002: waking up and starting the day"
+  ],
+  [
+   7,
+   "at BLD-0002: preparing for the feast"
+  ],
+  [
+   8,
+   "at BLD-0002: having breakfast"
+  ],
+  [
+   9,
+   "at BLD-0002: final preparations for the feast"
+  ],
+  [
+   10,
+   "at BLD-0002: walking to the parish church"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: attending mass (with A1)"
+  ],
+  [
+   11,
+   "talked with A1 at PARISH_CHURCH: A1: BLD-0001 is my residence. Today is the feast of Sant'Ubaldo. / A2: BLD-0002 is my residence. I see BLD-0025 is vacant. / A1: BLD-0025 is a palazzo dominical. Today's event is a mass at PARISH_CHURCH. / A2: BLD-0002 is located sopra il Ponte vicin alla Chiesa. / A1: BLD-0001 is located vicin alla Chiesa. Today's mass starts at 11:00. [facts: BLD-0001 use=house; EV1 kind=mass; EV1 location=PARISH_CHURCH; EV1 start_hour=11; BLD-0002 use=house; BLD-0025 vacant=yes; BLD-0025 use=house]"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: participating in feast activities"
+  ],
+  [
+   13,
+   "at BLD-0002: having lunch"
+  ],
+  [
+   14,
+   "at BLD-0002: resting after lunch"
+  ],
+  [
+   15,
+   "at BLD-0002: visiting with neighbors"
+  ],
+  [
+   16,
+   "at BLD-0002: preparing dinner"
+  ],
+  [
+   17,
+   "at BLD-0002: having dinner"
+  ],
+  [
+   18,
+   "at BLD-0002: spending time with family"
+  ],
+  [
+   19,
+   "at BLD-0002: evening prayers"
+  ],
+  [
+   20,
+   "at BLD-0002: getting ready for bed"
+  ],
+  [
+   21,
+   "at BLD-0002: sleeping"
+  ]
+ ],
+ "A3": [
+  [
+   6,
+   "at BLD-0003: Wakes up and prepares for the day."
+  ],
+  [
+   7,
+   "at BLD-0003: Has breakfast at home."
+  ],
+  [
+   8,
+   "at BLD-0005: Visits the tenant Giacomo Modena to discuss rent."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attends morning prayers."
+  ],
+  [
+   10,
+   "at BLD-0003: Works on household accounts."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Attends the mass for Sant'Ubaldo."
+  ],
+  [
+   12,
+   "at BLD-0003: Has lunch at home."
+  ],
+  [
+   13,
+   "at BLD-0003: Rests and reads."
+  ],
+  [
+   14,
+   "at BLD-0003: Supervises household repairs."
+  ],
+  [
+   15,
+   "at BLD-0003: Discusses business with a brother."
+  ],
+  [
+   16,
+   "at BLD-0003: Reviews rental agreements."
+  ],
+  [
+   17,
+   "at BLD-0003: Attends to correspondence."
+  ],
+  [
+   18,
+   "at BLD-0003: Dines with family."
+  ],
+  [
+   19,
+   "at BLD-0003: Discusses neighborhood matters."
+  ],
+  [
+   20,
+   "at BLD-0003: Plans next day's tasks."
+  ],
+  [
+   21,
+   "at BLD-0003: Retires for the night."
+  ]
+ ],
+ "A4": [
+  [
+   6,
+   "at BLD-0004: Wakes up and prepares for the day"
+  ],
+  [
+   7,
+   "at BLD-0004: Has breakfast"
+  ],
+  [
+   8,
+   "at BLD-0004: Works on household chores"
+  ],
+  [
+   9,
+   "at BLD-0004: Visits neighbor A6 to discuss daily matters"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Attends morning prayers"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Participates in the feast of Sant'Ubaldo"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Stays for the mass in honor of Sant'Ubaldo"
+  ],
+  [
+   13,
+   "at BLD-0004: Has lunch"
+  ],
+  [
+   14,
+   "at BLD-0004: Rests and reads"
+  ],
+  [
+   15,
+   "at BLD-0004: Works on personal projects"
+  ],
+  [
+   16,
+   "at BLD-0004: Visits neighbor A5 to discuss community news (with A5)"
+  ],
+  [
+   16,
+   "talked with A5 at BLD-0004: A4: BLD-0004 has two soleri and is rented for 50. / A5: BLD-0006 is a house in two soleri rented for 116. / A4: BLD-0004 is in the Calesella, near BLD-0006. / A5: Today at PARISH_CHURCH, the mass for Sant'Ubaldo started at 11:00. / A4: PARISH_CHURCH is in the center of the parish. [facts: BLD-0004 use=house; BLD-0004 vacant=no; BLD-0006 use=house; BLD-0006 vacant=no; EV1 start_hour=11; EV1 kind=mass]"
+  ],
+  [
+   17,
+   "at BLD-0004: Prepares dinner"
+  ],
+  [
+   18,
+   "at BLD-0004: Has dinner"
+  ],
+  [
+   19,
+   "at BLD-0004: Spends time with family"
+  ],
+  [
+   20,
+   "at BLD-0004: Prays before bed"
+  ],
+  [
+   21,
+   "at BLD-0004: Goes to sleep"
+  ]
+ ],
+ "A5": [
+  [
+   6,
+   "at BLD-0006: Wake up and have breakfast."
+  ],
+  [
+   7,
+   "at BLD-0006: Prepare for the day."
+  ],
+  [
+   8,
+   "at BLD-0006: Do chores around the house."
+  ],
+  [
+   9,
+   "at BLD-0006: Do chores around the house."
+  ],
+  [
+   10,
+   "at BLD-0006: Do chores around the house."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Attend mass for Sant'Ubaldo."
+  ],
+  [
+   12,
+   "at BLD-0006: Have lunch."
+  ],
+  [
+   13,
+   "at BLD-0006: Rest after lunch."
+  ],
+  [
+   14,
+   "at BLD-0006: Visit with neighbor."
+  ],
+  [
+   15,
+   "at BLD-0006: Visit with neighbor."
+  ],
+  [
+   16,
+   "at BLD-0004: Meet with neighbor. (with A4)"
+  ],
+  [
+   16,
+   "talked with A4 at BLD-0004: A4: BLD-0004 has two soleri and is rented for 50. / A5: BLD-0006 is a house in two soleri rented for 116. / A4: BLD-0004 is in the Calesella, near BLD-0006. / A5: Today at PARISH_CHURCH, the mass for Sant'Ubaldo started at 11:00. / A4: PARISH_CHURCH is in the center of the parish. [facts: BLD-0004 use=house; BLD-0004 vacant=no; BLD-0006 use=house; BLD-0006 vacant=no; EV1 start_hour=11; EV1 kind=mass]"
+  ],
+  [
+   17,
+   "at BLD-0006: Return home and rest."
+  ],
+  [
+   18,
+   "at BLD-0006: Prepare dinner."
+  ],
+  [
+   19,
+   "at BLD-0006: Have dinner."
+  ],
+  [
+   20,
+   "at BLD-0006: Relax and get ready for bed."
+  ],
+  [
+   21,
+   "at BLD-0006: Go to sleep."
+  ]
+ ]
+}

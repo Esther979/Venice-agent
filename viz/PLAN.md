@@ -225,3 +225,4 @@ mock 的对话文本是占位符，数字没有意义，不能截图进报告。
 - 侧栏标题加上 agent 姓名，格式为 `A4 · <name> · tenant · <occupation>`；地图圆点的悬停提示也带姓名。
 - 底图点调小调淡，加了 "Base map" 开关可以关掉。
 - 地块的高亮只在鼠标停在针上时显示；侧栏仍保留最后悬停的地块。
+- `index.html` 引用 `style.css` 和 `app.js` 时带版本号（`?v=日期.序号`）。`python -m http.server` 不会让浏览器失效缓存，曾出现新 HTML 配旧 JS 的情况。**每次改 `app.js` 或 `style.css` 都要同时把两个版本号加一。**

@@ -360,3 +360,153 @@ trace 里的拒绝原因（`meeting_declined.was_at`、`meeting_aborted_mismatch
 - [ ] coordinated 真实运行只有实线（4 次互认会面、2 段对话那次可以逐条核对）；independent mock 运行默认不满屏虚线，选中一方后才显示他的单方连线
 - [ ] 360px 宽下侧栏在地图下方，日程条不横向溢出
 - [ ] 换一个 `--limit 5` 的运行不改代码照常工作
+
+---
+
+# 第三步：对话面板（C，第 3 天，接真实数据）
+
+视图标签 "Dialogues"。它要回答项目的核心问题：**agent 在对话里说了什么事实，这些事实有没有根据，进了谁的记忆，后来又传到哪里。** 第 3 天先把对话和事实摆清楚；第 5 天叠上 B 的判定，见文末"和 B 的接口"。
+
+## 原则
+
+- **C 不判定真假。** 面板把"说了什么"和"登记册原文 / 共同描述"并排放（"说了什么"指对话原文，"登记册"指登记册记录行），判定留给 B 的 `verify.py`。第 3 天页面上不出现"对 / 错"字样，只出现"登记册怎么写"。
+- **字段沿用 `dialogues.json`**，不需要改 `export_viz.py`。
+- **旧运行照常显示。** 10-01 的第一次运行没有 `facts_in_memory` 和 `facts_not_said`；`--dialogue off` 的运行对话为空。都要有清楚的空状态，不报错。
+- 界面文字全部英文。
+
+## 数据实际长什么样（10-01 真实运行）
+
+`dialogues.json` 每条：`{a, b, hour, location, lines[{speaker, text}], mentions[{about, field, value}], facts_in_memory[], facts_not_said[]}`。
+
+几个会影响设计的事实：
+
+1. **`mentions` 是模型自己列的，没有对应到哪一行**，`value` 也是原话（如 `"house in two soleri"`、`"sopra il Ponte vicin alla Chiesa"`）。
+2. **`facts_in_memory` 和 `facts_not_said` 是 A 处理过的**：取值已规范化，字符串格式为 `"<about> <field>=<value>"`，例如 `"EV1 start_hour=8"`。其中 `facts_not_said` 是模型列了、但对话原文里找不到的。另外还有一类会被悄悄丢掉：对象或字段不合法，或者值规范化后是 `unknown`。这类在文件里没有逐条记录，只能用 `mentions` 总数减去另外两类算出个数。
+3. **只有前 8 行进记忆。** `run_day.py` 用 `lines[:8]` 拼记忆和做事实匹配。prompt 要求 4 到 8 行，模型偶尔会超出，超出的行既不进记忆也不算事实。
+4. **同一字段可以有多个值，而且不一定是矛盾。** 有一次 local 运行里，A1 和 A2 一段对话说了三个开始时间（8、15、16 点）。这可能是同一事件说法不一，也可能是弥撒、游行等不同活动。所以只能标"多个值"，不能标"矛盾"。
+5. **对话文本里直接写对象 id**：prompt 要求按 id 说地块（`BLD-0002`）和事件（`EV1`），所以前端可以在原文里精确找出 id。数值和描述（开始时间、用途）只能近似匹配。
+
+## 布局
+
+三栏，左是对话列表，中是**对话原文**（agent 说的话），右是**事实**。右栏下方的"对象卡"显示**登记册记录行**（1740 年登记册里这个地块的那一行），不是对话原文。图里只用英文标签，避免中文双宽字符让各栏错位：
+
+    +---------------------+-------------------------------+-----------------------+
+    | DIALOGUES           | TRANSCRIPT                    | FACTS                 |
+    | filter: hour/agent/ | 08:00 . PARISH_CHURCH         | Stored in memory (3)  |
+    |         place       |                               |   EV1 start_hour=8    |
+    |---------------------| A1 Giovanni ... . pievano     |   EV1 start_hour=16   |
+    | 08 A1<>A2 church 6 3| [BLD-0002] is above the ...   |   EV1 start_hour=15   |
+    | 09 A4<>A5 B-0004 8 2|                               | Listed, not said (0)  |
+    | ...                 |      A2 ... . tenant          | Other (n)             |
+    |                     |      [BLD-0002] is a house ...|-----------------------|
+    |                     |                               | OBJECT  BLD-0002      |
+    |                     | (from line 9: greyed out)     | register record line  |
+    |                     |                               | fields said: use, loc |
+    |                     |                               | [Follow this fact]    |
+    +---------------------+-------------------------------+-----------------------+
+
+    [BLD-0002] = id tag in the transcript; hover shows its register record line.
+
+宽度小于 900px 时三栏变成上下排列：列表收成一个下拉框，原文在中间，事实在下面。
+
+### 对话列表（左）
+
+- 每行显示：小时、`a ↔ b`（悬停出姓名）、地点、行数、进记忆的事实数。`facts_not_said` 非空时加一个小标记。
+- 按小时排序；同一小时内按 `a` 的 id 排序。
+- 过滤：
+  - 小时：默认"跟随时间滑块"，也可以选 All。
+  - agent：默认跟随全局 `selectedAgent`，选中一个人就只列他参加的对话。
+  - 地点。
+  - 只看有 `facts_not_said` 的。
+- 和全局状态同步：点一行就把滑块设到那个小时、选中 `a`；在地图视图点会面弧线（第二步）会切到这里并打开对应对话。
+- 对话的键是 `a|b|hour`。`run_day.py` 规定一对人一天只聊一次，同一小时也不会重复。
+
+### 对话原文（中）
+
+- 聊天气泡式，`a` 在左、`b` 在右。气泡上方写 `id · 姓名 · occupation`，第一次出现时写全，之后只写 id。
+- **原文里的对象 id 变成标签**：`BLD-xxxx`、`PARISH_CHURCH`、事件 id。
+  - 悬停 `BLD-xxxx` 显示它的登记册记录行（`derived.register_line`），这是全页最重要的交互：直接对照"agent 说它是什么"和"登记册写的是什么"。
+  - 悬停事件 id：shared 模式显示共同描述；local 模式显示 "No common description: each agent imagines the event"。
+  - 点击地块标签：右栏切到这个对象（见下）。
+- 第 9 行起灰掉，并加一行说明 "Lines after the 8th are not stored in memory"。
+- 只做 id 的精确匹配，不对数值、描述做模糊高亮，避免把近似匹配画得像事实判定。
+
+### 事实（右）
+
+上半部分是这段对话的事实，分三组：
+
+- **Stored in memory**：`facts_in_memory`，按对象分组。同一对象同一字段有多个值时，在组旁标 "several values"，悬停解释"可能是不同活动，也可能是说法不一"。
+- **Listed but not said**：`facts_not_said`，模型列了但原文里没有，没进记忆。
+- **Other**：`mentions` 总数减去上面两组，只显示个数，原始 `mentions` 折叠在 "Raw list from the model" 里。
+
+旧运行没有前两个字段时，只显示原始 `mentions`，标 "Not checked (run before the fact filter)"。
+
+下半部分是**当前对象卡**，点击原文里的标签或上半部分的事实时出现：
+
+- 地块：登记册记录行、显示用类别、这段对话里提到了它的哪些字段。
+- 事件：shared 模式显示共同描述的地点、时间、类型。
+- **"Follow this fact"**：列出同一个 `对象 字段=值` 后来在哪里出现，全部从现有文件里查：
+  - 之后哪些对话的 `facts_in_memory` 里也有它（小时、谁和谁）；
+  - 访谈里谁的回答等于这个值（`interviews.answers[aid][obj][field]`）。
+
+  这是"事实怎么在人群里传开"最直接的证据。尤其适合追一个登记册里没有的值，看它传了多远。
+
+## 状态与 URL
+
+- 全局状态加 `dialogue`（对话键）和 `focus`（当前对象 id）。
+- URL hash 加 `v=dialogue&d=A1|A2|8`，可以直接分享到某一段对话。
+- 时间滑块在这个视图里照常工作：拖动时列表跟着小时过滤，原文不变，除非当前对话不在该小时。
+
+## 代码
+
+- 新文件 `viz/dialogue.js`，挂在同一个全局状态上，不需要构建步骤。`app.js` 只负责切换视图和同步状态。
+- `prepare()` 新增：
+  - `dialogueBy`：对话键到对话的映射；
+  - `factIndex`：`"obj field=val"` 到出现过的 `[{dialogue key, hour}]`，供 "Follow this fact" 使用；
+  - `facts[key]`：把字符串拆成 `{about, field, value}` 后的结构。
+
+  拆分规则：以第一个空格为界，之后以第一个 `=` 为界。值本身可能含 `+`（多选的活动），原样保留。
+- 不在前端重写 `normalise_answer` 和 `mention_supported`，规范化只认 A 写出的结果。
+
+## 和 A 的接口（建议，可选）
+
+- `mentions` 加一个 `line`（第几行说的），模型自己填，不保证准，但能让原文和事实对上。没有这个字段时前端照常工作。
+- 把 "Other" 那组逐条写出来：`facts_dropped: [{about, field, value, reason}]`，`reason` 取 `invalid_object`、`invalid_field`、`unknown`。现在只能算个数。
+
+## 和 B 的接口（第 5 天叠判定边框用）
+
+B 第 3 天做"Atlas 导出逐条陈述"，第 5 天的判定会以陈述为单位。建议今天就定下形状，C 第 3 天按这个形状做一份手写的样例，先把边框的样式做出来：
+
+    verdicts: {
+      "<a>|<b>|<hour>": [
+        {"fact": "BLD-0002 use=house", "line": 2, "speaker": "A2", "verdict": "<B 的三类之一>", "basis": "<登记册行或理由>"}
+      ]
+    }
+
+- `fact` 用和 `facts_in_memory` 相同的字符串格式，这样不用再对一次。
+- `line` 可以为空；为空时边框只加在右栏的事实上，不加在原文气泡上。
+- 挂在 `viz/data/<run>.json` 顶层，由 `export_viz.py` 合并，只增不改。
+- 三类判定的名字和颜色等 B 定了再填进图例。颜色不能只靠红绿区分，另加图标或边框线型。
+
+## 开发数据
+
+| 用途 | 运行 |
+|---|---|
+| 多个值、事件时间不一 | `local-nocache_coordinated_dlg-on_…154850`（A1 ↔ A2，08:00） |
+| 旧格式（没有事实字段） | `local-nocache_coordinated_dlg-on_…152619`，以及两次 shared 运行 |
+| 空状态 | `local-nocache_coordinated_dlg-off_…153152` |
+| 对话最多（8 段），shared 模式 | `shared-implicit_coordinated_dlg-on_…150905` |
+| 事实传播、列了但没说 | `…153956`（`facts_not_said` 共 2 条；`EV1 location=PARISH_CHURCH` 出现在 3 段对话里） |
+| 数量和排版压力 | 本地 mock，52 人（文本是占位，只看布局） |
+
+## 完成标准
+
+- [ ] 六次真实运行都能打开 Dialogues 视图：有对话的列表正确，`dlg-off` 运行显示空状态，旧格式运行显示 "Not checked"
+- [ ] 点列表一行：滑块跳到该小时，地图视图里选中对应 agent；从地图点会面弧线能打开对应对话
+- [ ] 原文里所有 `BLD-xxxx`、`PARISH_CHURCH`、事件 id 都变成标签，悬停显示登记册记录行或共同描述
+- [ ] A1 ↔ A2 那段（154850 运行，08:00）的事实栏里，`EV1 start_hour` 显示三个值并标 "several values"
+- [ ] 第 9 行起灰掉并有说明（真实运行里最多正好 8 行，用 mock 或手改的样例验证）
+- [ ] "Follow this fact" 能列出后续对话和访谈里的同一个值：154850 运行里 `EV1 start_hour=8` 从 08:00 A1 ↔ A2 传到 19:00 A2 ↔ A5，手工核对
+- [ ] URL hash 能还原到某一段对话
+- [ ] 360px 宽下三栏变为上下排列，无横向溢出
+- [ ] 用 B 格式的手写 `verdicts` 样例，事实和气泡上能出现判定边框

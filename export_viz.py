@@ -1,0 +1,117 @@
+"""Merge the output files of one or more runs into the viewer's data files (no model calls).
+
+    python export_viz.py                       # every run in results/
+    python export_viz.py --include-runs        # results/ and the git-ignored runs/
+    python export_viz.py runs/<name> ...       # chosen run directories
+
+Writes viz/data/<run name>.json, one file per run, and viz/data/index.json (one line per run, for the run picker).
+
+Field names are the ones run_day.py writes (see viz/PLAN.md): each source file becomes one key, named after the
+file, with its content unchanged. Only three things the pipeline does not export are computed, under `derived`.
+Fields are only ever added, never renamed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+CHURCH, OUTSIDE = "PARISH_CHURCH", "OUTSIDE_PARISH"
+# Display categories for the map only; the verifier's truth mapping (B) is a separate table.
+TOP_TO_USE = {"CASA": "casa", "BOTTEGA": "bottega", "MIXED": "mixed", "MAGAZZINO": "magazzino"}
+SOURCES = {  # key -> (file, value when the file is missing)
+    "world": ("world.json", None),
+    "schedules": ("schedules.json", {}),
+    "plans_raw": ("plans_raw.json", {}),
+    "memories": ("memories.json", {}),
+    "shared_memory": ("shared_memory.json", {}),
+    "dialogues": ("dialogues.json", []),
+    "interviews": ("interviews.json", {"objects": {}, "answers": {}, "by_object": {}}),
+    "metrics": ("metrics.json", {}),
+}
+
+
+def _load(path: Path, default=None):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def parcel_use(p: dict) -> str:
+    if "VUOTA" in (p.get("props") or []):
+        return "vacant"
+    return TOP_TO_USE.get(p.get("top") or "", "other")
+
+
+def register_line(p: dict) -> str:
+    """Same text as world.Parcel.register_line, so the viewer shows what the agents were given."""
+    return (f"{p['uid']} | {p.get('place') or '-'} | {p.get('function') or '-'} | "
+            f"owner: {p.get('owner') or '-'} | tenant: {p.get('tenant') or '-'} | rent: {p.get('rent_raw') or '-'}")
+
+
+def church_point(parcels: list[dict]) -> list[float] | None:
+    """Same rule as world.build_world: centroid of records 'vicin alla Chiesa', else of all parcels."""
+    pts = [(p["x"], p["y"]) for p in parcels if p.get("place") and "chiesa" in p["place"].lower() and p.get("x")]
+    pts = pts or [(p["x"], p["y"]) for p in parcels if p.get("x")]
+    if not pts:
+        return None
+    return [sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)]
+
+
+def export_run(run: Path) -> dict:
+    data = {key: _load(run / name, default) for key, (name, default) in SOURCES.items()}
+    if not data["world"]:
+        raise SystemExit(f"{run}: no world.json, not a run directory")
+    trace_path = run / "trace.jsonl"
+    data["trace"] = [json.loads(line) for line in trace_path.read_text(encoding="utf-8").splitlines()
+                     if line.strip()] if trace_path.exists() else []
+    parcels = data["world"]["parcels"]
+    data["derived"] = {
+        "locations": {CHURCH: church_point(parcels), OUTSIDE: None},
+        "parcel_use": {p["uid"]: parcel_use(p) for p in parcels},
+        "register_line": {p["uid"]: register_line(p) for p in parcels},
+    }
+    data["run"] = {"name": run.name,
+                   "mock": data["metrics"].get("backend") == "mock" or "_mock_" in run.name,
+                   "has_trace": bool(data["trace"])}
+    return data
+
+
+def index_line(data: dict) -> dict:
+    m = data["metrics"]
+    return {**data["run"], "file": f"{data['run']['name']}.json", "factors": m.get("factors", {}),
+            "backend": m.get("backend"), "model": m.get("model"),
+            "agents_run": m.get("population", {}).get("agents_run"),
+            "tokens_per_agent_day": m.get("cost", {}).get("tokens_per_agent_day")}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("runs", nargs="*", help="run directories (default: every directory in results/)")
+    ap.add_argument("--include-runs", action="store_true", help="also export the git-ignored runs/ directory")
+    ap.add_argument("--out", default="viz/data")
+    args = ap.parse_args()
+
+    dirs = [Path(r) for r in args.runs]
+    if not dirs:
+        dirs = sorted(p.parent for p in Path("results").glob("*/world.json"))
+        if args.include_runs:
+            dirs += sorted(p.parent for p in Path("runs").glob("*/world.json"))
+    if not dirs:
+        raise SystemExit("No run directories found.")
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    index_path = out / "index.json"
+    index = {r["name"]: r for r in (_load(index_path, []) or [])}
+    for d in dirs:
+        data = export_run(d)
+        (out / f"{d.name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        index[d.name] = index_line(data)
+        print(f"  {d.name}: {len(data['schedules'])} agents, {len(data['dialogues'])} dialogues, {len(data['trace'])} trace events")
+    rows = sorted(index.values(), key=lambda r: (r["mock"], re.sub(r".*_(\d{8}-\d{6})$", r"\1", r["name"])))
+    index_path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Wrote {len(dirs)} run file(s) and {index_path} ({len(rows)} runs)")
+
+
+if __name__ == "__main__":
+    main()

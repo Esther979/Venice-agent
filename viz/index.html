@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venice 1740 回放</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand" id="parish-name">Venice 1740</strong>
+    <label class="sr-only" for="run-picker">选择运行</label>
+    <select id="run-picker"></select>
+    <span class="chips" id="factor-chips"></span>
+    <span class="chip" id="model-chip"></span>
+    <span class="chip" id="count-chip" title="本次运行的人数 / 世界里的人数"></span>
+    <span class="banner" id="mock-banner" hidden>mock 数据，数字无意义</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="map" aria-selected="true">地图</button>
+    <button role="tab" data-view="dialogue" aria-selected="false">对话</button>
+    <button role="tab" data-view="protocol" aria-selected="false">协议轨迹</button>
+    <button role="tab" data-view="heatmap" aria-selected="false">热图</button>
+    <button role="tab" data-view="cost" aria-selected="false">成本</button>
+  </nav>
+
+  <main class="layout">
+    <section class="view" id="view-map">
+      <div class="map" id="map">
+        <canvas id="city-layer" aria-hidden="true"></canvas>
+        <svg id="map-svg" role="img" aria-label="堂区地图：登记册记录与 agent 位置">
+          <g id="layer-halo"></g>
+          <g id="layer-parcels"></g>
+          <g id="layer-church"></g>
+          <g id="layer-links"></g>
+          <g id="layer-agents"></g>
+          <g id="layer-badges"></g>
+          <g id="layer-expanded"></g>
+        </svg>
+        <div class="tooltip" id="tooltip" hidden></div>
+
+        <div class="overlay outside" id="outside-box">
+          <div class="overlay-title">堂区外</div>
+          <div class="outside-dots" id="outside-dots"></div>
+        </div>
+
+        <details class="overlay legend" id="legend" open>
+          <summary class="overlay-title">图例</summary>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-casa" d=""/></svg>住宅</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>铺子</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>混合</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-magazzino" d=""/></svg>仓库</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-other" d=""/></svg>其他</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-vacant" d=""/></svg>空置</div>
+          <div class="legend-note">针 = 登记册记录（点位），大小无含义</div>
+          <div class="legend-row"><span class="dot filled"></span>登记册有记录</div>
+          <div class="legend-row"><span class="dot hollow"></span>合成补充</div>
+          <div class="legend-row"><span class="line solid"></span>互认会面</div>
+          <div class="legend-row"><span class="line dashed"></span>单方面列出</div>
+        </details>
+
+        <div class="map-note">位置为人工定位的近似点</div>
+        <div class="map-controls">
+          <button id="zoom-reset" aria-label="回到堂区视野" title="回到堂区视野">⌂</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view placeholder" id="view-dialogue" hidden><p>对话面板：第三步。</p></section>
+    <section class="view placeholder" id="view-protocol" hidden><p>协议轨迹：第四步，读 trace.jsonl。</p></section>
+    <section class="view placeholder" id="view-heatmap" hidden><p>知识传播热图：第五步。</p></section>
+    <section class="view placeholder" id="view-cost" hidden><p>成本对比：第六步。</p></section>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="side-block" id="side-event"></div>
+      <div class="side-block" id="side-agent">
+        <div class="side-label">已选 agent</div>
+        <p class="muted">点击地图上的圆点。</p>
+      </div>
+      <div class="side-block" id="side-parcel">
+        <div class="side-label">悬停地块</div>
+        <p class="muted">把鼠标移到定位针上。</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="timebar">
+    <svg id="density" aria-label="每小时会面与对话数" role="img"></svg>
+    <div class="controls">
+      <button id="play" aria-label="播放">▶</button>
+      <button id="prev" aria-label="上一小时">‹</button>
+      <button id="next" aria-label="下一小时">›</button>
+      <label class="sr-only" for="hour">小时</label>
+      <input type="range" id="hour" min="6" max="21" step="1" value="6">
+      <output id="hour-out" for="hour">06:00</output>
+      <label class="sr-only" for="speed">速度</label>
+      <select id="speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+      </select>
+    </div>
+    <div class="ticks" id="ticks"></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -84,11 +84,34 @@ def index_line(data: dict) -> dict:
             "tokens_per_agent_day": m.get("cost", {}).get("tokens_per_agent_day")}
 
 
+def export_city(tsv: Path, out: Path) -> None:
+    """Every register record of the city as a point, for the base layer. Shared by all runs.
+    Columns, not records, to keep the file small: x and y rounded to the metre, parish as an index into `parishes`."""
+    if not tsv.exists():
+        print(f"  {tsv} not found: city.json not written (clone venice-1740-landregister, see README)")
+        return
+    import csv
+    xs, ys, ps, parishes = [], [], [], {}
+    with tsv.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            try:
+                x, y = round(float(r["x"])), round(float(r["y"]))
+            except (TypeError, ValueError):
+                continue
+            xs.append(x); ys.append(y)
+            ps.append(parishes.setdefault(r.get("parish_std") or "", len(parishes)))
+    city = {"crs": "EPSG:32633", "source": tsv.name, "parishes": list(parishes), "x": xs, "y": ys, "p": ps}
+    (out / "city.json").write_text(json.dumps(city, separators=(",", ":")), encoding="utf-8")
+    print(f"  city.json: {len(xs)} points, {len(parishes)} parishes")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="*", help="run directories (default: every directory in results/)")
     ap.add_argument("--include-runs", action="store_true", help="also export the git-ignored runs/ directory")
     ap.add_argument("--out", default="viz/data")
+    ap.add_argument("--tsv", default="venice-1740-landregister/1740_Catastici_2026-05-12.tsv",
+                    help="land register, for the city-wide base layer (city.json)")
     args = ap.parse_args()
 
     dirs = [Path(r) for r in args.runs]
@@ -110,6 +133,7 @@ def main() -> None:
         print(f"  {d.name}: {len(data['schedules'])} agents, {len(data['dialogues'])} dialogues, {len(data['trace'])} trace events")
     rows = sorted(index.values(), key=lambda r: (r["mock"], re.sub(r".*_(\d{8}-\d{6})$", r"\1", r["name"])))
     index_path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    export_city(Path(args.tsv), out)
     print(f"Wrote {len(dirs)} run file(s) and {index_path} ({len(rows)} runs)")
 
 

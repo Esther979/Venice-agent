@@ -6,10 +6,10 @@
 ## 原则
 
 - **只读运行输出，不碰模型调用逻辑。** 输入是 `runs/<run>/` 或 `results/<run>/` 里 `run_day.py` 写出的文件。
-- **字段名以 A 最新代码（main 7c6598c）为准**，不以 MVP 计划第六节为准。两者不一致的地方见下文"与 MVP 计划第六节的差异"，组里确认后回头改第六节。
-- **纯静态页面**：一个 HTML、一个 JS、一个 CSS，d3 v7 从 cdnjs 引入，不需要构建步骤。
-  本地用 `python -m http.server`（在仓库根目录）打开 `viz/index.html`，之后可以直接放到 GitHub Pages。
-- **mock 数据只用来开发。** 页面检测到 `backend == "mock"` 时，顶部显示常驻提示条"mock 数据，数字无意义"。
+- **字段名以 A 最新代码（main 7c6598c）为准**，不以 MVP 计划第六节为准。两者不一致的地方见文末"需要组里确认"第 1 条，组里确认后回头改第六节。
+- **不写死人数和地块数。** 所有数量都从数据里读：agent 来自 `world.agents`，本次跑了哪些人来自 `schedules` 的键，地块来自 `world.parcels`。文中出现的 59、52、4、24 都是 San Boldo 的值，只用于验收，不能写进代码。以后会跑 San Fantin（74 条）和约 200 条的堂区，开了 `--synth` 人数也会变。
+- **纯静态页面**：一个 HTML、一个 JS、一个 CSS，d3 v7 从 cdnjs 引入，不需要构建步骤。本地在仓库根目录运行 `python -m http.server`，打开 `viz/index.html`。
+- **mock 数据只用来开发。** 页面检测到 `run.mock` 为真时，顶部显示常驻提示条"mock 数据，数字无意义"。
 
 ## 文件结构
 
@@ -18,8 +18,13 @@
       index.html        页面骨架
       app.js            数据加载、状态、地图、滑块
       style.css         布局和颜色变量
-      data/             导出的数据（每次运行一个 json，加上 index.json）
-    export_viz.py       把一次运行的输出文件合并成 viz/data/<run>.json（仓库根目录，与 run_day.py 同级）
+      data/             导出的数据，已 gitignore（见"发布"）
+        index.json      运行列表
+        <run>.json      每次运行一个
+        city.json       全城登记册点位，所有运行共用
+    export_viz.py       把运行输出合并成 viz/data/ 下的文件（仓库根目录，与 run_day.py 同级）
+
+**发布**：`viz/data/` 是生成的产物，和 `runs/` 一样不进仓库，需要时运行 `python export_viz.py --include-runs` 重新生成。放到 GitHub Pages 时有两种做法，留给组里定：只把 `results/` 里真实运行的导出提交到 `viz/data/` 的一个子目录；或者在 GitHub Actions 里构建时运行 `export_viz.py`。mock 导出不发布。
 
 ## 数据接口（按 A 最新代码）
 
@@ -28,7 +33,7 @@
 | 文件 | 结构（实际写出的） | 第一步用到 |
 |---|---|---|
 | `world.json` | `{parish, stats, agents[], parcels[]}` | 全部 |
-| `world.json` → `parcels[]` | `uid, place, function, top, props[], rent, rent_raw, owner, tenant, trade, x, y` | 地块点、颜色、悬停原文 |
+| `world.json` → `parcels[]` | `uid, place, function, top, props[], rent, rent_raw, owner, tenant, trade, x, y` | 地块点位、颜色、悬停原文 |
 | `world.json` → `agents[]` | `id, name, occupation, home_uid, tenure, landlord, rent, workplaces[], provenance{}, street, relations{}, identity, attested` | agent 点、实心或空心 |
 | `schedules.json` | `{"A1": {"slots": [{hour, location, activity, meets[]}]}}`，多一层 `slots` | 每小时位置、会面 |
 | `memories.json` | `{"A1": [[hour, text], ...]}`，按小时排好序 | 第二步侧栏 |
@@ -39,10 +44,14 @@
 | `trace.jsonl` | 每行 `{seq, t, phase, agent, kind, hour, detail{}, tokens}`，`detail` 是对象；11-05 之前的运行没有这个文件 | 第四步 |
 | `metrics.json` | `{parish, factors, backend, model, population, schedule, meetings, conversations, interview_consistency, protocol, cost}` | 运行选择器、成本视图 |
 
-trace 的 `kind` 实际取值：`started`、`event_described`、`plan_called`、`violations_before`、`repair_called`、
-`violations_after`、`invitation_sent`、`meeting_committed`、`meeting_declined`、`meeting_aborted_mismatch`、
-`invitation_to_agent_not_run`、`dialogue_called`、`conversation_held`、`interview_called`、`interview_answered`、`finished`。
-后两种 aborted 类只在发生时出现。
+trace 的 `kind` 在代码里的全部取值：
+
+- 流程：`started`、`resumed`（续跑接合点）、`finished`、`crashed_on_purpose`（只在 `--crash-after` 测试时出现）
+- 调用：`event_described`、`plan_called`、`repair_called`、`dialogue_called`、`interview_called`
+- 协议：`violations_before`、`violations_after`、`invitation_sent`、`meeting_committed`、`meeting_declined`、`meeting_aborted_mismatch`、`invitation_to_agent_not_run`
+- 结果：`conversation_held`、`conversation_failed`、`interview_answered`、`interview_failed`、`agent_skipped`（计划解析失败）
+
+失败类和 aborted 类只在发生时出现，前端遇到不认识的 `kind` 要能忽略而不报错。
 
 ### `viz/data/<run>.json`：导出脚本只做合并，不改名
 
@@ -52,73 +61,108 @@ trace 的 `kind` 实际取值：`started`、`event_described`、`plan_called`、
    （`world`、`schedules`、`memories`、`plans_raw`、`shared_memory`、`dialogues`、`interviews`、`trace`、`metrics`）。
    缺失的文件给空值：`trace` 给 `[]`，`plans_raw` 给 `{}`。
 2. **补算三样代码里没有导出、前端又需要的东西**，放进 `derived`，并且和来源字段分开：
-   - `derived.locations`：`PARISH_CHURCH` 的坐标，与 `world.build_world` 同一算法（`place` 含 "chiesa" 的地块取坐标质心，San Boldo 是 BLD-0001、0002、0010、0025）；`OUTSIDE_PARISH` 为 null。
-   - `derived.parcel_use`：`{uid: 类别}`，规则见下文"颜色"。这是**显示用的分类**，不是 B 的真值映射表；B 的表定下来后，热图用 B 的。
+   - `derived.locations`：`PARISH_CHURCH` 的坐标，与 `world.build_world` 同一算法（`place` 含 "chiesa" 的地块取坐标质心）；`OUTSIDE_PARISH` 为 null。
+   - `derived.parcel_use`：`{uid: 类别}`，规则见下文"地块"。这是**显示用的分类**，不是 B 的真值映射表；B 的表定下来后，热图用 B 的。
    - `derived.register_line`：`{uid: 原文行}`，与 `world.Parcel.register_line` 同一格式，即 agent 在 prompt 里看到的那一行。
 3. **标记**：`run{name, mock, has_trace}`，供提示条和运行选择器用。
 
-另写 `viz/data/index.json`：每次运行一行（`name`、`factors`、`backend`、`model`、`agents_run`、`has_trace`、`mock`、`cost.tokens_per_agent_day`），给运行选择器用。
+`viz/data/index.json`：每次运行一行，字段为 `name`、`file`、`mock`、`has_trace`、`factors`、`backend`、`model`、`agents_run`、`tokens_per_agent_day`（平铺，不嵌套在 `cost` 里），给运行选择器用。
+
+`viz/data/city.json`（待加进 `export_viz.py`）：从登记册 TSV 读全城所有记录的 `x`、`y` 和 `parish_std`，只存这三项，坐标取整到米，所有运行共用一份。
 
 `verdicts` 等 B 的 `verify.py` 出来后再加，加的时候只增字段，不改已有字段。
 
 ## 页面骨架
 
     ┌──────────────────────────────────────────────────────────────┐
-    │ 顶栏：运行选择器 │ 因子标签 knowledge/mode/dialogue │ 模型 │ mock 提示条 │
+    │ 顶栏：运行选择器 │ 因子标签 │ 模型 │ 本次运行 n / N 人 │ mock 提示条 │
     ├───────────────────────────────────────────┬──────────────────┤
     │ 视图标签：地图 │ 对话 │ 协议 │ 热图 │ 成本       │                  │
     ├───────────────────────────────────────────┤  右侧栏（第二步）  │
     │                                           │  agent 身份       │
     │              地图（视图 1）                 │  记忆流到当前小时   │
     │                                           │  悬停地块的原文     │
-    │  ┌─────────────┐                          │                  │
-    │  │堂区外 A49…   │  图例                     │                  │
-    │  └─────────────┘                          │                  │
+    │  ┌─────────┐                ┌────────┐    │                  │
+    │  │ 堂区外   │   近似位置说明  │  图例   │    │                  │
+    │  └─────────┘                └────────┘    │                  │
     ├───────────────────────────────────────────┴──────────────────┤
+    │ 会面与对话密度带                                                │
     │ ▶ 播放  ◀ ▶ 单步  ────●──────────── 06 … 21  当前 10:00  速度 │
     └──────────────────────────────────────────────────────────────┘
 
 - **全局状态**只有一个对象：`{run, hour, selectedAgent, hoveredParcel, view}`。所有视图都订阅它，改动时重画。
 - **URL hash 同步**，例如 `#run=<name>&h=10&a=A7`，方便在报告和组内直接分享某个时刻。
 - 宽度小于 900px 时，右侧栏移到地图下方。
+- 顶栏的 n 是 `schedules` 的键数，N 是 `world.agents` 的长度。
 
 ## 地图（视图 1）
 
 ### 坐标与比例尺
 
-- 坐标是 EPSG:32633 的米制值，San Boldo 的 59 个地块范围约 251 m × 100 m，没有重合点。
+- 坐标是 EPSG:32633（UTM 33N）的米制值，平面坐标，不需要地图投影。San Boldo 的地块范围约 251 m × 100 m，没有重合点。
 - 用两个 `d3.scaleLinear`，**x、y 共用同一缩放比例**以保持形状不变形；y 轴要翻转，因为北在上。四周留 5% 边距。
-- 支持 `d3.zoom` 缩放平移，因为全市数据以后会大得多。第一步可以先固定视野。
-- 只有点数据，没有建筑轮廓，第一步不加底图。之后如果需要，再叠运河或街道作为参考层（单独一节）。
+- 支持 `d3.zoom` 缩放平移。默认视野框住当前堂区。
+- **位置是近似的。** 按数据集 README，这些点是专家根据抄录的位置描述人工定位的，不是测绘结果。地图右下角常驻一行说明"位置为人工定位的近似点"。
+
+### 底图：全城登记册点位
+
+- 读 `city.json`，把全城 32,361 条记录画成很淡的灰色小点，作为最底层。街巷和运河的空隙会自然显现，这就是数据本身的样子，不额外加工。
+- 点数多，这一层用 `<canvas>` 画，上面的地块、agent、连线用 SVG 叠加。缩放时两层用同一个变换。
+- 当前堂区以外的点更淡一级，让当前堂区突出。
+- 不画街道折线：`place` 是抄录下来的位置描述，不是标准化的街名（San Boldo 59 个地块有 27 种写法，同一条巷子就有四五种），也没有沿街的顺序，连线会画出数据里没有的街道。`place` 原文只在悬停浮层里显示。
 
 ### 地块
 
-- 每个地块画成一个圆点。颜色按 `derived.parcel_use`：
+- **记号是定位针**：针尖对准坐标点，针身在上方。路径自己定义一次（`<defs>` 里一个 `<path>`），用 `<use>` 复用。
+- **颜色**按 `derived.parcel_use`：
   - `top`：CASA → 住宅，BOTTEGA → 铺子，MIXED → 混合，MAGAZZINO → 仓库，OTHER 或空 → 其他
-  - `props` 含 `VUOTA` → 空置，画空心圆加虚线描边，**优先于 top**
-  - San Boldo 共有 4 个空置地块，其中 3 个是房子、1 个是铺子（BLD-0027）。`stats.vacant_parcels` 只统计房子，所以显示 3，这里要按 4 画。
-- 教堂：在 `derived.locations.PARISH_CHURCH` 画一个独立标记（十字或方块），不画成普通地块。
-- 悬停地块：浮层显示原文行（`derived.register_line`）、此刻在这里的 agent 数，以及住在这里的 agent。
-- 图例固定在地图左下角。
+  - `props` 含 `VUOTA` → 空置，画成虚线描边的空心针，**优先于 top**
+  - San Boldo 有 4 个空置地块，其中 3 个是房子、1 个是铺子（BLD-0027）。`stats.vacant_parcels` 只统计房子，所以显示 3，这里要按 `props` 画。
+- **针的大小没有含义**：不代表建筑大小，也不代表租金。图例写"登记册记录（点位）"，不写"建筑"。
+- 教堂：在 `derived.locations.PARISH_CHURCH` 画一个独立标记，和地块的针区分开。
+- 悬停地块：浮层显示原文行（`derived.register_line`，含 `place` 原文）、此刻在这里的 agent 数，以及住在这里的 agent。
+
+### 记号尺寸随屏幕自适应
+
+地图按容器宽度缩放，同样两个地块，在 1200px 宽的地图上相隔约 24 到 48px，在 360px 的手机上只隔 7 到 14px。所以记号大小既不能写死，也不能跟着地图等比缩放（那样手机上会缩到看不清、点不中）。
+
+- 定义 **d = 地块最近邻距离的中位数换算到当前屏幕的像素数**。初次绘制、窗口大小变化、缩放结束时重新计算。
+- 针的高度 = `clamp(8px, 0.6 × d, 16px)`。
+- d 小于约 10px 时（例如手机默认视野），地块只画小圆点，放大到 d 足够时才换成针（语义缩放）。
+- agent 圆点半径、簇收成徽标的阈值、会面连线粗细都由 d 推算，不写死。
+- 文字、图例、按钮、浮层用 rem，不跟地图缩放。触屏上可点击目标不小于约 24px，小记号靠点击展开簇来选中。
 
 ### agent
 
 - 每小时的位置取自 `schedules[aid].slots` 中 `hour == 当前小时` 那一格的 `location`：
-  - 地块 id → 画在地块周围
+  - 地块 id → 画在该地块针尖周围
   - `PARISH_CHURCH` → 画在教堂标记周围
-  - `OUTSIDE_PARISH` → 放进左下"堂区外"框里，按 id 排成网格。没有住所的 4 个人（A49–A52）就是在这里出现。
-- **同一地点多个 agent**：mock 数据里同一小时同一地点最多有 24 人，例如弥撒时的教堂。做法是按 id 排序后沿螺旋线排开（相位角固定为黄金角，半径随人数开方增长），这样同一个 agent 在相邻小时位置稳定，不会乱跳。
-- 实心表示 attested，空心表示合成。合成层（`--synth`）现在还没有，但样式先定好。
+  - `OUTSIDE_PARISH` → 放进左下"堂区外"框里，按 id 排成网格
+- 住在堂区外的人按 `home_uid == null` 判断，不按 id 范围（San Boldo 碰巧是 A49–A52）。
+- **实心表示 `attested == true`，空心表示其余。** 只看这个字段，不按 id 猜。图例写"登记册有记录 / 合成补充"。这里区分的是数据来源，不是驱动方式：现在所有 agent 都由 LLM 驱动，没有规则驱动的 NPC。合成层（`--synth`）还没有，但样式先定好。
+- `world.agents` 里有、但 `schedules` 里没有的 agent（用 `--limit` 时没被跑到的人）：在地图上隐藏，顶栏显示 n / N。
 - 换小时的时候，点平滑移动到新位置，过渡时长约为播放间隔的 60%。
 - 点击 agent：设为 `selectedAgent`，高亮它和它的会面对象，右侧栏显示身份和记忆流（第二步）。
-- `world.agents` 里有、但 `schedules` 里没有的 agent（用 `--limit` 时没被跑到的人）：在地图上隐藏，图例里注明"本次运行 n / 52 人"。
+
+### 同一地点的多个 agent
+
+- **固定槽位**：载入运行时遍历整天的日程，给每个地点、每个当天到过这里的 agent 分配一个槽位编号（按 id 排序），这一天里不变。槽位沿螺旋线排开（黄金角相位，半径随槽位编号开方增长）。有人离开时空槽保留，其他人不移动，相邻小时位置稳定。
+- **人多收成徽标**：一个地点当前人数排开后的簇半径超过约 1.5 × d 时，收成一个带人数的圆形徽标，悬停或点击展开。阈值由 d 推算，不写死人数。San Boldo mock 里观测到同一小时同一地点最多 24 人（弥撒时的教堂），只用来测试布局，不是上限。
+- 展开的簇要画在最上层，不被地块和其他簇遮挡。
 
 ### 会面
 
 - 判定规则与 `constraints.meeting_ok` 一致：同一小时、同一地点，**双方的 `meets` 互相列出对方**。
-- 双方必然在同一地点，所以连线是同一个簇里两个点之间的短线。连线样式要醒目（粗、用强调色），否则在簇里看不出来。
-- 只有一方列出对方的情况（independent 模式下大部分会面都是这样）：画虚线。协调模式下这种情况应该是 0，看到虚线就说明协议有问题，这本身就有诊断价值。
+- 双方必然在同一地点，所以连线是同一个簇里两个点之间的短线，样式要醒目（粗、用强调色）。簇收成徽标时，徽标上加一个小标记表示里面有会面。
+- 只有一方列出对方的情况（independent 模式下大部分会面都是这样）：画虚线。协调模式下这种情况应该是 0，因为单方面的会面在提交阶段已经被撤销，看到虚线就说明协议有问题，这本身就有诊断价值。
 - shared 模式下 `shared_memory.event_description` 有地点和起止时间，滑块处在事件时段内时，在事件地点画一圈光晕。local 模式没有统一描述，不画。
+
+### 配色
+
+- 地块五个类别外加空置：选一套色盲友好的配色，并保证类别在灰度下也能区分。空置另用虚线空心针区分，不只靠颜色。
+- agent 用单一强调色，靠实心、空心区分来源；会面连线用同色加深。
+- 全城底图用最浅的中性灰。
+- 所有颜色定义为 CSS 变量，适配深色模式。
 
 ## 时间滑块
 
@@ -134,20 +178,32 @@ trace 的 `kind` 实际取值：`started`、`event_described`、`plan_called`、
 |---|---|
 | 调内容、检查文本 | `results/` 里 10-01 的 6 次真实运行，每次 5 个 agent，没有 trace |
 | 调密度、动画、性能，测协议轨迹 | 本地 mock 运行，每次 52 个 agent，带 trace：`python run_day.py --backend mock`，配置分别加 `--mode independent`、`--knowledge local` |
+| 测不同规模 | `--limit` 跑不同人数；之后换 `--parish "San Fantin"` |
 
 mock 的对话文本是占位符，数字没有意义，不能截图进报告。
 
-## 第一步的完成标准
+## 第一步的完成标准（以 San Boldo 验收）
 
-- [ ] `python export_viz.py --include-runs` 能把 `results/` 和 `runs/` 里的全部运行导出，字段名与来源文件一致
-- [ ] 打开页面能在运行之间切换，mock 运行显示提示条
-- [ ] 59 个地块按类别上色，4 个空置地块是空心圆，教堂单独标出，悬停显示原文行
-- [ ] 52 人的 mock 运行能逐小时播放，24 人挤在同一地点时不重叠，堂区外的 4 人出现在侧框里
+- [ ] `python export_viz.py --include-runs` 能把 `results/` 和 `runs/` 里的全部运行导出，字段名与来源文件一致，并生成 `city.json`
+- [ ] 打开页面能在运行之间切换，mock 运行显示提示条，顶栏人数 n / N 与数据一致
+- [ ] 全城底图显示，当前堂区突出，右下角有近似位置说明
+- [ ] 59 个地块画成定位针并按类别上色，4 个空置地块是虚线空心针，教堂单独标出，悬停显示原文行
+- [ ] 1200px 宽和 360px 宽下都不重叠：宽屏显示针，窄屏显示圆点，放大后换成针
+- [ ] 52 人的 mock 运行能逐小时播放；人多的地点收成徽标，展开后不重叠；同一 agent 在相邻小时位置稳定
+- [ ] 堂区外的人出现在侧框里，判断依据是数据字段而不是 id
 - [ ] coordinated 运行只有实线会面；independent 运行出现虚线
 - [ ] URL hash 能复现某次运行的某个小时
+- [ ] 不改代码换一个 `--limit 5` 的运行，页面照常工作
 
 ## 需要组里确认
 
 1. **改第六节**：MVP 计划第六节的 schema 与代码不一致，包括 `schedules` 多一层 `slots`、trace 的 `kind` 取值、`detail` 是对象、对话字段叫 `facts_in_memory`、`world.json` 里没有 `locations`。建议以代码为准改第六节，以后只增字段、不改名。
 2. **教堂坐标**：现在由导出脚本补算。另一个办法是请 A 在 `world.to_json()` 里加一行导出 `locations`，这样前后端就不用各算一遍。
 3. **`export_viz.py` 归属**：它是 B 第 2 天的任务。C 先写一个只合并、不改名的最小版本，B 接手后可以往里加验证结果。
+4. **GitHub Pages 发布方式**：提交真实运行的导出，还是在 Actions 里构建时生成，见"文件结构"下的"发布"。
+
+## 之后再说
+
+- 建筑轮廓：`id_napo` 可以链接到 1808 年拿破仑地籍的多边形，但 San Boldo 只有 19/59 条记录匹配。
+- 街道分组：需要先人工整理"位置描述 → 标准街名"的对照表。
+- 在线底图（如 OpenStreetMap）：需要先把 UTM 坐标转成经纬度（`pyproj`）。

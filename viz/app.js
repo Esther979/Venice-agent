@@ -409,15 +409,19 @@
   }
   function renderTimebar() {
     const P = S.prep, x = sliderGeometry();
-    const counts = HOURS.map((hh) => ({ h: hh, n: P.meetings[hh].mutual.length + (P.talks.get(hh) || 0) }));
-    const max = d3.max(counts, (c) => c.n) || 1, H = 22, bw = Math.max(3, (x(7) - x(6)) * 0.6);
+    // two bars per hour, side by side: mutual meetings and dialogues (kept apart: one meeting can yield a dialogue)
+    const rows = HOURS.flatMap((hh) => [
+      { h: hh, kind: "meetings", n: P.meetings[hh].mutual.length },
+      { h: hh, kind: "dialogues", n: P.talks.get(hh) || 0 },
+    ]);
+    const max = d3.max(rows, (r) => r.n) || 1, H = $("density").clientHeight || 26;
+    const bw = Math.max(2, (x(7) - x(6)) * 0.28), gap = 1;
     const dens = d3.select("#density");
-    dens.attr("viewBox", null);
-    dens.selectAll("rect").data(counts, (c) => c.h).join("rect")
-      .attr("class", (c) => (c.h === S.hour ? "now" : null))
-      .attr("x", (c) => x(c.h) - bw / 2 - 16).attr("width", bw)
-      .attr("y", (c) => H - Math.max(1, (c.n / max) * H)).attr("height", (c) => Math.max(1, (c.n / max) * H))
-      .selectAll("title").data((c) => [c]).join("title").text((c) => `${c.h}:00 · meetings and dialogues: ${c.n}`);
+    dens.selectAll("rect").data(rows, (r) => `${r.h}|${r.kind}`).join("rect")
+      .attr("class", (r) => `${r.kind}${r.h === S.hour ? " now" : ""}`)
+      .attr("x", (r) => x(r.h) - 16 + (r.kind === "meetings" ? -bw - gap / 2 : gap / 2)).attr("width", bw)
+      .attr("y", (r) => H - Math.max(1, (r.n / max) * H)).attr("height", (r) => Math.max(1, (r.n / max) * H))
+      .selectAll("title").data((r) => [r]).join("title").text((r) => `${r.kind}: ${r.n}`);
     d3.select("#ticks").selectAll("span").data(HOURS.filter((hh) => hh % 3 === 0 || hh === 21), (hh) => hh).join("span")
       .style("left", (hh) => `${x(hh) - 16}px`).text((hh) => String(hh).padStart(2, "0"));
   }
@@ -428,7 +432,7 @@
     S.expanded.clear();
     render(animate);
     renderSide();
-    d3.selectAll("#density rect").attr("class", (c) => (c.h === S.hour ? "now" : null));
+    d3.selectAll("#density rect").attr("class", (r) => `${r.kind}${r.h === S.hour ? " now" : ""}`);
     writeHash();
   }
   function play(on) {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venice 1740 replay</title>
-  <link rel="stylesheet" href="style.css?v=2026-11-08.3">
+  <link rel="stylesheet" href="style.css?v=2026-11-08.5">
 </head>
 <body>
   <header class="topbar">
@@ -87,7 +87,10 @@
   </main>
 
   <footer class="timebar">
-    <svg id="density" aria-label="Meetings and dialogues per hour" role="img"></svg>
+    <div class="density-row">
+      <div class="density-label"><span><span class="key meetings"></span>Meetings /</span><span><span class="key dialogues"></span>dialogues</span></div>
+      <svg id="density" aria-label="Mutual meetings and dialogues per hour" role="img"></svg>
+    </div>
     <div class="controls">
       <button id="play" aria-label="Play">▶</button>
       <button id="prev" aria-label="Previous hour">‹</button>
@@ -106,6 +109,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="app.js?v=2026-11-08.3"></script>
+  <script src="app.js?v=2026-11-08.5"></script>
 </body>
 </html>

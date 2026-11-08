@@ -168,9 +168,18 @@ button, select {
 .mono { font-family: var(--mono); font-size: 11px; color: var(--ink-2); word-break: break-word; }
 
 .timebar { border-top: 0.5px solid var(--line); background: var(--panel); padding: 6px 16px 8px; }
-#density { width: 100%; height: 22px; display: block; }
-#density rect { fill: var(--agent); opacity: 0.35; }
-#density rect.now { opacity: 0.85; }
+#density { width: 100%; height: 26px; display: block; }
+#density rect { opacity: 0.45; }
+#density rect.now { opacity: 1; }
+#density rect.meetings, .key.meetings { fill: var(--agent); background: var(--agent); }
+#density rect.dialogues, .key.dialogues { fill: var(--agent-ink); background: var(--agent-ink); }
+.density-row { position: relative; }
+.density-label {
+  position: absolute; left: 0; bottom: 2px; font-size: 11px; color: var(--ink-3);
+  display: flex; flex-direction: column; gap: 1px; line-height: 12px; white-space: nowrap; pointer-events: none;
+}
+.density-label > span { display: inline-flex; align-items: center; gap: 4px; }
+.key { width: 8px; height: 8px; border-radius: 1px; display: inline-block; }
 .controls { display: flex; align-items: center; gap: 8px; min-width: 0; }
 #hour { min-width: 0; }
 #hour { flex: 1; accent-color: var(--agent); }
@@ -186,5 +195,6 @@ button, select {
   .banner { margin-left: 0; }
   .controls { flex-wrap: wrap; }
   #hour { order: 10; flex-basis: 100%; }
+  .density-label { position: static; margin-bottom: 2px; flex-direction: row; gap: 4px; }
   .outside { min-width: 0; }
 }

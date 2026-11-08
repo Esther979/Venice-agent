@@ -19,7 +19,7 @@
   const S = {
     index: [], city: null, data: null, prep: null,
     hour: 6, selected: null, hovered: null, view: "map",
-    expanded: new Set(), playing: false, speed: 1, timer: null,
+    expanded: new Set(), playing: false, showCity: true, hovering: false, speed: 1, timer: null,
     t: d3.zoomIdentity, base: null, size: { w: 0, h: 0 },
   };
 
@@ -149,6 +149,7 @@
       + `M${ri},${cy}a${ri},${ri} 0 1 0 ${-2 * ri},0a${ri},${ri} 0 1 0 ${2 * ri},0Z`;
   }
   function useOf(uid) { return S.data.derived?.parcel_use?.[uid] || "other"; }
+  const USE_LABEL = { casa: "house", bottega: "bottega", mixed: "house and bottega", magazzino: "warehouse", other: "other", vacant: "vacant" };
 
   // ---- city base layer (canvas) -------------------------------------------------------------------------
   let cityQueued = false;
@@ -162,7 +163,8 @@
       if (!c || !S.base) return;
       const here = c.parishes.indexOf(S.data.world.parish);
       const css = getComputedStyle(document.documentElement);
-      const s = clamp(0.3 * unit(), 1, 3);
+      if (!S.showCity) return;
+      const s = clamp(0.07 * unit(), 1.2, 2);   // the base layer is context: keep it faint and small
       const b = S.base, t = S.t, k = b.k * t.k;
       const W = S.size.w, H = S.size.h;
       for (const [colour, wantHere] of [[css.getPropertyValue("--city"), false], [css.getPropertyValue("--city-here"), true]]) {
@@ -198,11 +200,11 @@
 
     // parcels: pins when there is room, dots when there is not
     const g = L.parcels.selectAll("g.parcel").data(P.parcels, (p) => p.uid).join("g")
-      .attr("class", (p) => `parcel${S.hovered === p.uid ? " hovered" : ""}`)
+      .attr("class", (p) => `parcel${S.hovering && S.hovered === p.uid ? " hovered" : ""}`)
       .attr("transform", (p) => `translate(${screen([p.x, p.y])})`)
-      .on("mouseenter", (ev2, p) => { S.hovered = p.uid; showTooltip(ev2, p); renderSide(); L.parcels.selectAll("g.parcel").classed("hovered", (q) => q.uid === p.uid); })
+      .on("mouseenter", (ev2, p) => { S.hovered = p.uid; S.hovering = true; showTooltip(ev2, p); renderSide(); L.parcels.selectAll("g.parcel").classed("hovered", (q) => q.uid === p.uid); })
       .on("mousemove", (ev2, p) => showTooltip(ev2, p))
-      .on("mouseleave", () => { $("tooltip").hidden = true; L.parcels.selectAll("g.parcel").classed("hovered", false); });
+      .on("mouseleave", () => { S.hovering = false; $("tooltip").hidden = true; L.parcels.selectAll("g.parcel").classed("hovered", false); });
     g.selectAll("*").remove();
     if (asPins) g.append("path").attr("class", (p) => `pin use-${useOf(p.uid)}`).attr("fill-rule", "evenodd").attr("d", pinPath(pinH));
     else g.append("circle").attr("class", (p) => `pin use-${useOf(p.uid)}`).attr("r", dotR);
@@ -215,7 +217,7 @@
     cg.append("rect").attr("class", "church-mark").attr("x", -cs / 2).attr("y", -cs / 2).attr("width", cs).attr("height", cs).attr("rx", 1.5);
     cg.append("path").attr("class", "church-mark").attr("fill", "none")
       .attr("d", `M0,${-cs * 0.32}V${cs * 0.32}M${-cs * 0.22},${-cs * 0.08}H${cs * 0.22}`);
-    cg.append("title").text("教区教堂（PARISH_CHURCH，登记册里没有这条记录，坐标为附近记录的质心）");
+    cg.append("title").text("Parish church (PARISH_CHURCH: not a register record; placed at the centroid of the records near the church)");
 
     // agents: group by place at this hour, fixed slots, collapse crowded places into badges
     const groups = new Map(), outside = [];
@@ -286,7 +288,7 @@
       })
         .on("click", (ev2, r) => { ev2.stopPropagation(); select(r.aid); });
       sel.select("circle").attr("r", ra);
-      sel.selectAll("title").data((r) => [r]).join("title").text((r) => `${r.aid} · ${P.slotAt[r.aid][h]?.activity || ""}`);
+      sel.selectAll("title").data((r) => [r]).join("title").text((r) => `${r.aid} · ${P.agentBy.get(r.aid)?.name || ""} · ${P.slotAt[r.aid][h]?.activity || ""}`);
       (dur ? sel.transition().duration(dur).ease(d3.easeCubicInOut) : sel).attr("transform", (r) => `translate(${r.x},${r.y})`);
     }
 
@@ -305,7 +307,7 @@
     bg.select("circle.body").attr("r", br);
     bg.select("text").text((b) => b.n);
     bg.select("circle.meet").attr("r", (b) => (b.meet ? 3 : 0)).attr("cx", br * 0.75).attr("cy", -br * 0.75);
-    bg.select("title").text((b) => `${b.loc}：${b.n} 人${b.meet ? "，其中有会面" : ""}。点击展开`);
+    bg.select("title").text((b) => `${b.loc}: ${b.n} agents${b.meet ? ", with a meeting" : ""}. Click to expand`);
 
     renderOutside(outside);
     renderTopbarCount();
@@ -314,11 +316,11 @@
 
   function renderOutside(list) {
     const P = S.prep;
-    $("outside-box").querySelector(".overlay-title").textContent = `堂区外（${list.length}）`;
+    $("outside-box").querySelector(".overlay-title").textContent = `Outside the parish (${list.length})`;
     d3.select("#outside-dots").selectAll("button").data(list, (a) => a).join("button")
       .attr("class", (a) => `${P.agentBy.get(a)?.attested === false ? "hollow" : ""}${a === S.selected ? " selected" : ""}`)
-      .attr("title", (a) => `${a} · ${P.slotAt[a][S.hour]?.activity || ""}`)
-      .attr("aria-label", (a) => `选择 ${a}`)
+      .attr("title", (a) => `${a} · ${P.agentBy.get(a)?.name || ""} · ${P.slotAt[a][S.hour]?.activity || ""}`)
+      .attr("aria-label", (a) => `Select ${a}`)
       .on("click", (ev, a) => select(a));
   }
 
@@ -328,10 +330,10 @@
     const res = (P.residents.get(p.uid) || []).map((a) => a.id);
     tip.innerHTML = "";
     const line = document.createElement("div");
-    line.className = "line";
+    line.className = "register-line";
     line.textContent = S.data.derived?.register_line?.[p.uid] || p.uid;
     const meta = document.createElement("div");
-    meta.textContent = `此刻在这里：${here.length} 人${res.length ? ` · 住户：${res.join("、")}` : ""}`;
+    meta.textContent = `Here now: ${here.length}${res.length ? ` · residents: ${res.join(", ")}` : ""}`;
     tip.append(line, meta);
     tip.hidden = false;
     const x = ev.clientX - box.left + 12, y = ev.clientY - box.top + 12;
@@ -345,36 +347,36 @@
   function renderSide() {
     const P = S.prep, D = S.data;
     const evBox = $("side-event");
-    evBox.replaceChildren(el("div", "side-label", "当天事件"));
+    evBox.replaceChildren(el("div", "side-label", "Event of the day"));
     const ev = D.shared_memory?.event;
     if (ev) evBox.append(el("div", "side-title", `${ev.id} · ${ev.date}`), el("p", "identity", ev.name));
-    if (P.event) evBox.append(el("p", "muted", `统一描述：${P.event.location}，${P.event.start_hour}:00–${P.event.end_hour}:00，${String(P.event.kind).replace(/\+/g, " 与 ")}`));
-    else evBox.append(el("p", "muted", "没有统一描述（local 模式），各 agent 自己想象。"));
+    if (P.event) evBox.append(el("p", "muted", `Common description: ${P.event.location}, ${P.event.start_hour}:00–${P.event.end_hour}:00, ${String(P.event.kind).replace(/\+/g, " and ")}`));
+    else evBox.append(el("p", "muted", "No common description (local knowledge): each agent imagines the event."));
 
     const aBox = $("side-agent");
-    aBox.replaceChildren(el("div", "side-label", "已选 agent"));
+    aBox.replaceChildren(el("div", "side-label", "Selected agent"));
     const a = S.selected && P.agentBy.get(S.selected);
-    if (!a) aBox.append(el("p", "muted", "点击地图上的圆点。"));
+    if (!a) aBox.append(el("p", "muted", "Click a dot on the map."));
     else {
-      aBox.append(el("div", "side-title", `${a.id} · ${a.tenure}${a.occupation ? ` · ${a.occupation}` : ""}`));
-      aBox.append(el("span", "chip", a.attested === false ? "含合成属性" : "登记册有记录"));
+      aBox.append(el("div", "side-title", [a.id, a.name, a.tenure, a.occupation].filter(Boolean).join(" · ")));
+      aBox.append(el("span", "chip", a.attested === false ? "Has synthesised attributes" : "In the register"));
       aBox.append(el("p", "identity", a.identity));
-      aBox.append(el("div", "side-label", `记忆流，截至 ${String(S.hour).padStart(2, "0")}:00`));
+      aBox.append(el("div", "side-label", `Memory stream up to ${String(S.hour).padStart(2, "0")}:00`));
       const ul = el("ul", "memory");
       for (const [hh, text] of (D.memories?.[a.id] || []).filter(([hh]) => hh <= S.hour)) {
         const li = el("li");
         li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(text));
         ul.append(li);
       }
-      if (!ul.children.length) ul.append(el("li", "muted", "（还没有）"));
+      if (!ul.children.length) ul.append(el("li", "muted", "(nothing yet)"));
       aBox.append(ul);
     }
 
     const pBox = $("side-parcel");
-    pBox.replaceChildren(el("div", "side-label", "悬停地块"));
+    pBox.replaceChildren(el("div", "side-label", "Parcel under the pointer"));
     const p = S.hovered && P.parcelBy.get(S.hovered);
-    if (!p) pBox.append(el("p", "muted", "把鼠标移到定位针上。"));
-    else pBox.append(el("div", "mono", D.derived?.register_line?.[p.uid] || p.uid), el("p", "muted", `显示类别：${useOf(p.uid)}`));
+    if (!p) pBox.append(el("p", "muted", "Hover over a pin."));
+    else pBox.append(el("div", "mono", D.derived?.register_line?.[p.uid] || p.uid), el("p", "muted", `Display category: ${USE_LABEL[useOf(p.uid)] || useOf(p.uid)}`));
   }
 
   // ---- top bar, tabs ------------------------------------------------------------------------------------
@@ -388,7 +390,7 @@
     $("run-picker").value = D.run.name;
   }
   function renderTopbarCount() {
-    $("count-chip").textContent = `本次运行 ${S.prep.ran.length} / ${S.data.world.agents.length} 人`;
+    $("count-chip").textContent = `${S.prep.ran.length} / ${S.data.world.agents.length} agents run`;
   }
   function setView(v) {
     S.view = v;
@@ -415,7 +417,7 @@
       .attr("class", (c) => (c.h === S.hour ? "now" : null))
       .attr("x", (c) => x(c.h) - bw / 2 - 16).attr("width", bw)
       .attr("y", (c) => H - Math.max(1, (c.n / max) * H)).attr("height", (c) => Math.max(1, (c.n / max) * H))
-      .selectAll("title").data((c) => [c]).join("title").text((c) => `${c.h}:00 · 会面与对话 ${c.n}`);
+      .selectAll("title").data((c) => [c]).join("title").text((c) => `${c.h}:00 · meetings and dialogues: ${c.n}`);
     d3.select("#ticks").selectAll("span").data(HOURS.filter((hh) => hh % 3 === 0 || hh === 21), (hh) => hh).join("span")
       .style("left", (hh) => `${x(hh) - 16}px`).text((hh) => String(hh).padStart(2, "0"));
   }
@@ -432,7 +434,7 @@
   function play(on) {
     S.playing = on;
     $("play").textContent = on ? "❚❚" : "▶";
-    $("play").setAttribute("aria-label", on ? "暂停" : "播放");
+    $("play").setAttribute("aria-label", on ? "Pause" : "Play");
     clearInterval(S.timer);
     if (!on) return;
     if (S.hour >= 21) setHour(6, false);
@@ -489,6 +491,7 @@
     $("legend").addEventListener("toggle", () => { if (S.prep) { fit(); render(); } });
     svg.call(zoom).on("dblclick.zoom", null).on("click", () => { if (S.expanded.size) { S.expanded.clear(); render(); } });
     $("zoom-reset").onclick = () => { S.expanded.clear(); svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity); };
+    $("toggle-city").onchange = (e) => { S.showCity = e.target.checked; drawCity(); };
     $("hour").oninput = (e) => setHour(+e.target.value);
     $("prev").onclick = () => setHour(S.hour - 1);
     $("next").onclick = () => setHour(S.hour + 1);
@@ -510,12 +513,12 @@
       S.index = await getJSON("data/index.json");
     } catch (err) {
       document.querySelector(".layout").innerHTML =
-        `<p class="muted" style="padding:2rem">没有找到 viz/data/index.json。在仓库根目录运行 <code>python export_viz.py --include-runs</code>，再用 <code>python -m http.server</code> 打开 /viz/。</p>`;
+        `<p class="muted" style="padding:2rem">viz/data/index.json not found. From the repository root run <code>python export_viz.py</code>, then <code>python -m http.server</code> and open /viz/.</p>`;
       return;
     }
     d3.select("#run-picker").selectAll("option").data(S.index).join("option")
       .attr("value", (r) => r.name)
-      .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? "（mock）" : ""} · ${r.agents_run ?? "?"} 人`);
+      .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? " (mock)" : ""} · ${r.agents_run ?? "?"} agents`);
     getJSON("data/city.json").then((c) => { S.city = c; drawCity(); }).catch(() => {});
     const hsh = readHash();
     await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a });

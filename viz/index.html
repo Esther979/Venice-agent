@@ -1,35 +1,35 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Venice 1740 回放</title>
+  <title>Venice 1740 replay</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <strong class="brand" id="parish-name">Venice 1740</strong>
-    <label class="sr-only" for="run-picker">选择运行</label>
+    <label class="sr-only" for="run-picker">Choose a run</label>
     <select id="run-picker"></select>
     <span class="chips" id="factor-chips"></span>
     <span class="chip" id="model-chip"></span>
-    <span class="chip" id="count-chip" title="本次运行的人数 / 世界里的人数"></span>
-    <span class="banner" id="mock-banner" hidden>mock 数据，数字无意义</span>
+    <span class="chip" id="count-chip" title="Agents run / agents in the world"></span>
+    <span class="banner" id="mock-banner" hidden>Mock data: numbers are meaningless</span>
   </header>
 
   <nav class="tabs" role="tablist">
-    <button role="tab" data-view="map" aria-selected="true">地图</button>
-    <button role="tab" data-view="dialogue" aria-selected="false">对话</button>
-    <button role="tab" data-view="protocol" aria-selected="false">协议轨迹</button>
-    <button role="tab" data-view="heatmap" aria-selected="false">热图</button>
-    <button role="tab" data-view="cost" aria-selected="false">成本</button>
+    <button role="tab" data-view="map" aria-selected="true">Map</button>
+    <button role="tab" data-view="dialogue" aria-selected="false">Dialogues</button>
+    <button role="tab" data-view="protocol" aria-selected="false">Protocol</button>
+    <button role="tab" data-view="heatmap" aria-selected="false">Heatmap</button>
+    <button role="tab" data-view="cost" aria-selected="false">Cost</button>
   </nav>
 
   <main class="layout">
     <section class="view" id="view-map">
       <div class="map" id="map">
         <canvas id="city-layer" aria-hidden="true"></canvas>
-        <svg id="map-svg" role="img" aria-label="堂区地图：登记册记录与 agent 位置">
+        <svg id="map-svg" role="img" aria-label="Parish map: register records and agent positions">
           <g id="layer-halo"></g>
           <g id="layer-parcels"></g>
           <g id="layer-church"></g>
@@ -41,60 +41,61 @@
         <div class="tooltip" id="tooltip" hidden></div>
 
         <div class="overlay outside" id="outside-box">
-          <div class="overlay-title">堂区外</div>
+          <div class="overlay-title">Outside the parish</div>
           <div class="outside-dots" id="outside-dots"></div>
         </div>
 
         <details class="overlay legend" id="legend" open>
-          <summary class="overlay-title">图例</summary>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-casa" d=""/></svg>住宅</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>铺子</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>混合</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-magazzino" d=""/></svg>仓库</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-other" d=""/></svg>其他</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-vacant" d=""/></svg>空置</div>
-          <div class="legend-note">针 = 登记册记录（点位），大小无含义</div>
-          <div class="legend-row"><span class="dot filled"></span>登记册有记录</div>
-          <div class="legend-row"><span class="dot hollow"></span>合成补充</div>
-          <div class="legend-row"><span class="line solid"></span>互认会面</div>
-          <div class="legend-row"><span class="line dashed"></span>单方面列出</div>
+          <summary class="overlay-title">Legend</summary>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-casa" d=""/></svg>House</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>Bottega</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>House and bottega</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-magazzino" d=""/></svg>Warehouse</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-other" d=""/></svg>Other</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-vacant" d=""/></svg>Vacant</div>
+          <div class="legend-note">Pin = one register record (a located point); its size means nothing</div>
+          <div class="legend-row"><span class="dot filled"></span>In the register</div>
+          <div class="legend-row"><span class="dot hollow"></span>Synthesised</div>
+          <div class="legend-row"><span class="swatch-line"></span>Mutual meeting</div>
+          <div class="legend-row"><span class="swatch-line dashed"></span>Listed by one side only</div>
         </details>
 
-        <div class="map-note">位置为人工定位的近似点</div>
+        <div class="map-note">Positions are approximate, located by hand</div>
         <div class="map-controls">
-          <button id="zoom-reset" aria-label="回到堂区视野" title="回到堂区视野">⌂</button>
+          <button id="zoom-reset" aria-label="Back to the parish" title="Back to the parish">⌂</button>
+          <label class="city-toggle"><input type="checkbox" id="toggle-city" checked> Base map</label>
         </div>
       </div>
     </section>
 
-    <section class="view placeholder" id="view-dialogue" hidden><p>对话面板：第三步。</p></section>
-    <section class="view placeholder" id="view-protocol" hidden><p>协议轨迹：第四步，读 trace.jsonl。</p></section>
-    <section class="view placeholder" id="view-heatmap" hidden><p>知识传播热图：第五步。</p></section>
-    <section class="view placeholder" id="view-cost" hidden><p>成本对比：第六步。</p></section>
+    <section class="view placeholder" id="view-dialogue" hidden><p>Dialogue panel: step 3.</p></section>
+    <section class="view placeholder" id="view-protocol" hidden><p>Protocol trace: step 4, reads trace.jsonl.</p></section>
+    <section class="view placeholder" id="view-heatmap" hidden><p>Knowledge heatmap: step 5.</p></section>
+    <section class="view placeholder" id="view-cost" hidden><p>Cost comparison: step 6.</p></section>
 
     <aside class="sidebar" id="sidebar">
       <div class="side-block" id="side-event"></div>
       <div class="side-block" id="side-agent">
-        <div class="side-label">已选 agent</div>
-        <p class="muted">点击地图上的圆点。</p>
+        <div class="side-label">Selected agent</div>
+        <p class="muted">Click a dot on the map.</p>
       </div>
       <div class="side-block" id="side-parcel">
-        <div class="side-label">悬停地块</div>
-        <p class="muted">把鼠标移到定位针上。</p>
+        <div class="side-label">Parcel under the pointer</div>
+        <p class="muted">Hover over a pin.</p>
       </div>
     </aside>
   </main>
 
   <footer class="timebar">
-    <svg id="density" aria-label="每小时会面与对话数" role="img"></svg>
+    <svg id="density" aria-label="Meetings and dialogues per hour" role="img"></svg>
     <div class="controls">
-      <button id="play" aria-label="播放">▶</button>
-      <button id="prev" aria-label="上一小时">‹</button>
-      <button id="next" aria-label="下一小时">›</button>
-      <label class="sr-only" for="hour">小时</label>
+      <button id="play" aria-label="Play">▶</button>
+      <button id="prev" aria-label="Previous hour">‹</button>
+      <button id="next" aria-label="Next hour">›</button>
+      <label class="sr-only" for="hour">Hour</label>
       <input type="range" id="hour" min="6" max="21" step="1" value="6">
       <output id="hour-out" for="hour">06:00</output>
-      <label class="sr-only" for="speed">速度</label>
+      <label class="sr-only" for="speed">Speed</label>
       <select id="speed">
         <option value="0.5">0.5×</option>
         <option value="1" selected>1×</option>

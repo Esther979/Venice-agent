@@ -361,9 +361,10 @@
       aBox.append(el("div", "side-title", [a.id, a.name, a.tenure, a.occupation].filter(Boolean).join(" · ")));
       aBox.append(el("span", "chip", a.attested === false ? "Has synthesised attributes" : "In the register"));
       aBox.append(el("p", "identity", a.identity));
-      aBox.append(el("div", "side-label", `Memory stream up to ${String(S.hour).padStart(2, "0")}:00`));
+      aBox.append(el("div", "side-label", `Memory stream up to ${String(S.hour).padStart(2, "0")}:00, newest first`));
       const ul = el("ul", "memory");
-      for (const [hh, text] of (D.memories?.[a.id] || []).filter(([hh]) => hh <= S.hour)) {
+      // newest first; entries of the same hour keep their reversed file order (a conversation after the plan slot)
+      for (const [hh, text] of (D.memories?.[a.id] || []).filter(([hh]) => hh <= S.hour).reverse()) {
         const li = el("li");
         li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(text));
         ul.append(li);

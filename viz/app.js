@@ -20,6 +20,7 @@
     index: [], city: null, data: null, prep: null,
     hour: 6, selected: null, hovered: null, view: "map",
     dialogue: null, dialogueFrom: null, focus: null, fact: null,   // dialogue panel
+    cell: null,                                                    // heatmap: "agent|object|field"
     expanded: new Set(), playing: false, showCity: true, hovering: false, speed: 1, timer: null,
     t: d3.zoomIdentity, base: null, size: { w: 0, h: 0 },
   };
@@ -427,6 +428,7 @@
   }
   function refreshViews() {
     if (S.view === "dialogue") window.DialogueView?.render();
+    if (S.view === "heatmap") window.HeatmapView?.render();
   }
 
   // ---- time slider --------------------------------------------------------------------------------------
@@ -488,7 +490,7 @@
   // ---- URL hash -------------------------------------------------------------------------------------------
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d") };
+    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d"), c: p.get("c") };
   }
   function writeHash() {
     if (!S.data) return;
@@ -496,6 +498,7 @@
     if (S.selected) p.set("a", S.selected);
     if (S.view !== "map") p.set("v", S.view);
     if (S.view === "dialogue" && S.dialogue) p.set("d", S.dialogue);
+    if (S.view === "heatmap" && S.cell) p.set("c", S.cell);
     history.replaceState(null, "", `#${p}`);
   }
 
@@ -508,7 +511,9 @@
     S.hovered = null;
     S.expanded.clear();
     S.dialogue = opts.d || null; S.dialogueFrom = null; S.focus = null; S.fact = null;
+    S.cell = opts.c || null;
     window.DialogueView?.reset();
+    window.HeatmapView?.reset();
     S.t = d3.zoomIdentity;
     svg.call(zoom.transform, d3.zoomIdentity);
     fit();
@@ -529,10 +534,13 @@
   }
 
   async function init() {
-    window.DialogueView?.init({
+    const viewApi = {
       S, byId, CHURCH, OUTSIDE, setHour, setSelected, setView, writeHash,
       useLabel: (uid) => USE_LABEL[useOf(uid)] || useOf(uid),
-    });
+      redrawMapSide: () => { render(); renderSide(); },
+    };
+    window.DialogueView?.init(viewApi);
+    window.HeatmapView?.init(viewApi);
     document.body.dataset.view = S.view;
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;
@@ -569,7 +577,7 @@
       .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? " (mock)" : ""} · ${r.agents_run ?? "?"} agents`);
     getJSON("data/city.json").then((c) => { S.city = c; drawCity(); }).catch(() => {});
     const hsh = readHash();
-    await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d });
+    await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
     // a link pasted into an open tab only changes the hash: follow it (writeHash uses replaceState, which does not fire this)
     window.addEventListener("hashchange", () => applyHash(readHash()));
   }
@@ -577,10 +585,11 @@
   async function applyHash(hsh) {
     play(false);
     if (hsh.run && hsh.run !== S.data?.run.name) {
-      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d });
+      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
       return;
     }
     S.dialogue = hsh.d || S.dialogue;
+    S.cell = hsh.c || S.cell;
     setSelected(hsh.a && S.prep.agentBy.has(hsh.a) ? hsh.a : null, false);
     setHour(hsh.h ?? S.hour, false);
     setView(hsh.v || "map");

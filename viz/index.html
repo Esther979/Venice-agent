@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venice 1740 replay</title>
-  <link rel="stylesheet" href="style.css?v=2026-11-09.5">
+  <link rel="stylesheet" href="style.css?v=2026-11-09.8">
 </head>
 <body>
   <header class="topbar">
@@ -88,7 +88,36 @@
       <div class="tooltip" id="dlg-tip" hidden></div>
     </section>
     <section class="view placeholder" id="view-protocol" hidden><p>Protocol trace: step 4, reads trace.jsonl.</p></section>
-    <section class="view placeholder" id="view-heatmap" hidden><p>Knowledge heatmap: step 5.</p></section>
+    <section class="view" id="view-heatmap" hidden>
+      <div class="hm">
+        <div class="hm-main">
+          <div class="hm-bar">
+            <div class="col-head">End-of-day interview</div>
+            <label class="check">Order
+              <select id="hm-order">
+                <option value="id">By agent id</option>
+                <option value="talk">By who talked to whom</option>
+              </select>
+            </label>
+            <label class="check" id="hm-verdicts-label"><input type="checkbox" id="hm-verdicts" checked> Verdicts from verify.py</label>
+          </div>
+          <p class="hint" id="hm-summary"></p>
+          <div class="hm-legend">
+            <span><span class="sw cat-0"></span>most common answer in the column</span>
+            <span><span class="sw cat-1"></span><span class="sw cat-2"></span>other answers</span>
+            <span><span class="sw unknown">·</span>unknown</span>
+            <span id="hm-legend-verdicts" hidden>
+              <span class="sw v-supported">✓</span>supported
+              <span class="sw v-contradicted">✗</span>contradicted
+              <span class="sw v-unverifiable">?</span>unverifiable
+            </span>
+          </div>
+          <div class="hm-scroll"><table class="hm-table" id="hm-table"></table></div>
+          <p class="dlg-empty" id="hm-empty" hidden>No interview in this run.</p>
+        </div>
+        <aside class="hm-detail" id="hm-detail"></aside>
+      </div>
+    </section>
     <section class="view placeholder" id="view-cost" hidden><p>Cost comparison: step 6.</p></section>
 
     <aside class="sidebar" id="sidebar">
@@ -127,7 +156,8 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="dialogue.js?v=2026-11-09.5"></script>
-  <script src="app.js?v=2026-11-09.5"></script>
+  <script src="dialogue.js?v=2026-11-09.8"></script>
+  <script src="heatmap.js?v=2026-11-09.8"></script>
+  <script src="app.js?v=2026-11-09.8"></script>
 </body>
 </html>

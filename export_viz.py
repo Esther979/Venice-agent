@@ -106,12 +106,32 @@ def export_run(run: Path) -> dict:
     return data
 
 
+def agent_set(m: dict) -> list[str] | str:
+    """Which agents ran: the --agents list, or "first N" (--limit, register order), or "all".
+    Runs are only comparable inside one model and one agent set (results/README.md)."""
+    sel = (m.get("run") or {}).get("agents_selected")
+    if isinstance(sel, list):
+        return sel
+    pop = m.get("population", {})
+    n, total = pop.get("agents_run"), pop.get("agents")
+    return "all" if n is None or n == total else f"first {n}"
+
+
 def index_line(data: dict) -> dict:
     m = data["metrics"]
+    run = m.get("run") or {}
     return {**data["run"], "file": f"{data['run']['name']}.json", "factors": m.get("factors", {}),
             "backend": m.get("backend"), "model": m.get("model"),
             "agents_run": m.get("population", {}).get("agents_run"),
-            "tokens_per_agent_day": m.get("cost", {}).get("tokens_per_agent_day")}
+            "tokens_per_agent_day": m.get("cost", {}).get("tokens_per_agent_day"),
+            # for the cost view (step 6), so it can compare runs without loading each run file
+            "parish": m.get("parish") or data["world"].get("parish"),
+            "records": m.get("population", {}).get("records"),
+            "agents_in_world": m.get("population", {}).get("agents"),
+            "agents_selected": agent_set(m),
+            "cost": m.get("cost", {}),
+            "seconds_by_phase": run.get("seconds_by_phase_this_process"),
+            "resumed": run.get("resumed")}
 
 
 def export_city(tsv: Path, out: Path) -> None:

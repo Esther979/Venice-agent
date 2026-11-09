@@ -14,7 +14,7 @@
 | 3 | 对话面板 | ✅ 完成 | 92d4864 | 判定边框等 B 的输出带上 `fact` 字段 |
 | 4 | 协议轨迹 | ✅ 完成 | 见第四步实现记录 | 用 11-09 的五次试跑和三次 mock 验证；52 人真实运行出来后再核对一遍 |
 | 5 | 知识热图 | ✅ 完成 | 8dc25a1 | 已读 B 现在的 `verify.py` 输出画判定边框 |
-| 6 | 成本对比 | ⬜ 未开始，已规划 | | 见第六步。要给 `index.json` 加几个字段（只增不改）；规模那一块等 A 第 5 天的其他堂区 |
+| 6 | 成本对比 | ✅ 完成 | 见第六步实现记录 | 规模块等 A 第 5 天的其他堂区；要重新导出一次 `index.json` |
 | 7 | 演示走查、更新 README、冻结 | ⬜ | | 全组 |
 | — | 数据层：`export_viz.py`（合并、`city.json`、读 `validation/verdicts.jsonl`） | ✅ 完成 | 3219536、67fb1e0 | |
 | — | 给 B 的判定输出接口规格 | ✅ 起草，待 B 确认 | 67fb1e0 | 见文末"判定输出接口" |
@@ -28,7 +28,7 @@
 
 **接下来（按优先级）**
 
-1. 成本视图（第 6 步）：不依赖任何人。
+1. 成本视图（第 6 步）：已完成；A 跑出其他堂区后，规模块自动出图。
 2. 协议轨迹（第 4 步）：已完成；52 人真实运行出来后核对一遍，看排序位置的小图有没有趋势。
 3. `review.md` 里会被演示看到的几条：教堂标记被挡、运行文件加载失败没提示、切换运行丢选中、触屏看不到浮层。
 
@@ -957,14 +957,23 @@ Time 这一列对应分工文档里说的"瓶颈是排日程阶段的串行调�
 
 ## 完成标准
 
-- [ ] 默认打开 DeepSeek 试跑组，4 次运行各一条；111952 不在这一组，而是单独一组
-- [ ] 条末数字和 `metrics.cost` 一致：shared coordinated 12417 · uncached 2676；local coordinated dialogue on 5700 · 2846；local dialogue off 4987 · 2043；shared independent 10188 · 2022
-- [ ] P8 比值：DeepSeek 组总 tokens 2.18、未缓存 0.94；Mistral 组 2.17（均值对均值），两组都标 pilot
-- [ ] 缓存占比：DeepSeek shared 0.86，local 113414 是 0.61；Mistral 全部为 0，并显示 "no cache reported"
-- [ ] 时间：shared 排日程每人 27.9 秒，52 人估计约 24 分钟；local 15.5 秒，约 13 分钟；113414 访谈阶段的 64 秒调用被标出
-- [ ] 规模块在只有 San Boldo 时显示空状态，不画一个点的"曲线"
-- [ ] 逐次调用：113414 共 12 次调用（5 plan、1 repair、1 dialogue、5 interview），和 `metrics.cost.by_phase` 的 calls 一致；10-01 运行显示空状态
-- [ ] 缓存层和未缓存层在没有颜色时也能区分；深色模式、360px 宽检查过；不勾 Include mock 时看不到 mock 运行
+- [x] 默认打开 DeepSeek 试跑组，4 次运行各一条；111952 不在这一组，而是单独一组（"DeepSeek · first 5"）
+- [x] 条末数字和 `metrics.cost` 一致：12.4k · 2.7k、5.7k · 2.8k、5.0k · 2.0k、10.2k · 2.0k
+- [x] P8 比值：DeepSeek 组总 tokens 2.18、未缓存 0.94；Mistral 组 2.17（均值对均值，2 次对 3 次），两组都标 pilot
+- [x] 缓存占比：DeepSeek shared 86%、local 113414 61%；Mistral 显示 "No cache reported"
+- [x] 时间：shared 每人 28 秒，52 人约 24.2 分钟；local 16 秒，约 13.4 分钟；113414 那次 65 秒的等待（A51 访谈）被标出，中位数 12 秒
+- [x] 规模块在只有 San Boldo 时显示空状态
+- [x] 逐次调用：113414 共 12 次，和 `by_phase` 的 calls 一致；10-01 运行显示空状态
+- [x] 缓存层浅色加斜纹，不靠颜色区分；深色模式、360px 宽检查过；不勾 Include mock 时看不到 mock 运行；20 次运行 × 5 个视图逐一打开，无控制台错误
+
+## 第六步实现记录（11-09 深夜）
+
+- 新文件 `cost.js`，挂法同其他视图；`app.js` 只加了初始化、重置和刷新。标签小字 "tokens and time per agent-day"。
+- `export_viz.py` 的 `index.json` 每行新增 `parish`、`records`、`agents_in_world`、`agents_selected`（列表、"first N" 或 "all"）、`cost`、`seconds_by_phase`、`resumed`，只增不改。**本地要重新跑一次 `python export_viz.py`**，否则成本视图显示 "No run with cost figures"。
+- 布局：左列是主图、时间、规模，右列是三张比值卡片，逐次调用横跨底部。原计划是网格，但右列太高时左列会被撑出空白，所以改成两列。
+- "coordinated − independent" 不写成因，直接列出差额里 repair 和 dialogue 各占多少（DeepSeek shared：+2.2k，其中 repair +1.1k、dialogue +1.0k）。
+- 规模块用 mock 验证过：在 San Fantin（74 条）和 San Provolo（194 条）上各跑一次 shared 和 local 的 mock，算出 San Fantin ÷ San Boldo 的 prompt tokens 比是 1.34，记录数比是 1.25；外推线和全市均值、最大堂区的刻度也都正常。mock 的 tokens 按 prompt 长度估算，所以只能验证图，不能当结果。
+- 跑这两个堂区的 mock 时，`events.json` 里只有 San Boldo 的节日，流水线会拒绝运行。我临时复制了一份 San Boldo 的事件，跑完就用 git 还原了，没有提交。**A 第 5 天跑其他堂区前要先给它们补 `events.json`**（MVP 文档里也写了）。
 
 ## 需要和 A 确认
 

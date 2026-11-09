@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venice 1740 replay</title>
-  <link rel="stylesheet" href="style.css?v=2026-11-09.16">
+  <link rel="stylesheet" href="style.css?v=2026-11-09.18">
 </head>
 <body>
   <header class="topbar">
@@ -22,7 +22,7 @@
     <button role="tab" data-view="dialogue" aria-selected="false">Dialogues</button>
     <button role="tab" data-view="protocol" aria-selected="false" title="How agents schedule meetings">Protocol <span class="tab-note">how agents schedule meetings</span></button>
     <button role="tab" data-view="heatmap" aria-selected="false">Heatmap</button>
-    <button role="tab" data-view="cost" aria-selected="false">Cost</button>
+    <button role="tab" data-view="cost" aria-selected="false" title="Tokens and time per agent-day">Cost <span class="tab-note">tokens and time per agent-day</span></button>
   </nav>
 
   <main class="layout">
@@ -147,7 +147,49 @@
         <aside class="hm-detail" id="hm-detail"></aside>
       </div>
     </section>
-    <section class="view placeholder" id="view-cost" hidden><p>Cost comparison: step 6.</p></section>
+    <section class="view" id="view-cost" hidden>
+      <div class="cost">
+        <p class="cost-empty" id="cost-empty-all" hidden>No run with cost figures. Run export_viz.py again: index.json needs the cost fields.</p>
+        <div id="cost-body">
+          <div class="hm-bar cost-bar">
+            <label class="cost-pick">Compare
+              <select id="cost-group"></select>
+            </label>
+            <label class="check"><input type="checkbox" id="cost-mock"> Include mock runs</label>
+          </div>
+          <p class="hint cost-note" id="cost-note"></p>
+          <div class="cost-grid">
+            <div class="cost-left">
+              <section class="cost-panel cost-main">
+                <h2 class="col-head">Tokens per agent-day, by phase</h2>
+                <div class="cost-legend">
+                  <span><span class="sw ph-shared"></span>shared description</span>
+                  <span><span class="sw ph-plan"></span>plan</span>
+                  <span><span class="sw ph-repair"></span>repair</span>
+                  <span><span class="sw ph-dialogue"></span>dialogue</span>
+                  <span><span class="sw ph-interview"></span>interview</span>
+                  <span><span class="sw ph-plan cachedkey"></span>pale, hatched: served from the cache</span>
+                </div>
+                <div id="cost-bars"></div>
+              </section>
+              <section class="cost-panel">
+                <h2 class="col-head">Time</h2>
+                <div id="cost-time"></div>
+              </section>
+              <section class="cost-panel">
+                <h2 class="col-head">Scale (P10)</h2>
+                <div id="cost-scale"></div>
+              </section>
+            </div>
+            <section class="cost-panel cost-side" id="cost-ratios"></section>
+            <section class="cost-panel cost-wide">
+              <h2 class="col-head">The open run, call by call</h2>
+              <div id="cost-calls"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <aside class="sidebar" id="sidebar">
       <div class="side-block" id="side-event"></div>
@@ -185,9 +227,10 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="dialogue.js?v=2026-11-09.16"></script>
-  <script src="heatmap.js?v=2026-11-09.16"></script>
-  <script src="protocol.js?v=2026-11-09.16"></script>
-  <script src="app.js?v=2026-11-09.16"></script>
+  <script src="dialogue.js?v=2026-11-09.18"></script>
+  <script src="heatmap.js?v=2026-11-09.18"></script>
+  <script src="protocol.js?v=2026-11-09.18"></script>
+  <script src="cost.js?v=2026-11-09.18"></script>
+  <script src="app.js?v=2026-11-09.18"></script>
 </body>
 </html>

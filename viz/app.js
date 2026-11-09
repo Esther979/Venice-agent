@@ -1,5 +1,5 @@
 /* Venice 1740 replay viewer: page skeleton, map replay, time slider (step 1); the dialogue panel is in dialogue.js,
-   the knowledge heatmap in heatmap.js, the protocol trace in protocol.js.
+   the knowledge heatmap in heatmap.js, the protocol trace in protocol.js, the cost view in cost.js.
    Reads only the files export_viz.py writes (viz/data/). Field names follow run_day.py; see viz/PLAN.md.
    Nothing here assumes a parish, a number of agents or a number of parcels. */
 (() => {
@@ -431,6 +431,7 @@
     if (S.view === "dialogue") window.DialogueView?.render();
     if (S.view === "heatmap") window.HeatmapView?.render();
     if (S.view === "protocol") window.ProtocolView?.render();
+    if (S.view === "cost") window.CostView?.render();
   }
 
   // ---- time slider --------------------------------------------------------------------------------------
@@ -517,6 +518,7 @@
     window.DialogueView?.reset();
     window.HeatmapView?.reset();
     window.ProtocolView?.reset();
+    window.CostView?.reset();
     S.t = d3.zoomIdentity;
     svg.call(zoom.transform, d3.zoomIdentity);
     fit();
@@ -546,6 +548,7 @@
     window.DialogueView?.init(viewApi);
     window.HeatmapView?.init(viewApi);
     window.ProtocolView?.init(viewApi);
+    window.CostView?.init(viewApi);
     document.body.dataset.view = S.view;
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;

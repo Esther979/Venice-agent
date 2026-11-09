@@ -1,4 +1,4 @@
-/* Venice 1740 replay viewer, step 1: page skeleton, map replay, time slider.
+/* Venice 1740 replay viewer: page skeleton, map replay, time slider (step 1); the dialogue panel is in dialogue.js.
    Reads only the files export_viz.py writes (viz/data/). Field names follow run_day.py; see viz/PLAN.md.
    Nothing here assumes a parish, a number of agents or a number of parcels. */
 (() => {
@@ -19,6 +19,7 @@
   const S = {
     index: [], city: null, data: null, prep: null,
     hour: 6, selected: null, hovered: null, view: "map",
+    dialogue: null, dialogueFrom: null, focus: null, fact: null,   // dialogue panel
     expanded: new Set(), playing: false, showCity: true, hovering: false, speed: 1, timer: null,
     t: d3.zoomIdentity, base: null, size: { w: 0, h: 0 },
   };
@@ -235,7 +236,8 @@
       const maxSlot = d3.max(members, (a) => slotNow[a]);
       const radius = stepR * Math.sqrt(maxSlot + 1.5) + ra;
       const crowded = members.length > 1 && radius > 1.5 * d;
-      if (crowded && !S.expanded.has(loc)) {
+      // a selected agent is never hidden in a badge (e.g. restored from the URL, or opened from a dialogue)
+      if (crowded && !S.expanded.has(loc) && !members.includes(S.selected)) {
         badges.push({ loc, n: members.length, x: ax, y: ay, meet: mutualHere.some((m) => m[2] === loc) });
         continue;
       }
@@ -266,9 +268,20 @@
       const n = Math.hypot(vx, vy) || 1, bulge = Math.max(4 * ra, 14);
       return `M${p.x},${p.y}Q${mx + (vx / n) * bulge},${my + (vy / n) * bulge} ${q.x},${q.y}`;
     };
-    L.links.selectAll("path").data(links, (l) => `${l.a}|${l.b}|${l.kind}`).join("path")
+    L.links.selectAll("path.link").data(links, (l) => `${l.a}|${l.b}|${l.kind}`).join("path")
       .attr("class", (l) => `link ${l.kind}`).attr("stroke-width", (l) => (l.kind === "mutual" ? lw * 1.4 : lw))
       .attr("d", linkPath);
+    // a wide invisible stroke on each mutual arc: click opens that pair's dialogue
+    const dlgKey = (l) => window.DialogueView?.keyForPair(l.a, l.b);
+    L.links.selectAll("path.link-hit").data(links.filter((l) => l.kind === "mutual"), (l) => `${l.a}|${l.b}`).join("path")
+      .attr("class", "link-hit").attr("d", linkPath)
+      .on("click", (ev2, l) => {
+        ev2.stopPropagation();
+        const k = dlgKey(l);
+        if (k) window.DialogueView.open(k, { fromHour: h });
+      })
+      .selectAll("title").data((l) => [l]).join("title")
+      .text((l) => { const k = dlgKey(l); return `${l.a} ↔ ${l.b} · ${k ? `dialogue at ${k.split("|")[2]}:00, click to open` : "no dialogue"}`; });
 
     // expanded clusters sit on top, with a backdrop so they read over pins
     L.expanded.selectAll("circle.expanded-bg").data(expandedBg, (e) => e.loc).join("circle")
@@ -367,6 +380,14 @@
       for (const [hh, text] of (D.memories?.[a.id] || []).filter(([hh]) => hh <= S.hour).reverse()) {
         const li = el("li");
         li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(text));
+        const talk = /^talked with (\S+)/.exec(text);
+        const k = talk && window.DialogueView?.keyForPair(a.id, talk[1]);
+        if (k) {
+          const b = el("button", "linklike", "Open dialogue");
+          b.type = "button";
+          b.onclick = () => window.DialogueView.open(k);
+          li.append(" ", b);
+        }
         ul.append(li);
       }
       if (!ul.children.length) ul.append(el("li", "muted", "(nothing yet)"));
@@ -394,10 +415,18 @@
     $("count-chip").textContent = `${S.prep.ran.length} / ${S.data.world.agents.length} agents run`;
   }
   function setView(v) {
+    const entering = S.view !== v;
     S.view = v;
+    document.body.dataset.view = v;
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
     document.querySelectorAll(".view").forEach((s) => { s.hidden = s.id !== `view-${v}`; });
     if (v === "map") { fit(); render(); }
+    if (v === "dialogue" && entering) window.DialogueView?.onShow();
+    refreshViews();
+    writeHash();
+  }
+  function refreshViews() {
+    if (S.view === "dialogue") window.DialogueView?.render();
   }
 
   // ---- time slider --------------------------------------------------------------------------------------
@@ -435,6 +464,7 @@
     renderSide();
     d3.selectAll("#density rect").attr("class", (r) => `${r.kind}${r.h === S.hour ? " now" : ""}`);
     writeHash();
+    refreshViews();
   }
   function play(on) {
     S.playing = on;
@@ -445,22 +475,27 @@
     if (S.hour >= 21) setHour(6, false);
     S.timer = setInterval(() => { if (S.hour >= 21) play(false); else setHour(S.hour + 1); }, STEP_MS / S.speed);
   }
-  function select(aid) {
-    S.selected = S.selected === aid ? null : aid;
+  function select(aid) { setSelected(S.selected === aid ? null : aid); }
+  function setSelected(aid, redraw = true) {
+    S.selected = aid;
+    if (!redraw) return;
     render();
     renderSide();
     writeHash();
+    refreshViews();
   }
 
   // ---- URL hash -------------------------------------------------------------------------------------------
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a") };
+    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d") };
   }
   function writeHash() {
     if (!S.data) return;
     const p = new URLSearchParams({ run: S.data.run.name, h: S.hour });
     if (S.selected) p.set("a", S.selected);
+    if (S.view !== "map") p.set("v", S.view);
+    if (S.view === "dialogue" && S.dialogue) p.set("d", S.dialogue);
     history.replaceState(null, "", `#${p}`);
   }
 
@@ -472,12 +507,15 @@
     S.selected = opts.a && S.prep.agentBy.has(opts.a) ? opts.a : null;
     S.hovered = null;
     S.expanded.clear();
+    S.dialogue = opts.d || null; S.dialogueFrom = null; S.focus = null; S.fact = null;
+    window.DialogueView?.reset();
     S.t = d3.zoomIdentity;
     svg.call(zoom.transform, d3.zoomIdentity);
     fit();
     renderTopbar();
     renderTimebar();
     setHour(opts.h ?? 6, false);
+    if (opts.v && opts.v !== S.view) setView(opts.v);
   }
 
   const zoom = d3.zoom().scaleExtent([0.02, 40]).on("zoom", (ev) => { S.t = ev.transform; render(); });
@@ -491,6 +529,11 @@
   }
 
   async function init() {
+    window.DialogueView?.init({
+      S, byId, CHURCH, OUTSIDE, setHour, setSelected, setView, writeHash,
+      useLabel: (uid) => USE_LABEL[useOf(uid)] || useOf(uid),
+    });
+    document.body.dataset.view = S.view;
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;
     $("legend").addEventListener("toggle", () => { if (S.prep) { fit(); render(); } });
@@ -526,7 +569,21 @@
       .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? " (mock)" : ""} · ${r.agents_run ?? "?"} agents`);
     getJSON("data/city.json").then((c) => { S.city = c; drawCity(); }).catch(() => {});
     const hsh = readHash();
-    await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a });
+    await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d });
+    // a link pasted into an open tab only changes the hash: follow it (writeHash uses replaceState, which does not fire this)
+    window.addEventListener("hashchange", () => applyHash(readHash()));
+  }
+
+  async function applyHash(hsh) {
+    play(false);
+    if (hsh.run && hsh.run !== S.data?.run.name) {
+      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d });
+      return;
+    }
+    S.dialogue = hsh.d || S.dialogue;
+    setSelected(hsh.a && S.prep.agentBy.has(hsh.a) ? hsh.a : null, false);
+    setHour(hsh.h ?? S.hour, false);
+    setView(hsh.v || "map");
   }
 
   window.__viz = S;   // for debugging in the console and for automated checks

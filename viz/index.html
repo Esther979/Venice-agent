@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venice 1740 replay</title>
-  <link rel="stylesheet" href="style.css?v=2026-11-08.6">
+  <link rel="stylesheet" href="style.css?v=2026-11-09.5">
 </head>
 <body>
   <header class="topbar">
@@ -68,7 +68,25 @@
       </div>
     </section>
 
-    <section class="view placeholder" id="view-dialogue" hidden><p>Dialogue panel: step 3.</p></section>
+    <section class="view" id="view-dialogue" hidden>
+      <div class="dlg">
+        <div class="dlg-col dlg-list">
+          <div class="dlg-filters">
+            <div class="col-head">Dialogues <span class="muted" id="dlg-count"></span></div>
+            <label class="sr-only" for="dlg-agent">Agent</label>
+            <select id="dlg-agent"></select>
+            <label class="sr-only" for="dlg-place">Place</label>
+            <select id="dlg-place"></select>
+            <label class="check"><input type="checkbox" id="dlg-hour"> Current hour only</label>
+            <label class="check"><input type="checkbox" id="dlg-notsaid"> Only with facts listed but not said</label>
+          </div>
+          <ul class="dlg-rows" id="dlg-rows"></ul>
+        </div>
+        <div class="dlg-col dlg-transcript" id="dlg-transcript" aria-live="polite"></div>
+        <div class="dlg-col dlg-facts" id="dlg-facts"></div>
+      </div>
+      <div class="tooltip" id="dlg-tip" hidden></div>
+    </section>
     <section class="view placeholder" id="view-protocol" hidden><p>Protocol trace: step 4, reads trace.jsonl.</p></section>
     <section class="view placeholder" id="view-heatmap" hidden><p>Knowledge heatmap: step 5.</p></section>
     <section class="view placeholder" id="view-cost" hidden><p>Cost comparison: step 6.</p></section>
@@ -109,6 +127,7 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="app.js?v=2026-11-08.6"></script>
+  <script src="dialogue.js?v=2026-11-09.5"></script>
+  <script src="app.js?v=2026-11-09.5"></script>
 </body>
 </html>

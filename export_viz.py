@@ -57,6 +57,21 @@ def church_point(parcels: list[dict]) -> list[float] | None:
     return [sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)]
 
 
+VERDICTS: dict[str, list[dict]] = {}
+
+
+def load_verdicts(path: Path) -> None:
+    """B's verify.py output, one judgement per line; grouped by run name. Missing file: no verdicts."""
+    VERDICTS.clear()
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            VERDICTS.setdefault(row.get("run"), []).append(row)
+    print(f"  verdicts: {sum(map(len, VERDICTS.values()))} rows for {len(VERDICTS)} runs from {path}")
+
+
 def export_run(run: Path) -> dict:
     data = {key: _load(run / name, default) for key, (name, default) in SOURCES.items()}
     if not data["world"]:
@@ -70,6 +85,7 @@ def export_run(run: Path) -> dict:
         "parcel_use": {p["uid"]: parcel_use(p) for p in parcels},
         "register_line": {p["uid"]: register_line(p) for p in parcels},
     }
+    data["verdicts"] = VERDICTS.get(run.name, [])      # rows of validation/verdicts.jsonl for this run (B's verify.py)
     data["run"] = {"name": run.name,
                    "mock": data["metrics"].get("backend") == "mock" or "_mock_" in run.name,
                    "has_trace": bool(data["trace"])}
@@ -112,7 +128,9 @@ def main() -> None:
     ap.add_argument("--out", default="viz/data")
     ap.add_argument("--tsv", default="venice-1740-landregister/1740_Catastici_2026-05-12.tsv",
                     help="land register, for the city-wide base layer (city.json)")
+    ap.add_argument("--verdicts", default="validation/verdicts.jsonl", help="verify.py output (optional)")
     args = ap.parse_args()
+    load_verdicts(Path(args.verdicts))
 
     dirs = [Path(r) for r in args.runs]
     if not dirs:
@@ -130,7 +148,8 @@ def main() -> None:
         data = export_run(d)
         (out / f"{d.name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index[d.name] = index_line(data)
-        print(f"  {d.name}: {len(data['schedules'])} agents, {len(data['dialogues'])} dialogues, {len(data['trace'])} trace events")
+        print(f"  {d.name}: {len(data['schedules'])} agents, {len(data['dialogues'])} dialogues, "
+              f"{len(data['trace'])} trace events, {len(data['verdicts'])} verdicts")
     rows = sorted(index.values(), key=lambda r: (r["mock"], re.sub(r".*_(\d{8}-\d{6})$", r"\1", r["name"])))
     index_path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     export_city(Path(args.tsv), out)

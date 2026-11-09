@@ -346,7 +346,7 @@ trace 里的拒绝原因（`meeting_declined.was_at`、`meeting_aborted_mismatch
 
 1. **第六节改成以代码为准**：把本文件"数据接口"表发给组里，确认后改 MVP 计划第六节，约定以后只增字段、不改名。
 2. **教堂坐标**：建议请 A 在 `world.to_json()` 里加 `locations`，`export_viz.py` 读到就用、读不到再自己算（两种都兼容，不阻塞）。
-3. **`export_viz.py` 交给 B**：同时和 B 定下 `verify.py` 输出挂在哪里——建议 `<run>.json` 顶层加 `verdicts`，按对话对齐：`{"<a>|<b>|<hour>": [{about, field, value, verdict}]}`，`verdict` 取 B 的三类判定。C 第 5 天"叠判定边框"直接按这个键查，B 第 2 天 mock 测试时就按这个形状写。
+3. **`export_viz.py` 交给 B**：判定输出的格式见文末"判定输出接口（C 与 B）"，这里不再重复。
 4. **发布方式**：提议只提交 `results/` 里真实运行的导出，最省事；Actions 构建等到确定要公开再说。
 
 ## 完成标准（San Boldo 验收）
@@ -475,18 +475,7 @@ trace 里的拒绝原因（`meeting_declined.was_at`、`meeting_aborted_mismatch
 
 ## 和 B 的接口（第 5 天叠判定边框用）
 
-B 第 3 天做"Atlas 导出逐条陈述"，第 5 天的判定会以陈述为单位。建议今天就定下形状，C 第 3 天按这个形状做一份手写的样例，先把边框的样式做出来：
-
-    verdicts: {
-      "<a>|<b>|<hour>": [
-        {"fact": "BLD-0002 use=house", "line": 2, "speaker": "A2", "verdict": "<B 的三类之一>", "basis": "<登记册行或理由>"}
-      ]
-    }
-
-- `fact` 用和 `facts_in_memory` 相同的字符串格式，这样不用再对一次。
-- `line` 可以为空；为空时边框只加在右栏的事实上，不加在原文气泡上。
-- 挂在 `viz/data/<run>.json` 顶层，由 `export_viz.py` 合并，只增不改。
-- 三类判定的名字和颜色等 B 定了再填进图例。颜色不能只靠红绿区分，另加图标或边框线型。
+格式见文末"判定输出接口（C 与 B）"。之前写在这里的按对话嵌套的格式作废：它覆盖不到访谈和日程，而热图需要访谈的判定。
 
 ## 开发数据
 
@@ -524,3 +513,67 @@ B 第 3 天做"Atlas 导出逐条陈述"，第 5 天的判定会以陈述为单�
 - 已用 6 次真实运行检查：dlg-off 运行显示空状态；3 次旧格式运行显示 "Not checked"；154850 的 A1 ↔ A2（08:00）有三个开始时间并标出 "several values"；`EV1 start_hour=8` 能追到 19:00 A2 ↔ A5，访谈里没有人给出 8；153956 的两条"列了但没说"正确显示。1280、900、360 三种宽度无横向溢出，页面无中文、无控制台错误。
 - 顺带修复：手机宽度下英文标签栏比屏幕宽，现在可以横向滚动。
 - 还没做：B 的判定边框（第 5 天，等接口定稿）；mock 运行的对话文本是占位，只用来测布局。
+
+
+---
+
+# 判定输出接口（C 与 B，11-09 起草，待 B 确认）
+
+这一节取代前文两处不一致的判定格式。原则：**沿用 B 的 `verify.py` 现有输出，只加字段，不改名**，让 B 的改动最小。
+
+## 文件与读取
+
+- B 的 `verify.py` 照旧写 `validation/verdicts.jsonl`，每行一条判定。
+- C 的 `export_viz.py` 读这个文件，按 `run` 字段筛出属于本次运行的行，原样放进 `viz/data/<run>.json` 顶层的 `verdicts` 数组。没有这个文件时 `verdicts` 为空数组，页面照常工作。（已实现）
+
+## 每行的字段
+
+| 字段 | 现在有 | 说明 |
+|---|---|---|
+| `run` | 有 | 运行目录名，用来筛选 |
+| `source` | 有 | `interview`、`dialogue_fact`、`dialogue_mention`、`schedule_location`，见下 |
+| `agent` | 有 | 访谈和日程：agent id。对话：`"A1\|A2"` |
+| `object`、`field`、`value` | 有 | 被判定的对象、字段、取值 |
+| `verdict` | 有 | `supported`、`contradicted`、`unverifiable`，**新增 `no_claim`**（回答 unknown，没有做出断言） |
+| `evidence`、`reason` | 有 | 真值和理由，页面悬停时显示 |
+| `hour` | 仅日程有 | **对话也要填**：对话发生的小时。访谈填 `null` |
+| `dialogue` | 无 | **新增**，对话的键 `"A1\|A2\|8"`，和页面 URL 里的 `d=` 一致。其他来源填 `null` |
+| `fact` | 无 | **新增**，对话：和 `facts_in_memory` 相同的字符串，例如 `"BLD-0002 use=house"`，页面靠它把判定挂到事实上 |
+| `truth` | 无 | **新增**，真值来源：`register`（登记册）或 `shared_description`（shared 模式的统一事件描述），无真值时 `null` |
+
+## 对话判定的来源
+
+- 有 `facts_in_memory` 的运行：判定这些事实，`source` 写 `dialogue_fact`。它们已经规范化，而且确实在原文里说过。
+- `facts_not_said` 不判定真假，只计数，不进支持率。
+- 没有这两个字段的旧运行：退回判定原始 `mentions`，`source` 写 `dialogue_mention`，页面会标注"未经事实筛选"。
+
+## 事件的真值
+
+- shared 模式：`shared_memory.json` 的 `event_description` 是模拟世界里的真值，对照它判定，`truth` 写 `shared_description`。
+- local 模式：没有统一描述，判 `unverifiable`，`reason` 写 `no_common_description`。
+- 页面上两种真值用不同图例，避免把"和统一描述一致"说成"和史料一致"。
+
+## 用途真值：按 `PP_Function_MID` 的单个标签映射，再按规则合并（草案，待全组确认）
+
+`MID` 是逗号分隔的多个标签。全城有 210 种组合，San Fantin 一个堂区就有 11 种，所以不按组合列表，而是：
+
+1. 每个标签先归入一类：
+
+| 标签 | 归入 | 依据 |
+|---|---|---|
+| CASA、CASETTA、PALAZZO、APPARTAMENTO、CAMERA | 住 | 都是住处 |
+| BOTTEGA | 铺 | |
+| MAGAZZINO | 仓 | |
+| SCUOLA | 校 | `constraints.USE_HELP`：school = scuola or place of devotion |
+| ORTO、MEZZANINA、LOCO | 附属，不单独决定用途 | 菜园、夹层、"地方" |
+| OSPIZIO 等其他 | 其他 | 待逐个确认 |
+
+2. 合并：有住又有铺 → `house_and_bottega`；只有住 → `house`；只有铺 → `bottega`；只有仓 → `warehouse`；有校 → `school`；只剩附属或其他 → `other`；MID 为空 → 无真值。住和仓、铺和仓同时出现的情况（如 `BOTTEGA,MAGAZZINO`、`BOTTEGA,CASA,MAGAZZINO`）规则没覆盖，需要全组定一下。
+
+San Boldo 里和现在 `verify.py`（TOP 加原文）结论不同的只有 BLD-0023（`LOCO,SCUOLA`，原文"serve per scuola di devozione"）：现在判为 `other`，按此表应为 `school`。
+
+## 页面怎么用
+
+- **热图**：每格按 `agent` + `object` + `field` 找访谈判定，加边框。`supported`、`contradicted`、`unverifiable` 用不同线型（不只靠颜色），`no_claim` 不加边框；`truth` 为 `shared_description` 的用另一种标记。
+- **对话面板**：按 `dialogue` + `fact` 找判定，加在右栏对应的事实上。没有 `fact` 的旧行只在原始列表里显示。
+- 统计数字由 B 的 `metrics.json` 负责，页面不重新计算支持率，避免两边口径不一致。

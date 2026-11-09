@@ -14,7 +14,7 @@
 | 3 | 对话面板 | ✅ 完成 | 92d4864 | 判定边框等 B 的输出带上 `fact` 字段 |
 | 4 | 协议轨迹 | ✅ 完成 | 见第四步实现记录 | 用 11-09 的五次试跑和三次 mock 验证；52 人真实运行出来后再核对一遍 |
 | 5 | 知识热图 | ✅ 完成 | 8dc25a1 | 已读 B 现在的 `verify.py` 输出画判定边框 |
-| 6 | 成本对比 | ⬜ 未开始 | | 用 `metrics.json` 的 `cost` 即可，不依赖别人 |
+| 6 | 成本对比 | ⬜ 未开始，已规划 | | 见第六步。要给 `index.json` 加几个字段（只增不改）；规模那一块等 A 第 5 天的其他堂区 |
 | 7 | 演示走查、更新 README、冻结 | ⬜ | | 全组 |
 | — | 数据层：`export_viz.py`（合并、`city.json`、读 `validation/verdicts.jsonl`） | ✅ 完成 | 3219536、67fb1e0 | |
 | — | 给 B 的判定输出接口规格 | ✅ 起草，待 B 确认 | 67fb1e0 | 见文末"判定输出接口" |
@@ -816,3 +816,158 @@ Time 这一列对应分工文档里说的"瓶颈是排日程阶段的串行调�
 
 - 修复删掉了哪些会面，现在只能靠原始计划减去最终日程推出来。如果 A 能在 `violations_after.detail` 里加一个 `removed_meets: [{hour, with}]`，漏斗里那一环就不用推了。没有这个字段时前端照常工作。
 - `repaired` 现在表示"调用了修复"。建议改名或者另加一个 `repair_parsed`，避免误读成"修好了"。
+
+---
+
+# 第六步：成本视图（C，第 6 天，读 metrics.json）
+
+视图标签 "Cost"，标签上同样加一行小字 "tokens and time per agent-day"。它回答的问题：**成本怎么随配置和规模变，钱和时间分别花在哪个阶段。** 对应预测 P8、P9、P10，以及 PPT 里那句 "a parish that runs and a city that does not, with the reason measured"。
+
+## 原则
+
+- **只比能比的运行。** results/README.md 写明不同模型、不同 agent 集合的运行不能合并。视图先选一个"比较组"（模型 + agent 集合 + 堂区），组内才并排。组外的运行不出现在同一张图里。
+- **总 tokens 和未缓存 tokens 永远并排。** 服务器现在有隐式缓存，两者结论相反（见下）。只画一个就是误导。
+- **5 人试跑不下结论。** predictions.md 11-09 修正案写明，上线前的 5 人运行不检验 P1 到 P10。视图可以画阈值线、算比值，但标 "pilot, 5 agents: not a test"，不写 "holds / fails"。预测对照表是 A 第 6 天的活，C 只提供数字。
+- **mock 默认不显示**：数字没有意义，只用来调布局。勾选 "Include mock runs" 才出现，而且带 mock 标记。
+
+## 数据实际长什么样
+
+`metrics.cost`：
+
+- `by_phase`：键为 `shared`（只有 shared 模式有，整个运行一次调用）、`plan`、`repair`、`dialogue`、`interview`，每个阶段有 `calls`、`prompt_tokens`、`output_tokens`、`cached_tokens`、`thinking_tokens`、`tokens`、`uncached_tokens`。
+- 合计：`tokens_total`、`cached_tokens_total`、`uncached_tokens_total`、`tokens_per_agent_day`、`uncached_tokens_per_agent_day`、`calls_per_agent_day`。
+- `uncached_tokens = prompt − cached + output`（已用 113414 的 plan 阶段核对：7128 − 6784 + 3028 = 3372）。
+
+其他用到的字段：`metrics.population.records`（堂区记录数，P10 的横轴）、`metrics.run.agents_selected`（`--agents` 选的人，用 `--limit` 时为空）、`metrics.run.seconds_by_phase_this_process`（各阶段耗时，11-09 起才有）、`metrics.run.resumed`。
+
+**两组真实数据里已经能看到的事**（都是 coordinated、dialogue on 的 shared 对 local）：
+
+| 组 | shared 总 tokens / agent-day | local | 比值 | 未缓存 shared / local | 比值 |
+|---|---|---|---|---|---|
+| Mistral，10-01，前 5 人，无缓存 | 21883、15111（均值 18497） | 8758、7777、9060（均值 8532） | 2.17 | 同左（缓存为 0） | 2.17 |
+| DeepSeek，11-09 试跑，A1/A3/A17/A49/A51 | 12417 | 5700 | 2.18 | 2676 / 2846 | **0.94** |
+
+也就是说：按 P8 的口径（总 tokens），shared 贵一倍以上；但服务器把 shared 每次都要带的整本登记册缓存住了，真正要重新计算的部分几乎一样。这正是 P9 想测的"缓存能不能消掉 shared 的成本"，只是这里是隐式缓存，不是 P9 写的显式缓存。缓存命中率：shared 0.86 到 0.87，local 0.61 到 0.73。
+
+**时间是另一回事。** 同一组里 shared 的排日程阶段用了 139.5 秒，local 是 77.5 秒，即每人 27.9 秒对 15.5 秒。排日程是串行的，52 人时约 24 分钟对 13 分钟。缓存省了 tokens，但没省时间。分工文档说"瓶颈是排日程阶段的串行调用时间"，这一节要让它看得见。注意 5 人时单次延迟的波动很大：113414 local 的访谈阶段用了 71 秒，其中 A51 一次调用等了 64 秒，而另一次 local 运行只用了 8 秒。时间只看排日程阶段，而且要标出这种异常值。
+
+## export_viz.py 要加的字段（只增不改）
+
+`index.json` 每行加：
+
+- `parish`、`records`（`population.records`）
+- `agents_selected`：用 `--agents` 时是列表，用 `--limit` 时写成 `"first N"`
+- `cost`：整个 `metrics.cost`（每次运行不到 1 KB）
+- `seconds_by_phase`、`resumed`
+
+这样成本视图只读 `index.json` 就能比较所有运行，不用下载每次运行的完整文件（52 人一次约 300 KB）。只有"当前运行的逐次调用"那张图要读当前运行的 `trace`，它已经加载好了。
+
+## 布局
+
+    +---------------------------------------------------------------------------------+
+    | Compare: [DeepSeek-V4.1-Flash · A1,A3,A17,A49,A51 · San Boldo (4 runs) v]       |
+    |          [ ] Include mock runs        pilot, 5 agents: not a test               |
+    +-------------------------------------------------+-------------------------------+
+    | TOKENS PER AGENT-DAY, BY PHASE                  | RATIOS                        |
+    |                    shared|plan|rep|dlg|interview| P8  shared / local            |
+    | shared  coord  dlg  [==|=========|==|==|=======] |     all tokens   2.18  (1.5)  |
+    |                     12.4k  ·  uncached 2.7k     |     uncached     0.94         |
+    | local   coord  dlg  [=====|=|=|=====]           | Cache share of prompt tokens  |
+    |                     5.7k   ·  uncached 2.8k     |     shared 0.86  local 0.61   |
+    | local   coord  off  ...                         | Dialogue on - off   +713/agent|
+    | shared  indep  dlg  ...                         | Coordinated - indep           |
+    |   (pale = served from cache, solid = uncached)  |     repair calls, +2.2k       |
+    +-------------------------------------------------+-------------------------------+
+    | TIME (plan phase is serial)                     | SCALE (P10)                   |
+    | seconds per phase per run; per-agent plan time  | prompt tokens/agent-day vs    |
+    | and a 52-agent estimate                         | parish records; needs 2+      |
+    |                                                 | parishes (A, day 5)           |
+    +-------------------------------------------------+-------------------------------+
+    | THIS RUN, CALL BY CALL (trace)                                                  |
+    | one dot per model call, in order; height = prompt tokens, pale part = cached    |
+    +---------------------------------------------------------------------------------+
+
+### 比较组（顶栏）
+
+- 组键：`model` + `agents_selected` + `parish`。按最新的运行默认选中一组。
+- 下拉框显示每组的模型简称、agent 集合、堂区和运行数。当前在地图视图里打开的那次运行所在的组，在下拉框里加标记。
+- 组里每次运行一行，标签用因子写：`shared · coordinated · dialogue on`。同一配置跑了多次（第 4 天起每个配置三次），就每次一行，再加一行均值（细线表示最小到最大）。
+
+### 每 agent-day tokens，按阶段堆叠（左上，主图）
+
+- 横向条形，每次运行一条，按阶段堆叠，阶段顺序固定为 shared → plan → repair → dialogue → interview。
+- **每段再分两层：缓存命中部分浅色，未缓存部分实色。** 一条就能同时看到总量和未缓存量，不用切换。
+- 条末写两个数：`12.4k · uncached 2.7k`。
+- 悬停一段显示这个阶段的 calls、prompt、cached、output、thinking，以及每 agent-day 的数。
+- 阶段颜色和协议视图一致，不另起一套；缓存层用同色降低不透明度，并加一种纹理，不能只靠颜色区分。
+- 注意：shared 阶段整个运行只有一次调用，除以 5 人会显得比 52 人时大得多。在这一段的悬停里注明 "one call per run, spread over N agents"。
+
+### 比值（右上）
+
+都只在当前比较组内算。缺哪种配置，就显示 "needs a … run in this group"。
+
+- **P8**：shared ÷ local，模式和对话设置相同。分别给出总 tokens 和未缓存两个比值，画上 1.5 的阈值刻度。在 5 人组里标 "pilot"。
+- **缓存占比**（P9 探索性指标，按修正案的说法）：`cached ÷ prompt`，每次运行一个数，画 0.6 参考线，注明 "implicit cache, P9 is about the explicit cache"。
+- **交互的成本**：dialogue on 减 off（每 agent-day，总量和未缓存各一个）。
+- **协议的成本**：coordinated 减 independent，并拆出其中 repair 调用占多少。
+
+### 时间（左下）
+
+- 每次运行一条，按阶段分段，单位秒。数据来自 `seconds_by_phase`，`resumed` 为真的运行标 "resumed: partial timing"。
+- 单列"排日程每人秒数"，旁边给出 52 人的估计：每人秒数 × 52，标 "estimate, serial"。对话和访谈是并行的（`--workers`），不按人数线性放大，不做估计。
+- 如果当前运行有 trace，悬停时显示这一阶段最慢的一次调用（相邻事件的时间差），把 64 秒那种异常值直接指出来。
+
+### 规模（右下，P10）
+
+- 横轴是堂区记录数，纵轴是每 agent-day 的 prompt tokens，shared 和 local 各一条线。按 P10 的口径用 prompt tokens，不用总 tokens。同时用浅色画出未缓存那条线。
+- 现在只有 San Boldo（59 条），只有一个横坐标。显示空状态："needs San Fantin (74) and a ~200-record parish: A, day 5"。
+- 有两个以上堂区之后：
+  - 画 P10 的预期比值区间（San Fantin 对 San Boldo 是 1.1 到 1.4）；
+  - 用虚线外推到全市均值（449 条）和最大堂区（1756 条），明确标 "extrapolation"。
+
+  这条线就是 "a city that does not run, with the reason measured" 的图。
+- 规模比较要放宽比较组：同一模型、同样的 agent 选法，但堂区不同。这一块单独说明它用的是哪些运行。
+
+### 当前运行的逐次调用（底部）
+
+- 读当前运行的 `trace`。每次模型调用一个点，横轴是调用顺序，纵轴是 prompt tokens，按阶段着色，点的竖线上浅色部分是 cached。
+- 看点：
+  - 对话的 prompt 随波次增长（带着当天的记忆）；
+  - 访谈的 prompt 比排日程大；
+  - `attempt > 1` 的重试（解析失败后重调）用空心点标出，它们是纯浪费的成本。
+- 点一个点：显示调用详情（阶段、agent、tokens、耗时）；排日程和修复的点，可以跳到协议视图的那一行。
+- 没有 trace 的旧运行：显示空状态，并说明只有阶段合计。
+
+## 代码
+
+- 新文件 `viz/cost.js`，挂法同 `heatmap.js` 和 `protocol.js`。
+- 比较组和比值只用 `S.index`，逐次调用只用 `S.data.trace`。
+- `export_viz.py` 加上面那几个字段；`app.js` 加视图切换和重置。
+- 标签小字："tokens and time per agent-day"。
+
+## 开发数据
+
+| 用途 | 运行 |
+|---|---|
+| 有缓存，四种配置各一次 | 11-09 DeepSeek 试跑（4 次，同一组） |
+| 无缓存，同配置多次（看均值和区间） | 10-01 Mistral（6 次，shared 2 次、local dlg-on 3 次、dlg-off 1 次） |
+| 单独成组，验证分组 | 11-09 11:19 连通性检查（111952，`--limit 5`，前 5 人） |
+| 时间异常值 | 113414 local 的访谈阶段（71 秒，其中一次调用 64 秒） |
+| 52 人的条形长度和调用点密度 | 52 人 mock（勾选 Include mock） |
+
+## 完成标准
+
+- [ ] 默认打开 DeepSeek 试跑组，4 次运行各一条；111952 不在这一组，而是单独一组
+- [ ] 条末数字和 `metrics.cost` 一致：shared coordinated 12417 · uncached 2676；local coordinated dialogue on 5700 · 2846；local dialogue off 4987 · 2043；shared independent 10188 · 2022
+- [ ] P8 比值：DeepSeek 组总 tokens 2.18、未缓存 0.94；Mistral 组 2.17（均值对均值），两组都标 pilot
+- [ ] 缓存占比：DeepSeek shared 0.86，local 113414 是 0.61；Mistral 全部为 0，并显示 "no cache reported"
+- [ ] 时间：shared 排日程每人 27.9 秒，52 人估计约 24 分钟；local 15.5 秒，约 13 分钟；113414 访谈阶段的 64 秒调用被标出
+- [ ] 规模块在只有 San Boldo 时显示空状态，不画一个点的"曲线"
+- [ ] 逐次调用：113414 共 12 次调用（5 plan、1 repair、1 dialogue、5 interview），和 `metrics.cost.by_phase` 的 calls 一致；10-01 运行显示空状态
+- [ ] 缓存层和未缓存层在没有颜色时也能区分；深色模式、360px 宽检查过；不勾 Include mock 时看不到 mock 运行
+
+## 需要和 A 确认
+
+- **P8 的配对规则**：同配置有多次运行时，用均值对均值，还是逐次配对？建议均值对均值，同时画出每次的点。
+- **`seconds_by_phase_this_process` 在 `--resume` 后只算本次进程的时间。** 视图会对 `resumed` 的运行标注；如果 A 能在 `metrics` 里另记一个跨进程的累计时间更好。
+- **第 4 天每个配置跑三次后**，三次的 agent 集合要相同（都用 `--agents` 或都用全部 52 人），否则会被分成不同的比较组。

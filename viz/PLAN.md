@@ -2,7 +2,7 @@
 
 分支 `viz`，从 `main` 7c6598c 开出。本文件按步骤记录 C 的计划、实现和验收；最新进度见下面的总览，各步细节在后文对应章节。
 
-## 进度总览（11-09 12:00 核对，23:10 更新第 4 步）
+## 进度总览（11-09 12:00 核对，晚上更新第 4 步）
 
 按 MVP 计划，这一周从 11-05 开始，今天是第 5 天。
 
@@ -12,7 +12,7 @@
 | 1+ | 组内反馈：全英文、悬停浮层、姓名、底图开关、缓存版本号、并列柱、记忆倒序 | ✅ 完成 | ab1d186–71a6a0d | |
 | 2 | agent 侧栏与会面连线 | ⏸ 降为有余力 | 92d4864 | 11-08 决定：骨架已能回答这一步的问题。必须的两条：选中的人不被收进徽标（✅），接口定稿（进行中，见"需要组里确认"） |
 | 3 | 对话面板 | ✅ 完成 | 92d4864 | 判定边框等 B 的输出带上 `fact` 字段 |
-| 4 | 协议轨迹 | ⬜ 未开始，已规划 | ebb32b7 | 11-09 的五次 DeepSeek 试跑带 `trace.jsonl`，可以直接用真实数据做；declined、aborted mismatch 这几种情况试跑里没有出现，用 mock 补。52 人规模等 A 的全堂区运行 |
+| 4 | 协议轨迹 | ✅ 完成 | 见第四步实现记录 | 用 11-09 的五次试跑和三次 mock 验证；52 人真实运行出来后再核对一遍 |
 | 5 | 知识热图 | ✅ 完成 | 8dc25a1 | 已读 B 现在的 `verify.py` 输出画判定边框 |
 | 6 | 成本对比 | ⬜ 未开始 | | 用 `metrics.json` 的 `cost` 即可，不依赖别人 |
 | 7 | 演示走查、更新 README、冻结 | ⬜ | | 全组 |
@@ -29,7 +29,7 @@
 **接下来（按优先级）**
 
 1. 成本视图（第 6 步）：不依赖任何人。
-2. 协议轨迹（第 4 步）：按第四步规划，用 11-09 带 trace 的试跑做，mock 补齐试跑里没有的情况；52 人运行出来后再核对一遍。
+2. 协议轨迹（第 4 步）：已完成；52 人真实运行出来后核对一遍，看排序位置的小图有没有趋势。
 3. `review.md` 里会被演示看到的几条：教堂标记被挡、运行文件加载失败没提示、切换运行丢选中、触屏看不到浮层。
 
 ---
@@ -790,15 +790,27 @@ Time 这一列对应分工文档里说的"瓶颈是排日程阶段的串行调�
 
 ## 完成标准
 
-- [ ] 五次 11-09 运行都能在 Protocol 视图打开
-- [ ] 113414 local 运行的漏斗数字和 `metrics.protocol` 对得上：invitations 8、committed 3、not run 5、violations before 2、after 0、repairs 1
-- [ ] A49 那一行的详情列出三处变化：12 点和 13 点是 "removed by repair"，18 点是 "invitee not run"
-- [ ] not run 的弧线是灰色虚线，和 declined 在没有颜色时也能区分
-- [ ] independent 运行显示"声明 3，互认 0"，没有邀请弧线报错
-- [ ] 10-01 旧运行显示空状态，不报错
-- [ ] mock 52 人运行：默认不满屏弧线；选中一行只显示这一行的弧线；能看到 declined 和 aborted mismatch 的样式
-- [ ] 点一条邀请能跳到地图视图的对应小时，并选中双方
-- [ ] 360px 宽下阶梯可以横向滚动，但页面本身不横向溢出
+- [x] 五次 11-09 运行都能在 Protocol 视图打开；14 次运行（含 3 次 mock）逐一打开，无控制台错误
+- [x] 113414 local 运行的漏斗数字和 `metrics.protocol` 对得上：invitations 8、committed 3、not run 5、violations before 2、after 0、repairs 1
+- [x] A49 那一行的详情列出三处变化：12 点和 13 点是 "removed by repair"，18 点是 "invitee not run"
+- [x] not run 的弧线是灰色虚线、空心端点，declined 是实线、× 端点，不靠颜色也能区分
+- [x] independent 运行显示"声明 3，互认 0"，没有报错（其中一条声明的对象 A5 不在本次运行，弧线指向 "Not in this run" 行）
+- [x] 10-01 旧运行显示空状态，不报错
+- [x] mock 52 人运行：默认不画弧线，提示 "Select a row"；选中一行只显示这一行的弧线；勾选 "Show all" 画全部 11 条。declined 在 52 人 mock 里有（3 条）；aborted mismatch 不画弧线（不是邀请），在 Replies 列标 ≠、详情里写明对方当时在哪，用 30 人、不修复的 mock 验证（11 条）
+- [x] 详情里每条邀请的 "map" 跳到地图视图的对应小时，并选中这个 agent（全局只能选中一人，地图上会高亮他的会面对象）
+- [x] 360px 宽下阶梯在自己的框内横向滚动，页面本身不横向溢出；深色模式检查过
+
+## 第四步实现记录（11-09 晚）
+
+- 新文件 `protocol.js`，挂法和 `heatmap.js` 一样（`window.ProtocolView`，`init`、`render`、`reset`）。`app.js` 只加了视图切换、重置和 `useOf`。标签上加了小字 "how agents schedule meetings"，窄屏隐藏，按钮的 `title` 保留同样的说明。
+- **漏斗改成了"原始计划里每次会面的去向"**，一条横条加图例，不再是一条链。原因是链上各环的单位不同（会面条目、邀请、互认对），加不平；横条里每个条目恰好落在一类：kept、removed by repair、declined、aborted、invitee not run，另有 unexplained 兜底。邀请的结果和最终互认数放在下一行。
+- **"removed by repair" 能推平**：用 Python 对全部 8 次带 trace 的运行核对过，原始计划里每个消失的会面都能由某个 trace 事件或一次成功解析的修复调用解释，unexplained 为 0。
+- 计划之外发现的三种情况：
+  1. **修复也会加会面**：受邀方在修复时接受了邀请。52 人 mock 里有 2 次，漏斗写 "+2 added by the repair call"，详情里标 "added by repair"。
+  2. **同一小时写了两格，导致重复邀请**：30 人 mock 里 A1 在 11 点写了两格，都邀请 A34，trace 里就有两条一样的 `invitation_sent`。现在按键排队，每条邀请各自对上一个结果；详情里提示 "This plan has more than one slot at 11:00"。这是 `review.md` 里"同一小时两格"那条在协议视图里的表现。
+  3. **independent 模式也会约不在运行里的人**，弧线同样指向 "Not in this run" 行。
+- 开发用的 mock 运行（不提交，`runs/` 被忽略）：`python run_day.py --backend mock --mode coordinated --knowledge local`（52 人）；`--knowledge shared --repairs 0 --limit 30`（有 aborted、declined、not run）；`--mode independent --knowledge shared`。然后 `python export_viz.py --include-runs`。
+- Time 列用相邻事件的时间差，合计和 `metrics.run.seconds_by_phase_this_process.plan` 对得上（113414：78 s 对 77.5 s）。
 
 ## 需要和 A 确认
 

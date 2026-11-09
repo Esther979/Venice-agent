@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venice 1740 replay</title>
-  <link rel="stylesheet" href="style.css?v=2026-11-09.15">
+  <link rel="stylesheet" href="style.css?v=2026-11-09.16">
 </head>
 <body>
   <header class="topbar">
@@ -20,7 +20,7 @@
   <nav class="tabs" role="tablist">
     <button role="tab" data-view="map" aria-selected="true">Map</button>
     <button role="tab" data-view="dialogue" aria-selected="false">Dialogues</button>
-    <button role="tab" data-view="protocol" aria-selected="false">Protocol</button>
+    <button role="tab" data-view="protocol" aria-selected="false" title="How agents schedule meetings">Protocol <span class="tab-note">how agents schedule meetings</span></button>
     <button role="tab" data-view="heatmap" aria-selected="false">Heatmap</button>
     <button role="tab" data-view="cost" aria-selected="false">Cost</button>
   </nav>
@@ -87,7 +87,36 @@
       </div>
       <div class="tooltip" id="dlg-tip" hidden></div>
     </section>
-    <section class="view placeholder" id="view-protocol" hidden><p>Protocol trace: step 4, reads trace.jsonl.</p></section>
+    <section class="view" id="view-protocol" hidden>
+      <div class="pr">
+        <div class="pr-main">
+          <div class="pr-empty" id="pr-empty" hidden></div>
+          <div id="pr-body">
+            <div class="pr-funnel" id="pr-funnel"></div>
+            <div class="hm-bar pr-bar-controls">
+              <div class="col-head">Planning, one agent after another</div>
+              <label class="check" id="pr-all-label"><input type="checkbox" id="pr-all"> <span id="pr-all-text">Show all invitations</span></label>
+            </div>
+            <div class="pr-legend pr-arc-legend" id="pr-legend-coord">
+              <span><svg width="22" height="10"><path class="pr-arc a-committed" d="M2,5H18"/><circle class="pr-end-key a-committed" cx="19" cy="5" r="2.2"/></svg>committed</span>
+              <span><svg width="22" height="10"><path class="pr-arc a-declined" d="M2,5H17"/><path class="pr-end-key a-declined" d="M16,2L22,8M16,8L22,2"/></svg>declined</span>
+              <span><svg width="22" height="10"><path class="pr-arc a-not_run" d="M2,5H17"/><circle class="pr-end-key a-not_run" cx="19" cy="5" r="2.6"/></svg>invitee not run</span>
+              <span class="hint">An arc goes from the inviter down to the invitee.</span>
+            </div>
+            <div class="pr-legend pr-arc-legend" id="pr-legend-indep" hidden>
+              <span><svg width="22" height="10"><path class="pr-arc a-mutual" d="M2,5H18"/><circle class="pr-end-key a-mutual" cx="19" cy="5" r="2.2"/></svg>both listed it</span>
+              <span><svg width="22" height="10"><path class="pr-arc a-declared" d="M2,5H17"/><circle class="pr-end-key a-declared" cx="19" cy="5" r="2.6"/></svg>listed by one side only</span>
+            </div>
+            <div class="pr-ladder" id="pr-ladder">
+              <svg class="pr-arcs" id="pr-arcs" aria-hidden="true"></svg>
+              <table class="pr-table" id="pr-table"></table>
+            </div>
+            <p class="hint" id="pr-arc-note"></p>
+          </div>
+        </div>
+        <aside class="pr-detail" id="pr-detail"></aside>
+      </div>
+    </section>
     <section class="view" id="view-heatmap" hidden>
       <div class="hm">
         <div class="hm-main" id="hm-main">
@@ -156,8 +185,9 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="dialogue.js?v=2026-11-09.15"></script>
-  <script src="heatmap.js?v=2026-11-09.15"></script>
-  <script src="app.js?v=2026-11-09.15"></script>
+  <script src="dialogue.js?v=2026-11-09.16"></script>
+  <script src="heatmap.js?v=2026-11-09.16"></script>
+  <script src="protocol.js?v=2026-11-09.16"></script>
+  <script src="app.js?v=2026-11-09.16"></script>
 </body>
 </html>

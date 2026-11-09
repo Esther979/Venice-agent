@@ -1,4 +1,5 @@
-/* Venice 1740 replay viewer: page skeleton, map replay, time slider (step 1); the dialogue panel is in dialogue.js.
+/* Venice 1740 replay viewer: page skeleton, map replay, time slider (step 1); the dialogue panel is in dialogue.js,
+   the knowledge heatmap in heatmap.js, the protocol trace in protocol.js.
    Reads only the files export_viz.py writes (viz/data/). Field names follow run_day.py; see viz/PLAN.md.
    Nothing here assumes a parish, a number of agents or a number of parcels. */
 (() => {
@@ -429,6 +430,7 @@
   function refreshViews() {
     if (S.view === "dialogue") window.DialogueView?.render();
     if (S.view === "heatmap") window.HeatmapView?.render();
+    if (S.view === "protocol") window.ProtocolView?.render();
   }
 
   // ---- time slider --------------------------------------------------------------------------------------
@@ -514,6 +516,7 @@
     S.cell = opts.c || null;
     window.DialogueView?.reset();
     window.HeatmapView?.reset();
+    window.ProtocolView?.reset();
     S.t = d3.zoomIdentity;
     svg.call(zoom.transform, d3.zoomIdentity);
     fit();
@@ -537,10 +540,12 @@
     const viewApi = {
       S, byId, CHURCH, OUTSIDE, setHour, setSelected, setView, writeHash,
       useLabel: (uid) => USE_LABEL[useOf(uid)] || useOf(uid),
+      useOf,
       redrawMapSide: () => { render(); renderSide(); },
     };
     window.DialogueView?.init(viewApi);
     window.HeatmapView?.init(viewApi);
+    window.ProtocolView?.init(viewApi);
     document.body.dataset.view = S.view;
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;

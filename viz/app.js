@@ -151,7 +151,7 @@
       + `M${ri},${cy}a${ri},${ri} 0 1 0 ${-2 * ri},0a${ri},${ri} 0 1 0 ${2 * ri},0Z`;
   }
   function useOf(uid) { return S.data.derived?.parcel_use?.[uid] || "other"; }
-  const USE_LABEL = { casa: "house", bottega: "bottega", mixed: "house and bottega", magazzino: "warehouse", other: "other", vacant: "vacant" };
+  const USE_LABEL = { casa: "house", bottega: "bottega", mixed: "house and workplace", magazzino: "warehouse", other: "other", vacant: "vacant" };
 
   // ---- city base layer (canvas) -------------------------------------------------------------------------
   let cityQueued = false;

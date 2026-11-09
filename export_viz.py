@@ -17,6 +17,8 @@ import json
 import re
 from pathlib import Path
 
+from world import DWELL_MID, WORK_MID
+
 CHURCH, OUTSIDE = "PARISH_CHURCH", "OUTSIDE_PARISH"
 # Display categories for the map only; the verifier's truth mapping (B) is a separate table.
 TOP_TO_USE = {"CASA": "casa", "BOTTEGA": "bottega", "MIXED": "mixed", "MAGAZZINO": "magazzino"}
@@ -37,8 +39,20 @@ def _load(path: Path, default=None):
 
 
 def parcel_use(p: dict) -> str:
+    """Map category. MIXED is split on PP_Function_MID with world.py's own sets, so the map agrees with the
+    simulation ("Casa con orto" is a house, not a house with a shop). Runs from before v11 have no `mid`."""
     if "VUOTA" in (p.get("props") or []):
         return "vacant"
+    if p.get("top") == "MIXED" and p.get("mid"):
+        mid = set(p["mid"].split(","))
+        dwell, work = bool(DWELL_MID & mid), WORK_MID & mid
+        if dwell and work:
+            return "mixed"
+        if dwell:
+            return "casa"
+        if work:
+            return "magazzino" if work <= {"MAGAZZINO"} else "bottega"
+        return "other"
     return TOP_TO_USE.get(p.get("top") or "", "other")
 
 

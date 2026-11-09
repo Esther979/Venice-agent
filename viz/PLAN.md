@@ -39,9 +39,9 @@
 ## 原则
 
 - **只读运行输出，不碰模型调用逻辑。** 输入是 `runs/<run>/` 或 `results/<run>/` 里 `run_day.py` 写出的文件。
-- **字段名以 A 最新代码（main 7c6598c）为准**，不以 MVP 计划第六节为准。两者不一致的地方见文末"需要组里确认"第 1 条，组里确认后回头改第六节。
+- **字段名以 A 最新代码（main 7c6598c）为准**，不以 MVP 计划第六节为准。两者不一致的地方见第一步末尾"需要组里确认"第 1 条，组里确认后回头改第六节。
 - **不写死人数和地块数。** 所有数量都从数据里读：agent 来自 `world.agents`，本次跑了哪些人来自 `schedules` 的键，地块来自 `world.parcels`。文中出现的 59、52、4、24 都是 San Boldo 的值，只用于验收，不能写进代码。以后会跑 San Fantin（74 条）和约 200 条的堂区，开了 `--synth` 人数也会变。
-- **纯静态页面**：一个 HTML、一个 JS、一个 CSS，d3 v7 从 cdnjs 引入，不需要构建步骤。本地在仓库根目录运行 `python -m http.server`，打开 `viz/index.html`。
+- **纯静态页面**：一个 HTML、一个 CSS，脚本按视图分文件（`app.js` 负责状态、地图和时间轴，`dialogue.js`、`heatmap.js` 各管一个视图），d3 v7 从 cdnjs 引入，不需要构建步骤。本地在仓库根目录运行 `python -m http.server`，打开 `viz/index.html`。
 - **mock 数据只用来开发。** 页面检测到 `run.mock` 为真时，顶部显示常驻提示条"mock 数据，数字无意义"。
 
 ## 文件结构

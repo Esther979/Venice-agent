@@ -28,6 +28,16 @@ OCCUPATIONS = {
 }
 HOUSE_TOP = {"CASA", "MIXED"}
 WORK_TOP = {"BOTTEGA", "MAGAZZINO", "MIXED", "INVIAMENTO", "TRAGHETTO"}
+# Uses named in PP_Function_MID. A MIXED entry is not always a house with a shop ("Casa con orto" and "Magazen e
+# mezadi" are MIXED), so whether it is a working premise is read from MID, never from TOP.
+# DWELL_MID: the values the register itself files under TOP = CASA.
+# WORK_MID: the values it files under a working TOP (first line), plus trade premises that occur only inside
+# MIXED entries (bakery, boatyard, dye works, soap works, inn, tavern, wine store, bank, granary, theatre).
+# Not a working use: ORTO, GIARDINO, TERRENO, CORTE, LOCO, CASINO, SCUOLA, OSPIZIO, CHIESA and the like.
+DWELL_MID = {"CASA", "CASETTA", "APPARTAMENTO", "CAMERA", "PALAZZO", "MEZZANINA"}
+WORK_MID = {"BOTTEGA", "VOLTA", "POSTO", "MAGAZZINO", "INVIAMENTO", "TRAGHETTO",
+            "FORNO", "PISTORIA", "SQUERO", "TENTORIA", "SAONARIA", "LOCANDA", "OSTERIA", "ALBERGO", "CANEVA",
+            "BASTION", "BANCO", "FONDACO", "GRANARO", "TEATRO"}
 SELF_OCCUPIED = {"PROPRIA", "DOMINICALE", "RESIDENZA"}
 NAME_STOP = {"e", "et", "di", "de", "del", "della", "dal", "fratelli", "fratello",
              "sorelle", "eredi", "nobil", "homo", "relicta", "relita", "quondam",
@@ -85,6 +95,21 @@ class Parcel:
     @property
     def vacant(self) -> bool:
         return "VUOTA" in self.props
+
+    @property
+    def dwelling_use(self) -> bool:
+        """True when somebody can live there; for MIXED entries this is decided on PP_Function_MID
+        ("Botega e Magazen" is MIXED and is not a home)."""
+        if self.top == "MIXED":
+            return bool(DWELL_MID & set((self.mid or "").split(",")))
+        return self.top in HOUSE_TOP
+
+    @property
+    def work_use(self) -> bool:
+        """True when the entry names a working use; for MIXED entries this is decided on PP_Function_MID."""
+        if self.top == "MIXED":
+            return bool(WORK_MID & set((self.mid or "").split(",")))
+        return self.top in WORK_TOP
 
     def register_line(self) -> str:
         return (f"{self.uid} | {self.place or '-'} | {self.function or '-'} | "
@@ -188,7 +213,7 @@ def build_world(tsv_path: str, parish: str) -> World:
 
     # 1. households: one per occupied house with an attested occupant
     for p in parcels.values():
-        if p.top not in HOUSE_TOP:
+        if not p.dwelling_use:
             continue
         if p.vacant:
             stats["vacant_parcels"] += 1
@@ -211,15 +236,16 @@ def build_world(tsv_path: str, parish: str) -> World:
                   street=p.place)
         if occ:
             a.provenance["occupation"] = f"attested:{p.uid}"
-        if p.top == "MIXED":
+        if p.top == "MIXED" and p.work_use:           # house with a shop or store: home and workplace
             a.workplaces.append(p.uid)
+            a.provenance[f"workplace:{p.uid}"] = f"attested:{p.uid}"
         agents.append(a)
         by_key[key] = a
         stats["households_attested"] += 1
 
     # 2. working premises: link to a resident when the tenant name matches, else a non-resident worker
     for p in parcels.values():
-        if p.top not in WORK_TOP or p.top == "MIXED" or not p.tenant or p.vacant:
+        if not p.work_use or p.dwelling_use or not p.tenant or p.vacant:   # lived-in premises were handled in 1
             continue
         name, occ = split_occupation(p.tenant)
         a = by_key.get(norm_name(name))
@@ -243,6 +269,7 @@ def build_world(tsv_path: str, parish: str) -> World:
     locations[CHURCH] = (sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)) if pts else (None, None)
     locations[OUTSIDE] = (None, None)
 
+    stats["mixed_without_work_use"] = sum(p.top == "MIXED" and not p.work_use for p in parcels.values())
     stats["agents"] = len(agents)
     stats["agents_attested"] = sum(a.attested for a in agents)
     world = World(parish, parcels, agents, locations, stats)

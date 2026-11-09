@@ -69,7 +69,8 @@ it were absent. The shared event description is never regenerated. Test offline:
 
 ## Steps and gates (do not start a step before the previous gate passes)
 1. **World.** `python -c "from world import build_world; print(build_world('venice-1740-landregister/1740_Catastici_2026-05-12.tsv','San Boldo').stats)"`
-   Gate: records 59, households_attested 48, non_resident_workers 4, vacant_parcels 3, agents 52, agents_with_relations 42.
+   Gate: records 59, households_attested 48, non_resident_workers 4, vacant_parcels 3, mixed_without_work_use 1
+   (BLD-0020, "Casa con orto"), agents 52, agents_with_relations 42.
 2. **Hand-audit identities.** Run step 3 once, open `runs/*/world.json` and `prompt_sample_plan.txt`. Compare 20 identity
    paragraphs with the TSV (name/occupation split, home, landlord, neighbours). Gate: at least 19 of 20 correct.
 3. **Mock runs**, all offline: `python run_day.py --backend mock` with `--knowledge local`, `--dialogue off`,
@@ -110,6 +111,10 @@ it were absent. The shared event description is never regenerated. Test offline:
 - The memory stream is passed whole (one day is short); no retrieval scoring and no reflection in the MVP.
 - Coordinated mode works like a commit protocol; its repairs and aborts are the measured price of consistent meetings.
 - One repair call at most (2025: refinement gains come in the first round, later rounds degrade good texts).
+- A MIXED entry is a workplace only if its `PP_Function_MID` names a working use (`WORK_MID` in `world.py`); TOP
+  alone counted "Casa con orto" as one. MID has its own errors (San Fantin FAN-0048, "Casa senza botega", is
+  coded BOTTEGA,CASA), so the per-parcel truth table of `verify.py` is reviewed by hand. The interview still draws
+  its parcels from TOP (working TOP or vacant), unchanged, so BLD-0020 stays an interview object.
 - Known limits: name matching is exact after normalisation, so family variants ("Giacomo Modena" and
   "Giacomo e Fratello Modena") stay separate agents; agents are planned in register order, which may bias who gets
   to propose meetings.

@@ -512,6 +512,7 @@ def main() -> None:
                                            "explicit_cache_used": cache is not None, "mode": args.mode,
                                            "dialogue": args.dialogue},
         "backend": args.backend, "model": getattr(llm, "model", "mock"),
+        "model_options": {"extra_body": getattr(llm, "extra_body", None), "max_tokens": getattr(llm, "max_tokens", None)},
         "run": {"resumed": bool(saved), "trace_events": trace.seq, "workers": args.workers,
                 "seconds_by_phase_this_process": elapsed},
         "population": world.stats | {"agents_run": n_ok,

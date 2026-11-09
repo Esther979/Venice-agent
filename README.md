@@ -48,6 +48,11 @@ describe places, properties and the event, never each other.
     python check_llm.py     # lists the server's models; put one in .env as LLM_MODEL
     python check_llm.py --model <name>   # gate: RESULT: OK
 
+Thinking models (DeepSeek, GLM, ...) count their reasoning as output tokens and can spend the whole
+`LLM_MAX_TOKENS` before writing any JSON: every call then fails to parse at exactly 4096 output tokens. Switch the
+reasoning off in `.env` with `LLM_EXTRA_BODY={"chat_template_kwargs": {"enable_thinking": false}}` (honoured by
+DeepSeek-V4.1-Flash on RCP, not by GLM-5.3-Flash; checked 2026-11-09). `metrics.json` records it in `model_options`.
+
 `--backend openai` talks to any OpenAI-compatible server (the school's model). It has no explicit cache, so
 `--cache explicit` falls back to implicit and `explicit_cache_used` is false in metrics.json.
 `--backend gemini` is kept for comparison with the 2025 runs.

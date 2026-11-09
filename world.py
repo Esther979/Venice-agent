@@ -77,6 +77,10 @@ class Parcel:
     trade: str | None
     x: float | None
     y: float | None
+    # PP_Function_MID: every use named in the entry, e.g. "BOTTEGA,CASA". Finer than `top`, whose MIXED class
+    # also holds "Casa con orto" and "Magazen e mezadi". Stored for verify.py (truth of `use`); never shown
+    # to the agents, whose prompts keep the transcribed `function` only.
+    mid: str | None = None
 
     @property
     def vacant(self) -> bool:
@@ -174,7 +178,8 @@ def build_world(tsv_path: str, parish: str) -> World:
             top=_s(r["PP_Function_TOP"]), props=props,
             rent=_rent(_s(r["an_rendi"])), rent_raw=_s(r["an_rendi"]),
             owner=_s(r["owner_name"]), tenant=_s(r["ten_name"]), trade=trade,
-            x=float(r["x"]) if _s(r["x"]) else None, y=float(r["y"]) if _s(r["y"]) else None)
+            x=float(r["x"]) if _s(r["x"]) else None, y=float(r["y"]) if _s(r["y"]) else None,
+            mid=_s(r["PP_Function_MID"]))
 
     agents: list[Agent] = []
     by_key: dict[str, Agent] = {}

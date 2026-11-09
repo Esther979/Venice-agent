@@ -91,6 +91,9 @@ class OpenAICompatLLM:
       LLM_API_KEY    the secret
       LLM_MODEL      model name as the server lists it (python check_llm.py prints the list)
       LLM_MAX_TOKENS optional, default 4096 (a day plan is about 1-2k tokens; too low truncates the JSON)
+      LLM_EXTRA_BODY optional JSON merged into every request, e.g. to switch off the reasoning of a thinking
+                     model: {"chat_template_kwargs": {"enable_thinking": false}}. Reasoning tokens count as
+                     output, so a thinking model can spend the whole LLM_MAX_TOKENS before writing any JSON.
     There is no explicit cache in this API: --cache explicit falls back to implicit, and metrics.json
     records explicit_cache_used = false. Servers that report prompt_tokens_details.cached_tokens are logged.
     """
@@ -107,6 +110,7 @@ class OpenAICompatLLM:
         self.client = OpenAI(base_url=base, api_key=key)
         self.temperature = temperature
         self.max_tokens = int(os.environ.get("LLM_MAX_TOKENS", "4096"))
+        self.extra_body = json.loads(os.environ.get("LLM_EXTRA_BODY") or "null")
         self.json_mode = True                      # switched off once if the server rejects it
 
     def create_cache(self, system: str, text: str, ttl_s: int = 3600) -> str | None:
@@ -124,6 +128,8 @@ class OpenAICompatLLM:
             kw = dict(model=self.model, messages=msgs, temperature=self.temperature, max_tokens=self.max_tokens)
             if self.json_mode:
                 kw["response_format"] = {"type": "json_object"}
+            if self.extra_body:
+                kw["extra_body"] = self.extra_body
             try:
                 r = self.client.chat.completions.create(**kw)
             except openai.BadRequestError as e:

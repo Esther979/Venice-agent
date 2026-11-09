@@ -48,6 +48,11 @@ describe places, properties and the event, never each other.
     python check_llm.py     # lists the server's models; put one in .env as LLM_MODEL
     python check_llm.py --model <name>   # gate: RESULT: OK
 
+Thinking models (DeepSeek, GLM, ...) count their reasoning as output tokens and can spend the whole
+`LLM_MAX_TOKENS` before writing any JSON: every call then fails to parse at exactly 4096 output tokens. Switch the
+reasoning off in `.env` with `LLM_EXTRA_BODY={"chat_template_kwargs": {"enable_thinking": false}}` (honoured by
+DeepSeek-V4.1-Flash on RCP, not by GLM-5.3-Flash; checked 2026-11-09). `metrics.json` records it in `model_options`.
+
 `--backend openai` talks to any OpenAI-compatible server (the school's model). It has no explicit cache, so
 `--cache explicit` falls back to implicit and `explicit_cache_used` is false in metrics.json.
 `--backend gemini` is kept for comparison with the 2025 runs.
@@ -64,14 +69,16 @@ it were absent. The shared event description is never regenerated. Test offline:
 
 ## Steps and gates (do not start a step before the previous gate passes)
 1. **World.** `python -c "from world import build_world; print(build_world('venice-1740-landregister/1740_Catastici_2026-05-12.tsv','San Boldo').stats)"`
-   Gate: records 59, households_attested 48, non_resident_workers 4, vacant_parcels 3, agents 52, agents_with_relations 42.
+   Gate: records 59, households_attested 48, non_resident_workers 4, vacant_parcels 3, mixed_without_work_use 1
+   (BLD-0020, "Casa con orto"), agents 52, agents_with_relations 42.
 2. **Hand-audit identities.** Run step 3 once, open `runs/*/world.json` and `prompt_sample_plan.txt`. Compare 20 identity
    paragraphs with the TSV (name/occupation split, home, landlord, neighbours). Gate: at least 19 of 20 correct.
 3. **Mock runs**, all offline: `python run_day.py --backend mock` with `--knowledge local`, `--dialogue off`,
    `--cache explicit`, `--mode independent`. Gate: every run finishes; `local` shows lower event agreement than `shared`;
    `independent` shows meeting_mutual_rate near 0; `explicit` shows cached tokens > 0. Mock numbers mean nothing else.
 4. **Commit `predictions.md`.** Gate: the commit exists before any real run.
-5. **Small real run.** `python run_day.py --backend openai --limit 5`. Gate: no `*_parse_failures`; read the three
+5. **Small real run.** `python run_day.py --backend openai --agents A1,A3,A17,A49,A51` (five agents chosen on
+   register criteria, see the amendment in `predictions.md`; `--limit 5` takes the first five, all plain residents). Gate: no `*_parse_failures`; read the three
    `prompt_sample_*.txt`, `dialogues.json` and `interviews.json` by hand; check `explicit_cache_used` with `--cache explicit`.
 6. **Full parish, 3 runs per configuration:** shared-implicit, shared-explicit, local with dialogue on, local with dialogue off
    (all coordinated), plus independent once for P1.
@@ -104,6 +111,10 @@ it were absent. The shared event description is never regenerated. Test offline:
 - The memory stream is passed whole (one day is short); no retrieval scoring and no reflection in the MVP.
 - Coordinated mode works like a commit protocol; its repairs and aborts are the measured price of consistent meetings.
 - One repair call at most (2025: refinement gains come in the first round, later rounds degrade good texts).
+- A MIXED entry is a workplace only if its `PP_Function_MID` names a working use (`WORK_MID` in `world.py`); TOP
+  alone counted "Casa con orto" as one. MID has its own errors (San Fantin FAN-0048, "Casa senza botega", is
+  coded BOTTEGA,CASA), so the per-parcel truth table of `verify.py` is reviewed by hand. The interview still draws
+  its parcels from TOP (working TOP or vacant), unchanged, so BLD-0020 stays an interview object.
 - Known limits: name matching is exact after normalisation, so family variants ("Giacomo Modena" and
   "Giacomo e Fratello Modena") stay separate agents; agents are planned in register order, which may bias who gets
   to propose meetings.

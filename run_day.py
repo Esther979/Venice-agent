@@ -57,7 +57,7 @@ from world import build_world, WORK_TOP
 
 # Arguments that define a run. --resume takes them from state.json and refuses conflicting values.
 RUN_ARGS = ("tsv", "parish", "events", "backend", "model", "knowledge", "cache", "mode", "dialogue",
-            "questions", "repairs", "max_dialogues", "max_partners", "limit", "seed")
+            "questions", "repairs", "max_dialogues", "max_partners", "limit", "agents", "seed")
 
 
 class Trace:
@@ -101,6 +101,8 @@ def main() -> None:
     ap.add_argument("--max-dialogues", type=int, default=0, help="0 = every pair that met")
     ap.add_argument("--max-partners", type=int, default=3, help="max different people one agent meets per day")
     ap.add_argument("--limit", type=int, default=0, help="only the first N agents (0 = all)")
+    ap.add_argument("--agents", default=None, metavar="IDS",
+                    help="only these agents, comma-separated, e.g. A1,A3,A17 (run in register order); not with --limit")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs")
     ap.add_argument("--workers", type=int, default=4,
@@ -126,8 +128,16 @@ def main() -> None:
             setattr(args, k, s)
 
     world = build_world(args.tsv, args.parish)
-    agents = world.agents[: args.limit] if args.limit else world.agents
     ag = {a.id: a for a in world.agents}
+    if args.agents:
+        if args.limit:
+            raise SystemExit("--agents and --limit exclude each other")
+        want = [x.strip() for x in args.agents.split(",") if x.strip()]
+        if unknown := [x for x in want if x not in ag]:
+            raise SystemExit(f"--agents: not in the parish directory: {unknown}")
+        agents = [a for a in world.agents if a.id in set(want)]      # register order, whatever the order typed
+    else:
+        agents = world.agents[: args.limit] if args.limit else world.agents
     llm = make_llm(args.backend, args.model, args.seed)
     coordinated, knowledge = args.mode == "coordinated", args.knowledge
     tag = f"{knowledge}-{args.cache if knowledge == 'shared' else 'nocache'}_{args.mode}_dlg-{args.dialogue}"
@@ -512,7 +522,9 @@ def main() -> None:
                                            "explicit_cache_used": cache is not None, "mode": args.mode,
                                            "dialogue": args.dialogue},
         "backend": args.backend, "model": getattr(llm, "model", "mock"),
+        "model_options": {"extra_body": getattr(llm, "extra_body", None), "max_tokens": getattr(llm, "max_tokens", None)},
         "run": {"resumed": bool(saved), "trace_events": trace.seq, "workers": args.workers,
+                "agents_selected": [a.id for a in agents] if (args.agents or args.limit) else "all",
                 "seconds_by_phase_this_process": elapsed},
         "population": world.stats | {"agents_run": n_ok,
                                      "share_attested": round(sum(ag[a].attested for a in schedules) / n_ok, 3) if n_ok else None},

@@ -1,0 +1,2183 @@
+{
+ "parish": "San Boldo",
+ "stats": {
+  "records": 59,
+  "vacant_parcels": 3,
+  "occupied_unknown_occupant": 0,
+  "households_attested": 48,
+  "non_resident_workers": 4,
+  "agents": 52,
+  "agents_attested": 52,
+  "agents_with_relations": 42
+ },
+ "agents": [
+  {
+   "id": "A1",
+   "name": "Giovanni Maria Gregorin",
+   "occupation": "pievano",
+   "home_uid": "BLD-0001",
+   "tenure": "owner-occupier",
+   "landlord": null,
+   "rent": null,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0001",
+    "home": "attested:BLD-0001",
+    "occupation": "attested:BLD-0001"
+   },
+   "street": "Vicin alla Chiesa",
+   "relations": {},
+   "identity": "Giovanni Maria Gregorin is an inhabitant of the parish of San Boldo, Venice, in 1740; the register names Giovanni Maria Gregorin as pievano (parish priest); Giovanni Maria Gregorin lives in BLD-0001 (Casa di residenza del pievano, Vicin alla Chiesa), held by the household itself.",
+   "attested": true
+  },
+  {
+   "id": "A2",
+   "name": "Agostin Mauro",
+   "occupation": null,
+   "home_uid": "BLD-0002",
+   "tenure": "tenant",
+   "landlord": "Serenissimo Alvise Pisani",
+   "rent": 80.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0002",
+    "home": "attested:BLD-0002"
+   },
+   "street": "sopra il Ponte vicin alla Chiesa",
+   "relations": {},
+   "identity": "Agostin Mauro is an inhabitant of the parish of San Boldo, Venice, in 1740; Agostin Mauro lives in BLD-0002 (Casa in due soleri, sopra il Ponte vicin alla Chiesa), rented from Serenissimo Alvise Pisani for a recorded annual rent of 80.",
+   "attested": true
+  },
+  {
+   "id": "A3",
+   "name": "Girolamo e Fratelli Zorzi",
+   "occupation": null,
+   "home_uid": "BLD-0003",
+   "tenure": "owner-occupier",
+   "landlord": null,
+   "rent": null,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0003",
+    "home": "attested:BLD-0003"
+   },
+   "street": "sopra il Ponte",
+   "relations": {
+    "tenants": [
+     "A49"
+    ]
+   },
+   "identity": "Girolamo e Fratelli Zorzi is an inhabitant of the parish of San Boldo, Venice, in 1740; Girolamo e Fratelli Zorzi lives in BLD-0003 (Palazzo Dominical, sopra il Ponte), held by the household itself; Girolamo e Fratelli Zorzi lets property to A49 (Giacomo Modena).",
+   "attested": true
+  },
+  {
+   "id": "A4",
+   "name": "Andrea Pasta",
+   "occupation": null,
+   "home_uid": "BLD-0004",
+   "tenure": "tenant",
+   "landlord": "Eredi Cotelli",
+   "rent": 50.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0004",
+    "home": "attested:BLD-0004"
+   },
+   "street": "Nella Calesella",
+   "relations": {
+    "neighbours": [
+     "A5",
+     "A6",
+     "A49"
+    ]
+   },
+   "identity": "Andrea Pasta is an inhabitant of the parish of San Boldo, Venice, in 1740; Andrea Pasta lives in BLD-0004 (Casa in due soleri, Nella Calesella), rented from Eredi Cotelli for a recorded annual rent of 50; neighbours on Nella Calesella: A5 (Giacomo e Fratello Modena), A6 (Antonio Tavelli), A49 (Giacomo Modena).",
+   "attested": true
+  },
+  {
+   "id": "A5",
+   "name": "Giacomo e Fratello Modena",
+   "occupation": null,
+   "home_uid": "BLD-0006",
+   "tenure": "tenant",
+   "landlord": "Scola de Mercanti alla Madonna dell'Orto",
+   "rent": 116.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0006",
+    "home": "attested:BLD-0006"
+   },
+   "street": "Nella Calesella",
+   "relations": {
+    "neighbours": [
+     "A4",
+     "A6",
+     "A49"
+    ]
+   },
+   "identity": "Giacomo e Fratello Modena is an inhabitant of the parish of San Boldo, Venice, in 1740; Giacomo e Fratello Modena lives in BLD-0006 (Casa in due soleri, Nella Calesella), rented from Scola de Mercanti alla Madonna dell'Orto for a recorded annual rent of 116; neighbours on Nella Calesella: A4 (Andrea Pasta), A6 (Antonio Tavelli), A49 (Giacomo Modena).",
+   "attested": true
+  },
+  {
+   "id": "A6",
+   "name": "Antonio Tavelli",
+   "occupation": null,
+   "home_uid": "BLD-0007",
+   "tenure": "tenant",
+   "landlord": "Piero Zuanne Capello",
+   "rent": 85.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0007",
+    "home": "attested:BLD-0007"
+   },
+   "street": "Nella Calesella",
+   "relations": {
+    "neighbours": [
+     "A4",
+     "A5",
+     "A49"
+    ]
+   },
+   "identity": "Antonio Tavelli is an inhabitant of the parish of San Boldo, Venice, in 1740; Antonio Tavelli lives in BLD-0007 (Casa in due soleri, Nella Calesella), rented from Piero Zuanne Capello for a recorded annual rent of 85; neighbours on Nella Calesella: A4 (Andrea Pasta), A5 (Giacomo e Fratello Modena), A49 (Giacomo Modena).",
+   "attested": true
+  },
+  {
+   "id": "A7",
+   "name": "Alessandro Basi",
+   "occupation": "casariol",
+   "home_uid": "BLD-0008",
+   "tenure": "tenant",
+   "landlord": "Monache d'Ogni Santi di questa città",
+   "rent": 48.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0008",
+    "home": "attested:BLD-0008",
+    "occupation": "attested:BLD-0008"
+   },
+   "street": "Nella Calesella a man sinistra",
+   "relations": {
+    "neighbours": [
+     "A8"
+    ]
+   },
+   "identity": "Alessandro Basi is an inhabitant of the parish of San Boldo, Venice, in 1740; the register names Alessandro Basi as casariol (cheesemonger); Alessandro Basi lives in BLD-0008 (Casa in due soleri, Nella Calesella a man sinistra), rented from Monache d'Ogni Santi di questa città for a recorded annual rent of 48; neighbours on Nella Calesella a man sinistra: A8 (Francesco Battaglini).",
+   "attested": true
+  },
+  {
+   "id": "A8",
+   "name": "Francesco Battaglini",
+   "occupation": null,
+   "home_uid": "BLD-0009",
+   "tenure": "tenant",
+   "landlord": "Silvan Capello",
+   "rent": 48.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0009",
+    "home": "attested:BLD-0009"
+   },
+   "street": "Nella Calesella a man sinistra",
+   "relations": {
+    "neighbours": [
+     "A7"
+    ]
+   },
+   "identity": "Francesco Battaglini is an inhabitant of the parish of San Boldo, Venice, in 1740; Francesco Battaglini lives in BLD-0009 (Casa in due soleri, Nella Calesella a man sinistra), rented from Silvan Capello for a recorded annual rent of 48; neighbours on Nella Calesella a man sinistra: A7 (Alessandro Basi).",
+   "attested": true
+  },
+  {
+   "id": "A9",
+   "name": "Christoforo Scarello",
+   "occupation": null,
+   "home_uid": "BLD-0010",
+   "tenure": "tenant",
+   "landlord": "Giacomo e Fratelli Businelli",
+   "rent": 250.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0010",
+    "home": "attested:BLD-0010"
+   },
+   "street": "In Campo vicin alla Chiesa",
+   "relations": {},
+   "identity": "Christoforo Scarello is an inhabitant of the parish of San Boldo, Venice, in 1740; Christoforo Scarello lives in BLD-0010 (Palazzo, In Campo vicin alla Chiesa), rented from Giacomo e Fratelli Businelli for a recorded annual rent of 250.",
+   "attested": true
+  },
+  {
+   "id": "A10",
+   "name": "Comin Giacomo Gregorin",
+   "occupation": null,
+   "home_uid": "BLD-0011",
+   "tenure": "tenant",
+   "landlord": "Tomaso Querini",
+   "rent": 56.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0011",
+    "home": "attested:BLD-0011"
+   },
+   "street": "Zo del Ponte Storto",
+   "relations": {
+    "neighbours": [
+     "A11",
+     "A50"
+    ]
+   },
+   "identity": "Comin Giacomo Gregorin is an inhabitant of the parish of San Boldo, Venice, in 1740; Comin Giacomo Gregorin lives in BLD-0011 (Casa in due soleri, Zo del Ponte Storto), rented from Tomaso Querini for a recorded annual rent of 56; neighbours on Zo del Ponte Storto: A11 (Salvador Orselli), A50 (Giacomo Gregorin).",
+   "attested": true
+  },
+  {
+   "id": "A11",
+   "name": "Salvador Orselli",
+   "occupation": null,
+   "home_uid": "BLD-0013",
+   "tenure": "tenant",
+   "landlord": "Gabriel Rombenchi",
+   "rent": 90.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0013",
+    "home": "attested:BLD-0013"
+   },
+   "street": "Zo del Ponte Storto",
+   "relations": {
+    "landlord": [
+     "A12"
+    ],
+    "neighbours": [
+     "A10",
+     "A50"
+    ]
+   },
+   "identity": "Salvador Orselli is an inhabitant of the parish of San Boldo, Venice, in 1740; Salvador Orselli lives in BLD-0013 (Casa in due soleri, Zo del Ponte Storto), rented from Gabriel Rombenchi for a recorded annual rent of 90; the landlord, A12 (Gabriel Rombenchi), also lives in the parish; neighbours on Zo del Ponte Storto: A10 (Comin Giacomo Gregorin), A50 (Giacomo Gregorin).",
+   "attested": true
+  },
+  {
+   "id": "A12",
+   "name": "Gabriel Rombenchi",
+   "occupation": null,
+   "home_uid": "BLD-0014",
+   "tenure": "owner-occupier",
+   "landlord": null,
+   "rent": null,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0014",
+    "home": "attested:BLD-0014"
+   },
+   "street": "Nella Calesella giù del detto Ponte",
+   "relations": {
+    "tenants": [
+     "A11"
+    ],
+    "neighbours": [
+     "A13",
+     "A14",
+     "A15",
+     "A16"
+    ]
+   },
+   "identity": "Gabriel Rombenchi is an inhabitant of the parish of San Boldo, Venice, in 1740; Gabriel Rombenchi lives in BLD-0014 (Palazzo Dominical, Nella Calesella giù del detto Ponte), held by the household itself; Gabriel Rombenchi lets property to A11 (Salvador Orselli); neighbours on Nella Calesella giù del detto Ponte: A13 (Cattarina Rossi), A14 (Domenico Farbis), A15 (Michiel Pianton), A16 (Francesco Ferandini).",
+   "attested": true
+  },
+  {
+   "id": "A13",
+   "name": "Cattarina Rossi",
+   "occupation": null,
+   "home_uid": "BLD-0015",
+   "tenure": "tenant",
+   "landlord": "Agostin Correggio da Napoli",
+   "rent": 38.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0015",
+    "home": "attested:BLD-0015"
+   },
+   "street": "Nella Calesella giù del detto Ponte",
+   "relations": {
+    "neighbours": [
+     "A12",
+     "A14",
+     "A15",
+     "A16"
+    ]
+   },
+   "identity": "Cattarina Rossi is an inhabitant of the parish of San Boldo, Venice, in 1740; Cattarina Rossi lives in BLD-0015 (Casa in due soleri, Nella Calesella giù del detto Ponte), rented from Agostin Correggio da Napoli for a recorded annual rent of 38; neighbours on Nella Calesella giù del detto Ponte: A12 (Gabriel Rombenchi), A14 (Domenico Farbis), A15 (Michiel Pianton), A16 (Francesco Ferandini).",
+   "attested": true
+  },
+  {
+   "id": "A14",
+   "name": "Domenico Farbis",
+   "occupation": null,
+   "home_uid": "BLD-0016",
+   "tenure": "tenant",
+   "landlord": "Angela Pauli relita di Francesco Terzi abitante in Colbertaldo",
+   "rent": 65.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0016",
+    "home": "attested:BLD-0016"
+   },
+   "street": "Nella Calesella giù del detto Ponte",
+   "relations": {
+    "neighbours": [
+     "A12",
+     "A13",
+     "A15",
+     "A16"
+    ]
+   },
+   "identity": "Domenico Farbis is an inhabitant of the parish of San Boldo, Venice, in 1740; Domenico Farbis lives in BLD-0016 (Casa in due soleri, Nella Calesella giù del detto Ponte), rented from Angela Pauli relita di Francesco Terzi abitante in Colbertaldo for a recorded annual rent of 65; neighbours on Nella Calesella giù del detto Ponte: A12 (Gabriel Rombenchi), A13 (Cattarina Rossi), A15 (Michiel Pianton), A16 (Francesco Ferandini).",
+   "attested": true
+  },
+  {
+   "id": "A15",
+   "name": "Michiel Pianton",
+   "occupation": null,
+   "home_uid": "BLD-0017",
+   "tenure": "owner-occupier",
+   "landlord": null,
+   "rent": null,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0017",
+    "home": "attested:BLD-0017"
+   },
+   "street": "Nella Calesella giù del detto Ponte",
+   "relations": {
+    "neighbours": [
+     "A12",
+     "A13",
+     "A14",
+     "A16"
+    ]
+   },
+   "identity": "Michiel Pianton is an inhabitant of the parish of San Boldo, Venice, in 1740; Michiel Pianton lives in BLD-0017 (Casa Dominical, Nella Calesella giù del detto Ponte), held by the household itself; neighbours on Nella Calesella giù del detto Ponte: A12 (Gabriel Rombenchi), A13 (Cattarina Rossi), A14 (Domenico Farbis), A16 (Francesco Ferandini).",
+   "attested": true
+  },
+  {
+   "id": "A16",
+   "name": "Francesco Ferandini",
+   "occupation": null,
+   "home_uid": "BLD-0018",
+   "tenure": "tenant",
+   "landlord": "Martin Garelli",
+   "rent": 64.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0018",
+    "home": "attested:BLD-0018"
+   },
+   "street": "Nella Calesella giù del detto Ponte",
+   "relations": {
+    "neighbours": [
+     "A12",
+     "A13",
+     "A14",
+     "A15"
+    ]
+   },
+   "identity": "Francesco Ferandini is an inhabitant of the parish of San Boldo, Venice, in 1740; Francesco Ferandini lives in BLD-0018 (Casa in due soleri, Nella Calesella giù del detto Ponte), rented from Martin Garelli for a recorded annual rent of 64; neighbours on Nella Calesella giù del detto Ponte: A12 (Gabriel Rombenchi), A13 (Cattarina Rossi), A14 (Domenico Farbis), A15 (Michiel Pianton).",
+   "attested": true
+  },
+  {
+   "id": "A17",
+   "name": "Zamaria Fontana",
+   "occupation": "fenestrer",
+   "home_uid": "BLD-0020",
+   "tenure": "tenant",
+   "landlord": "Lunardo Venier",
+   "rent": 60.0,
+   "workplaces": [
+    "BLD-0020"
+   ],
+   "provenance": {
+    "name": "attested:BLD-0020",
+    "home": "attested:BLD-0020",
+    "occupation": "attested:BLD-0020"
+   },
+   "street": "In fondo al campo di S. Agostin",
+   "relations": {
+    "neighbours": [
+     "A51"
+    ]
+   },
+   "identity": "Zamaria Fontana is an inhabitant of the parish of San Boldo, Venice, in 1740; the register names Zamaria Fontana as fenestrer (window maker); Zamaria Fontana lives in BLD-0020 (Casa con orto, In fondo al campo di S. Agostin), rented from Lunardo Venier for a recorded annual rent of 60; neighbours on In fondo al campo di S. Agostin: A51 (Zuanne e Giulio Fratelli Roselli).",
+   "attested": true
+  },
+  {
+   "id": "A18",
+   "name": "Isabetta Michieli Poma",
+   "occupation": null,
+   "home_uid": "BLD-0021",
+   "tenure": "tenant",
+   "landlord": "Maria Zane Venier",
+   "rent": 64.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0021",
+    "home": "attested:BLD-0021"
+   },
+   "street": "Nella Calesella in fondo al Campo di S. Agostin",
+   "relations": {
+    "co_tenants": [
+     "A51"
+    ],
+    "neighbours": [
+     "A19"
+    ]
+   },
+   "identity": "Isabetta Michieli Poma is an inhabitant of the parish of San Boldo, Venice, in 1740; Isabetta Michieli Poma lives in BLD-0021 (Casa in due soleri, Nella Calesella in fondo al Campo di S. Agostin), rented from Maria Zane Venier for a recorded annual rent of 64; Isabetta Michieli Poma has the same landlord as A51 (Zuanne e Giulio Fratelli Roselli); neighbours on Nella Calesella in fondo al Campo di S. Agostin: A19 (Zuanne Valle).",
+   "attested": true
+  },
+  {
+   "id": "A19",
+   "name": "Zuanne Valle",
+   "occupation": null,
+   "home_uid": "BLD-0022",
+   "tenure": "tenant",
+   "landlord": "Scola de Mercanti di S. Maria e S. Christofolo alla Madonna dell'Orto",
+   "rent": 73.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0022",
+    "home": "attested:BLD-0022"
+   },
+   "street": "Nella Calesella in fondo al Campo di S. Agostin",
+   "relations": {
+    "neighbours": [
+     "A18"
+    ]
+   },
+   "identity": "Zuanne Valle is an inhabitant of the parish of San Boldo, Venice, in 1740; Zuanne Valle lives in BLD-0022 (Casa in più solari, Nella Calesella in fondo al Campo di S. Agostin), rented from Scola de Mercanti di S. Maria e S. Christofolo alla Madonna dell'Orto for a recorded annual rent of 73; neighbours on Nella Calesella in fondo al Campo di S. Agostin: A18 (Isabetta Michieli Poma).",
+   "attested": true
+  },
+  {
+   "id": "A20",
+   "name": "Antonio e Fratelli Grimani",
+   "occupation": null,
+   "home_uid": "BLD-0025",
+   "tenure": "owner-occupier",
+   "landlord": null,
+   "rent": null,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0025",
+    "home": "attested:BLD-0025"
+   },
+   "street": "Nella Calle vicin alla Chiesa",
+   "relations": {},
+   "identity": "Antonio e Fratelli Grimani is an inhabitant of the parish of San Boldo, Venice, in 1740; Antonio e Fratelli Grimani lives in BLD-0025 (Palazzo Dominical, Nella Calle vicin alla Chiesa), held by the household itself.",
+   "attested": true
+  },
+  {
+   "id": "A21",
+   "name": "Paolo Emilio Marcobruni",
+   "occupation": null,
+   "home_uid": "BLD-0026",
+   "tenure": "tenant",
+   "landlord": "Antonio Grimani",
+   "rent": 105.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0026",
+    "home": "attested:BLD-0026"
+   },
+   "street": "Zo dal Ponte per andar a S. Giacomo dall'Orio",
+   "relations": {},
+   "identity": "Paolo Emilio Marcobruni is an inhabitant of the parish of San Boldo, Venice, in 1740; Paolo Emilio Marcobruni lives in BLD-0026 (Palazzo soler di sopra, Zo dal Ponte per andar a S. Giacomo dall'Orio), rented from Antonio Grimani for a recorded annual rent of 105.",
+   "attested": true
+  },
+  {
+   "id": "A22",
+   "name": "Giacomo Zuffolutto",
+   "occupation": null,
+   "home_uid": "BLD-0028",
+   "tenure": "tenant",
+   "landlord": "Polo Donà",
+   "rent": 14.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0028",
+    "home": "attested:BLD-0028"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "neighbours": [
+     "A23",
+     "A24",
+     "A25",
+     "A26",
+     "A27",
+     "A28"
+    ]
+   },
+   "identity": "Giacomo Zuffolutto is an inhabitant of the parish of San Boldo, Venice, in 1740; Giacomo Zuffolutto lives in BLD-0028 (Casetta a pepian, Corte di Ca' da Mula), rented from Polo Donà for a recorded annual rent of 14; neighbours on Corte di Ca' da Mula: A23 (Antonio Rossi), A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo), A26 (Carlo Zane), A27 (Battista Cosmo), A28 (Lorenzo Piccioni).",
+   "attested": true
+  },
+  {
+   "id": "A23",
+   "name": "Antonio Rossi",
+   "occupation": null,
+   "home_uid": "BLD-0029",
+   "tenure": "tenant",
+   "landlord": "Costantin Loredan",
+   "rent": 24.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0029",
+    "home": "attested:BLD-0029"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "neighbours": [
+     "A22",
+     "A24",
+     "A25",
+     "A26",
+     "A27",
+     "A28"
+    ]
+   },
+   "identity": "Antonio Rossi is an inhabitant of the parish of San Boldo, Venice, in 1740; Antonio Rossi lives in BLD-0029 (Casa a pepian, Corte di Ca' da Mula), rented from Costantin Loredan for a recorded annual rent of 24; neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo), A26 (Carlo Zane), A27 (Battista Cosmo), A28 (Lorenzo Piccioni).",
+   "attested": true
+  },
+  {
+   "id": "A24",
+   "name": "Paula Zalivani",
+   "occupation": null,
+   "home_uid": "BLD-0030",
+   "tenure": "tenant",
+   "landlord": "Zuanne Vidiman",
+   "rent": 16.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0030",
+    "home": "attested:BLD-0030"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "co_tenants": [
+     "A25",
+     "A26"
+    ],
+    "neighbours": [
+     "A22",
+     "A23",
+     "A25",
+     "A26",
+     "A27",
+     "A28"
+    ]
+   },
+   "identity": "Paula Zalivani is an inhabitant of the parish of San Boldo, Venice, in 1740; Paula Zalivani lives in BLD-0030 (Casa a pepian, Corte di Ca' da Mula), rented from Zuanne Vidiman for a recorded annual rent of 16; Paula Zalivani has the same landlord as A25 (Giovanni Battista dal Polo), A26 (Carlo Zane); neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A23 (Antonio Rossi), A25 (Giovanni Battista dal Polo), A26 (Carlo Zane), A27 (Battista Cosmo), A28 (Lorenzo Piccioni).",
+   "attested": true
+  },
+  {
+   "id": "A25",
+   "name": "Giovanni Battista dal Polo",
+   "occupation": null,
+   "home_uid": "BLD-0031",
+   "tenure": "tenant",
+   "landlord": "Zuanne Vidiman",
+   "rent": 20.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0031",
+    "home": "attested:BLD-0031"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "co_tenants": [
+     "A24",
+     "A26"
+    ],
+    "neighbours": [
+     "A22",
+     "A23",
+     "A24",
+     "A26",
+     "A27",
+     "A28"
+    ]
+   },
+   "identity": "Giovanni Battista dal Polo is an inhabitant of the parish of San Boldo, Venice, in 1740; Giovanni Battista dal Polo lives in BLD-0031 (Casa in soler, Corte di Ca' da Mula), rented from Zuanne Vidiman for a recorded annual rent of 20; Giovanni Battista dal Polo has the same landlord as A24 (Paula Zalivani), A26 (Carlo Zane); neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A23 (Antonio Rossi), A24 (Paula Zalivani), A26 (Carlo Zane), A27 (Battista Cosmo), A28 (Lorenzo Piccioni).",
+   "attested": true
+  },
+  {
+   "id": "A26",
+   "name": "Carlo Zane",
+   "occupation": null,
+   "home_uid": "BLD-0032",
+   "tenure": "tenant",
+   "landlord": "Zuanne Vidiman",
+   "rent": 56.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0032",
+    "home": "attested:BLD-0032"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "co_tenants": [
+     "A24",
+     "A25"
+    ],
+    "neighbours": [
+     "A22",
+     "A23",
+     "A24",
+     "A25",
+     "A27",
+     "A28"
+    ]
+   },
+   "identity": "Carlo Zane is an inhabitant of the parish of San Boldo, Venice, in 1740; Carlo Zane lives in BLD-0032 (Casa in due soleri, Corte di Ca' da Mula), rented from Zuanne Vidiman for a recorded annual rent of 56; Carlo Zane has the same landlord as A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo); neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A23 (Antonio Rossi), A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo), A27 (Battista Cosmo), A28 (Lorenzo Piccioni).",
+   "attested": true
+  },
+  {
+   "id": "A27",
+   "name": "Battista Cosmo",
+   "occupation": null,
+   "home_uid": "BLD-0033",
+   "tenure": "tenant",
+   "landlord": "Nadal Loredan",
+   "rent": 10.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0033",
+    "home": "attested:BLD-0033"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "neighbours": [
+     "A22",
+     "A23",
+     "A24",
+     "A25",
+     "A26",
+     "A28"
+    ]
+   },
+   "identity": "Battista Cosmo is an inhabitant of the parish of San Boldo, Venice, in 1740; Battista Cosmo lives in BLD-0033 (Casetta a pepian, Corte di Ca' da Mula), rented from Nadal Loredan for a recorded annual rent of 10; neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A23 (Antonio Rossi), A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo), A26 (Carlo Zane), A28 (Lorenzo Piccioni).",
+   "attested": true
+  },
+  {
+   "id": "A28",
+   "name": "Lorenzo Piccioni",
+   "occupation": null,
+   "home_uid": "BLD-0034",
+   "tenure": "tenant",
+   "landlord": "Giacomo Corner",
+   "rent": 40.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0034",
+    "home": "attested:BLD-0034"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "co_tenants": [
+     "A29",
+     "A33"
+    ],
+    "neighbours": [
+     "A22",
+     "A23",
+     "A24",
+     "A25",
+     "A26",
+     "A27"
+    ]
+   },
+   "identity": "Lorenzo Piccioni is an inhabitant of the parish of San Boldo, Venice, in 1740; Lorenzo Piccioni lives in BLD-0034 (Casa in due soleri, Corte di Ca' da Mula), rented from Giacomo Corner for a recorded annual rent of 40; Lorenzo Piccioni has the same landlord as A29 (Andrea Michieli), A33 (Cattarina Bosella); neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A23 (Antonio Rossi), A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo), A26 (Carlo Zane), A27 (Battista Cosmo).",
+   "attested": true
+  },
+  {
+   "id": "A29",
+   "name": "Andrea Michieli",
+   "occupation": null,
+   "home_uid": "BLD-0035",
+   "tenure": "tenant",
+   "landlord": "Giacomo Corner",
+   "rent": 12.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0035",
+    "home": "attested:BLD-0035"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "co_tenants": [
+     "A28",
+     "A33"
+    ],
+    "neighbours": [
+     "A22",
+     "A23",
+     "A24",
+     "A25",
+     "A26",
+     "A27"
+    ]
+   },
+   "identity": "Andrea Michieli is an inhabitant of the parish of San Boldo, Venice, in 1740; Andrea Michieli lives in BLD-0035 (Casa a pepian, Corte di Ca' da Mula), rented from Giacomo Corner for a recorded annual rent of 12; Andrea Michieli has the same landlord as A28 (Lorenzo Piccioni), A33 (Cattarina Bosella); neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A23 (Antonio Rossi), A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo), A26 (Carlo Zane), A27 (Battista Cosmo).",
+   "attested": true
+  },
+  {
+   "id": "A30",
+   "name": "Giacomo Cavaletti",
+   "occupation": "murer",
+   "home_uid": "BLD-0036",
+   "tenure": "tenant",
+   "landlord": "Alvise e Fratelli Civran",
+   "rent": 44.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0036",
+    "home": "attested:BLD-0036",
+    "occupation": "attested:BLD-0036"
+   },
+   "street": "Corte di Ca' da Mula",
+   "relations": {
+    "neighbours": [
+     "A22",
+     "A23",
+     "A24",
+     "A25",
+     "A26",
+     "A27"
+    ]
+   },
+   "identity": "Giacomo Cavaletti is an inhabitant of the parish of San Boldo, Venice, in 1740; the register names Giacomo Cavaletti as murer (mason); Giacomo Cavaletti lives in BLD-0036 (Casa in due soleri, Corte di Ca' da Mula), rented from Alvise e Fratelli Civran for a recorded annual rent of 44; neighbours on Corte di Ca' da Mula: A22 (Giacomo Zuffolutto), A23 (Antonio Rossi), A24 (Paula Zalivani), A25 (Giovanni Battista dal Polo), A26 (Carlo Zane), A27 (Battista Cosmo).",
+   "attested": true
+  },
+  {
+   "id": "A31",
+   "name": "Nicolò Panciera",
+   "occupation": null,
+   "home_uid": "BLD-0037",
+   "tenure": "tenant",
+   "landlord": "Paulina Civran",
+   "rent": 60.0,
+   "workplaces": [
+    "BLD-0037"
+   ],
+   "provenance": {
+    "name": "attested:BLD-0037",
+    "home": "attested:BLD-0037"
+   },
+   "street": "Salizada per andar a S. Giacomo dall'Orio",
+   "relations": {},
+   "identity": "Nicolò Panciera is an inhabitant of the parish of San Boldo, Venice, in 1740; Nicolò Panciera lives in BLD-0037 (Casa, e Bottegha da Tentor, Salizada per andar a S. Giacomo dall'Orio), rented from Paulina Civran for a recorded annual rent of 60.",
+   "attested": true
+  },
+  {
+   "id": "A32",
+   "name": "Francesco Battagia",
+   "occupation": null,
+   "home_uid": "BLD-0038",
+   "tenure": "tenant",
+   "landlord": "Alvise e Fratelli Civrani",
+   "rent": 36.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0038",
+    "home": "attested:BLD-0038"
+   },
+   "street": "Calle delle Ocche",
+   "relations": {
+    "neighbours": [
+     "A33"
+    ]
+   },
+   "identity": "Francesco Battagia is an inhabitant of the parish of San Boldo, Venice, in 1740; Francesco Battagia lives in BLD-0038 (Casa in due soleri, Calle delle Ocche), rented from Alvise e Fratelli Civrani for a recorded annual rent of 36; neighbours on Calle delle Ocche: A33 (Cattarina Bosella).",
+   "attested": true
+  },
+  {
+   "id": "A33",
+   "name": "Cattarina Bosella",
+   "occupation": null,
+   "home_uid": "BLD-0040",
+   "tenure": "tenant",
+   "landlord": "Giacomo Corner",
+   "rent": 40.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0040",
+    "home": "attested:BLD-0040"
+   },
+   "street": "Calle delle Ocche",
+   "relations": {
+    "co_tenants": [
+     "A28",
+     "A29"
+    ],
+    "neighbours": [
+     "A32"
+    ]
+   },
+   "identity": "Cattarina Bosella is an inhabitant of the parish of San Boldo, Venice, in 1740; Cattarina Bosella lives in BLD-0040 (Casa in soler, Calle delle Ocche), rented from Giacomo Corner for a recorded annual rent of 40; Cattarina Bosella has the same landlord as A28 (Lorenzo Piccioni), A29 (Andrea Michieli); neighbours on Calle delle Ocche: A32 (Francesco Battagia).",
+   "attested": true
+  },
+  {
+   "id": "A34",
+   "name": "Andrea Folin",
+   "occupation": null,
+   "home_uid": "BLD-0041",
+   "tenure": "tenant",
+   "landlord": "Pio Ospital degl'Incurabili di questa Città",
+   "rent": 12.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0041",
+    "home": "attested:BLD-0041"
+   },
+   "street": "Corte di Ca' Manolesso",
+   "relations": {
+    "co_tenants": [
+     "A35"
+    ],
+    "neighbours": [
+     "A36",
+     "A37"
+    ]
+   },
+   "identity": "Andrea Folin is an inhabitant of the parish of San Boldo, Venice, in 1740; Andrea Folin lives in BLD-0041 (Casa a pepian, Corte di Ca' Manolesso), rented from Pio Ospital degl'Incurabili di questa Città for a recorded annual rent of 12; Andrea Folin has the same landlord as A35 (Domenico Cleani); neighbours on Corte di Ca' Manolesso: A36 (Lunardo Bernardi), A37 (Zuanne Battagia).",
+   "attested": true
+  },
+  {
+   "id": "A35",
+   "name": "Domenico Cleani",
+   "occupation": null,
+   "home_uid": "BLD-0042",
+   "tenure": "tenant",
+   "landlord": "Pio Ospital degl'Incurabili di questa Città",
+   "rent": 13.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0042",
+    "home": "attested:BLD-0042"
+   },
+   "street": "Sopra la scala in Corte di Ca' Manolesso",
+   "relations": {
+    "co_tenants": [
+     "A34"
+    ]
+   },
+   "identity": "Domenico Cleani is an inhabitant of the parish of San Boldo, Venice, in 1740; Domenico Cleani lives in BLD-0042 (Casetta, Sopra la scala in Corte di Ca' Manolesso), rented from Pio Ospital degl'Incurabili di questa Città for a recorded annual rent of 13; Domenico Cleani has the same landlord as A34 (Andrea Folin).",
+   "attested": true
+  },
+  {
+   "id": "A36",
+   "name": "Lunardo Bernardi",
+   "occupation": null,
+   "home_uid": "BLD-0043",
+   "tenure": "tenant",
+   "landlord": "Pio Ospital degl'Incurabili di questa città e Celeste Cattaneo",
+   "rent": 13.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0043",
+    "home": "attested:BLD-0043"
+   },
+   "street": "Corte di Ca' Manolesso",
+   "relations": {
+    "neighbours": [
+     "A34",
+     "A37"
+    ]
+   },
+   "identity": "Lunardo Bernardi is an inhabitant of the parish of San Boldo, Venice, in 1740; Lunardo Bernardi lives in BLD-0043 (Casetta, Corte di Ca' Manolesso), rented from Pio Ospital degl'Incurabili di questa città e Celeste Cattaneo for a recorded annual rent of 13; neighbours on Corte di Ca' Manolesso: A34 (Andrea Folin), A37 (Zuanne Battagia).",
+   "attested": true
+  },
+  {
+   "id": "A37",
+   "name": "Zuanne Battagia",
+   "occupation": null,
+   "home_uid": "BLD-0044",
+   "tenure": "tenant",
+   "landlord": "Lodovico, e Celeste Fratelli Cattaneo",
+   "rent": 66.0,
+   "workplaces": [
+    "BLD-0044"
+   ],
+   "provenance": {
+    "name": "attested:BLD-0044",
+    "home": "attested:BLD-0044"
+   },
+   "street": "Corte di Ca' Manolesso",
+   "relations": {
+    "neighbours": [
+     "A34",
+     "A36"
+    ]
+   },
+   "identity": "Zuanne Battagia is an inhabitant of the parish of San Boldo, Venice, in 1740; Zuanne Battagia lives in BLD-0044 (Magazen e mezadi, Corte di Ca' Manolesso), rented from Lodovico, e Celeste Fratelli Cattaneo for a recorded annual rent of 66; neighbours on Corte di Ca' Manolesso: A34 (Andrea Folin), A36 (Lunardo Bernardi).",
+   "attested": true
+  },
+  {
+   "id": "A38",
+   "name": "Giovanni Andrea Cornello",
+   "occupation": null,
+   "home_uid": "BLD-0047",
+   "tenure": "tenant",
+   "landlord": "Fratelli et Eredi",
+   "rent": 36.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0047",
+    "home": "attested:BLD-0047"
+   },
+   "street": "Giù dal Ponte in Calle dell'ocche",
+   "relations": {},
+   "identity": "Giovanni Andrea Cornello is an inhabitant of the parish of San Boldo, Venice, in 1740; Giovanni Andrea Cornello lives in BLD-0047 (Casa in soler, Giù dal Ponte in Calle dell'ocche), rented from Fratelli et Eredi for a recorded annual rent of 36.",
+   "attested": true
+  },
+  {
+   "id": "A39",
+   "name": "Giovanni Andrea, Fratelli e Sorelle Cornello",
+   "occupation": null,
+   "home_uid": "BLD-0048",
+   "tenure": "owner-occupier",
+   "landlord": null,
+   "rent": null,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0048",
+    "home": "attested:BLD-0048"
+   },
+   "street": "Calle dell'ocche",
+   "relations": {
+    "neighbours": [
+     "A40",
+     "A41",
+     "A42",
+     "A43"
+    ]
+   },
+   "identity": "Giovanni Andrea, Fratelli e Sorelle Cornello is an inhabitant of the parish of San Boldo, Venice, in 1740; Giovanni Andrea, Fratelli e Sorelle Cornello lives in BLD-0048 (Casa dominical, Calle dell'ocche), held by the household itself; neighbours on Calle dell'ocche: A40 (Giovanni Battista Bonatello), A41 (Domenico Zender), A42 (Zuanne Bellatto), A43 (Francesco Carrara).",
+   "attested": true
+  },
+  {
+   "id": "A40",
+   "name": "Giovanni Battista Bonatello",
+   "occupation": null,
+   "home_uid": "BLD-0049",
+   "tenure": "tenant",
+   "landlord": "Lodovico Zini",
+   "rent": 26.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0049",
+    "home": "attested:BLD-0049"
+   },
+   "street": "Calle dell'ocche",
+   "relations": {
+    "neighbours": [
+     "A39",
+     "A41",
+     "A42",
+     "A43"
+    ]
+   },
+   "identity": "Giovanni Battista Bonatello is an inhabitant of the parish of San Boldo, Venice, in 1740; Giovanni Battista Bonatello lives in BLD-0049 (Casa in soler, Calle dell'ocche), rented from Lodovico Zini for a recorded annual rent of 26; neighbours on Calle dell'ocche: A39 (Giovanni Andrea, Fratelli e Sorelle Cornello), A41 (Domenico Zender), A42 (Zuanne Bellatto), A43 (Francesco Carrara).",
+   "attested": true
+  },
+  {
+   "id": "A41",
+   "name": "Domenico Zender",
+   "occupation": null,
+   "home_uid": "BLD-0050",
+   "tenure": "tenant",
+   "landlord": "Lodovico Gaetano Albergoni",
+   "rent": 34.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0050",
+    "home": "attested:BLD-0050"
+   },
+   "street": "Calle dell'ocche",
+   "relations": {
+    "neighbours": [
+     "A39",
+     "A40",
+     "A42",
+     "A43"
+    ]
+   },
+   "identity": "Domenico Zender is an inhabitant of the parish of San Boldo, Venice, in 1740; Domenico Zender lives in BLD-0050 (Casa in soler, Calle dell'ocche), rented from Lodovico Gaetano Albergoni for a recorded annual rent of 34; neighbours on Calle dell'ocche: A39 (Giovanni Andrea, Fratelli e Sorelle Cornello), A40 (Giovanni Battista Bonatello), A42 (Zuanne Bellatto), A43 (Francesco Carrara).",
+   "attested": true
+  },
+  {
+   "id": "A42",
+   "name": "Zuanne Bellatto",
+   "occupation": null,
+   "home_uid": "BLD-0051",
+   "tenure": "tenant",
+   "landlord": "Giovanni Antonio Albergoni",
+   "rent": 38.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0051",
+    "home": "attested:BLD-0051"
+   },
+   "street": "Calle dell'ocche",
+   "relations": {
+    "neighbours": [
+     "A39",
+     "A40",
+     "A41",
+     "A43"
+    ]
+   },
+   "identity": "Zuanne Bellatto is an inhabitant of the parish of San Boldo, Venice, in 1740; Zuanne Bellatto lives in BLD-0051 (Casa in soler, Calle dell'ocche), rented from Giovanni Antonio Albergoni for a recorded annual rent of 38; neighbours on Calle dell'ocche: A39 (Giovanni Andrea, Fratelli e Sorelle Cornello), A40 (Giovanni Battista Bonatello), A41 (Domenico Zender), A43 (Francesco Carrara).",
+   "attested": true
+  },
+  {
+   "id": "A43",
+   "name": "Francesco Carrara",
+   "occupation": null,
+   "home_uid": "BLD-0052",
+   "tenure": "tenant",
+   "landlord": "Francesco Moro",
+   "rent": 26.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0052",
+    "home": "attested:BLD-0052"
+   },
+   "street": "Calle dell'ocche",
+   "relations": {
+    "neighbours": [
+     "A39",
+     "A40",
+     "A41",
+     "A42"
+    ]
+   },
+   "identity": "Francesco Carrara is an inhabitant of the parish of San Boldo, Venice, in 1740; Francesco Carrara lives in BLD-0052 (Casa in soler, Calle dell'ocche), rented from Francesco Moro for a recorded annual rent of 26; neighbours on Calle dell'ocche: A39 (Giovanni Andrea, Fratelli e Sorelle Cornello), A40 (Giovanni Battista Bonatello), A41 (Domenico Zender), A42 (Zuanne Bellatto).",
+   "attested": true
+  },
+  {
+   "id": "A44",
+   "name": "Silvestro Ricci",
+   "occupation": null,
+   "home_uid": "BLD-0053",
+   "tenure": "tenant",
+   "landlord": "Pietro Albergoni",
+   "rent": 20.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0053",
+    "home": "attested:BLD-0053"
+   },
+   "street": "Calle dell'ocche sotto il Portico",
+   "relations": {
+    "neighbours": [
+     "A45",
+     "A52"
+    ]
+   },
+   "identity": "Silvestro Ricci is an inhabitant of the parish of San Boldo, Venice, in 1740; Silvestro Ricci lives in BLD-0053 (Casa a pepian e in soler, Calle dell'ocche sotto il Portico), rented from Pietro Albergoni for a recorded annual rent of 20; neighbours on Calle dell'ocche sotto il Portico: A45 (Antonio Rodea), A52 (Pietro Salamon).",
+   "attested": true
+  },
+  {
+   "id": "A45",
+   "name": "Antonio Rodea",
+   "occupation": "murer",
+   "home_uid": "BLD-0054",
+   "tenure": "tenant",
+   "landlord": "Zuanne Negri segretario",
+   "rent": 45.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0054",
+    "home": "attested:BLD-0054",
+    "occupation": "attested:BLD-0054"
+   },
+   "street": "Calle dell'ocche sotto il Portico",
+   "relations": {
+    "neighbours": [
+     "A44",
+     "A52"
+    ]
+   },
+   "identity": "Antonio Rodea is an inhabitant of the parish of San Boldo, Venice, in 1740; the register names Antonio Rodea as murer (mason); Antonio Rodea lives in BLD-0054 (Casa a pepian e in soler, Calle dell'ocche sotto il Portico), rented from Zuanne Negri segretario for a recorded annual rent of 45; neighbours on Calle dell'ocche sotto il Portico: A44 (Silvestro Ricci), A52 (Pietro Salamon).",
+   "attested": true
+  },
+  {
+   "id": "A46",
+   "name": "Giacomo Lavagi",
+   "occupation": null,
+   "home_uid": "BLD-0056",
+   "tenure": "tenant",
+   "landlord": "Giovanni Antonio Fratelli e Sorelle Albergoni",
+   "rent": 56.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0056",
+    "home": "attested:BLD-0056"
+   },
+   "street": "Fuori del detto sottoportico",
+   "relations": {},
+   "identity": "Giacomo Lavagi is an inhabitant of the parish of San Boldo, Venice, in 1740; Giacomo Lavagi lives in BLD-0056 (Casa in soler, Fuori del detto sottoportico), rented from Giovanni Antonio Fratelli e Sorelle Albergoni for a recorded annual rent of 56.",
+   "attested": true
+  },
+  {
+   "id": "A47",
+   "name": "Gasparo Montan",
+   "occupation": null,
+   "home_uid": "BLD-0058",
+   "tenure": "tenant",
+   "landlord": "Francesco Moro uxorio nomine",
+   "rent": 60.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0058",
+    "home": "attested:BLD-0058"
+   },
+   "street": "Campiel delle Stroppe",
+   "relations": {},
+   "identity": "Gasparo Montan is an inhabitant of the parish of San Boldo, Venice, in 1740; Gasparo Montan lives in BLD-0058 (casa in soler, Campiel delle Stroppe), rented from Francesco Moro uxorio nomine for a recorded annual rent of 60.",
+   "attested": true
+  },
+  {
+   "id": "A48",
+   "name": "Cattarina e Sorelle Rossi",
+   "occupation": null,
+   "home_uid": "BLD-0059",
+   "tenure": "tenant",
+   "landlord": "Paolo, Laura, Foscarina Donà",
+   "rent": 70.0,
+   "workplaces": [],
+   "provenance": {
+    "name": "attested:BLD-0059",
+    "home": "attested:BLD-0059"
+   },
+   "street": "Nel campiello retrostante appresso la Riva",
+   "relations": {},
+   "identity": "Cattarina e Sorelle Rossi is an inhabitant of the parish of San Boldo, Venice, in 1740; Cattarina e Sorelle Rossi lives in BLD-0059 (Casa Grande, Nel campiello retrostante appresso la Riva), rented from Paolo, Laura, Foscarina Donà for a recorded annual rent of 70.",
+   "attested": true
+  },
+  {
+   "id": "A49",
+   "name": "Giacomo Modena",
+   "occupation": null,
+   "home_uid": null,
+   "tenure": "shop tenant (non-resident)",
+   "landlord": "Girolamo e Fratelli Zorzi",
+   "rent": 30.0,
+   "workplaces": [
+    "BLD-0005"
+   ],
+   "provenance": {
+    "name": "attested:BLD-0005",
+    "workplace:BLD-0005": "attested:BLD-0005"
+   },
+   "street": "Nella Calesella",
+   "relations": {
+    "landlord": [
+     "A3"
+    ],
+    "neighbours": [
+     "A4",
+     "A5",
+     "A6"
+    ]
+   },
+   "identity": "Giacomo Modena is an inhabitant of the parish of San Boldo, Venice, in 1740; Giacomo Modena lives outside the parish and comes to San Boldo to work; Giacomo Modena rents BLD-0005 (Magazen da Salumi, Nella Calesella) as working premises; the landlord, A3 (Girolamo e Fratelli Zorzi), also lives in the parish; neighbours on Nella Calesella: A4 (Andrea Pasta), A5 (Giacomo e Fratello Modena), A6 (Antonio Tavelli).",
+   "attested": true
+  },
+  {
+   "id": "A50",
+   "name": "Giacomo Gregorin",
+   "occupation": null,
+   "home_uid": null,
+   "tenure": "shop tenant (non-resident)",
+   "landlord": "Michiel Priuli",
+   "rent": 10.0,
+   "workplaces": [
+    "BLD-0012"
+   ],
+   "provenance": {
+    "name": "attested:BLD-0012",
+    "workplace:BLD-0012": "attested:BLD-0012"
+   },
+   "street": "Zo del Ponte Storto",
+   "relations": {
+    "neighbours": [
+     "A10",
+     "A11"
+    ]
+   },
+   "identity": "Giacomo Gregorin is an inhabitant of the parish of San Boldo, Venice, in 1740; Giacomo Gregorin lives outside the parish and comes to San Boldo to work; Giacomo Gregorin rents BLD-0012 (Magazen da Legne, Zo del Ponte Storto) as working premises; neighbours on Zo del Ponte Storto: A10 (Comin Giacomo Gregorin), A11 (Salvador Orselli).",
+   "attested": true
+  },
+  {
+   "id": "A51",
+   "name": "Zuanne e Giulio Fratelli Roselli",
+   "occupation": null,
+   "home_uid": null,
+   "tenure": "shop tenant (non-resident)",
+   "landlord": "Maria Zane Venier",
+   "rent": 80.0,
+   "workplaces": [
+    "BLD-0019"
+   ],
+   "provenance": {
+    "name": "attested:BLD-0019",
+    "workplace:BLD-0019": "attested:BLD-0019"
+   },
+   "street": "In fondo al campo di S. Agostin",
+   "relations": {
+    "co_tenants": [
+     "A18"
+    ],
+    "neighbours": [
+     "A17"
+    ]
+   },
+   "identity": "Zuanne e Giulio Fratelli Roselli is an inhabitant of the parish of San Boldo, Venice, in 1740; Zuanne e Giulio Fratelli Roselli lives outside the parish and comes to San Boldo to work; Zuanne e Giulio Fratelli Roselli rents BLD-0019 (Magazeni da Oglio, In fondo al campo di S. Agostin) as working premises; Zuanne e Giulio Fratelli Roselli has the same landlord as A18 (Isabetta Michieli Poma); neighbours on In fondo al campo di S. Agostin: A17 (Zamaria Fontana).",
+   "attested": true
+  },
+  {
+   "id": "A52",
+   "name": "Pietro Salamon",
+   "occupation": null,
+   "home_uid": null,
+   "tenure": "shop tenant (non-resident)",
+   "landlord": "Antonio Albergoni",
+   "rent": 80.0,
+   "workplaces": [
+    "BLD-0055"
+   ],
+   "provenance": {
+    "name": "attested:BLD-0055",
+    "workplace:BLD-0055": "attested:BLD-0055"
+   },
+   "street": "Calle dell'ocche sotto il Portico",
+   "relations": {
+    "neighbours": [
+     "A44",
+     "A45"
+    ]
+   },
+   "identity": "Pietro Salamon is an inhabitant of the parish of San Boldo, Venice, in 1740; Pietro Salamon lives outside the parish and comes to San Boldo to work; Pietro Salamon rents BLD-0055 (Magazen, Calle dell'ocche sotto il Portico) as working premises; neighbours on Calle dell'ocche sotto il Portico: A44 (Silvestro Ricci), A45 (Antonio Rodea).",
+   "attested": true
+  }
+ ],
+ "parcels": [
+  {
+   "uid": "BLD-0001",
+   "place": "Vicin alla Chiesa",
+   "function": "Casa di residenza del pievano",
+   "top": "CASA",
+   "props": [
+    "RESIDENZA"
+   ],
+   "rent": null,
+   "rent_raw": null,
+   "owner": "Giovanni Maria Gregorin Pievano",
+   "tenant": null,
+   "trade": null,
+   "x": 291096.0871335811,
+   "y": 5035243.273753054,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0002",
+   "place": "sopra il Ponte vicin alla Chiesa",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 80.0,
+   "rent_raw": "80",
+   "owner": "Serenissimo Alvise Pisani",
+   "tenant": "Agostin Mauro",
+   "trade": null,
+   "x": 291107.9453679675,
+   "y": 5035251.832744679,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0003",
+   "place": "sopra il Ponte",
+   "function": "Palazzo Dominical",
+   "top": "CASA",
+   "props": [
+    "DOMINICALE"
+   ],
+   "rent": null,
+   "rent_raw": null,
+   "owner": "Girolamo e Fratelli Zorzi",
+   "tenant": null,
+   "trade": null,
+   "x": 291113.4317656221,
+   "y": 5035248.277071925,
+   "mid": "PALAZZO"
+  },
+  {
+   "uid": "BLD-0004",
+   "place": "Nella Calesella",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 50.0,
+   "rent_raw": "50",
+   "owner": "Eredi Cotelli",
+   "tenant": "Andrea Pasta",
+   "trade": null,
+   "x": 291118.5461978866,
+   "y": 5035253.057984626,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0005",
+   "place": "Nella Calesella",
+   "function": "Magazen da Salumi",
+   "top": "MAGAZZINO",
+   "props": [],
+   "rent": 30.0,
+   "rent_raw": "30",
+   "owner": "Girolamo e Fratelli Zorzi",
+   "tenant": "Giacomo Modena",
+   "trade": null,
+   "x": 291124.1053590542,
+   "y": 5035259.617836951,
+   "mid": "MAGAZZINO"
+  },
+  {
+   "uid": "BLD-0006",
+   "place": "Nella Calesella",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 116.0,
+   "rent_raw": "116",
+   "owner": "Scola de Mercanti alla Madonna dell'Orto",
+   "tenant": "Giacomo e Fratello Modena",
+   "trade": null,
+   "x": 291132.5552987737,
+   "y": 5035264.954678457,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0007",
+   "place": "Nella Calesella",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 85.0,
+   "rent_raw": "85",
+   "owner": "Piero Zuanne Capello",
+   "tenant": "Antonio Tavelli",
+   "trade": null,
+   "x": 291139.2262963526,
+   "y": 5035271.514534318,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0008",
+   "place": "Nella Calesella a man sinistra",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 48.0,
+   "rent_raw": "48",
+   "owner": "Monache d'Ogni Santi di questa città",
+   "tenant": "Alessandro Basi casariol",
+   "trade": null,
+   "x": 291128.4625049645,
+   "y": 5035272.761666763,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0009",
+   "place": "Nella Calesella a man sinistra",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 48.0,
+   "rent_raw": "48",
+   "owner": "Silvan Capello",
+   "tenant": "Francesco Battaglini",
+   "trade": null,
+   "x": 291131.6645009334,
+   "y": 5035282.52887104,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0010",
+   "place": "In Campo vicin alla Chiesa",
+   "function": "Palazzo",
+   "top": "CASA",
+   "props": [],
+   "rent": 250.0,
+   "rent_raw": "250",
+   "owner": "Giacomo e Fratelli Businelli",
+   "tenant": "Christoforo Scarello",
+   "trade": null,
+   "x": 291075.8516625131,
+   "y": 5035258.505847138,
+   "mid": "PALAZZO"
+  },
+  {
+   "uid": "BLD-0011",
+   "place": "Zo del Ponte Storto",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 56.0,
+   "rent_raw": "56",
+   "owner": "Tomaso Querini",
+   "tenant": "Comin Giacomo Gregorin",
+   "trade": null,
+   "x": 291093.1963044488,
+   "y": 5035260.396024137,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0012",
+   "place": "Zo del Ponte Storto",
+   "function": "Magazen da Legne",
+   "top": "MAGAZZINO",
+   "props": [],
+   "rent": 10.0,
+   "rent_raw": "10",
+   "owner": "Michiel Priuli",
+   "tenant": "Giacomo Gregorin",
+   "trade": null,
+   "x": 291091.3061585081,
+   "y": 5035267.956505526,
+   "mid": "MAGAZZINO"
+  },
+  {
+   "uid": "BLD-0013",
+   "place": "Zo del Ponte Storto",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 90.0,
+   "rent_raw": "90",
+   "owner": "Gabriel Rombenchi",
+   "tenant": "Salvador Orselli",
+   "trade": null,
+   "x": 291083.7456539571,
+   "y": 5035273.29329611,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0014",
+   "place": "Nella Calesella giù del detto Ponte",
+   "function": "Palazzo Dominical",
+   "top": "CASA",
+   "props": [
+    "DOMINICALE"
+   ],
+   "rent": null,
+   "rent_raw": null,
+   "owner": "Gabriel Rombenchi",
+   "tenant": null,
+   "trade": null,
+   "x": 291075.4624477847,
+   "y": 5035281.131716261,
+   "mid": "PALAZZO"
+  },
+  {
+   "uid": "BLD-0015",
+   "place": "Nella Calesella giù del detto Ponte",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 38.0,
+   "rent_raw": "38",
+   "owner": "Agostin Correggio da Napoli",
+   "tenant": "Cattarina Rossi",
+   "trade": null,
+   "x": 291095.1419723649,
+   "y": 5035274.794311465,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0016",
+   "place": "Nella Calesella giù del detto Ponte",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 65.0,
+   "rent_raw": "65",
+   "owner": "Angela Pauli relita di Francesco Terzi abitante in Colbertaldo",
+   "tenant": "Domenico Farbis",
+   "trade": null,
+   "x": 291101.1458613747,
+   "y": 5035283.466654339,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0017",
+   "place": "Nella Calesella giù del detto Ponte",
+   "function": "Casa Dominical",
+   "top": "CASA",
+   "props": [
+    "DOMINICALE"
+   ],
+   "rent": null,
+   "rent_raw": null,
+   "owner": "Michiel Pianton",
+   "tenant": null,
+   "trade": null,
+   "x": 291093.1406123569,
+   "y": 5035291.916585386,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0018",
+   "place": "Nella Calesella giù del detto Ponte",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 64.0,
+   "rent_raw": "64",
+   "owner": "Martin Garelli",
+   "tenant": "Francesco Ferandini",
+   "trade": null,
+   "x": 291102.0353075088,
+   "y": 5035290.693593645,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0019",
+   "place": "In fondo al campo di S. Agostin",
+   "function": "Magazeni da Oglio",
+   "top": "MAGAZZINO",
+   "props": [],
+   "rent": 80.0,
+   "rent_raw": "80",
+   "owner": "Maria Zane Venier",
+   "tenant": "Zuanne e Giulio Fratelli Roselli",
+   "trade": null,
+   "x": 291015.4639995518,
+   "y": 5035191.845800227,
+   "mid": "MAGAZZINO"
+  },
+  {
+   "uid": "BLD-0020",
+   "place": "In fondo al campo di S. Agostin",
+   "function": "Casa con orto",
+   "top": "MIXED",
+   "props": [],
+   "rent": 60.0,
+   "rent_raw": "60",
+   "owner": "Lunardo Venier",
+   "tenant": "Zamaria Fontana Fenestrer",
+   "trade": null,
+   "x": 291003.6944607382,
+   "y": 5035193.626666134,
+   "mid": "CASA,ORTO"
+  },
+  {
+   "uid": "BLD-0021",
+   "place": "Nella Calesella in fondo al Campo di S. Agostin",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 64.0,
+   "rent_raw": "64",
+   "owner": "Maria Zane Venier",
+   "tenant": "Isabetta Michieli Poma",
+   "trade": null,
+   "x": 291030.4333495334,
+   "y": 5035194.29715167,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0022",
+   "place": "Nella Calesella in fondo al Campo di S. Agostin",
+   "function": "Casa in più solari",
+   "top": "CASA",
+   "props": [],
+   "rent": 73.0,
+   "rent_raw": "73",
+   "owner": "Scola de Mercanti di S. Maria e S. Christofolo alla Madonna dell'Orto",
+   "tenant": "Zuanne Valle",
+   "trade": null,
+   "x": 291037.4379001587,
+   "y": 5035200.189906769,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0023",
+   "place": "Zo dal Ponte del Calice nel campiello",
+   "function": "Luoco a pepian serve per scuola di devozione",
+   "top": "OTHER",
+   "props": [],
+   "rent": 12.0,
+   "rent_raw": "12",
+   "owner": "Antonio Grimani",
+   "tenant": "Il Guardian del Sovegno della Beata Vergine de 7 Dolori nella Chiesa di S. Boldo",
+   "trade": null,
+   "x": 291050.5575570334,
+   "y": 5035204.192559468,
+   "mid": "LOCO,SCUOLA"
+  },
+  {
+   "uid": "BLD-0024",
+   "place": "Nella Calesella in detto luoco vicin alla Riva",
+   "function": "Casa a pepian vuota",
+   "top": "CASA",
+   "props": [
+    "VUOTA"
+   ],
+   "rent": 20.0,
+   "rent_raw": "20",
+   "owner": "Antonio Grimani",
+   "tenant": null,
+   "trade": null,
+   "x": 291055.0049199907,
+   "y": 5035198.744575338,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0025",
+   "place": "Nella Calle vicin alla Chiesa",
+   "function": "Palazzo Dominical",
+   "top": "CASA",
+   "props": [
+    "DOMINICALE"
+   ],
+   "rent": null,
+   "rent_raw": null,
+   "owner": "Antonio e Fratelli Grimani",
+   "tenant": null,
+   "trade": null,
+   "x": 291066.30907429,
+   "y": 5035233.5092535,
+   "mid": "PALAZZO"
+  },
+  {
+   "uid": "BLD-0026",
+   "place": "Zo dal Ponte per andar a S. Giacomo dall'Orio",
+   "function": "Palazzo soler di sopra",
+   "top": "CASA",
+   "props": [],
+   "rent": 105.0,
+   "rent_raw": "105",
+   "owner": "Antonio Grimani",
+   "tenant": "Paolo Emilio Marcobruni",
+   "trade": null,
+   "x": 291058.4514787952,
+   "y": 5035240.883185162,
+   "mid": "PALAZZO"
+  },
+  {
+   "uid": "BLD-0027",
+   "place": "Corte di Ca' da Mula",
+   "function": "Bottegha vuota",
+   "top": "BOTTEGA",
+   "props": [
+    "VUOTA"
+   ],
+   "rent": 12.0,
+   "rent_raw": "12",
+   "owner": "Costantin Loredan",
+   "tenant": null,
+   "trade": null,
+   "x": 291021.7609212143,
+   "y": 5035227.096297351,
+   "mid": "BOTTEGA"
+  },
+  {
+   "uid": "BLD-0028",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casetta a pepian",
+   "top": "CASA",
+   "props": [],
+   "rent": 14.0,
+   "rent_raw": "14",
+   "owner": "Polo Donà",
+   "tenant": "Giacomo Zuffolutto",
+   "trade": null,
+   "x": 291017.3135833706,
+   "y": 5035224.65024318,
+   "mid": "CASETTA"
+  },
+  {
+   "uid": "BLD-0029",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casa a pepian",
+   "top": "CASA",
+   "props": [],
+   "rent": 24.0,
+   "rent_raw": "24",
+   "owner": "Costantin Loredan",
+   "tenant": "Antonio Rossi",
+   "trade": null,
+   "x": 291011.3096816184,
+   "y": 5035219.980511284,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0030",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casa a pepian",
+   "top": "CASA",
+   "props": [],
+   "rent": 16.0,
+   "rent_raw": "16",
+   "owner": "Zuanne Vidiman",
+   "tenant": "Paula Zalivani",
+   "trade": null,
+   "x": 291006.9735238764,
+   "y": 5035218.646293829,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0031",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 20.0,
+   "rent_raw": "20",
+   "owner": "Zuanne Vidiman",
+   "tenant": "Giovanni Battista dal Polo",
+   "trade": null,
+   "x": 291003.6380196041,
+   "y": 5035217.089712295,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0032",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 56.0,
+   "rent_raw": "56",
+   "owner": "Zuanne Vidiman",
+   "tenant": "Carlo Zane",
+   "trade": null,
+   "x": 290993.5203051216,
+   "y": 5035218.090332863,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0033",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casetta a pepian",
+   "top": "CASA",
+   "props": [],
+   "rent": 10.0,
+   "rent_raw": "10",
+   "owner": "Nadal Loredan",
+   "tenant": "Battista Cosmo",
+   "trade": null,
+   "x": 290995.4104139223,
+   "y": 5035222.204133487,
+   "mid": "CASETTA"
+  },
+  {
+   "uid": "BLD-0034",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 40.0,
+   "rent_raw": "40",
+   "owner": "Giacomo Corner",
+   "tenant": "Lorenzo Piccioni",
+   "trade": null,
+   "x": 290995.8551300915,
+   "y": 5035227.985684082,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0035",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casa a pepian",
+   "top": "CASA",
+   "props": [],
+   "rent": 12.0,
+   "rent_raw": "12",
+   "owner": "Giacomo Corner",
+   "tenant": "Andrea Michieli",
+   "trade": null,
+   "x": 290998.9682660155,
+   "y": 5035229.875815837,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0036",
+   "place": "Corte di Ca' da Mula",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 44.0,
+   "rent_raw": "44",
+   "owner": "Alvise e Fratelli Civran",
+   "tenant": "Giacomo Cavaletti murer",
+   "trade": null,
+   "x": 291005.7504493548,
+   "y": 5035235.768570227,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0037",
+   "place": "Salizada per andar a S. Giacomo dall'Orio",
+   "function": "Casa, e Bottegha da Tentor",
+   "top": "MIXED",
+   "props": [],
+   "rent": 60.0,
+   "rent_raw": "60",
+   "owner": "Paulina Civran",
+   "tenant": "Nicolò Panciera",
+   "trade": "(Person) Dyeing",
+   "x": 291012.5326295099,
+   "y": 5035242.661977355,
+   "mid": "BOTTEGA,CASA"
+  },
+  {
+   "uid": "BLD-0038",
+   "place": "Calle delle Ocche",
+   "function": "Casa in due soleri",
+   "top": "CASA",
+   "props": [],
+   "rent": 36.0,
+   "rent_raw": "36",
+   "owner": "Alvise e Fratelli Civrani",
+   "tenant": "Francesco Battagia",
+   "trade": null,
+   "x": 291005.5280619166,
+   "y": 5035242.106036895,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0039",
+   "place": "Calle delle Ocche",
+   "function": "Casa vuota",
+   "top": "CASA",
+   "props": [
+    "VUOTA"
+   ],
+   "rent": 36.0,
+   "rent_raw": "36",
+   "owner": "Alvise e Fratelli Civrani",
+   "tenant": null,
+   "trade": null,
+   "x": 290999.635341336,
+   "y": 5035238.214590812,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0040",
+   "place": "Calle delle Ocche",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 40.0,
+   "rent_raw": "40",
+   "owner": "Giacomo Corner",
+   "tenant": "Cattarina Bosella",
+   "trade": null,
+   "x": 290987.8498994678,
+   "y": 5035230.654065949,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0041",
+   "place": "Corte di Ca' Manolesso",
+   "function": "Casa a pepian",
+   "top": "CASA",
+   "props": [],
+   "rent": 12.0,
+   "rent_raw": "12",
+   "owner": "Pio Ospital degl'Incurabili di questa Città",
+   "tenant": "Andrea Folin",
+   "trade": null,
+   "x": 290992.4085065576,
+   "y": 5035206.193680043,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0042",
+   "place": "Sopra la scala in Corte di Ca' Manolesso",
+   "function": "Casetta",
+   "top": "CASA",
+   "props": [],
+   "rent": 13.0,
+   "rent_raw": "13",
+   "owner": "Pio Ospital degl'Incurabili di questa Città",
+   "tenant": "Domenico Cleani",
+   "trade": null,
+   "x": 290990.1848411739,
+   "y": 5035203.858816577,
+   "mid": "CASETTA"
+  },
+  {
+   "uid": "BLD-0043",
+   "place": "Corte di Ca' Manolesso",
+   "function": "Casetta",
+   "top": "CASA",
+   "props": [],
+   "rent": 13.0,
+   "rent_raw": "13",
+   "owner": "Pio Ospital degl'Incurabili di questa città e Celeste Cattaneo",
+   "tenant": "Lunardo Bernardi",
+   "trade": null,
+   "x": 290986.1822354066,
+   "y": 5035202.191049273,
+   "mid": "CASETTA"
+  },
+  {
+   "uid": "BLD-0044",
+   "place": "Corte di Ca' Manolesso",
+   "function": "Magazen e mezadi",
+   "top": "MIXED",
+   "props": [],
+   "rent": 66.0,
+   "rent_raw": "66",
+   "owner": "Lodovico, e Celeste Fratelli Cattaneo",
+   "tenant": "Zuanne Battagia",
+   "trade": null,
+   "x": 290982.9578564202,
+   "y": 5035218.97976838,
+   "mid": "MAGAZZINO,MEZZANINA"
+  },
+  {
+   "uid": "BLD-0045",
+   "place": "Fuori di detta Corte",
+   "function": "Casa Grande in due soleri",
+   "top": "CASA",
+   "props": [
+    "GRANDE"
+   ],
+   "rent": 100.0,
+   "rent_raw": "100",
+   "owner": "Agostin Correggio",
+   "tenant": "Zuanne Battagia",
+   "trade": null,
+   "x": 290973.173686485,
+   "y": 5035221.981695496,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0046",
+   "place": "Sopra il Ponte in fazza Ca' Zini",
+   "function": null,
+   "top": null,
+   "props": [],
+   "rent": 100.0,
+   "rent_raw": "100",
+   "owner": "Maria Pavi Roselli acquistata da Giovanni Battista Dente",
+   "tenant": "Maria Pavi Roselli",
+   "trade": null,
+   "x": 290945.4889252782,
+   "y": 5035232.87760401,
+   "mid": null
+  },
+  {
+   "uid": "BLD-0047",
+   "place": "Giù dal Ponte in Calle dell'ocche",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 36.0,
+   "rent_raw": "36",
+   "owner": "Fratelli et Eredi",
+   "tenant": "Giovanni Andrea Cornello",
+   "trade": null,
+   "x": 290955.829043126,
+   "y": 5035220.536253051,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0048",
+   "place": "Calle dell'ocche",
+   "function": "Casa dominical",
+   "top": "CASA",
+   "props": [
+    "DOMINICALE"
+   ],
+   "rent": null,
+   "rent_raw": null,
+   "owner": "Giovanni Andrea, Fratelli e Sorelle Cornello",
+   "tenant": null,
+   "trade": null,
+   "x": 290945.1554298874,
+   "y": 5035215.421771757,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0049",
+   "place": "Calle dell'ocche",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 26.0,
+   "rent_raw": "26",
+   "owner": "Lodovico Zini",
+   "tenant": "Giovanni Battista Bonatello",
+   "trade": null,
+   "x": 290935.3712857736,
+   "y": 5035210.30729329,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0050",
+   "place": "Calle dell'ocche",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 34.0,
+   "rent_raw": "34",
+   "owner": "Lodovico Gaetano Albergoni",
+   "tenant": "Domenico Zender",
+   "trade": null,
+   "x": 290923.5858325864,
+   "y": 5035206.304644844,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0051",
+   "place": "Calle dell'ocche",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 38.0,
+   "rent_raw": "38",
+   "owner": "Giovanni Antonio Albergoni",
+   "tenant": "Zuanne Bellatto",
+   "trade": null,
+   "x": 290921.1397940901,
+   "y": 5035205.80431069,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0052",
+   "place": "Calle dell'ocche",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 26.0,
+   "rent_raw": "26",
+   "owner": "Francesco Moro",
+   "tenant": "Francesco Carrara",
+   "trade": null,
+   "x": 290923.0583206706,
+   "y": 5035214.296699582,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0053",
+   "place": "Calle dell'ocche sotto il Portico",
+   "function": "Casa a pepian e in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 20.0,
+   "rent_raw": "20",
+   "owner": "Pietro Albergoni",
+   "tenant": "Silvestro Ricci",
+   "trade": null,
+   "x": 290915.3582456518,
+   "y": 5035205.526333213,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0054",
+   "place": "Calle dell'ocche sotto il Portico",
+   "function": "Casa a pepian e in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 45.0,
+   "rent_raw": "45",
+   "owner": "Zuanne Negri segretario",
+   "tenant": "Antonio Rodea murer",
+   "trade": null,
+   "x": 290913.9128264914,
+   "y": 5035215.532856044,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0055",
+   "place": "Calle dell'ocche sotto il Portico",
+   "function": "Magazen",
+   "top": "MAGAZZINO",
+   "props": [],
+   "rent": 80.0,
+   "rent_raw": "80",
+   "owner": "Antonio Albergoni",
+   "tenant": "Pietro Salamon",
+   "trade": null,
+   "x": 290912.356231111,
+   "y": 5035223.204522127,
+   "mid": "MAGAZZINO"
+  },
+  {
+   "uid": "BLD-0056",
+   "place": "Fuori del detto sottoportico",
+   "function": "Casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 56.0,
+   "rent_raw": "56",
+   "owner": "Giovanni Antonio Fratelli e Sorelle Albergoni",
+   "tenant": "Giacomo Lavagi",
+   "trade": null,
+   "x": 290910.1325215121,
+   "y": 5035234.767613424,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0057",
+   "place": "Campiel delle Stroppe",
+   "function": "Casa vuota",
+   "top": "CASA",
+   "props": [
+    "VUOTA"
+   ],
+   "rent": 65.0,
+   "rent_raw": "65",
+   "owner": "Francesco Moro sta a S. Barnaba",
+   "tenant": "Zuanne Battagin",
+   "trade": null,
+   "x": 290917.4706354308,
+   "y": 5035236.768942247,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0058",
+   "place": "Campiel delle Stroppe",
+   "function": "casa in soler",
+   "top": "CASA",
+   "props": [],
+   "rent": 60.0,
+   "rent_raw": "60",
+   "owner": "Francesco Moro uxorio nomine",
+   "tenant": "Gasparo Montan",
+   "trade": null,
+   "x": 290922.1403448053,
+   "y": 5035237.880793485,
+   "mid": "CASA"
+  },
+  {
+   "uid": "BLD-0059",
+   "place": "Nel campiello retrostante appresso la Riva",
+   "function": "Casa Grande",
+   "top": "CASA",
+   "props": [
+    "GRANDE"
+   ],
+   "rent": 70.0,
+   "rent_raw": "70",
+   "owner": "Paolo, Laura, Foscarina Donà",
+   "tenant": "Cattarina e Sorelle Rossi",
+   "trade": null,
+   "x": 290887.8959249518,
+   "y": 5035193.40722932,
+   "mid": "CASA"
+  }
+ ]
+}

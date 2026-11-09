@@ -1,0 +1,3 @@
+{"agent_id": "A3", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A49 at BLD-0003; A49 is at BLD-0005"}
+{"agent_id": "A3", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 18, "detail": "meets A49 at BLD-0003; A49 is at BLD-0005"}
+{"agent_id": "A49", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A5 at BLD-0005; A5 is at no slot"}

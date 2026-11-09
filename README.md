@@ -76,7 +76,8 @@ it were absent. The shared event description is never regenerated. Test offline:
    `--cache explicit`, `--mode independent`. Gate: every run finishes; `local` shows lower event agreement than `shared`;
    `independent` shows meeting_mutual_rate near 0; `explicit` shows cached tokens > 0. Mock numbers mean nothing else.
 4. **Commit `predictions.md`.** Gate: the commit exists before any real run.
-5. **Small real run.** `python run_day.py --backend openai --limit 5`. Gate: no `*_parse_failures`; read the three
+5. **Small real run.** `python run_day.py --backend openai --agents A1,A3,A17,A49,A51` (five agents chosen on
+   register criteria, see the amendment in `predictions.md`; `--limit 5` takes the first five, all plain residents). Gate: no `*_parse_failures`; read the three
    `prompt_sample_*.txt`, `dialogues.json` and `interviews.json` by hand; check `explicit_cache_used` with `--cache explicit`.
 6. **Full parish, 3 runs per configuration:** shared-implicit, shared-explicit, local with dialogue on, local with dialogue off
    (all coordinated), plus independent once for P1.

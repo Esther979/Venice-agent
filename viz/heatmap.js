@@ -227,7 +227,45 @@
       }
       tfoot.append(tr);
     }
-    table.append(thead, tbody, tfoot);
+    const colgroup = el("colgroup");
+    colgroup.append(el("col", "c-rowhead"));
+    for (let i = 0; i < C.cols.length; i += 1) colgroup.append(el("col", "c-cell"));
+    table.append(colgroup, thead, tbody, tfoot);
+    fit();
+  }
+
+  /* Size the table from the space it has: columns share the width, rows share the height, text follows the cell.
+     Below the minimum cell size the table keeps that size and scrolls inside its box instead. */
+  function fit() {
+    const main = $("hm-main"), table = $("hm-table");
+    if (!main || !table || !table.rows.length || main.clientWidth === 0) return;
+    const n = Math.max(1, cache.cols?.length || 1);
+    const cs = getComputedStyle(main);
+    const availW = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8;
+    const gap = 2;
+    const rowheadW = Math.round(Math.min(150, Math.max(84, availW * 0.09)));
+    const colW = Math.floor(Math.min(140, Math.max(40, (availW - rowheadW) / n - gap)));
+    table.style.width = `${rowheadW + n * (colW + gap) + gap}px`;
+    table.querySelector("col.c-rowhead").style.width = `${rowheadW}px`;
+    table.querySelectorAll("col.c-cell").forEach((c) => { c.style.width = `${colW}px`; });
+
+    // rows: agent rows share what is left of the visible height after header, key, group and footer rows
+    const bodyRows = table.tBodies[0].querySelectorAll("tr:not(.key-row):not(.group-row)").length || 1;
+    const top = table.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop;
+    const fixed = (table.tHead?.offsetHeight || 0) + (table.tFoot?.offsetHeight || 0)
+      + [...table.tBodies[0].querySelectorAll("tr.key-row, tr.group-row")].reduce((s, r) => s + r.offsetHeight, 0);
+    const availH = main.clientHeight - top - fixed - parseFloat(cs.paddingBottom) - 8;
+    // on narrow screens the view grows with its content, so its height says nothing about the space: fixed rows
+    const stacked = window.matchMedia("(max-width: 900px)").matches;
+    // rows never get much taller than the cells are wide, so a few agents on a wide screen do not become slabs
+    const rowCap = Math.min(56, Math.max(24, colW * 0.6));
+    const rowH = stacked ? 28 : Math.round(Math.min(rowCap, Math.max(24, availH / bodyRows - gap)));
+    const fs = Math.min(16, Math.max(10.5, Math.min(colW * 0.24, rowH * 0.5)));
+    table.style.setProperty("--row-h", `${rowH}px`);
+    table.style.setProperty("--cell-fs", `${fs.toFixed(1)}px`);
+    // header rows stay visible when many agents scroll: the second header row sticks below the first
+    const r1 = table.tHead?.rows[0];
+    if (r1) table.style.setProperty("--head1-h", `${r1.offsetHeight + gap}px`);
   }
 
   // ---- detail of one cell ------------------------------------------------------------------------------------------
@@ -305,6 +343,7 @@
 
   function init(a) {
     api = a;
+    new ResizeObserver(() => { if (api.S.view === "heatmap") fit(); }).observe($("hm-main"));
     $("hm-order").onchange = (e) => { ui.order = e.target.value; render(); };
     $("hm-verdicts").onchange = (e) => { ui.verdicts = e.target.checked; render(); };
   }

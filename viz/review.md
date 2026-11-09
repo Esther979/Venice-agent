@@ -4,6 +4,8 @@
 
 每条格式：位置 → 现象 → 建议。做完一条就把 `[ ]` 改成 `[x]`，写上提交号。
 
+11-09 清理：删掉三条不再适用的。空心、实心那条（`attested` 由 `world.py` 从出处计算，导出时每个 agent 都有，第四节对应的问题一并删掉）；运行选择器截取堂区名（MVP 只做 San Boldo）；缩放时重建地块（只在比 San Boldo 大得多的堂区才会卡，MVP 不涉及）。
+
 ## 一、小 bug
 
 - [ ] **教堂标记被展开簇挡住**（`render()`，`layer-expanded` 在 `layer-church` 之上）
@@ -14,10 +16,6 @@
   真实运行里有一次事件是 `start_hour: 11, end_hour: 12`。按现在的写法，光晕只在 11 点出现。如果 `end_hour` 是包含的，就少画了一小时；如果 `start_hour == end_hour`，光晕永远不出现。`agents.py` 的 prompt 只写了 `<6-21>`，没有说是否包含结束小时。
   建议：先和 A 确认语义（见第四节），再改成 `<=` 或保持 `<`，并在注释里写明。
 
-- [ ] **空心、实心的判断和计划相反**（`render()`、`renderOutside()`，`a?.attested === false`）
-  计划写的是"实心表示 `attested == true`，空心表示其余"。代码是"只有 `attested === false` 才空心"，字段缺失时画成实心。现在数据里都有这个字段，所以看不出差别；以后合成层如果漏写这个字段，会被当成登记册里的人。
-  建议：改成 `a?.attested !== true` 为空心。
-
 - [ ] **运行文件加载失败没有处理**（`loadRun()`）
   `index.json` 读不到时有提示，但某个 `<run>.json` 读不到（导出一半、文件被删）时，Promise 报错没人接，页面停在上一次的状态，用户不知道发生了什么。
   建议：`loadRun` 里加 try/catch，失败时在顶栏提示条显示 "Could not load <run>"，并保留上一次运行。
@@ -25,10 +23,6 @@
 - [ ] **找不到数据时提示的命令不完整**（`init()` 的错误提示）
   提示写的是 `python export_viz.py`，只会导出 `results/`。本地 mock 运行在 `runs/` 里，需要加 `--include-runs`。
   建议：提示里写全两种用法。
-
-- [ ] **运行选择器的名字截取依赖堂区名有两个词**（`init()`，正则 `^[^_]+_[^_]+_`）
-  `San_Boldo_...` 能截掉堂区名，但单个词的堂区（比如以后的某个堂区名不带 San）会多截掉一段，把 `shared-implicit` 之类的因子吃掉。
-  建议：用 `index.json` 里的 `factors` 拼显示名，或者按 `world.parish` 的实际长度截取。
 
 - [ ] **同一小时两格日程被静默丢掉**（`prepare()`，`slotAt` 只取第一格）
   模型偶尔会给同一小时写两格，现在只取第一格，第二格的地点和 `meets` 不显示也不提示。
@@ -62,10 +56,6 @@
 
 ## 三、代码整洁与性能
 
-- [ ] **每次缩放都重建所有地块**（`render()` 里 `g.selectAll("*").remove()`，教堂同理）
-  缩放事件每帧都调用 `render()`，每次都删掉再重建全部针。San Boldo 59 个地块看不出卡，换到约 200 条的堂区、再加 52 人以上的运行可能会掉帧。
-  建议：只在"针 ↔ 圆点"切换或针高变化时重建形状，平时只更新 `transform`。
-
 - [ ] **时间轴的柱子和刻度用了写死的 `-16`**（`renderTimebar()`）
   `x(hh) - 16` 是在补 `.timebar` 的内边距。改 CSS 内边距时柱子会和滑块错位。
   建议：在 `sliderGeometry()` 里直接用滑块相对 `#density` 的位置计算，不再减常数。
@@ -73,7 +63,7 @@
 - [ ] **窗口变化时时间轴重画两次**（`ResizeObserver` 和 `window.resize` 都调用 `renderTimebar()`）
   建议：只留 `ResizeObserver`，同时观察 `.timebar`。
 
-- [ ] **版本号要手动同时改两处**（`index.html` 里 `?v=2026-11-08.6`）
+- [ ] **版本号要手动同时改四处**（`index.html` 里 `style.css`、`dialogue.js`、`heatmap.js`、`app.js` 的 `?v=`）
   容易漏改一个，又出现新 HTML 配旧 JS。
   建议：`export_viz.py` 顺手写一个 `viz/data/build.json`，页面按它加版本号；或者在本地开发时用带 `Cache-Control: no-store` 的简单服务脚本代替 `python -m http.server`。
 
@@ -84,4 +74,3 @@
 
 - [ ] **`end_hour` 是否包含结束那一小时**：决定第一节的光晕怎么画，也影响 B 判断"弥撒时 agent 在不在教堂"。建议在 `agents.py` 的 prompt 和 MVP 计划第六节里都写明。
 - [ ] **会面能不能发生在 `OUTSIDE_PARISH`**：双方都在堂区外时地图上没有位置画线。如果规则上本来就不允许，前端就不用处理；如果允许，侧框要能显示。
-- [ ] **`attested` 字段以后是否保证存在**：决定第一节"空心、实心"那条的写法是否必须改。

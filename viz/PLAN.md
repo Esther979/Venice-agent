@@ -649,3 +649,158 @@ San Boldo 里和现在 `verify.py`（TOP 加原文）结论不同的只有 BLD-0
 - 右侧详情栏宽度 `clamp(17rem, 20vw, 28rem)`，字号随屏幕宽度在 13 到 16px 之间；图例同理。对话面板的左右两栏也改为按屏幕宽度比例（`clamp`），气泡最宽 56rem。
 - 人多时（52 人）表头固定在面板顶部，滚动时不消失。为此去掉了表格外层的横向滚动框，由面板本身负责两个方向的滚动。
 - 已检查：2560、1440、1280、900、360 宽度，5 人真实运行和 52 人 mock 运行。2560 宽时格子约 100 × 56px、字号 16px；页面在所有宽度下都没有横向溢出，无控制台错误。
+
+---
+
+# 第四步：协议轨迹面板（C，第 4 天，读 trace.jsonl）
+
+视图标签 "Protocol"，标签上加一行注释小字 "how agents schedule meetings"，让第一次打开页面的人知道这个视图是干什么的。它回答的问题：**coordinated 模式下，会面是怎么谈成或谈崩的，修复改了什么，成本花在哪一步。** 地图和对话面板展示结果，这个面板展示过程。
+
+## 前置
+
+- 带 trace 的只有 11-09 的五次 DeepSeek 试跑。`viz` 已在 f77551f 合并 `main`，它们已经在 `results/` 里。
+- `export_viz.py` 已经导出了 `trace`、`plans_raw` 和 `run.has_trace`，**本步不用改导出**。
+- 10-01 的六次运行没有 trace，面板显示空状态："This run predates the event log (trace.jsonl)."，并且只显示能从 `schedules` 推出来的部分（见"independent 与旧运行"）。
+
+## 协议实际怎么走（读 `run_day.py` 得出）
+
+这是面板要画出来的东西，先写清楚，组里对一遍：
+
+1. agent 按登记册顺序**一个一个**排日程。第 n 个人能看到前 n−1 个人发给他的邀请（`plan_called.detail.invitations`）。
+2. 排完先做提交前检查（`violations_before`）。有违规就调用一次修复（`repair_called`），再检查一次（`violations_after`）。
+   注意：`violations_after.detail.repaired` 表示**调用了修复**，不表示修好了；修复输出解析失败时，日程保持原样。
+3. 逐条处理收到的邀请：同一小时、同一地点，且对方也列了自己，记为 `meeting_committed`；否则记为 `meeting_declined`（`was_at` 是自己那一小时实际所在的地方），并从邀请方的日程里删掉这次会面。
+4. 自己日程里的会面：对方**已经排过**的，当场核对，对不上就记 `meeting_aborted_mismatch` 并删掉；对方**还没排**的，变成邀请（`invitation_sent`），放进对方的收件箱。
+5. 所有人排完后，邀请对象如果根本没被运行（`--agents` 选的子集、`--limit`、或者被跳过），记 `invitation_to_agent_not_run`，并从邀请方日程里删掉。
+6. 一对人当天第一次互认的会面会生成一段对话，之后重复见面不再对话（`metrics.protocol.repeat_meetings_without_new_conversation`）。
+
+**几个容易误读的地方，面板必须讲清楚：**
+
+- **邀请只会往下传。** 先排的人只能发邀请，不能收；最后排的人收得最多，也最受约束。所以排序位置本身就是一个变量。
+- **"没运行"不是协议失败。** 11-09 的 `local, coordinated, dialogue on (113414)` 一共发出 8 个邀请，其中 5 个发给了不在本次运行里的 A4、A5、A7。原因是这次只抽了 5 个人试跑，属于抽样造成的，不是协议出了问题。这一类必须单独着色，不能和"拒绝"混在一起，否则会把全堂区运行前的试跑读成协议很差。
+- **修复的做法是删掉，不是改约。** 同一次运行里，A49 的原始计划在 12 点和 13 点要见已经排过的 A3，但 A3 当时不在 BLD-0005。修复的结果是删掉这两次会面，地点一个没改。"违规从 2 降到 0"，代价是少了两次会面。面板要让这个代价看得见：对比原始计划和最终日程。
+- **没有 trace 事件不代表什么都没发生。** 对方已经排过、而且核对通过的会面，不记任何事件，只能从最终日程里看出来。
+
+## 布局
+
+上面一条漏斗，下面一张"阶梯"，右侧是选中 agent 的详情。窄屏时三块上下排列。
+
+    +-----------------------------------------------------------------------------+
+    | FUNNEL  declared in raw plans 13 -> removed by repair 2 -> invitations 8    |
+    |         -> committed 3 | declined 0 | not run 5 ;  aborted mismatch 0       |
+    |         -> mutual in final schedules 6 (3 pairs) -> dialogues 1             |
+    +--------------------------------------------------+--------------------------+
+    | LADDER (planning order, top = first)             | AGENT  A49               |
+    |  #  agent  in  plan    before repair after  out  | raw plan vs final        |
+    |  1  A1      0  1.9k    0      -      0     1 ->  | 12 BLD-0005 A3  -> (gone)|
+    |  2  A3      0  1.9k    0      -      0     3 ->  | 13 BLD-0005 A3  -> (gone)|
+    |  3  A17     0  2.1k    0      -      0     3 ->  | 18 BLD-0005 A5  -> (gone,|
+    |  4  A49     0  2.1k    2      2.8k   0     1 ->  |               not run)   |
+    |  5  A51     3  2.2k    0      -      0     0     | violations before:       |
+    |    arrows on the left: invitation from row i to   |   meeting_not_mutual x2  |
+    |    row j (j > i), coloured by outcome            | repair: parsed, 2.8k tok |
+    +--------------------------------------------------+--------------------------+
+
+### 漏斗（上）
+
+一行数字，每一环都能点，点了以后阶梯里只高亮相关的行和箭头：
+
+- **Declared in raw plans**：`plans_raw` 里所有 `meets` 的条目数（有方向，A 列 B 算一条）。
+- **Removed by repair**：同一个 (agent, hour, partner) 在 `plans_raw` 里有、修复后没有的条目数。修复后的日程 trace 里没有，用"原始计划减去最终日程，再减去下面各类删除"推出来。为避免推错，推不平时直接显示 "n (derived)"，并在悬停里说明算法。
+- **Invitations sent**，再分成 committed、declined、not run 三段，各用一种颜色。
+- **Aborted mismatch**：和对方已排日程核对不上的。
+- **Mutual in final schedules**：沿用 `metrics.meetings`，不在前端重算。
+- **Dialogues**：`dialogues.length`。
+
+漏斗下面一行灰字写明本次运行的模式和抽样：`coordinated · 5 of 52 agents run (A1, A3, A17, A49, A51)`。
+
+### 阶梯（左）
+
+每个 agent 一行，**按排程顺序**（`plan_called` 的 `seq`），不按 id。列：
+
+| 列 | 来源 |
+|---|---|
+| 序号、agent | `plan_called` 的顺序 |
+| In：收到的邀请数 | `plan_called.detail.invitations` |
+| Plan：tokens，悬停看 prompt、output、cached | `plan_called.detail` |
+| Before：违规数，悬停看种类 | `violations_before.detail.kinds` |
+| Repair：tokens；没调用写 "–"；解析失败标警告 | `repair_called` |
+| After：违规数 | `violations_after` |
+| Replies：对收到的邀请怎么回 | `meeting_committed`、`meeting_declined` |
+| Out：发出的邀请数 | `invitation_sent` |
+| Time：这一行花了多少秒 | 相邻 `plan_called` 事件的 `t` 差 |
+
+Time 这一列对应分工文档里说的"瓶颈是排日程阶段的串行调用时间"。52 人时能直接看到总时间是怎么一行一行累出来的。
+
+**左边的箭头**：每个邀请画一条从邀请方那一行到受邀方那一行的弧线（总是往下），颜色表示结果：
+
+- committed：实线，主色；
+- declined：实线，警示色，末端画 ×；
+- not run：灰色虚线，末端停在阶梯外的一个 "not run" 区域，不连到任何行；
+- aborted mismatch 不是邀请，在那一行的 Replies 列里标出，不画弧线。
+
+52 人时弧线会很密，所以默认只画选中行相关的弧线，其余显示成每行旁边的小计数。图例旁边加开关 "Show all invitations"。颜色之外再用线型和端点符号区分，不能只靠颜色。
+
+### 详情（右，选中一行时出现）
+
+- **原始计划和最终日程对比**：沿用第二步的 16 格日程条，上下两条，有变化的小时加框。逐条列出变化，每条写明原因：
+  - `removed by repair`（修复后没有了）
+  - `declined by A51`（被对方拒绝）
+  - `invitee not run`（对方没有运行）
+  - `aborted: A3 was at BLD-0012`（和已排的人对不上）
+  - 地点变化（修复改了地点）
+- **违规**：before 和 after 的种类和个数。`violations.jsonl` 是最终日程的完整检查结果，有的话按条列出（layer、kind、hour、detail）。
+- **这一行收发的所有邀请**：每条可点，点了跳到地图视图的那个小时，并选中双方。
+- **成本**：plan 和 repair 两次调用的 tokens，标出 cached 的部分。按分工文档的说法，这批运行的缓存命中率很高，要看未缓存部分。
+
+### 排序位置的影响（小图，放在阶梯下面，可折叠）
+
+散点：横轴是排程位置，纵轴是 violations before，点的大小是收到的邀请数。5 个人看不出东西，留给第 3、4 天的 52 人运行。如果后排的人违规明显更多，这就是 coordinated 协议的一个结构性代价，可以写进报告。
+
+## independent 与旧运行
+
+- **independent 模式**没有邀请这一步，trace 里只有调用和违规。阶梯照常显示前几列，箭头区域换成从 `schedules` 推出的单方声明（虚线，"declared, not checked"）。漏斗只显示 declared 和 mutual：11-09 的 `shared, independent` 运行是"声明 3 次，互认 0 次"，正好可以和 coordinated 对照。
+- **没有 trace 的旧运行**：显示空状态，以及 declared 和 mutual 两个数（从 `schedules` 和 `metrics` 算），并注明 "No event log for this run"。
+
+## 状态、URL 与联动
+
+- 沿用全局 `selectedAgent`：在地图或对话面板选中的人，切到这里时他那一行自动高亮并滚动到可见。
+- URL hash 加 `v=protocol`，和 `a=` 组合使用。
+- 点漏斗里的某一环，只是在本视图里过滤，不改全局状态。
+
+## 代码
+
+- 新文件 `viz/protocol.js`。
+- `prepare()` 新增 `protocol`：
+  - `order`：排程顺序；
+  - `rows[aid]`：每行的数字；
+  - `invites`：每个邀请一条 `{from, to, hour, location, outcome, seq}`。用 `(from, to, hour)` 作键，把 `invitation_sent` 和后面的 `meeting_committed` / `meeting_declined` / `invitation_to_agent_not_run` 对上。注意 committed 和 declined 记在受邀方名下，字段名是 `with`；not run 记在邀请方名下，字段名是 `to`。
+  - `diff[aid]`：原始计划和最终日程逐小时比较的结果。
+- 对不上的事件（比如只有 sent 没有结果）不要丢掉，记成 `outcome: "unresolved"` 并在控制台警告。这一般说明运行中途崩溃后用 `--resume` 续跑过，正好是需要人看一眼的情况。
+
+## 开发数据
+
+| 用途 | 运行 |
+|---|---|
+| 有修复、有没运行的邀请、有承诺 | `local-nocache_coordinated_dlg-on_…20261109-113414` |
+| shared 模式，有 `event_described` | `shared-implicit_coordinated_dlg-on_…20261109-113414` |
+| independent，对照 | `shared-implicit_independent_dlg-on_…20261109-113758` |
+| 没有 trace | 任意 10-01 运行 |
+| declined、aborted mismatch、修复解析失败 | 五次真实运行里都没有出现，用 mock 生成：`python run_day.py --backend mock --mode coordinated --limit 52`，输出在 `runs/`，用 `export_viz.py --include-runs` 导出 |
+
+## 完成标准
+
+- [ ] 五次 11-09 运行都能在 Protocol 视图打开
+- [ ] 113414 local 运行的漏斗数字和 `metrics.protocol` 对得上：invitations 8、committed 3、not run 5、violations before 2、after 0、repairs 1
+- [ ] A49 那一行的详情列出三处变化：12 点和 13 点是 "removed by repair"，18 点是 "invitee not run"
+- [ ] not run 的弧线是灰色虚线，和 declined 在没有颜色时也能区分
+- [ ] independent 运行显示"声明 3，互认 0"，没有邀请弧线报错
+- [ ] 10-01 旧运行显示空状态，不报错
+- [ ] mock 52 人运行：默认不满屏弧线；选中一行只显示这一行的弧线；能看到 declined 和 aborted mismatch 的样式
+- [ ] 点一条邀请能跳到地图视图的对应小时，并选中双方
+- [ ] 360px 宽下阶梯可以横向滚动，但页面本身不横向溢出
+
+## 需要和 A 确认
+
+- 修复删掉了哪些会面，现在只能靠原始计划减去最终日程推出来。如果 A 能在 `violations_after.detail` 里加一个 `removed_meets: [{hour, with}]`，漏斗里那一环就不用推了。没有这个字段时前端照常工作。
+- `repaired` 现在表示"调用了修复"。建议改名或者另加一个 `repair_parsed`，避免误读成"修好了"。

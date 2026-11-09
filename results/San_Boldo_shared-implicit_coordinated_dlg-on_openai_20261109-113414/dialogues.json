@@ -1,0 +1,80 @@
+[
+ {
+  "a": "A3",
+  "b": "A49",
+  "hour": 15,
+  "location": "BLD-0005",
+  "lines": [
+   {
+    "speaker": "A3",
+    "text": "BLD-0005 is a magazen da salumi, and the rent is 30."
+   },
+   {
+    "speaker": "A49",
+    "text": "BLD-0005 is where I work; the shutters were opened at 08:00 and the shop stayed closed through the morning for the feast."
+   },
+   {
+    "speaker": "A3",
+    "text": "The mass for Sant'Ubaldo at PARISH_CHURCH began at 09:00."
+   },
+   {
+    "speaker": "A49",
+    "text": "The procession went from the church through the Campo and along the Calesella, past the Ponte and back."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003 is a palazzo dominical, sopra il Ponte."
+   },
+   {
+    "speaker": "A49",
+    "text": "At 12:00 I returned to BLD-0005 and checked the magazen and its stock."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0005",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "location",
+    "value": "BLD-0005"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "use",
+    "value": "other"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "location",
+    "value": "BLD-0003"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0005 use=warehouse",
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 kind=procession"
+  ],
+  "facts_not_said": [
+   "BLD-0003 use=other"
+  ]
+ }
+]

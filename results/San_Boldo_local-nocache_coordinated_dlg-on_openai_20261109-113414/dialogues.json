@@ -1,0 +1,85 @@
+[
+ {
+  "a": "A17",
+  "b": "A51",
+  "hour": 16,
+  "location": "BLD-0019",
+  "lines": [
+   {
+    "speaker": "A17",
+    "text": "BLD-0019 has its windows measured for repair after the feast."
+   },
+   {
+    "speaker": "A51",
+    "text": "BLD-0019 is a warehouse for oil, and the feast mass at PARISH_CHURCH was at 10:00."
+   },
+   {
+    "speaker": "A17",
+    "text": "BLD-0020 is a house with a garden, and I heard the procession waited at the church portico at 11:00."
+   },
+   {
+    "speaker": "A51",
+    "text": "BLD-0019 is rented for 80, and the feast continues with business in the afternoon."
+   },
+   {
+    "speaker": "A17",
+    "text": "BLD-0020 is rented for 60, and the feast mass began at 10:00."
+   },
+   {
+    "speaker": "A51",
+    "text": "BLD-0019 is next to BLD-0020 on In fondo al campo di S. Agostin."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0019",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0019",
+    "field": "location",
+    "value": "In fondo al campo di S. Agostin"
+   },
+   {
+    "about": "BLD-0020",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0020",
+    "field": "location",
+    "value": "In fondo al campo di S. Agostin"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0019 use=warehouse",
+   "BLD-0020 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=10",
+   "EV1 kind=procession",
+   "EV1 start_hour=11"
+  ],
+  "facts_not_said": []
+ }
+]

@@ -1,0 +1,332 @@
+{
+ "A1": [
+  [
+   6,
+   "at BLD-0001: Rising and private prayer before the day's duties."
+  ],
+  [
+   7,
+   "at BLD-0001: Breakfast and reading the office."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Preparing the church and vestments for the feast mass."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Celebrating mass for Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Leading the procession from the church through the Campo and Calesella."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Returning procession and closing prayers in church."
+  ],
+  [
+   12,
+   "at BLD-0001: Dinner at the casa del pievano."
+  ],
+  [
+   13,
+   "at BLD-0001: Rest and private reading."
+  ],
+  [
+   14,
+   "at BLD-0001: Reviewing parish accounts and register notes."
+  ],
+  [
+   15,
+   "at PARISH_CHURCH: Hearing confessions and attending to parishioners."
+  ],
+  [
+   16,
+   "at PARISH_CHURCH: Evening prayers and cleaning of the church after the feast."
+  ],
+  [
+   17,
+   "at BLD-0001: Supper and quiet at home."
+  ],
+  [
+   18,
+   "at BLD-0001: Reading the office."
+  ],
+  [
+   19,
+   "at BLD-0001: Private prayer."
+  ],
+  [
+   20,
+   "at BLD-0001: Preparing for the night."
+  ],
+  [
+   21,
+   "at BLD-0001: Retiring to rest."
+  ]
+ ],
+ "A3": [
+  [
+   6,
+   "at BLD-0003: Rising and dressing at home in the Palazzo Dominical."
+  ],
+  [
+   7,
+   "at BLD-0003: Breakfast at home with the household."
+  ],
+  [
+   8,
+   "at BLD-0003: Preparing for the feast, putting on good clothes."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending mass for Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joining the procession from the church through the Campo."
+  ],
+  [
+   11,
+   "at BLD-0004: Walking along the Calesella with the procession, past the closed houses."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Returning to the church at the end of the procession."
+  ],
+  [
+   13,
+   "at BLD-0003: Dinner at home on the feast day."
+  ],
+  [
+   14,
+   "at BLD-0003: Resting at home."
+  ],
+  [
+   15,
+   "at BLD-0005: Checking the magazen da salumi, closed for the holiday."
+  ],
+  [
+   16,
+   "at BLD-0003: Reviewing household accounts at home."
+  ],
+  [
+   17,
+   "at BLD-0003: Receiving A49 at the palazzo about the shop rent. (with A49)"
+  ],
+  [
+   18,
+   "at BLD-0003: Continuing business talk with A49 on the rent. (with A49)"
+  ],
+  [
+   19,
+   "at BLD-0003: Supper at home."
+  ],
+  [
+   20,
+   "at BLD-0003: Sitting with the household after supper."
+  ],
+  [
+   21,
+   "at BLD-0003: Retiring for the night."
+  ]
+ ],
+ "A17": [
+  [
+   6,
+   "at BLD-0020: Rising and dressing at home; opening the shutters of the casa con orto."
+  ],
+  [
+   7,
+   "at BLD-0020: Breaking fast at home; the workshop stays closed for the feast."
+  ],
+  [
+   8,
+   "at BLD-0020: Sweeping the courtyard and checking the orto before going out."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending mass for Sant'Ubaldo in the parish church."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joining the procession leaving the church through the Campo."
+  ],
+  [
+   11,
+   "at BLD-0001: Procession passes along the Calesella by the church; walking in it."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Procession returns to the church; final prayers of the feast."
+  ],
+  [
+   13,
+   "at BLD-0020: Dinner at home after the morning's devotions."
+  ],
+  [
+   14,
+   "at BLD-0020: Resting at home; the workshop remains shut for the holiday."
+  ],
+  [
+   15,
+   "at BLD-0019: Walking to the magazeni da oglio at the fondo del campo."
+  ],
+  [
+   16,
+   "at BLD-0020: Back home; checking stored timber and glass in the orto."
+  ],
+  [
+   17,
+   "at BLD-0020: Repairing a window frame in the courtyard of the house."
+  ],
+  [
+   18,
+   "at BLD-0020: Supper at home with the household."
+  ],
+  [
+   19,
+   "at BLD-0020: Sitting in the orto in the evening air."
+  ],
+  [
+   20,
+   "at BLD-0020: Closing shutters and securing the workshop door."
+  ],
+  [
+   21,
+   "at BLD-0020: Retiring for the night."
+  ]
+ ],
+ "A49": [
+  [
+   6,
+   "at OUTSIDE_PARISH: wakes and prepares to walk to the parish"
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: walks toward San Boldo"
+  ],
+  [
+   8,
+   "at BLD-0005: arrives at the magazen and checks the stock"
+  ],
+  [
+   9,
+   "at BLD-0005: stays inside the closed magazen during the mass"
+  ],
+  [
+   10,
+   "at BLD-0005: waits in the magazen while the procession passes outside"
+  ],
+  [
+   11,
+   "at BLD-0005: remains in the magazen, closed until afternoon"
+  ],
+  [
+   12,
+   "at BLD-0005: eats a midday meal in the magazen"
+  ],
+  [
+   13,
+   "at BLD-0005: opens the magazen and sets out goods"
+  ],
+  [
+   14,
+   "at BLD-0005: serves customers in the magazen"
+  ],
+  [
+   15,
+   "at BLD-0005: continues tending the shop"
+  ],
+  [
+   16,
+   "at BLD-0005: talks with A5 at the magazen (with A5)"
+  ],
+  [
+   17,
+   "at BLD-0005: serves customers and tidies the counter"
+  ],
+  [
+   18,
+   "at BLD-0005: closes the magazen and secures the shutters"
+  ],
+  [
+   19,
+   "at BLD-0005: finishes closing up and leaves"
+  ],
+  [
+   20,
+   "at OUTSIDE_PARISH: walks home outside the parish"
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: arrives home and rests"
+  ]
+ ],
+ "A51": [
+  [
+   6,
+   "at OUTSIDE_PARISH: Wake and prepare; travel from outside the parish toward San Boldo."
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: Continue travel to the parish; arrive near the Campo."
+  ],
+  [
+   8,
+   "at BLD-0019: Open the oil warehouse; check stock before the holiday."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attend mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Join the procession leaving the church through the Campo."
+  ],
+  [
+   11,
+   "at BLD-0019: Return past the Campo and Calesella; stand at the warehouse door."
+  ],
+  [
+   12,
+   "at BLD-0019: Warehouse closed for the holiday; secure the doors."
+  ],
+  [
+   13,
+   "at OUTSIDE_PARISH: Midday meal outside the parish."
+  ],
+  [
+   14,
+   "at OUTSIDE_PARISH: Rest during the holiday afternoon."
+  ],
+  [
+   15,
+   "at OUTSIDE_PARISH: Rest during the holiday afternoon."
+  ],
+  [
+   16,
+   "at OUTSIDE_PARISH: Prepare to return to the parish as shops reopen."
+  ],
+  [
+   17,
+   "at BLD-0019: Reopen the oil warehouse for the late afternoon."
+  ],
+  [
+   18,
+   "at BLD-0019: Weigh and record oil stock at the warehouse."
+  ],
+  [
+   19,
+   "at BLD-0019: Serve customers at the oil warehouse."
+  ],
+  [
+   20,
+   "at BLD-0019: Close the warehouse; lock the doors."
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: Leave the parish and return home."
+  ]
+ ]
+}

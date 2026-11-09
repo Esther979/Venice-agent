@@ -1,0 +1,156 @@
+{
+  "parish": "San Boldo",
+  "factors": {
+    "knowledge": "local",
+    "cache": null,
+    "explicit_cache_used": false,
+    "mode": "coordinated",
+    "dialogue": "off"
+  },
+  "backend": "openai",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "model_options": {
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_tokens": 4096
+  },
+  "run": {
+    "resumed": false,
+    "trace_events": 34,
+    "workers": 4,
+    "agents_selected": [
+      "A1",
+      "A3",
+      "A17",
+      "A49",
+      "A51"
+    ],
+    "seconds_by_phase_this_process": {
+      "plan": 71.4,
+      "dialogue": 0.0,
+      "interview": 10.1
+    }
+  },
+  "population": {
+    "records": 59,
+    "vacant_parcels": 3,
+    "occupied_unknown_occupant": 0,
+    "households_attested": 48,
+    "non_resident_workers": 4,
+    "agents": 52,
+    "agents_attested": 52,
+    "agents_with_relations": 42,
+    "agents_run": 5,
+    "share_attested": 1.0
+  },
+  "schedule": {
+    "agents_with_any_violation": 0,
+    "violations_by_kind": {}
+  },
+  "meetings": {
+    "meetings_declared": 2,
+    "meetings_mutual": 2,
+    "meeting_mutual_rate": 1.0,
+    "meetings_distinct": 1
+  },
+  "conversations": {
+    "held": 0,
+    "pairs_that_talked": 0,
+    "facts_listed": 0,
+    "facts_said_and_kept": 0,
+    "facts_listed_but_not_said": 0
+  },
+  "interview_consistency": {
+    "by_field": {
+      "event.kind": {
+        "mean_choices_per_answer": 1.8,
+        "coverage": 1.0,
+        "pairwise_agreement": 0.0,
+        "pairs": 10,
+        "mean_jaccard": 0.383
+      },
+      "event.location": {
+        "coverage": 1.0,
+        "pairwise_agreement": 1.0,
+        "pairs": 10
+      },
+      "event.start_hour": {
+        "coverage": 1.0,
+        "pairwise_agreement": 0.1,
+        "pairs": 10
+      },
+      "parcel.use": {
+        "coverage": 0.225,
+        "pairwise_agreement": 0.5,
+        "pairs": 8
+      },
+      "parcel.vacant": {
+        "coverage": 0.225,
+        "pairwise_agreement": 1.0,
+        "pairs": 8
+      }
+    },
+    "agreement_all": 0.5,
+    "pairs_all": 46,
+    "agreement_event": 0.367,
+    "pairs_event": 30,
+    "agreement_event.not_talked": 0.367,
+    "pairs_event.not_talked": 30,
+    "agreement_not_talked": 0.5,
+    "pairs_not_talked": 46,
+    "agreement_parcel": 0.75,
+    "pairs_parcel": 16,
+    "agreement_parcel.not_talked": 0.75,
+    "pairs_parcel.not_talked": 16
+  },
+  "protocol": {
+    "violations_before_repair": 1,
+    "violations_after_repair": 0,
+    "repairs": 1,
+    "meetings_committed": 1,
+    "invitations_to_agents_not_run": 2
+  },
+  "cost": {
+    "by_phase": {
+      "plan": {
+        "calls": 5,
+        "prompt_tokens": 7128,
+        "output_tokens": 3028,
+        "cached_tokens": 6784,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 10156,
+        "uncached_tokens": 3372
+      },
+      "repair": {
+        "calls": 1,
+        "prompt_tokens": 2220,
+        "output_tokens": 584,
+        "cached_tokens": 1472,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 2804,
+        "uncached_tokens": 1332
+      },
+      "interview": {
+        "calls": 5,
+        "prompt_tokens": 10827,
+        "output_tokens": 1149,
+        "cached_tokens": 6464,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 11976,
+        "uncached_tokens": 5512
+      }
+    },
+    "tokens_total": 24936,
+    "cached_tokens_total": 14720,
+    "uncached_tokens_total": 10216,
+    "uncached_tokens_per_agent_day": 2043,
+    "tokens_per_agent_day": 4987,
+    "calls_per_agent_day": 2.2
+  }
+}

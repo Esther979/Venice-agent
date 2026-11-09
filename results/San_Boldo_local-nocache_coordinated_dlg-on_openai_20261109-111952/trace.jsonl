@@ -1,0 +1,52 @@
+{"seq": 1, "t": 1794219592.42, "phase": "run", "agent": null, "kind": "started", "hour": null, "detail": {"tag": "local-nocache_coordinated_dlg-on", "agents": 5}, "tokens": null}
+{"seq": 2, "t": 1794219603.555, "phase": "plan", "agent": "A1", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 1332, "output_tokens": 584, "cached_tokens": 1280}, "tokens": 1916}
+{"seq": 3, "t": 1794219603.557, "phase": "plan", "agent": "A1", "kind": "violations_before", "hour": null, "detail": {"n": 1, "kinds": {"unknown_location": 1}}, "tokens": null}
+{"seq": 4, "t": 1794219615.29, "phase": "repair", "agent": "A1", "kind": "repair_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 2017, "output_tokens": 585, "cached_tokens": 1280}, "tokens": 2602}
+{"seq": 5, "t": 1794219615.291, "phase": "plan", "agent": "A1", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": true}, "tokens": null}
+{"seq": 6, "t": 1794219615.292, "phase": "plan", "agent": "A1", "kind": "invitation_sent", "hour": 11, "detail": {"to": "A2", "location": "PARISH_CHURCH"}, "tokens": null}
+{"seq": 7, "t": 1794219615.292, "phase": "plan", "agent": "A1", "kind": "invitation_sent", "hour": 12, "detail": {"to": "A2", "location": "BLD-0001"}, "tokens": null}
+{"seq": 8, "t": 1794219615.292, "phase": "plan", "agent": "A1", "kind": "invitation_sent", "hour": 13, "detail": {"to": "A2", "location": "BLD-0001"}, "tokens": null}
+{"seq": 9, "t": 1794219615.292, "phase": "plan", "agent": "A1", "kind": "invitation_sent", "hour": 16, "detail": {"to": "A7", "location": "BLD-0001"}, "tokens": null}
+{"seq": 10, "t": 1794219628.975, "phase": "plan", "agent": "A2", "kind": "plan_called", "hour": null, "detail": {"invitations": 3, "attempt": 1, "parsed": true, "prompt_tokens": 1455, "output_tokens": 605, "cached_tokens": 1216}, "tokens": 2060}
+{"seq": 11, "t": 1794219628.976, "phase": "plan", "agent": "A2", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 12, "t": 1794219628.977, "phase": "plan", "agent": "A2", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 13, "t": 1794219628.977, "phase": "plan", "agent": "A2", "kind": "meeting_committed", "hour": 11, "detail": {"with": "A1", "location": "PARISH_CHURCH"}, "tokens": null}
+{"seq": 14, "t": 1794219628.977, "phase": "plan", "agent": "A2", "kind": "meeting_committed", "hour": 12, "detail": {"with": "A1", "location": "BLD-0001"}, "tokens": null}
+{"seq": 15, "t": 1794219628.977, "phase": "plan", "agent": "A2", "kind": "meeting_committed", "hour": 13, "detail": {"with": "A1", "location": "BLD-0001"}, "tokens": null}
+{"seq": 16, "t": 1794219639.818, "phase": "plan", "agent": "A3", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 1342, "output_tokens": 592, "cached_tokens": 1280}, "tokens": 1934}
+{"seq": 17, "t": 1794219639.819, "phase": "plan", "agent": "A3", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 18, "t": 1794219639.819, "phase": "plan", "agent": "A3", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 19, "t": 1794219639.819, "phase": "plan", "agent": "A3", "kind": "invitation_sent", "hour": 11, "detail": {"to": "A49", "location": "BLD-0003"}, "tokens": null}
+{"seq": 20, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 1488, "output_tokens": 637, "cached_tokens": 1472}, "tokens": 2125}
+{"seq": 21, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 22, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 23, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "invitation_sent", "hour": 8, "detail": {"to": "A6", "location": "PARISH_CHURCH"}, "tokens": null}
+{"seq": 24, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "invitation_sent", "hour": 10, "detail": {"to": "A5", "location": "BLD-0006"}, "tokens": null}
+{"seq": 25, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "invitation_sent", "hour": 14, "detail": {"to": "A6", "location": "BLD-0007"}, "tokens": null}
+{"seq": 26, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "invitation_sent", "hour": 20, "detail": {"to": "A5", "location": "BLD-0006"}, "tokens": null}
+{"seq": 27, "t": 1794219650.117, "phase": "plan", "agent": "A4", "kind": "invitation_sent", "hour": 20, "detail": {"to": "A6", "location": "BLD-0006"}, "tokens": null}
+{"seq": 28, "t": 1794219659.406, "phase": "plan", "agent": "A5", "kind": "plan_called", "hour": null, "detail": {"invitations": 2, "attempt": 1, "parsed": true, "prompt_tokens": 1580, "output_tokens": 560, "cached_tokens": 1344}, "tokens": 2140}
+{"seq": 29, "t": 1794219659.407, "phase": "plan", "agent": "A5", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 30, "t": 1794219659.407, "phase": "plan", "agent": "A5", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 31, "t": 1794219659.407, "phase": "plan", "agent": "A5", "kind": "meeting_committed", "hour": 10, "detail": {"with": "A4", "location": "BLD-0006"}, "tokens": null}
+{"seq": 32, "t": 1794219659.407, "phase": "plan", "agent": "A5", "kind": "meeting_committed", "hour": 20, "detail": {"with": "A4", "location": "BLD-0006"}, "tokens": null}
+{"seq": 33, "t": 1794219659.409, "phase": "plan", "agent": "A1", "kind": "invitation_to_agent_not_run", "hour": 16, "detail": {"to": "A7", "location": "BLD-0001"}, "tokens": null}
+{"seq": 34, "t": 1794219659.409, "phase": "plan", "agent": "A3", "kind": "invitation_to_agent_not_run", "hour": 11, "detail": {"to": "A49", "location": "BLD-0003"}, "tokens": null}
+{"seq": 35, "t": 1794219659.409, "phase": "plan", "agent": "A4", "kind": "invitation_to_agent_not_run", "hour": 8, "detail": {"to": "A6", "location": "PARISH_CHURCH"}, "tokens": null}
+{"seq": 36, "t": 1794219659.409, "phase": "plan", "agent": "A4", "kind": "invitation_to_agent_not_run", "hour": 14, "detail": {"to": "A6", "location": "BLD-0007"}, "tokens": null}
+{"seq": 37, "t": 1794219659.409, "phase": "plan", "agent": "A4", "kind": "invitation_to_agent_not_run", "hour": 20, "detail": {"to": "A6", "location": "BLD-0006"}, "tokens": null}
+{"seq": 38, "t": 1794219667.463, "phase": "dialogue", "agent": "A4", "kind": "dialogue_called", "hour": null, "detail": {"with": "A5", "hour": 10, "location": "BLD-0006", "wave": 1, "attempt": 1, "parsed": true, "prompt_tokens": 2426, "output_tokens": 479, "cached_tokens": 1344}, "tokens": 2905}
+{"seq": 39, "t": 1794219667.485, "phase": "dialogue", "agent": "A4", "kind": "conversation_held", "hour": 10, "detail": {"with": "A5", "location": "BLD-0006", "lines": 6, "facts_kept": ["EV1 kind=mass", "EV1 kind=procession", "EV1 start_hour=8", "EV1 start_hour=15"], "facts_not_said": ["BLD-0004 use=house", "BLD-0006 use=house_and_bottega"]}, "tokens": null}
+{"seq": 40, "t": 1794219667.487, "phase": "dialogue", "agent": "A1", "kind": "dialogue_called", "hour": null, "detail": {"with": "A2", "hour": 11, "location": "PARISH_CHURCH", "wave": 1, "attempt": 1, "parsed": true, "prompt_tokens": 2272, "output_tokens": 418, "cached_tokens": 1216}, "tokens": 2690}
+{"seq": 41, "t": 1794219667.49, "phase": "dialogue", "agent": "A1", "kind": "conversation_held", "hour": 11, "detail": {"with": "A2", "location": "PARISH_CHURCH", "lines": 6, "facts_kept": ["EV1 kind=mass", "EV1 start_hour=9", "EV1 kind=procession", "EV1 start_hour=10", "BLD-0001 use=house", "BLD-0002 use=house"], "facts_not_said": []}, "tokens": null}
+{"seq": 42, "t": 1794219671.746, "phase": "interview", "agent": "A1", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 2296, "output_tokens": 226, "cached_tokens": 1216}, "tokens": 2522}
+{"seq": 43, "t": 1794219671.746, "phase": "interview", "agent": "A1", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 7}, "tokens": null}
+{"seq": 44, "t": 1794219671.757, "phase": "interview", "agent": "A2", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 2329, "output_tokens": 226, "cached_tokens": 1216}, "tokens": 2555}
+{"seq": 45, "t": 1794219671.757, "phase": "interview", "agent": "A2", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 3}, "tokens": null}
+{"seq": 46, "t": 1794219671.999, "phase": "interview", "agent": "A3", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 2074, "output_tokens": 239, "cached_tokens": 1216}, "tokens": 2313}
+{"seq": 47, "t": 1794219672.0, "phase": "interview", "agent": "A3", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 3}, "tokens": null}
+{"seq": 48, "t": 1794219672.002, "phase": "interview", "agent": "A4", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 2542, "output_tokens": 228, "cached_tokens": 1472}, "tokens": 2770}
+{"seq": 49, "t": 1794219672.002, "phase": "interview", "agent": "A4", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 5}, "tokens": null}
+{"seq": 50, "t": 1794219675.754, "phase": "interview", "agent": "A5", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 2486, "output_tokens": 241, "cached_tokens": 1344}, "tokens": 2727}
+{"seq": 51, "t": 1794219675.755, "phase": "interview", "agent": "A5", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 9}, "tokens": null}
+{"seq": 52, "t": 1794219675.757, "phase": "run", "agent": null, "kind": "finished", "hour": null, "detail": {"agents_run": 5, "tokens_total": 31259}, "tokens": null}

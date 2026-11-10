@@ -8,44 +8,44 @@
     "schedule_locations": "Reported separately and excluded from overall/register support rates.",
     "grouping": "All metrics are grouped by parish, model, selected-agent set (missing agents_selected=first5), knowledge, cache, mode and dialogue. Cross-group totals are descriptive only."
   },
-  "n_runs": 11,
-  "n_verdict_rows_including_schedule": 2093,
+  "n_runs": 15,
+  "n_verdict_rows_including_schedule": 4243,
   "register": {
-    "n_rows": 978,
-    "n_assertions_excluding_no_claim": 526,
-    "n_no_claim": 452,
+    "n_rows": 1954,
+    "n_assertions_excluding_no_claim": 1079,
+    "n_no_claim": 875,
     "counts": {
-      "supported": 488,
-      "contradicted": 9,
-      "unverifiable": 29,
-      "no_claim": 452
+      "supported": 1017,
+      "contradicted": 26,
+      "unverifiable": 36,
+      "no_claim": 875
     },
-    "supported_rate_among_determinate": 0.9818913480885312,
-    "supported_rate_among_assertions": 0.9277566539923955,
-    "determinate_rate_among_assertions": 0.9448669201520913
+    "supported_rate_among_determinate": 0.975071907957814,
+    "supported_rate_among_assertions": 0.9425393883225208,
+    "determinate_rate_among_assertions": 0.9666357738646896
   },
   "shared_description": {
-    "n_rows": 88,
-    "n_assertions_excluding_no_claim": 88,
-    "n_no_claim": 0,
+    "n_rows": 194,
+    "n_assertions_excluding_no_claim": 193,
+    "n_no_claim": 1,
     "counts": {
-      "supported": 86,
-      "contradicted": 2,
+      "supported": 179,
+      "contradicted": 14,
       "unverifiable": 0,
-      "no_claim": 0
+      "no_claim": 1
     },
-    "supported_rate_among_determinate": 0.9772727272727273,
-    "supported_rate_among_assertions": 0.9772727272727273,
+    "supported_rate_among_determinate": 0.927461139896373,
+    "supported_rate_among_assertions": 0.927461139896373,
     "determinate_rate_among_assertions": 1.0
   },
   "local_or_unknown_truth": {
-    "n_rows": 147,
-    "n_assertions_excluding_no_claim": 146,
+    "n_rows": 255,
+    "n_assertions_excluding_no_claim": 254,
     "n_no_claim": 1,
     "counts": {
       "supported": 0,
       "contradicted": 0,
-      "unverifiable": 146,
+      "unverifiable": 254,
       "no_claim": 1
     },
     "supported_rate_among_determinate": null,
@@ -53,33 +53,33 @@
     "determinate_rate_among_assertions": 0.0
   },
   "schedule_locations": {
-    "n_rows": 880,
-    "n_assertions_excluding_no_claim": 880,
+    "n_rows": 1840,
+    "n_assertions_excluding_no_claim": 1840,
     "n_no_claim": 0,
     "counts": {
-      "supported": 833,
+      "supported": 1721,
       "contradicted": 0,
-      "unverifiable": 47,
+      "unverifiable": 119,
       "no_claim": 0
     },
     "supported_rate_among_determinate": 1.0,
-    "supported_rate_among_assertions": 0.946590909090909,
-    "determinate_rate_among_assertions": 0.946590909090909
+    "supported_rate_among_assertions": 0.9353260869565218,
+    "determinate_rate_among_assertions": 0.9353260869565218
   },
   "by_source": {
     "dialogue_fact": {
-      "n_rows": 42,
-      "n_assertions_excluding_no_claim": 42,
+      "n_rows": 92,
+      "n_assertions_excluding_no_claim": 92,
       "n_no_claim": 0,
       "counts": {
-        "supported": 15,
-        "contradicted": 2,
-        "unverifiable": 25,
+        "supported": 34,
+        "contradicted": 15,
+        "unverifiable": 43,
         "no_claim": 0
       },
-      "supported_rate_among_determinate": 0.8823529411764706,
-      "supported_rate_among_assertions": 0.35714285714285715,
-      "determinate_rate_among_assertions": 0.40476190476190477
+      "supported_rate_among_determinate": 0.6938775510204082,
+      "supported_rate_among_assertions": 0.3695652173913043,
+      "determinate_rate_among_assertions": 0.532608695652174
     },
     "dialogue_mention": {
       "n_rows": 126,
@@ -96,18 +96,18 @@
       "determinate_rate_among_assertions": 0.8650793650793651
     },
     "interview": {
-      "n_rows": 1045,
-      "n_assertions_excluding_no_claim": 592,
-      "n_no_claim": 453,
+      "n_rows": 2185,
+      "n_assertions_excluding_no_claim": 1308,
+      "n_no_claim": 877,
       "counts": {
-        "supported": 451,
-        "contradicted": 8,
-        "unverifiable": 133,
-        "no_claim": 453
+        "supported": 1054,
+        "contradicted": 24,
+        "unverifiable": 230,
+        "no_claim": 877
       },
-      "supported_rate_among_determinate": 0.9825708061002179,
-      "supported_rate_among_assertions": 0.7618243243243243,
-      "determinate_rate_among_assertions": 0.7753378378378378
+      "supported_rate_among_determinate": 0.9777365491651205,
+      "supported_rate_among_assertions": 0.8058103975535168,
+      "determinate_rate_among_assertions": 0.8241590214067278
     }
   },
   "by_field": {
@@ -126,32 +126,32 @@
       "determinate_rate_among_assertions": 1.0
     },
     "kind": {
-      "n_rows": 82,
-      "n_assertions_excluding_no_claim": 82,
+      "n_rows": 158,
+      "n_assertions_excluding_no_claim": 158,
       "n_no_claim": 0,
       "counts": {
-        "supported": 31,
-        "contradicted": 2,
-        "unverifiable": 49,
+        "supported": 61,
+        "contradicted": 10,
+        "unverifiable": 87,
         "no_claim": 0
       },
-      "supported_rate_among_determinate": 0.9393939393939394,
-      "supported_rate_among_assertions": 0.3780487804878049,
-      "determinate_rate_among_assertions": 0.4024390243902439
+      "supported_rate_among_determinate": 0.8591549295774648,
+      "supported_rate_among_assertions": 0.3860759493670886,
+      "determinate_rate_among_assertions": 0.44936708860759494
     },
     "location": {
-      "n_rows": 76,
-      "n_assertions_excluding_no_claim": 76,
+      "n_rows": 136,
+      "n_assertions_excluding_no_claim": 136,
       "n_no_claim": 0,
       "counts": {
-        "supported": 36,
+        "supported": 66,
         "contradicted": 0,
-        "unverifiable": 40,
+        "unverifiable": 70,
         "no_claim": 0
       },
       "supported_rate_among_determinate": 1.0,
-      "supported_rate_among_assertions": 0.47368421052631576,
-      "determinate_rate_among_assertions": 0.47368421052631576
+      "supported_rate_among_assertions": 0.4852941176470588,
+      "determinate_rate_among_assertions": 0.4852941176470588
     },
     "owner": {
       "n_rows": 3,
@@ -182,49 +182,461 @@
       "determinate_rate_among_assertions": 0.0
     },
     "start_hour": {
-      "n_rows": 85,
-      "n_assertions_excluding_no_claim": 84,
-      "n_no_claim": 1,
+      "n_rows": 163,
+      "n_assertions_excluding_no_claim": 161,
+      "n_no_claim": 2,
       "counts": {
-        "supported": 32,
-        "contradicted": 0,
-        "unverifiable": 52,
-        "no_claim": 1
+        "supported": 65,
+        "contradicted": 4,
+        "unverifiable": 92,
+        "no_claim": 2
       },
-      "supported_rate_among_determinate": 1.0,
-      "supported_rate_among_assertions": 0.38095238095238093,
-      "determinate_rate_among_assertions": 0.38095238095238093
+      "supported_rate_among_determinate": 0.9420289855072463,
+      "supported_rate_among_assertions": 0.40372670807453415,
+      "determinate_rate_among_assertions": 0.42857142857142855
     },
     "use": {
-      "n_rows": 496,
-      "n_assertions_excluding_no_claim": 279,
-      "n_no_claim": 217,
+      "n_rows": 991,
+      "n_assertions_excluding_no_claim": 582,
+      "n_no_claim": 409,
       "counts": {
-        "supported": 239,
-        "contradicted": 8,
-        "unverifiable": 32,
-        "no_claim": 217
+        "supported": 518,
+        "contradicted": 25,
+        "unverifiable": 39,
+        "no_claim": 409
       },
-      "supported_rate_among_determinate": 0.9676113360323887,
-      "supported_rate_among_assertions": 0.8566308243727598,
-      "determinate_rate_among_assertions": 0.8853046594982079
+      "supported_rate_among_determinate": 0.9539594843462247,
+      "supported_rate_among_assertions": 0.8900343642611683,
+      "determinate_rate_among_assertions": 0.9329896907216495
     },
     "vacant": {
-      "n_rows": 467,
-      "n_assertions_excluding_no_claim": 232,
-      "n_no_claim": 235,
+      "n_rows": 948,
+      "n_assertions_excluding_no_claim": 482,
+      "n_no_claim": 466,
       "counts": {
-        "supported": 231,
+        "supported": 481,
         "contradicted": 1,
         "unverifiable": 0,
-        "no_claim": 235
+        "no_claim": 466
       },
-      "supported_rate_among_determinate": 0.9956896551724138,
-      "supported_rate_among_assertions": 0.9956896551724138,
+      "supported_rate_among_determinate": 0.9979253112033195,
+      "supported_rate_among_assertions": 0.9979253112033195,
       "determinate_rate_among_assertions": 1.0
     }
   },
   "by_config": {
+    "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=off": {
+      "register": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 50,
+        "n_no_claim": 190,
+        "counts": {
+          "supported": 39,
+          "contradicted": 6,
+          "unverifiable": 5,
+          "no_claim": 190
+        },
+        "supported_rate_among_determinate": 0.8666666666666667,
+        "supported_rate_among_assertions": 0.78,
+        "determinate_rate_among_assertions": 0.9
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 30,
+          "n_assertions_excluding_no_claim": 30,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 24,
+            "contradicted": 6,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.8,
+          "supported_rate_among_assertions": 0.8,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 20,
+          "n_assertions_excluding_no_claim": 20,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 15,
+            "contradicted": 0,
+            "unverifiable": 5,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 0.75,
+          "determinate_rate_among_assertions": 0.75
+        }
+      },
+      "shared_description": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 45,
+        "n_assertions_excluding_no_claim": 45,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 45,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": 0.0,
+        "determinate_rate_among_assertions": 0.0
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 215,
+          "contradicted": 0,
+          "unverifiable": 25,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.8958333333333334,
+        "determinate_rate_among_assertions": 0.8958333333333334
+      },
+      "n_runs": 1
+    },
+    "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on": {
+      "register": {
+        "n_rows": 250,
+        "n_assertions_excluding_no_claim": 51,
+        "n_no_claim": 199,
+        "counts": {
+          "supported": 45,
+          "contradicted": 4,
+          "unverifiable": 2,
+          "no_claim": 199
+        },
+        "supported_rate_among_determinate": 0.9183673469387755,
+        "supported_rate_among_assertions": 0.8823529411764706,
+        "determinate_rate_among_assertions": 0.9607843137254902
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 30,
+          "n_assertions_excluding_no_claim": 30,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 28,
+            "contradicted": 2,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.9333333333333333,
+          "supported_rate_among_assertions": 0.9333333333333333,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 3,
+          "n_assertions_excluding_no_claim": 3,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 2,
+            "contradicted": 1,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.6666666666666666,
+          "supported_rate_among_assertions": 0.6666666666666666,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "guess": {
+          "n_rows": 8,
+          "n_assertions_excluding_no_claim": 8,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 6,
+            "contradicted": 0,
+            "unverifiable": 2,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 0.75,
+          "determinate_rate_among_assertions": 0.75
+        }
+      },
+      "shared_description": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 63,
+        "n_assertions_excluding_no_claim": 63,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 63,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": 0.0,
+        "determinate_rate_among_assertions": 0.0
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 221,
+          "contradicted": 0,
+          "unverifiable": 19,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.9208333333333333,
+        "determinate_rate_among_assertions": 0.9208333333333333
+      },
+      "n_runs": 1
+    },
+    "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on": {
+      "register": {
+        "n_rows": 246,
+        "n_assertions_excluding_no_claim": 231,
+        "n_no_claim": 15,
+        "counts": {
+          "supported": 227,
+          "contradicted": 4,
+          "unverifiable": 0,
+          "no_claim": 15
+        },
+        "supported_rate_among_determinate": 0.9826839826839827,
+        "supported_rate_among_assertions": 0.9826839826839827,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 225,
+          "n_assertions_excluding_no_claim": 225,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 221,
+            "contradicted": 4,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.9822222222222222,
+          "supported_rate_among_assertions": 0.9822222222222222,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        }
+      },
+      "shared_description": {
+        "n_rows": 61,
+        "n_assertions_excluding_no_claim": 61,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 49,
+          "contradicted": 12,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 0.8032786885245902,
+        "supported_rate_among_assertions": 0.8032786885245902,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 226,
+          "contradicted": 0,
+          "unverifiable": 14,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.9416666666666667,
+        "determinate_rate_among_assertions": 0.9416666666666667
+      },
+      "n_runs": 1
+    },
+    "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=independent|dialogue=on": {
+      "register": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 221,
+        "n_no_claim": 19,
+        "counts": {
+          "supported": 218,
+          "contradicted": 3,
+          "unverifiable": 0,
+          "no_claim": 19
+        },
+        "supported_rate_among_determinate": 0.9864253393665159,
+        "supported_rate_among_assertions": 0.9864253393665159,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 221,
+          "n_assertions_excluding_no_claim": 221,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 218,
+            "contradicted": 3,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.9864253393665159,
+          "supported_rate_among_assertions": 0.9864253393665159,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        }
+      },
+      "shared_description": {
+        "n_rows": 45,
+        "n_assertions_excluding_no_claim": 44,
+        "n_no_claim": 1,
+        "counts": {
+          "supported": 44,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 1
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 1.0,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 226,
+          "contradicted": 0,
+          "unverifiable": 14,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.9416666666666667,
+        "determinate_rate_among_assertions": 0.9416666666666667
+      },
+      "n_runs": 1
+    },
     "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A17,A3,A49,A51|knowledge=local|cache=none|mode=coordinated|dialogue=off": {
       "register": {
         "n_rows": 80,
@@ -239,6 +651,50 @@
         "supported_rate_among_determinate": 0.8125,
         "supported_rate_among_assertions": 0.7222222222222222,
         "determinate_rate_among_assertions": 0.8888888888888888
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 10,
+          "n_assertions_excluding_no_claim": 10,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 7,
+            "contradicted": 3,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.7,
+          "supported_rate_among_assertions": 0.7,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 8,
+          "n_assertions_excluding_no_claim": 8,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 6,
+            "contradicted": 0,
+            "unverifiable": 2,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 0.75,
+          "determinate_rate_among_assertions": 0.75
+        }
       },
       "shared_description": {
         "n_rows": 0,
@@ -299,6 +755,50 @@
         "supported_rate_among_assertions": 0.8333333333333334,
         "determinate_rate_among_assertions": 0.8888888888888888
       },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 10,
+          "n_assertions_excluding_no_claim": 10,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 9,
+            "contradicted": 1,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.9,
+          "supported_rate_among_assertions": 0.9,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 6,
+          "n_assertions_excluding_no_claim": 6,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 4,
+            "contradicted": 0,
+            "unverifiable": 2,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 0.6666666666666666,
+          "determinate_rate_among_assertions": 0.6666666666666666
+        }
+      },
       "shared_description": {
         "n_rows": 0,
         "n_assertions_excluding_no_claim": 0,
@@ -357,6 +857,50 @@
         "supported_rate_among_determinate": 1.0,
         "supported_rate_among_assertions": 1.0,
         "determinate_rate_among_assertions": 1.0
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 62,
+          "n_assertions_excluding_no_claim": 62,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 62,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 1.0,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        }
       },
       "shared_description": {
         "n_rows": 18,
@@ -417,6 +961,50 @@
         "supported_rate_among_assertions": 0.9852941176470589,
         "determinate_rate_among_assertions": 1.0
       },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 68,
+          "n_assertions_excluding_no_claim": 68,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 67,
+            "contradicted": 1,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.9852941176470589,
+          "supported_rate_among_assertions": 0.9852941176470589,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        }
+      },
       "shared_description": {
         "n_rows": 15,
         "n_assertions_excluding_no_claim": 15,
@@ -475,6 +1063,50 @@
         "supported_rate_among_determinate": 0.8333333333333334,
         "supported_rate_among_assertions": 0.7142857142857143,
         "determinate_rate_among_assertions": 0.8571428571428571
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 4,
+          "n_assertions_excluding_no_claim": 4,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 2,
+            "contradicted": 2,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.5,
+          "supported_rate_among_assertions": 0.5,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 8,
+          "n_assertions_excluding_no_claim": 8,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 6,
+            "contradicted": 0,
+            "unverifiable": 2,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 0.75,
+          "determinate_rate_among_assertions": 0.75
+        }
       },
       "shared_description": {
         "n_rows": 0,
@@ -535,6 +1167,50 @@
         "supported_rate_among_assertions": 0.7727272727272727,
         "determinate_rate_among_assertions": 0.8181818181818182
       },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 4,
+          "n_assertions_excluding_no_claim": 4,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 3,
+            "contradicted": 1,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 0.75,
+          "supported_rate_among_assertions": 0.75,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 18,
+          "n_assertions_excluding_no_claim": 18,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 14,
+            "contradicted": 0,
+            "unverifiable": 4,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 0.7777777777777778,
+          "determinate_rate_among_assertions": 0.7777777777777778
+        }
+      },
       "shared_description": {
         "n_rows": 0,
         "n_assertions_excluding_no_claim": 0,
@@ -594,6 +1270,50 @@
         "supported_rate_among_assertions": 0.8627450980392157,
         "determinate_rate_among_assertions": 0.8627450980392157
       },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 8,
+          "n_assertions_excluding_no_claim": 8,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 8,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 1.0,
+          "determinate_rate_among_assertions": 1.0
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 38,
+          "n_assertions_excluding_no_claim": 38,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 29,
+            "contradicted": 0,
+            "unverifiable": 9,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": 1.0,
+          "supported_rate_among_assertions": 0.7631578947368421,
+          "determinate_rate_among_assertions": 0.7631578947368421
+        }
+      },
       "shared_description": {
         "n_rows": 0,
         "n_assertions_excluding_no_claim": 0,
@@ -652,6 +1372,50 @@
         "supported_rate_among_determinate": 0.9953703703703703,
         "supported_rate_among_assertions": 0.9728506787330317,
         "determinate_rate_among_assertions": 0.9773755656108597
+      },
+      "register_by_provenance": {
+        "first_hand": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "heard": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        },
+        "guess": {
+          "n_rows": 0,
+          "n_assertions_excluding_no_claim": 0,
+          "n_no_claim": 0,
+          "counts": {
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "no_claim": 0
+          },
+          "supported_rate_among_determinate": null,
+          "supported_rate_among_assertions": null,
+          "determinate_rate_among_assertions": null
+        }
       },
       "shared_description": {
         "n_rows": 55,
@@ -823,6 +1587,69 @@
       "interview_questions": 95,
       "interview_no_claims": 62,
       "interview_response_coverage": 0.3473684210526316,
+      "facts_not_said_count_only": 0
+    },
+    "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261110-201625": {
+      "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=off",
+      "register": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 50,
+        "n_no_claim": 190,
+        "counts": {
+          "supported": 39,
+          "contradicted": 6,
+          "unverifiable": 5,
+          "no_claim": 190
+        },
+        "supported_rate_among_determinate": 0.8666666666666667,
+        "supported_rate_among_assertions": 0.78,
+        "determinate_rate_among_assertions": 0.9
+      },
+      "shared_description": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 45,
+        "n_assertions_excluding_no_claim": 45,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 45,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": 0.0,
+        "determinate_rate_among_assertions": 0.0
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 215,
+          "contradicted": 0,
+          "unverifiable": 25,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.8958333333333334,
+        "determinate_rate_among_assertions": 0.8958333333333334
+      },
+      "interview_questions": 285,
+      "interview_no_claims": 190,
+      "interview_response_coverage": 0.3333333333333333,
       "facts_not_said_count_only": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-152619": {
@@ -1140,6 +1967,69 @@
       "interview_response_coverage": 0.3263157894736842,
       "facts_not_said_count_only": 0
     },
+    "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-201052": {
+      "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on",
+      "register": {
+        "n_rows": 250,
+        "n_assertions_excluding_no_claim": 51,
+        "n_no_claim": 199,
+        "counts": {
+          "supported": 45,
+          "contradicted": 4,
+          "unverifiable": 2,
+          "no_claim": 199
+        },
+        "supported_rate_among_determinate": 0.9183673469387755,
+        "supported_rate_among_assertions": 0.8823529411764706,
+        "determinate_rate_among_assertions": 0.9607843137254902
+      },
+      "shared_description": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 63,
+        "n_assertions_excluding_no_claim": 63,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 63,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": 0.0,
+        "determinate_rate_among_assertions": 0.0
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 221,
+          "contradicted": 0,
+          "unverifiable": 19,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.9208333333333333,
+        "determinate_rate_among_assertions": 0.9208333333333333
+      },
+      "interview_questions": 285,
+      "interview_no_claims": 199,
+      "interview_response_coverage": 0.3017543859649123,
+      "facts_not_said_count_only": 15
+    },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261001-150905": {
       "config": "parish=San Boldo|model=mistralai/Mistral-Small-3.2-24B-Instruct-2506|agents=first5|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on",
       "register": {
@@ -1329,6 +2219,69 @@
       "interview_response_coverage": 0.8105263157894737,
       "facts_not_said_count_only": 1
     },
+    "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-201052": {
+      "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on",
+      "register": {
+        "n_rows": 246,
+        "n_assertions_excluding_no_claim": 231,
+        "n_no_claim": 15,
+        "counts": {
+          "supported": 227,
+          "contradicted": 4,
+          "unverifiable": 0,
+          "no_claim": 15
+        },
+        "supported_rate_among_determinate": 0.9826839826839827,
+        "supported_rate_among_assertions": 0.9826839826839827,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "shared_description": {
+        "n_rows": 61,
+        "n_assertions_excluding_no_claim": 61,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 49,
+          "contradicted": 12,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 0.8032786885245902,
+        "supported_rate_among_assertions": 0.8032786885245902,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 226,
+          "contradicted": 0,
+          "unverifiable": 14,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.9416666666666667,
+        "determinate_rate_among_assertions": 0.9416666666666667
+      },
+      "interview_questions": 285,
+      "interview_no_claims": 15,
+      "interview_response_coverage": 0.9473684210526315,
+      "facts_not_said_count_only": 1
+    },
     "San_Boldo_shared-implicit_independent_dlg-on_openai_20261109-113758": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A17,A3,A49,A51|knowledge=shared|cache=implicit|mode=independent|dialogue=on",
       "register": {
@@ -1391,34 +2344,102 @@
       "interview_no_claims": 12,
       "interview_response_coverage": 0.8736842105263158,
       "facts_not_said_count_only": 0
+    },
+    "San_Boldo_shared-implicit_independent_dlg-on_openai_20261110-201625": {
+      "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=independent|dialogue=on",
+      "register": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 221,
+        "n_no_claim": 19,
+        "counts": {
+          "supported": 218,
+          "contradicted": 3,
+          "unverifiable": 0,
+          "no_claim": 19
+        },
+        "supported_rate_among_determinate": 0.9864253393665159,
+        "supported_rate_among_assertions": 0.9864253393665159,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "shared_description": {
+        "n_rows": 45,
+        "n_assertions_excluding_no_claim": 44,
+        "n_no_claim": 1,
+        "counts": {
+          "supported": 44,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 1
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 1.0,
+        "determinate_rate_among_assertions": 1.0
+      },
+      "local_or_unknown_truth": {
+        "n_rows": 0,
+        "n_assertions_excluding_no_claim": 0,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 0,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": null,
+        "supported_rate_among_assertions": null,
+        "determinate_rate_among_assertions": null
+      },
+      "schedule_locations": {
+        "n_rows": 240,
+        "n_assertions_excluding_no_claim": 240,
+        "n_no_claim": 0,
+        "counts": {
+          "supported": 226,
+          "contradicted": 0,
+          "unverifiable": 14,
+          "no_claim": 0
+        },
+        "supported_rate_among_determinate": 1.0,
+        "supported_rate_among_assertions": 0.9416666666666667,
+        "determinate_rate_among_assertions": 0.9416666666666667
+      },
+      "interview_questions": 285,
+      "interview_no_claims": 20,
+      "interview_response_coverage": 0.9298245614035088,
+      "facts_not_said_count_only": 0
     }
   },
   "interview_response_coverage": {
-    "questions": 1045,
-    "no_claim_unknown": 453,
-    "answered": 592,
-    "coverage": 0.5665071770334928,
+    "questions": 2185,
+    "no_claim_unknown": 877,
+    "answered": 1308,
+    "coverage": 0.5986270022883295,
     "note": "Across these archived outputs; use configuration-specific values for model comparisons."
   },
   "facts_not_said": {
-    "count_only": 5,
+    "count_only": 21,
     "by_field": {
-      "kind": 1,
-      "start_hour": 1,
-      "use": 3
+      "kind": 5,
+      "start_hour": 3,
+      "use": 10,
+      "vacant": 3
     },
     "per_run": {
       "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261001-153152": 0,
       "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261109-113758": 0,
+      "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261110-201625": 0,
       "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-152619": 0,
       "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-153956": 2,
       "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-154850": 0,
       "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261109-111952": 2,
       "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261109-113414": 0,
+      "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-201052": 15,
       "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261001-150905": 0,
       "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261001-151757": 0,
       "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261109-113414": 1,
-      "San_Boldo_shared-implicit_independent_dlg-on_openai_20261109-113758": 0
+      "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-201052": 1,
+      "San_Boldo_shared-implicit_independent_dlg-on_openai_20261109-113758": 0,
+      "San_Boldo_shared-implicit_independent_dlg-on_openai_20261110-201625": 0
     }
   },
   "truth_table": {

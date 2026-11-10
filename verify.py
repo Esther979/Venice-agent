@@ -437,6 +437,20 @@ def summarize(
     return summary, all_rows
 
 
+def atlas_record(item: dict[str, Any]) -> dict[str, Any]:
+    """Convert a verdict row to a Time Atlas record and mark it as generated."""
+    return {
+        "date": item.get("date", "1740-05-16"), "run": item["run"],
+        "factors": item["factors"], "entity_uid": item["object"],
+        "agent": item["agent"], "hour": item.get("hour"),
+        "dialogue": item.get("dialogue"), "fact": item.get("fact"),
+        "truth": item.get("truth"), "field": item["field"],
+        "claim": item["value"], "verdict": item["verdict"],
+        "evidence": item["evidence"], "reason": item["reason"],
+        "source": item["source"], "generated": True,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--results", type=Path, default=Path("results"))
@@ -458,18 +472,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "metrics.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.out / "verdicts.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in verdicts) + "\n", encoding="utf-8")
-    atlas = []
-    for item in verdicts:
-        atlas.append({
-            "date": item.get("date", "1740-05-16"), "run": item["run"],
-            "factors": item["factors"], "entity_uid": item["object"],
-            "agent": item["agent"], "hour": item.get("hour"),
-            "dialogue": item.get("dialogue"), "fact": item.get("fact"),
-            "truth": item.get("truth"), "field": item["field"],
-            "claim": item["value"], "verdict": item["verdict"],
-            "evidence": item["evidence"], "reason": item["reason"],
-            "source": item["source"],
-        })
+    atlas = [atlas_record(item) for item in verdicts]
     (args.out / "atlas.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in atlas) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

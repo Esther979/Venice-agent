@@ -66,6 +66,8 @@ BLD-0044 按 MID 规则列为 `composite`（居住类 + 仓库），并保留人
 - `metrics.json`：按 truth/source/field/config/run 汇总。
 - `verdicts.jsonl`：逐条判定，含 `hour`、`dialogue`、`fact`、`truth`。
 - `atlas.jsonl`：可视化导出，对话和日程使用具体小时的 ISO 日期时间。
+- Atlas 每行附 `generated: true`，明确标出内容来自模型模拟。
+- `test_verify.py`：覆盖四条真值映射、三种判定结果和 Atlas generated 标记的最小断言测试。
 
 从项目根目录重跑：
 

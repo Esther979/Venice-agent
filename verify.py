@@ -202,6 +202,7 @@ def classify_claim(
         "verdict": verdict, "evidence": evidence, "reason": reason,
         # C's additions: hour, dialogue, fact, truth.
         "hour": hour, "dialogue": dialogue, "fact": fact, "truth": truth_source,
+        "provenance": None,
     }
 
 
@@ -247,11 +248,19 @@ def run_claims(run_dir: Path, truth_table: dict[str, dict[str, Any]]) -> tuple[d
                     interview_questions += 1
                 if is_no_claim(value):
                     interview_no_claims += 1
-                verdicts.append(classify_claim(
+                verdict = classify_claim(
                     run=run_dir.name, factors=factors, source="interview", agent=agent,
                     entity=entity, field=field, value=value, fact=None, hour=None, dialogue=None,
                     world=world, truth_table=truth_table, event_description=event_description,
-                ))
+                )
+                # Provenance is an optional parallel tree with the same
+                # agent/object/field shape as answers. Older archives may not
+                # contain it; preserve that absence as null.
+                provenance_tree = interview.get("provenance") or {}
+                verdict["provenance"] = (
+                    (provenance_tree.get(agent) or {}).get(entity) or {}
+                ).get(field)
+                verdicts.append(verdict)
                 verdicts[-1]["date"] = sim_date
 
     facts_not_said_count = 0
@@ -303,7 +312,7 @@ def run_claims(run_dir: Path, truth_table: dict[str, dict[str, Any]]) -> tuple[d
                 "agent": agent, "object": str(location) if location is not None else None,
                 "field": "location", "value": location, "verdict": verdict,
                 "evidence": evidence, "reason": reason, "hour": hour,
-                "dialogue": None, "fact": None, "truth": None,
+                "dialogue": None, "fact": None, "truth": None, "provenance": None,
                 "date": f"{sim_date}T{int(hour):02d}:00" if str(hour).isdigit() else sim_date,
             })
 
@@ -381,8 +390,13 @@ def summarize(
     config_summaries = {}
     for key, rows in sorted(by_config.items()):
         eligible_rows = [x for x in rows if x["source"] != "schedule_location"]
+        config_register_rows = [x for x in eligible_rows if x["truth"] == "register"]
         config_summaries[key] = {
-            "register": stats([x for x in eligible_rows if x["truth"] == "register"]),
+            "register": stats(config_register_rows),
+            "register_by_provenance": {
+                provenance: stats([x for x in config_register_rows if x.get("provenance") == provenance])
+                for provenance in ("first_hand", "heard", "guess")
+            },
             "shared_description": stats([x for x in eligible_rows if x["truth"] == "shared_description"]),
             "local_or_unknown_truth": stats([x for x in eligible_rows if x["truth"] is None]),
             "schedule_locations": stats([x for x in rows if x["source"] == "schedule_location"]),

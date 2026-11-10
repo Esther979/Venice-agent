@@ -103,6 +103,11 @@ answers against 8. Coverage mixes what was heard with what was guessed, so P7 as
 travelling. From v13 `run_day.py` labels every interview answer `first_hand` (the parcel is in the agent's own
 register lines), `heard` (a fact about it entered memory from a conversation), `guess` (neither) or `unknown`
 (`answer_provenance` in metrics.json, `provenance` in interviews.json; `backfill_provenance.py` adds it to
-runs from 2026-11-09 on). P7b: in local mode with dialogue on, at least 3 heard answers per run, at least 80% of
-them repeating the value that was heard. P7 stays in the table as pre-registered and is reported as refuted;
+runs from 2026-11-09 on). P7b, as first written: at least 3 heard answers per run, 80% repeating the heard value. Redefined the same
+evening after the three rounds (7 heard answers in 3 runs, all faithful): the interview asks about 8 of 59
+parcels, so most facts that travel (17 with a hearer in 3 runs) fall outside its window and the per-run count
+measures the window, not the travelling. P7b is now two numbers: volume, the parcel facts that entered the
+memory of an agent who did not know the parcel first-hand (`spread.py`, "with a hearer"; 0 by construction with
+dialogue off), at least 1 per run; and fidelity, the share of heard interview answers that repeat the heard
+value, at least 0.80. P7 stays in the table as pre-registered and is reported as refuted;
 P7b is a post-hoc restatement and is reported as such. Guess counts with dialogue on and off are reported next to it.

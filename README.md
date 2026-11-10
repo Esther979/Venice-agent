@@ -31,6 +31,8 @@ describe places, properties and the event, never each other.
 - `constraints.py`: schedule checks, meeting checks, interview consistency
 - `summarize.py`: predictions table over `results/` (and `runs/`), means per configuration
 - `backfill_provenance.py`: adds the answer provenance of v13 (first_hand / heard / guess) to older runs
+- `spread.py`: follows every parcel fact said in a conversation (true or false against the truth table) to the
+  agents who absorbed it in the interview and those who passed it on; lists contested parcels
 - `llm.py`: OpenAI-compatible backend (school server), Gemini backend with explicit cache, offline mock
 - `check_llm.py`: lists the server's models and tests one JSON call
 - `run_day.py`: phases 1 shared memory, 2 plans, 3 conversations, 4 interviews; writes `runs/<name>/`

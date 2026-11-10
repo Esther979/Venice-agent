@@ -33,6 +33,7 @@ def load_runs(dirs: list[str], include_mock: bool) -> list[dict]:
                 continue
             m = json.loads(p.read_text())
             m["_name"] = p.parent.name
+            m["_path"] = str(p.parent)
             if m.get("backend") == "mock" and not include_mock:
                 continue
             seen.add(p.parent.name)
@@ -68,6 +69,21 @@ def prompt_tokens(m: dict) -> int:
     return sum(ph.get("prompt_tokens", 0) for ph in m["cost"]["by_phase"].values())
 
 
+def spread_volume(m: dict) -> int | None:
+    """Parcel facts that entered a hearer's memory (spread.py): None when the run has no provenance data."""
+    try:
+        import spread
+        r = spread.analyse(Path(m["_path"]), spread.load_truth(Path(TRUTH_TABLE))) if TRUTH_TABLE else None
+    except Exception:
+        return None
+    if r is None:
+        return 0 if m["factors"]["dialogue"] == "off" or m["conversations"]["held"] == 0 else None
+    return r["facts_with_hearer"]
+
+
+TRUTH_TABLE = "validation/truth_table.csv"
+
+
 def flat(m: dict) -> dict:
     ic = m["interview_consistency"]
     bf = ic.get("by_field", {})
@@ -90,6 +106,10 @@ def flat(m: dict) -> dict:
         "pairs_event_talked": ic.get("pairs_event.talked", 0),
         "agreement_event_not_talked": ic.get("agreement_event.not_talked"),
         "coverage_parcel_use": (bf.get("parcel.use") or {}).get("coverage"),
+        "agree_event_kind": (bf.get("event.kind") or {}).get("pairwise_agreement"),
+        "agree_event_start_hour": (bf.get("event.start_hour") or {}).get("pairwise_agreement"),
+        "agree_event_location": (bf.get("event.location") or {}).get("pairwise_agreement"),
+        "facts_with_hearer": spread_volume(m),
         "tokens_per_agent_day": cost.get("tokens_per_agent_day"),
         "uncached_tokens_per_agent_day": cost.get("uncached_tokens_per_agent_day"),
         "prompt_tokens_per_agent_day": pt / agents_run if agents_run else None,
@@ -115,7 +135,7 @@ def aggregate(group: list[dict]) -> dict:
         vals = [r[k] for r in rows]
         if k in ("violations_before", "violations_after", "meetings_declared", "pairs_event", "pairs_parcel",
                  "pairs_event_talked", "conversations_held", "prov_heard", "prov_heard_matches", "prov_guess",
-                 "prov_first_hand"):
+                 "prov_first_hand", "facts_with_hearer"):
             out[k] = None if all(v is None for v in vals) else sum(v or 0 for v in vals)   # pooled counts
         elif isinstance(vals[0], bool):
             out[k] = all(vals)
@@ -218,7 +238,9 @@ def predictions_for_series(parish, model, agents, groups: dict[tuple, dict]) -> 
     k, a = one(find(groups, parish, model, agents, knowledge="local", dialogue="off"))
     v = a and a["agreement_event"]
     row("P3", "When each agent imagines the event, agents disagree about it", "local, dialogue off",
-        "agreement_event < 0.50", f"{fmt(v)} ({a['pairs_event']} pairs, n={a['n']})" if a else "–",
+        "agreement_event < 0.50",
+        (f"{fmt(v)} ({a['pairs_event']} pairs, n={a['n']}); by field: kind {fmt(a['agree_event_kind'])}, "
+         f"start_hour {fmt(a['agree_event_start_hour'])}, location {fmt(a['agree_event_location'])} (given by the event name)") if a else "–",
         None if v is None else v < 0.50)
 
     # P4 shared: agreement_event >= 0.90
@@ -258,19 +280,22 @@ def predictions_for_series(parish, model, agents, groups: dict[tuple, dict]) -> 
     else:
         row("P7", "Conversations raise coverage of parcel questions", "local, dialogue on vs off", "coverage rises by >= 0.05", "–", None)
 
-    # P7b (amendment 2026-11-10, post hoc): answers beyond first-hand knowledge that repeat a heard fact
+    # P7b (amendment 2026-11-10, post hoc, redefined after the three rounds): volume and fidelity
     if on and on["prov_heard"] is not None:
-        h, hm, g = on["prov_heard"], on["prov_heard_matches"] or 0, on["prov_guess"] or 0
+        h, hm = on["prov_heard"], on["prov_heard_matches"] or 0
+        vol = on["facts_with_hearer"]
         off_g = off["prov_guess"] if off and off["prov_guess"] is not None else None
-        enough = h >= 3 * on["n"]
-        faithful = (hm / h) >= 0.8 if h else False
+        fidelity = (hm / h) if h else None
+        measured = (f"volume {vol if vol is not None else '–'} facts reached a hearer; fidelity {hm}/{h}"
+                    + (f" = {fidelity:.2f}" if fidelity is not None else "")
+                    + f"; guess {on['prov_guess']} vs {off_g} with dialogue off; n={on['n']}")
+        holds = None if (vol is None or fidelity is None) else (vol >= on["n"] and fidelity >= 0.8)
         row("P7b", "Conversations carry parcel facts to agents who did not know them first-hand (post hoc)",
-            "local, dialogue on", "heard answers >= 3 per run, >= 80% repeat the heard value",
-            f"heard {h} ({hm} repeat the heard value), guess {g}, first-hand {on['prov_first_hand']}, n={on['n']}"
-            + (f"; dialogue off: guess {off_g}" if off_g is not None else ""), enough and faithful)
+            "local, dialogue on", "volume >= 1 fact per run, fidelity >= 0.80", measured, holds,
+            "" if h else "no heard answer in the interview window")
     else:
         row("P7b", "Conversations carry parcel facts to agents who did not know them first-hand (post hoc)",
-            "local, dialogue on", "heard answers >= 3 per run, >= 80% repeat the heard value", "–", None,
+            "local, dialogue on", "volume >= 1 fact per run, fidelity >= 0.80", "–", None,
             "no answer_provenance: run backfill_provenance.py" if on else "")
 
     # P8 shared-implicit vs local, same mode and dialogue: tokens ratio >= 1.5

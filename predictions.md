@@ -63,3 +63,12 @@ replaced by five agents chosen on register criteria, fixed here before running:
 
 Command: `--agents A1,A3,A17,A49,A51`. Pilot configurations, one run each: shared (coordinated, dialogue on);
 local, dialogue on; local, dialogue off; independent (shared, dialogue on). Interview unchanged: 8 parcels + EV1.
+
+## Amendment, 2026-11-10 (before any full-parish run)
+
+**No meeting outside the parish.** `OUTSIDE_PARISH` is a placeholder for the rest of the city, not a place, so two
+agents who both write it at the same hour are not together. From this date a meeting counts as mutual (P1) only at
+a register parcel or `PARISH_CHURCH`; a meeting written at `OUTSIDE_PARISH` is a violation
+(`meeting_outside_parish`), is shown to the agent in the repair round (P2) and never becomes an invitation or a
+conversation. None of the 25 conversations in the runs published so far took place there, so no published number
+changes. Interview questions and answer sets are unchanged.

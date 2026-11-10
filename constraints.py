@@ -16,7 +16,7 @@ from collections import defaultdict
 from dataclasses import dataclass, asdict
 from itertools import combinations
 
-from world import World, Agent
+from world import World, Agent, OUTSIDE, CHURCH
 
 HOURS = list(range(6, 22))            # 06:00 .. 21:00, one slot per hour
 
@@ -81,6 +81,10 @@ def check_schedule(sched: dict, agent: Agent, world: World) -> list[Violation]:
 
 
 def meeting_ok(schedules: dict[str, dict], a: str, b: str, hour: int, location: str) -> bool:
+    """A meeting holds when both agents are at the same place at that hour and list each other.
+    OUTSIDE_PARISH is not a place but the rest of the city, so no meeting can be held there (2026-11-10)."""
+    if location == OUTSIDE:
+        return False
     other = next((o for o in schedules.get(b, {}).get("slots", []) if o.get("hour") == hour), None)
     return bool(other and other.get("location") == location and a in (other.get("meets") or []))
 
@@ -97,7 +101,10 @@ def check_meetings(schedules: dict[str, dict]) -> tuple[list[Violation], dict, l
                 if b == aid:
                     continue
                 declared += 1
-                if meeting_ok(schedules, aid, b, h, loc):
+                if loc == OUTSIDE:
+                    v.append(Violation(aid, "meetings", "meeting_outside_parish", h,
+                                       f"meets {b} at {OUTSIDE}; a meeting needs a register parcel or {CHURCH}"))
+                elif meeting_ok(schedules, aid, b, h, loc):
                     mutual += 1
                     pairs.add((min(aid, b), max(aid, b), h, loc))
                 else:

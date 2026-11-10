@@ -53,7 +53,7 @@ from constraints import (check_schedule, check_meetings, meeting_ok, interview_c
                          mention_supported, choices, PARCEL_FIELDS, EVENT_FIELDS, MULTI_FIELDS)
 from llm import Usage, make_llm, TOP_TO_USE
 from memory import SharedMemory, AgentMemory, load_event, EVENT_ID
-from world import build_world, WORK_TOP
+from world import build_world, WORK_TOP, OUTSIDE, CHURCH
 
 # Arguments that define a run. --resume takes them from state.json and refuses conflicting values.
 RUN_ARGS = ("tsv", "parish", "events", "backend", "model", "knowledge", "cache", "mode", "dialogue",
@@ -303,8 +303,16 @@ def main() -> None:
             if args.max_partners and len(partners) > args.max_partners:
                 v.append({"agent_id": agent.id, "layer": "meetings", "kind": "too_many_partners", "hour": None,
                           "detail": f"{len(partners)} different people; keep at most {args.max_partners}"})
+            for slot in s["slots"]:                      # no meeting outside the parish: it is not one place
+                if slot.get("location") == OUTSIDE:
+                    for b in slot.get("meets", []) or []:
+                        v.append({"agent_id": agent.id, "layer": "meetings", "kind": "meeting_outside_parish",
+                                  "hour": slot.get("hour"),
+                                  "detail": f"cannot meet {b} at {OUTSIDE}; meet at a register parcel or {CHURCH}"})
             if coordinated:
                 for slot in s["slots"]:
+                    if slot.get("location") == OUTSIDE:
+                        continue
                     for b in slot.get("meets", []) or []:
                         if b in schedules and not meeting_ok(schedules, agent.id, b, slot.get("hour"), slot.get("location")):
                             v.append({"agent_id": agent.id, "layer": "meetings", "kind": "meeting_not_mutual",
@@ -349,7 +357,11 @@ def main() -> None:
             for s in sched["slots"]:
                 keep = []
                 for b in s.get("meets", []) or []:
-                    if b in schedules:
+                    if s.get("location") == OUTSIDE:          # survived repair: drop it, never invite anyone there
+                        counters["meetings_dropped_outside_parish"] += 1
+                        trace.log("plan", "meeting_dropped_outside_parish", agent=agent.id, hour=s.get("hour"),
+                                  detail={"with": b})
+                    elif b in schedules:
                         if meeting_ok(schedules, agent.id, b, s.get("hour"), s.get("location")):
                             keep.append(b)
                         else:

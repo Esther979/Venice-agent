@@ -25,9 +25,12 @@ describe places, properties and the event, never each other.
 ## Files
 - `world.py`: register -> parcels, agents, identity paragraphs with relations, shared and local context
 - `memory.py`: shared memory (built once) and per-agent memory streams
-- `events.json`: the day's event per parish, with sources
+- `events.json`: the day's event per parish, with sources: San Boldo (16 May), San Fantin (24 July) and
+  San Giovanni Grisostomo (27 January, Tridentine calendar; 201 records, the third parish for P10)
 - `agents.py`: prompts (one system prompt for all tasks, shared memory first so it can be cached)
 - `constraints.py`: schedule checks, meeting checks, interview consistency
+- `summarize.py`: predictions table over `results/` (and `runs/`), means per configuration
+- `backfill_provenance.py`: adds the answer provenance of v13 (first_hand / heard / guess) to older runs
 - `llm.py`: OpenAI-compatible backend (school server), Gemini backend with explicit cache, offline mock
 - `check_llm.py`: lists the server's models and tests one JSON call
 - `run_day.py`: phases 1 shared memory, 2 plans, 3 conversations, 4 interviews; writes `runs/<name>/`
@@ -84,7 +87,10 @@ it were absent. The shared event description is never regenerated. Test offline:
    (all coordinated), plus independent once for P1.
 7. **Audit the instrument.** Take 20 interview answers from `interviews.json` and check by hand that the normalised value
    is what the model meant. Gate: at least 18 of 20.
-8. **Compare with predictions.** Table: predicted, measured, refuted or not. This is the week 8 MVP.
+8. **Compare with predictions.** `python summarize.py` (add `runs` to include your own runs, `--out results/summary.md`
+   to write it) reads every `metrics.json`, averages the runs of each configuration, joins B's
+   `validation/metrics.json` when present, and prints the table predicted, measured, refuted or not for P1-P10.
+   Pilot runs (fewer agents than the parish) are marked and shown, not tested. This is the week 8 MVP.
 
 ## Design decisions to defend in the report
 - Closed answer sets in the interview, so agreement never depends on wording; "unknown" is allowed and reported as coverage.
@@ -115,6 +121,8 @@ it were absent. The shared event description is never regenerated. Test offline:
   alone counted "Casa con orto" as one. MID has its own errors (San Fantin FAN-0048, "Casa senza botega", is
   coded BOTTEGA,CASA), so the per-parcel truth table of `verify.py` is reviewed by hand. The interview still draws
   its parcels from TOP (working TOP or vacant), unchanged, so BLD-0020 stays an interview object.
+- Every interview answer carries its provenance: `first_hand` (own register lines), `heard` (from a conversation),
+  `guess` (neither) or `unknown`. Coverage alone cannot tell heard from guessed, which is why P7 was restated as P7b.
 - A meeting can only be held at a register parcel or `PARISH_CHURCH`. `OUTSIDE_PARISH` stands for the rest of the
   city, so two agents who both write it at the same hour are not in one place: it is a violation
   (`meeting_outside_parish`), repaired like the others, and never becomes an invitation or a conversation.

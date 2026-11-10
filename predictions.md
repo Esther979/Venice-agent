@@ -81,3 +81,28 @@ answer set stays as it is, no `composite` option; a parcel whose register use ha
 8 parcels + EV1 as pre-registered. Truth table rulings for FAN-0043 (house), FAN-0054d (composite) and FAN-0061
 (house_and_bottega), and the FAN-0048 override (house), are confirmed by the group; they live in
 `validation/truth_table.csv`.
+
+## Amendment, 2026-11-10, evening (before the first 15-agent run)
+
+**Fifteen agents for the MVP.** Five agents give 1-2 conversations a day and 10 interview pairs: P6 (needs 20
+talked pairs) and P7 (knowledge has to travel) cannot be observed. The MVP therefore runs 15 of the 52 agents,
+chosen so that every street holding an interview parcel is represented and 3 of the 4 non-resident workers are
+in: the five pilots A1, A3, A17, A49, A51; Nella Calesella A4, A5, A6 (BLD-0005, BLD-0024); Zo del Ponte Storto
+A10, A11, A50 (BLD-0012); A31, resident of BLD-0037; Calle delle Ocche A32, A33 (BLD-0039); Corte di Ca' da Mula
+A22 (BLD-0027). Command: `--agents A1,A3,A4,A5,A6,A10,A11,A17,A22,A31,A32,A33,A49,A50,A51`.
+105 interview pairs. P6 is judged on the three runs of the configuration pooled (talked pairs summed), since
+one 15-agent day gives 5-8 conversations. P1-P10 otherwise unchanged; 15 of 52 is still a pilot in the sense of
+the 2026-11-09 amendment, so the table says "would hold / would be refuted" until the group decides that the
+MVP result is the 15-agent result.
+
+**P7b, stated after the first 15-agent run (post hoc, 2026-11-10 evening).** P7 measures coverage, the share of
+interview questions answered with something other than unknown. In the 15-agent run coverage was lower with
+dialogue on (0.18) than off (0.23), yet three agents answered correctly about parcels they could only have heard
+of in a conversation (A32 on BLD-0037, A5 on BLD-0005, A11 on BLD-0012), and the dialogue-off run had 20 guessed
+answers against 8. Coverage mixes what was heard with what was guessed, so P7 as written cannot see knowledge
+travelling. From v13 `run_day.py` labels every interview answer `first_hand` (the parcel is in the agent's own
+register lines), `heard` (a fact about it entered memory from a conversation), `guess` (neither) or `unknown`
+(`answer_provenance` in metrics.json, `provenance` in interviews.json; `backfill_provenance.py` adds it to
+runs from 2026-11-09 on). P7b: in local mode with dialogue on, at least 3 heard answers per run, at least 80% of
+them repeating the value that was heard. P7 stays in the table as pre-registered and is reported as refuted;
+P7b is a post-hoc restatement and is reported as such. Guess counts with dialogue on and off are reported next to it.

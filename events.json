@@ -7,5 +7,23 @@
       "Church of San Boldo, dedicated to Sant'Agata and, from the 15th century, to Sant'Ubaldo; demolished in 1735 and rebuilt: https://it.wikipedia.org/wiki/Chiesa_di_San_Boldo"
     ],
     "note": "How the feast was kept in San Boldo in 1740 is not attested. Its description is either written once for everybody (knowledge=shared) or imagined by each agent (knowledge=local); consistency is measured, not truth. Check the 1735 rebuilding against a printed source before the report."
+  },
+  "San Fantin": {
+    "name": "Feast of San Fantin (Fantino il Vecchio), titular saint of the parish church",
+    "date": "1740-07-24",
+    "sources": [
+      "Fantino il Vecchio, confessor of Tauriana (Calabria), feast 24 July; the church of San Fantin in Venice is named as his principal shrine: https://it.wikipedia.org/wiki/Fantino_il_Vecchio",
+      "Church of San Fantin, dedicated to Fantino il Vecchio; rebuilt from 1507 on a design by Antonio Abbondi (Scarpagnino), completed 1564 with Sansovino's chapel: https://it.wikipedia.org/wiki/Chiesa_di_San_Fantin"
+    ],
+    "note": "Same construction as San Boldo: the titular feast is the one day of the year the register parish is sure to have marked, but how it was kept in 1740 is not attested; the description is written once (knowledge=shared) or imagined per agent (knowledge=local). Common-style date, not more veneto. Check 24 July against the Martyrologium Romanum before the report."
+  },
+  "San Giovanni Grisostomo": {
+    "name": "Feast of San Giovanni Grisostomo (John Chrysostom), titular saint of the parish church",
+    "date": "1740-01-27",
+    "sources": [
+      "John Chrysostom, feast 27 January in the Tridentine calendar in force in 1740 (13 September since 1969): https://it.wikipedia.org/wiki/Giovanni_Crisostomo",
+      "Church of San Giovanni Grisostomo, Cannaregio; the earlier church burned in 1475, the present one begun 1495 on a design by Mauro Codussi and finished about 1525: https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Grisostomo"
+    ],
+    "note": "Third parish for P10 (201 records, 3.4x San Boldo), chosen among the parishes of about 200 records because its titular feast is unambiguous and the world builds with no vacant parcel and 166 attested agents. Common-style date: in Venetian reckoning (more veneto, year starting 1 March) 27 January 1740 is written 1739. Winter feast: no procession should be assumed in the shared description."
   }
 }

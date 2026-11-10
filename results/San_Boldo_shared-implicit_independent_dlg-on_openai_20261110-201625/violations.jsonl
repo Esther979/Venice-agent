@@ -1,0 +1,15 @@
+{"agent_id": "A10", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A11 at BLD-0013; A11 is at BLD-0011"}
+{"agent_id": "A11", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A12 at BLD-0013; A12 is at no slot"}
+{"agent_id": "A11", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A10 at BLD-0011; A10 is at BLD-0013"}
+{"agent_id": "A17", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A19 at BLD-0022; A19 is at no slot"}
+{"agent_id": "A22", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A23 at BLD-0029; A23 is at no slot"}
+{"agent_id": "A22", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A24 at BLD-0030; A24 is at no slot"}
+{"agent_id": "A32", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A33 at BLD-0040; A33 is at BLD-0053"}
+{"agent_id": "A33", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 15, "detail": "meets A32 at BLD-0040; A32 is at BLD-0038"}
+{"agent_id": "A33", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A44 at BLD-0053; A44 is at no slot"}
+{"agent_id": "A33", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 19, "detail": "meets A28 at BLD-0040; A28 is at no slot"}
+{"agent_id": "A50", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 15, "detail": "meets A10 at BLD-0011; A10 is at BLD-0012"}
+{"agent_id": "A50", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A11 at BLD-0013; A11 is at BLD-0013"}
+{"agent_id": "A51", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 15, "detail": "meets A17 at BLD-0020; A17 is at BLD-0020"}
+{"agent_id": "A51", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A18 at BLD-0021; A18 is at no slot"}
+{"agent_id": "A51", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 19, "detail": "meets A5 at BLD-0006; A5 is at BLD-0006"}

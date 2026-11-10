@@ -1,0 +1,78 @@
+{"seq": 1, "t": 1794338185.457, "phase": "run", "agent": null, "kind": "started", "hour": null, "detail": {"tag": "shared-implicit_independent_dlg-on", "agents": 15}, "tokens": null}
+{"seq": 2, "t": 1794338186.58, "phase": "shared", "agent": null, "kind": "event_described", "hour": null, "detail": {"location": "PARISH_CHURCH", "start_hour": 9, "end_hour": 12, "kind": "mass+procession", "description": "Mass is said at the parish church for the feast of Sant'Ubaldo. A procession leaves the church and goes through the Calesella and the Campo, then returns to the church. The doors of the houses along the way are open. The bells ring at the start and at the end."}, "tokens": 3798}
+{"seq": 3, "t": 1794338192.232, "phase": "plan", "agent": "A1", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3908, "output_tokens": 596, "cached_tokens": 3584}, "tokens": 4504}
+{"seq": 4, "t": 1794338192.233, "phase": "plan", "agent": "A1", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 5, "t": 1794338192.233, "phase": "plan", "agent": "A1", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 6, "t": 1794338197.79, "phase": "plan", "agent": "A3", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3920, "output_tokens": 545, "cached_tokens": 3648}, "tokens": 4465}
+{"seq": 7, "t": 1794338197.791, "phase": "plan", "agent": "A3", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 8, "t": 1794338197.791, "phase": "plan", "agent": "A3", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 9, "t": 1794338204.259, "phase": "plan", "agent": "A4", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3935, "output_tokens": 556, "cached_tokens": 3648}, "tokens": 4491}
+{"seq": 10, "t": 1794338204.259, "phase": "plan", "agent": "A4", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 11, "t": 1794338204.259, "phase": "plan", "agent": "A4", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 12, "t": 1794338212.787, "phase": "plan", "agent": "A5", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3946, "output_tokens": 623, "cached_tokens": 3648}, "tokens": 4569}
+{"seq": 13, "t": 1794338212.789, "phase": "plan", "agent": "A5", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 14, "t": 1794338212.789, "phase": "plan", "agent": "A5", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 15, "t": 1794338219.789, "phase": "plan", "agent": "A6", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3938, "output_tokens": 588, "cached_tokens": 3648}, "tokens": 4526}
+{"seq": 16, "t": 1794338219.789, "phase": "plan", "agent": "A6", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 17, "t": 1794338219.789, "phase": "plan", "agent": "A6", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 18, "t": 1794338227.56, "phase": "plan", "agent": "A10", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3931, "output_tokens": 621, "cached_tokens": 3648}, "tokens": 4552}
+{"seq": 19, "t": 1794338227.561, "phase": "plan", "agent": "A10", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 20, "t": 1794338227.561, "phase": "plan", "agent": "A10", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 21, "t": 1794338234.599, "phase": "plan", "agent": "A11", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3948, "output_tokens": 602, "cached_tokens": 3648}, "tokens": 4550}
+{"seq": 22, "t": 1794338234.599, "phase": "plan", "agent": "A11", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 23, "t": 1794338234.599, "phase": "plan", "agent": "A11", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 24, "t": 1794338242.084, "phase": "plan", "agent": "A17", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3947, "output_tokens": 638, "cached_tokens": 3648}, "tokens": 4585}
+{"seq": 25, "t": 1794338242.085, "phase": "plan", "agent": "A17", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 26, "t": 1794338242.085, "phase": "plan", "agent": "A17", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 27, "t": 1794338247.551, "phase": "plan", "agent": "A22", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3969, "output_tokens": 557, "cached_tokens": 3648}, "tokens": 4526}
+{"seq": 28, "t": 1794338247.551, "phase": "plan", "agent": "A22", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 29, "t": 1794338247.551, "phase": "plan", "agent": "A22", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 30, "t": 1794338252.863, "phase": "plan", "agent": "A31", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3915, "output_tokens": 573, "cached_tokens": 3648}, "tokens": 4488}
+{"seq": 31, "t": 1794338252.864, "phase": "plan", "agent": "A31", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 32, "t": 1794338252.864, "phase": "plan", "agent": "A31", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 33, "t": 1794338258.156, "phase": "plan", "agent": "A32", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3920, "output_tokens": 567, "cached_tokens": 3648}, "tokens": 4487}
+{"seq": 34, "t": 1794338258.157, "phase": "plan", "agent": "A32", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 35, "t": 1794338258.157, "phase": "plan", "agent": "A32", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 36, "t": 1794338264.044, "phase": "plan", "agent": "A33", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3942, "output_tokens": 642, "cached_tokens": 3648}, "tokens": 4584}
+{"seq": 37, "t": 1794338264.045, "phase": "plan", "agent": "A33", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 38, "t": 1794338264.045, "phase": "plan", "agent": "A33", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 39, "t": 1794338269.127, "phase": "plan", "agent": "A49", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3963, "output_tokens": 550, "cached_tokens": 3648}, "tokens": 4513}
+{"seq": 40, "t": 1794338269.129, "phase": "plan", "agent": "A49", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 41, "t": 1794338269.129, "phase": "plan", "agent": "A49", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 42, "t": 1794338275.112, "phase": "plan", "agent": "A50", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3932, "output_tokens": 631, "cached_tokens": 3648}, "tokens": 4563}
+{"seq": 43, "t": 1794338275.112, "phase": "plan", "agent": "A50", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 44, "t": 1794338275.113, "phase": "plan", "agent": "A50", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 45, "t": 1794338282.517, "phase": "plan", "agent": "A51", "kind": "plan_called", "hour": null, "detail": {"invitations": 0, "attempt": 1, "parsed": true, "prompt_tokens": 3979, "output_tokens": 665, "cached_tokens": 3648}, "tokens": 4644}
+{"seq": 46, "t": 1794338282.518, "phase": "plan", "agent": "A51", "kind": "violations_before", "hour": null, "detail": {"n": 0, "kinds": {}}, "tokens": null}
+{"seq": 47, "t": 1794338282.518, "phase": "plan", "agent": "A51", "kind": "violations_after", "hour": null, "detail": {"n": 0, "kinds": {}, "repaired": false}, "tokens": null}
+{"seq": 48, "t": 1794338286.859, "phase": "interview", "agent": "A1", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4649, "output_tokens": 248, "cached_tokens": 3776}, "tokens": 4897}
+{"seq": 49, "t": 1794338286.859, "phase": "interview", "agent": "A1", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 50, "t": 1794338286.863, "phase": "interview", "agent": "A3", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4593, "output_tokens": 235, "cached_tokens": 3776}, "tokens": 4828}
+{"seq": 51, "t": 1794338286.863, "phase": "interview", "agent": "A3", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 15}, "tokens": null}
+{"seq": 52, "t": 1794338286.889, "phase": "interview", "agent": "A4", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4640, "output_tokens": 248, "cached_tokens": 3776}, "tokens": 4888}
+{"seq": 53, "t": 1794338286.889, "phase": "interview", "agent": "A4", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 54, "t": 1794338346.094, "phase": "interview", "agent": "A5", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4718, "output_tokens": 248, "cached_tokens": 3776}, "tokens": 4966}
+{"seq": 55, "t": 1794338346.095, "phase": "interview", "agent": "A5", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 56, "t": 1794338346.099, "phase": "interview", "agent": "A6", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4675, "output_tokens": 235, "cached_tokens": 3776}, "tokens": 4910}
+{"seq": 57, "t": 1794338346.099, "phase": "interview", "agent": "A6", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 58, "t": 1794338409.8, "phase": "interview", "agent": "A10", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4703, "output_tokens": 248, "cached_tokens": 3776}, "tokens": 4951}
+{"seq": 59, "t": 1794338409.801, "phase": "interview", "agent": "A10", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 60, "t": 1794338409.805, "phase": "interview", "agent": "A11", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4705, "output_tokens": 249, "cached_tokens": 3776}, "tokens": 4954}
+{"seq": 61, "t": 1794338409.805, "phase": "interview", "agent": "A11", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 62, "t": 1794338409.808, "phase": "interview", "agent": "A17", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4738, "output_tokens": 235, "cached_tokens": 3776}, "tokens": 4973}
+{"seq": 63, "t": 1794338409.808, "phase": "interview", "agent": "A17", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 64, "t": 1794338409.809, "phase": "interview", "agent": "A22", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4679, "output_tokens": 235, "cached_tokens": 3840}, "tokens": 4914}
+{"seq": 65, "t": 1794338409.809, "phase": "interview", "agent": "A22", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 66, "t": 1794338409.811, "phase": "interview", "agent": "A31", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4619, "output_tokens": 235, "cached_tokens": 3776}, "tokens": 4854}
+{"seq": 67, "t": 1794338409.811, "phase": "interview", "agent": "A31", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 68, "t": 1794338409.812, "phase": "interview", "agent": "A32", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4638, "output_tokens": 235, "cached_tokens": 3776}, "tokens": 4873}
+{"seq": 69, "t": 1794338409.812, "phase": "interview", "agent": "A32", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 10}, "tokens": null}
+{"seq": 70, "t": 1794338409.815, "phase": "interview", "agent": "A33", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4740, "output_tokens": 235, "cached_tokens": 3776}, "tokens": 4975}
+{"seq": 71, "t": 1794338409.815, "phase": "interview", "agent": "A33", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 72, "t": 1794338409.817, "phase": "interview", "agent": "A49", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4658, "output_tokens": 236, "cached_tokens": 3840}, "tokens": 4894}
+{"seq": 73, "t": 1794338409.817, "phase": "interview", "agent": "A49", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 15}, "tokens": null}
+{"seq": 74, "t": 1794338409.82, "phase": "interview", "agent": "A50", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4717, "output_tokens": 249, "cached_tokens": 3776}, "tokens": 4966}
+{"seq": 75, "t": 1794338409.82, "phase": "interview", "agent": "A50", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 16}, "tokens": null}
+{"seq": 76, "t": 1794338409.822, "phase": "interview", "agent": "A51", "kind": "interview_called", "hour": null, "detail": {"attempt": 1, "parsed": true, "prompt_tokens": 4798, "output_tokens": 248, "cached_tokens": 3840}, "tokens": 5046}
+{"seq": 77, "t": 1794338409.822, "phase": "interview", "agent": "A51", "kind": "interview_answered", "hour": null, "detail": {"objects": 9, "known": 19}, "tokens": null}
+{"seq": 78, "t": 1794338409.826, "phase": "run", "agent": null, "kind": "finished", "hour": null, "detail": {"agents_run": 15, "tokens_total": 145734}, "tokens": null}

@@ -152,5 +152,24 @@
     "uncached_tokens_per_agent_day": 2043,
     "tokens_per_agent_day": 4987,
     "calls_per_agent_day": 2.2
+  },
+  "answer_provenance": {
+    "parcel": {
+      "unknown": 62,
+      "first_hand": 10,
+      "heard": 0,
+      "guess": 8,
+      "questions": 80,
+      "answered": 18,
+      "heard_matches_heard_value": 0,
+      "heard_share_of_answers_beyond_first_hand": 0.0
+    },
+    "event": {
+      "unknown": 0,
+      "first_hand": 0,
+      "heard": 0,
+      "imagined": 15
+    },
+    "backfilled": true
   }
 }

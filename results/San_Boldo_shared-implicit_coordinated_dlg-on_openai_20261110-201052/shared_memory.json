@@ -1,0 +1,20 @@
+{
+ "event": {
+  "id": "EV1",
+  "name": "Feast of Sant'Ubaldo (San Boldo), titular saint of the parish church",
+  "date": "1740-05-16",
+  "sources": [
+   "Feast day of Sant'Ubaldo, 16 May: https://www.chiesacattolica.it/santo-del-giorno/?data-liturgia=20260516",
+   "Church of San Boldo, dedicated to Sant'Agata and, from the 15th century, to Sant'Ubaldo; demolished in 1735 and rebuilt: https://it.wikipedia.org/wiki/Chiesa_di_San_Boldo"
+  ],
+  "note": "How the feast was kept in San Boldo in 1740 is not attested. Its description is either written once for everybody (knowledge=shared) or imagined by each agent (knowledge=local); consistency is measured, not truth. Check the 1735 rebuilding against a printed source before the report."
+ },
+ "event_description": {
+  "location": "PARISH_CHURCH",
+  "start_hour": 9,
+  "end_hour": 12,
+  "kind": "mass+procession",
+  "description": "Morning mass at the parish church for the feast of Sant'Ubaldo. A procession goes from the church through the Campo and along the Calesella, then returns to the church. Banners are hung at the church door. Shops and warehouses stay closed during the morning. Residents and tenants of the parish attend."
+ },
+ "explicit_cache": null
+}

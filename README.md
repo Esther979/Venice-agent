@@ -12,7 +12,7 @@ and asks what changes when one agent becomes a population:
 **Correctness** of single agents (does the text fit 1740 Venice?) is not re-implemented. It follows the 2025
 method: an LLM evaluator with four criteria (respect of the initial text, narrative quality, historical coherence,
 temporal and spatial coherence), see the evaluation categories and evaluator prompt in
-`json archive/Venice_Chronos_2025-12-11 Blank.json` of the FDHSimVenice repository.
+`json archive/Archive Builds/Venice_Chronos_2025-12-11 (Blank).json` of the FDHSimVenice repository.
 
 ## Agents
 Each agent is a person named in the 1740 register (tenant, owner-occupier, or shop tenant living elsewhere).
@@ -115,9 +115,19 @@ it were absent. The shared event description is never regenerated. Test offline:
   alone counted "Casa con orto" as one. MID has its own errors (San Fantin FAN-0048, "Casa senza botega", is
   coded BOTTEGA,CASA), so the per-parcel truth table of `verify.py` is reviewed by hand. The interview still draws
   its parcels from TOP (working TOP or vacant), unchanged, so BLD-0020 stays an interview object.
-- A meeting can only be held at a register parcel or `PARISH_CHURCH`. `OUTSIDE_PARISH` stands for the rest of the
-  city, so two agents who both write it at the same hour are not in one place: it is a violation
-  (`meeting_outside_parish`), repaired like the others, and never becomes an invitation or a conversation.
 - Known limits: name matching is exact after normalisation, so family variants ("Giacomo Modena" and
   "Giacomo e Fratello Modena") stay separate agents; agents are planned in register order, which may bias who gets
   to propose meetings.
+
+## Data validation
+
+Regenerate the UID-level land-register truth table and the validation exports from the published runs:
+
+```bash
+python build_truth_table.py --tsv venice-1740-landregister/1740_Catastici_2026-05-12.tsv
+python verify.py --results results --truth-table validation/truth_table.csv --out validation
+```
+
+The accepted group decisions, metric definitions and findings are in `validation/README.md` and
+`validation/report.md`. The validator evaluates register-backed facts; it does not convert those rates into the
+2025 narrative evaluator's four scores.

@@ -129,8 +129,9 @@
     const W = Math.max(300, box.clientWidth || 600);
     const narrow = W < 560;
     const labelOf = (row) => (row.kind === "mean" ? `mean of ${row.n}` : `${configLabel(row.conf)}${row.many ? `  ${stamp(row.run.name)}` : ""}`);
-    const labelW = narrow ? 0 : Math.min(W * 0.42, 16 + 6.6 * d3.max(rows, (r) => labelOf(r).length));
-    const endW = narrow ? 0 : 128, rowH = narrow ? 44 : 30, barH = 16;
+    const fs4 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs-4")) || 12;   // row labels are level 4
+    const labelW = narrow ? 0 : Math.min(W * 0.42, 16 + 0.55 * fs4 * d3.max(rows, (r) => labelOf(r).length));
+    const endW = narrow ? 0 : Math.round(10.7 * fs4), rowH = narrow ? 44 : 30, barH = 16;
     const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.pa.total, r.range?.[1] || 0)) || 1]).nice().range([labelW, W - endW - 8]);
     const H = rows.length * rowH + 26;
     const svg = d3.select(box).append("svg").attr("class", "cost-svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H)

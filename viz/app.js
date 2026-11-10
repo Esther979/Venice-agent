@@ -136,6 +136,45 @@
     const usableW = box.width - right;
     const k = Math.min((usableW * 0.9) / dx, (box.height * 0.9) / dy);
     S.base = { k, cx: (e.x0 + e.x1) / 2, cy: (e.y0 + e.y1) / 2, ox: usableW / 2, oy: box.height / 2 };
+    zoomLimits();
+  }
+
+  // Zoom and pan stay inside the city: zooming out stops when the whole city (city.json, 5% margin) fits the
+  // map, zooming in stops when the typical spacing between parcels is a third of the map's short side (about
+  // one parcel and its neighbours), and dragging stops at the city's edge. Without city.json: 3x the parish.
+  const ZOOM_MARGIN = 0.05, ZOOM_IN_SPACING = 1 / 3;
+  function cityExtent() {
+    if (S.city && !S.cityExtent) {
+      const [x0, x1] = d3.extent(S.city.x), [y0, y1] = d3.extent(S.city.y);
+      S.cityExtent = { x0, x1, y0, y1 };
+    }
+    if (S.cityExtent) return S.cityExtent;
+    const e = S.prep.extent, cx = (e.x0 + e.x1) / 2, cy = (e.y0 + e.y1) / 2;
+    const hx = Math.max(e.x1 - e.x0, 1) * 1.5, hy = Math.max(e.y1 - e.y0, 1) * 1.5;
+    return { x0: cx - hx, x1: cx + hx, y0: cy - hy, y1: cy + hy };
+  }
+  function zoomLimits() {
+    if (!S.base || !S.prep || !S.size.w) return;
+    const b = S.base, c = cityExtent(), W = S.size.w, H = S.size.h;
+    // the city in base pixels (y grows downwards on screen), plus the margin
+    let X0 = b.ox + (c.x0 - b.cx) * b.k, X1 = b.ox + (c.x1 - b.cx) * b.k;
+    let Y0 = b.oy - (c.y1 - b.cy) * b.k, Y1 = b.oy - (c.y0 - b.cy) * b.k;
+    const mx = (X1 - X0) * ZOOM_MARGIN, my = (Y1 - Y0) * ZOOM_MARGIN;
+    X0 -= mx; X1 += mx; Y0 -= my; Y1 += my;
+    const kMin = Math.min(1, W / (X1 - X0), H / (Y1 - Y0));
+    const kMax = Math.max(1, (Math.min(W, H) * ZOOM_IN_SPACING) / (S.prep.nnMetres * b.k));
+    zoom.extent([[0, 0], [W, H]]).scaleExtent([kMin, kMax]).translateExtent([[X0, Y0], [X1, Y1]]);
+    S.zoomLimits = { kMin, kMax };
+    // a resize or a new run can leave the current view outside the new limits: pull it back in
+    const t = d3.zoomTransform(svg.node());
+    const k = Math.max(kMin, Math.min(kMax, t.k));
+    const tx = Math.min(-X0 * k, Math.max(W - X1 * k, t.x)), ty = Math.min(-Y0 * k, Math.max(H - Y1 * k, t.y));
+    const fx = W > (X1 - X0) * k ? (W - (X0 + X1) * k) / 2 : tx, fy = H > (Y1 - Y0) * k ? (H - (Y0 + Y1) * k) / 2 : ty;
+    if (k !== t.k || fx !== t.x || fy !== t.y) {
+      const nt = d3.zoomIdentity.translate(fx, fy).scale(k);
+      svg.property("__zoom", nt);
+      S.t = nt;
+    }
   }
   function screen(xy) {
     const b = S.base;
@@ -408,19 +447,33 @@
     const D = S.data, m = D.metrics || {}, f = m.factors || {};
     $("parish-name").textContent = `${D.world.parish} 1740`;
     d3.select("#factor-chips").selectAll("span").data([f.knowledge, f.mode, f.dialogue && `dialogue ${f.dialogue}`].filter(Boolean))
-      .join("span").attr("class", "chip").text((x) => x);
-    $("model-chip").textContent = (m.model || D.metrics?.backend || "").split("/").pop();
+      .join("span").attr("class", "chip").text((x) => x).attr("title", (x) => FACTOR_HELP[x] || null);
+    $("model-chip").textContent = (m.model || m.backend || "").split("/").pop();
     $("mock-banner").hidden = !D.run?.mock;
     $("run-picker").value = D.run.name;
   }
+  // one line per experimental factor, shown on hover over the chips in the top bar
+  const FACTOR_HELP = {
+    shared: "Shared knowledge: every agent sees the whole parish register and one common description of the event",
+    local: "Local knowledge: each agent sees only its own street; the event is imagined by each agent",
+    coordinated: "Coordinated: agents plan one after another and answer each other's invitations",
+    independent: "Independent: agents plan alone; nobody checks a meeting",
+    "dialogue on": "Dialogue on: agents who meet talk, and the facts they say enter memory",
+    "dialogue off": "Dialogue off: meetings happen without conversation",
+  };
   function renderTopbarCount() {
     $("count-chip").textContent = `${S.prep.ran.length} / ${S.data.world.agents.length} agents run`;
+  }
+  // the selected tab and its one-line note (shown in the tab on wide screens, on its own line on phones)
+  function syncTabs(v) {
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+    $("tab-caption").textContent = document.querySelector(`.tabs button[data-view="${v}"] .tab-note`)?.textContent || "";
   }
   function setView(v) {
     const entering = S.view !== v;
     S.view = v;
     document.body.dataset.view = v;
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+    syncTabs(v);
     document.querySelectorAll(".view").forEach((s) => { s.hidden = s.id !== `view-${v}`; });
     if (v === "map") { fit(); render(); }
     if (v === "dialogue" && entering) window.DialogueView?.onShow();
@@ -528,7 +581,7 @@
     if (opts.v && opts.v !== S.view) setView(opts.v);
   }
 
-  const zoom = d3.zoom().scaleExtent([0.02, 40]).on("zoom", (ev) => { S.t = ev.transform; render(); });
+  const zoom = d3.zoom().scaleExtent([0.05, 40]).on("zoom", (ev) => { S.t = ev.transform; render(); });   // real limits: zoomLimits()
 
   function legendPins() {
     document.querySelectorAll("#legend path.pin").forEach((p) => {
@@ -550,6 +603,7 @@
     window.ProtocolView?.init(viewApi);
     window.CostView?.init(viewApi);
     document.body.dataset.view = S.view;
+    syncTabs(S.view);
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;
     $("legend").addEventListener("toggle", () => { if (S.prep) { fit(); render(); } });
@@ -583,7 +637,7 @@
     d3.select("#run-picker").selectAll("option").data(S.index).join("option")
       .attr("value", (r) => r.name)
       .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? " (mock)" : ""} · ${r.agents_run ?? "?"} agents`);
-    getJSON("data/city.json").then((c) => { S.city = c; drawCity(); }).catch(() => {});
+    getJSON("data/city.json").then((c) => { S.city = c; S.cityExtent = null; zoomLimits(); drawCity(); }).catch(() => {});
     const hsh = readHash();
     await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
     // a link pasted into an open tab only changes the hash: follow it (writeHash uses replaceState, which does not fire this)

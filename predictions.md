@@ -72,3 +72,12 @@ a register parcel or `PARISH_CHURCH`; a meeting written at `OUTSIDE_PARISH` is a
 (`meeting_outside_parish`), is shown to the agent in the repair round (P2) and never becomes an invitation or a
 conversation. None of the 25 conversations in the runs published so far took place there, so no published number
 changes. Interview questions and answer sets are unchanged.
+
+**Group decisions of 2026-11-10 (instrument unchanged).** Put to the whole group and accepted: (1) the interview
+answer set stays as it is, no `composite` option; a parcel whose register use has no single option
+(BLD-0044, FAN-0054d) is scored "partially answered, unverifiable" by the verifier; (2) the answer explanation keeps
+`warehouse = magazzino` and does not add the Venetian spelling `magazen`, so the repeated BLD-0005 answer
+(`bottega` for "Magazen da Salumi") stays a finding to report, not a hint to remove. The interview stays at
+8 parcels + EV1 as pre-registered. Truth table rulings for FAN-0043 (house), FAN-0054d (composite) and FAN-0061
+(house_and_bottega), and the FAN-0048 override (house), are confirmed by the group; they live in
+`validation/truth_table.csv`.

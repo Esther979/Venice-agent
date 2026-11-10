@@ -5,6 +5,7 @@ Regenerate the reviewed truth table from the official Catastici TSV, then valida
 ```bash
 python build_truth_table.py --tsv venice-1740-landregister/1740_Catastici_2026-05-12.tsv
 python verify.py --results results --truth-table validation/truth_table.csv --out validation
+python test_verify.py
 ```
 
 The truth-table builder imports `DWELL_MID` and `WORK_MID` from `world.py`. It matches rows by `uid`, reads `PP_Function_MID` for use, and marks a parcel vacant when `PP_Function_PROPERTY` contains `VUOTA`.
@@ -25,7 +26,8 @@ The truth-table builder imports `DWELL_MID` and `WORK_MID` from `world.py`. It m
 - `truth_table_draft_pre_group_confirmation.csv`: preserved historical draft; use `truth_table.csv` for current results.
 - `metrics.json`: counts and rates by truth source, source, field, configuration, and run. Configurations include model and selected agents; runs without `agents_selected` are labeled `first5`.
 - `verdicts.jsonl`: one record per interview answer, retained dialogue fact (or legacy mention), and schedule-location check. It preserves the existing fields and adds `hour`, `dialogue`, `fact`, and `truth`.
-- `atlas.jsonl`: the same adjudications with date-time values suitable for mapping; dialogue and schedule claims carry the simulated hour.
+- `atlas.jsonl`: the same adjudications with date-time values suitable for mapping; dialogue and schedule claims carry the simulated hour. Every row has `generated: true` so simulated claims are not mistaken for source records.
+- `test_verify.py`: dependency-free assertions for truth mapping, verdicts, and the Atlas generated marker.
 - `report.md`: concise findings and interpretation.
 
 `no_claim` interview answers do not enter support-rate denominators; question coverage is reported separately. `facts_not_said` is counted only. Shared event claims are compared with `shared_memory.json.event_description` under `truth=shared_description`, separately from register support. Local event claims are `unverifiable` with `truth=null`. Schedule-location checks are reported separately and excluded from register support rates.

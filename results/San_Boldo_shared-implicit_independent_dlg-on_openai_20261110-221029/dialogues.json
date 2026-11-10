@@ -1,0 +1,84 @@
+[
+ {
+  "a": "A32",
+  "b": "A33",
+  "hour": 16,
+  "location": "BLD-0040",
+  "lines": [
+   {
+    "speaker": "A32",
+    "text": "The mass at the parish church for Sant'Ubaldo began at 9:00 and the procession went out through the Campo and along the Calesella."
+   },
+   {
+    "speaker": "A33",
+    "text": "The procession passed by BLD-0002 above the Ponte on its way along the Calesella."
+   },
+   {
+    "speaker": "A32",
+    "text": "At noon the procession returned to the parish church and the bells rang."
+   },
+   {
+    "speaker": "A33",
+    "text": "The shops and workshops in the parish stayed closed all morning for the feast."
+   },
+   {
+    "speaker": "A32",
+    "text": "My own house is BLD-0038 on the Calle delle Ocche, a Casa in due soleri."
+   },
+   {
+    "speaker": "A33",
+    "text": "Mine is BLD-0040 on the Calle delle Ocche, a Casa in soler."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "BLD-0002"
+   },
+   {
+    "about": "BLD-0038",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0038",
+    "field": "location",
+    "value": "BLD-0038"
+   },
+   {
+    "about": "BLD-0040",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0040",
+    "field": "location",
+    "value": "BLD-0040"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=procession",
+   "BLD-0038 use=house",
+   "BLD-0040 use=house"
+  ],
+  "facts_not_said": []
+ }
+]

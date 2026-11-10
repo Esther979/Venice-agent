@@ -24,10 +24,10 @@ The truth-table builder imports `DWELL_MID` and `WORK_MID` from `world.py`. It m
 
 - `truth_table.csv`: UID-level use and vacancy truth, components, overrides, and review notes.
 - `truth_table_draft_pre_group_confirmation.csv`: preserved historical draft; use `truth_table.csv` for current results.
-- `metrics.json`: counts and rates by truth source, source, field, configuration, and run. Configurations include model and selected agents; runs without `agents_selected` are labeled `first5`.
-- `verdicts.jsonl`: one record per interview answer, retained dialogue fact (or legacy mention), and schedule-location check. It preserves the existing fields and adds `hour`, `dialogue`, `fact`, and `truth`.
+- `metrics.json`: counts and rates by truth source, source, field, configuration, and run. Configurations include model and selected agents; runs without `agents_selected` are labeled `first5`. Each configuration also has `register_by_provenance` counts and supported rates for `first_hand`, `heard`, and `guess`.
+- `verdicts.jsonl`: one record per interview answer, retained dialogue fact (or legacy mention), and schedule-location check. It preserves the existing fields and adds `hour`, `dialogue`, `fact`, and `truth`; interview rows also copy `provenance` from `interviews.json`, while dialogue and schedule rows set it to `null`.
 - `atlas.jsonl`: the same adjudications with date-time values suitable for mapping; dialogue and schedule claims carry the simulated hour. Every row has `generated: true` so simulated claims are not mistaken for source records.
-- `test_verify.py`: dependency-free assertions for truth mapping, verdicts, and the Atlas generated marker.
+- `test_verify.py`: dependency-free assertions for truth mapping, verdicts, Atlas generated marker, provenance passthrough, and provenance summaries.
 - `report.md`: concise findings and interpretation.
 
 `no_claim` interview answers do not enter support-rate denominators; question coverage is reported separately. `facts_not_said` is counted only. Shared event claims are compared with `shared_memory.json.event_description` under `truth=shared_description`, separately from register support. Local event claims are `unverifiable` with `truth=null`. Schedule-location checks are reported separately and excluded from register support rates.

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venice 1740 replay</title>
+  <link rel="stylesheet" href="style.css?v=2026-11-11.1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-field">
+      <span class="tb-label">Parish</span>
+      <strong class="brand" id="parish-name">Venice 1740</strong>
+    </div>
+    <div class="tb-field tb-run">
+      <label class="tb-label" for="run-picker">Run</label>
+      <select id="run-picker"></select>
+    </div>
+    <div class="tb-field">
+      <span class="tb-label">Knowledge · Mode · Dialogue</span>
+      <span class="chips" id="factor-chips"></span>
+    </div>
+    <div class="tb-field">
+      <span class="tb-label">Model</span>
+      <span class="chip" id="model-chip"></span>
+    </div>
+    <div class="tb-field">
+      <span class="tb-label">Agents</span>
+      <span class="chip" id="count-chip" title="Agents run / agents in the world"></span>
+    </div>
+    <span class="banner" id="mock-banner" hidden>Mock data: numbers are meaningless</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="map" aria-selected="true" title="Where everyone is, hour by hour">Map <span class="tab-note">where everyone is, hour by hour</span></button>
+    <button role="tab" data-view="dialogue" aria-selected="false" title="What agents told each other">Dialogues <span class="tab-note">what agents told each other</span></button>
+    <button role="tab" data-view="protocol" aria-selected="false" title="How agents schedule meetings">Protocol <span class="tab-note">how agents schedule meetings</span></button>
+    <button role="tab" data-view="heatmap" aria-selected="false" title="Who knows what at the end of the day">Heatmap <span class="tab-note">who knows what at the end of the day</span></button>
+    <button role="tab" data-view="cost" aria-selected="false" title="Tokens and time per agent-day">Cost <span class="tab-note">tokens and time per agent-day</span></button>
+  </nav>
+  <p class="tab-caption" id="tab-caption" aria-live="polite"></p>
+
+  <main class="layout">
+    <section class="view" id="view-map">
+      <div class="map" id="map">
+        <canvas id="city-layer" aria-hidden="true"></canvas>
+        <svg id="map-svg" role="img" aria-label="Parish map: register records and agent positions">
+          <g id="layer-halo"></g>
+          <g id="layer-parcels"></g>
+          <g id="layer-church"></g>
+          <g id="layer-links"></g>
+          <g id="layer-agents"></g>
+          <g id="layer-badges"></g>
+          <g id="layer-expanded"></g>
+        </svg>
+        <div class="tooltip" id="tooltip" hidden></div>
+
+        <div class="overlay outside" id="outside-box">
+          <div class="overlay-title">Outside the parish</div>
+          <div class="outside-dots" id="outside-dots"></div>
+        </div>
+
+        <details class="overlay legend" id="legend" open>
+          <summary class="overlay-title">Legend</summary>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-casa" d=""/></svg>House</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>Bottega</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>House and workplace</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-magazzino" d=""/></svg>Warehouse</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-other" d=""/></svg>Other</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-vacant" d=""/></svg>Vacant</div>
+          <div class="legend-note">Pin = one register record (a located point); its size means nothing</div>
+          <div class="legend-row"><span class="dot filled"></span>In the register</div>
+          <div class="legend-row"><span class="dot hollow"></span>Synthesised</div>
+          <div class="legend-row"><span class="swatch-line"></span>Mutual meeting</div>
+          <div class="legend-row"><span class="swatch-line dashed"></span>Listed by one side only</div>
+        </details>
+
+        <div class="map-note">Positions are approximate, located by hand</div>
+        <div class="map-controls">
+          <button id="zoom-reset" aria-label="Back to the parish" title="Back to the parish">⌂</button>
+          <label class="city-toggle"><input type="checkbox" id="toggle-city" checked> Base map</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-dialogue" hidden>
+      <div class="dlg">
+        <div class="dlg-col dlg-list">
+          <div class="dlg-filters">
+            <div class="col-head">Dialogues <span class="muted" id="dlg-count"></span></div>
+            <label class="sr-only" for="dlg-agent">Agent</label>
+            <select id="dlg-agent"></select>
+            <label class="sr-only" for="dlg-place">Place</label>
+            <select id="dlg-place"></select>
+            <label class="check"><input type="checkbox" id="dlg-hour"> Current hour only</label>
+            <label class="check"><input type="checkbox" id="dlg-notsaid"> Only with facts listed but not said</label>
+          </div>
+          <ul class="dlg-rows" id="dlg-rows"></ul>
+        </div>
+        <div class="dlg-col dlg-transcript" id="dlg-transcript" aria-live="polite"></div>
+        <div class="dlg-col dlg-facts" id="dlg-facts"></div>
+      </div>
+      <div class="tooltip" id="dlg-tip" hidden></div>
+    </section>
+    <section class="view" id="view-protocol" hidden>
+      <div class="pr">
+        <div class="pr-main">
+          <div class="pr-empty" id="pr-empty" hidden></div>
+          <div id="pr-body">
+            <div class="pr-funnel" id="pr-funnel"></div>
+            <div class="hm-bar pr-bar-controls">
+              <div class="col-head">Planning, one agent after another</div>
+              <label class="check" id="pr-all-label"><input type="checkbox" id="pr-all"> <span id="pr-all-text">Show all invitations</span></label>
+            </div>
+            <div class="pr-legend pr-arc-legend" id="pr-legend-coord">
+              <span><svg width="22" height="10"><path class="pr-arc a-committed" d="M2,5H18"/><circle class="pr-end-key a-committed" cx="19" cy="5" r="2.2"/></svg>committed</span>
+              <span><svg width="22" height="10"><path class="pr-arc a-declined" d="M2,5H17"/><path class="pr-end-key a-declined" d="M16,2L22,8M16,8L22,2"/></svg>declined</span>
+              <span><svg width="22" height="10"><path class="pr-arc a-not_run" d="M2,5H17"/><circle class="pr-end-key a-not_run" cx="19" cy="5" r="2.6"/></svg>invitee not run</span>
+              <span class="hint">An arc goes from the inviter down to the invitee.</span>
+            </div>
+            <div class="pr-legend pr-arc-legend" id="pr-legend-indep" hidden>
+              <span><svg width="22" height="10"><path class="pr-arc a-mutual" d="M2,5H18"/><circle class="pr-end-key a-mutual" cx="19" cy="5" r="2.2"/></svg>both listed it</span>
+              <span><svg width="22" height="10"><path class="pr-arc a-declared" d="M2,5H17"/><circle class="pr-end-key a-declared" cx="19" cy="5" r="2.6"/></svg>listed by one side only</span>
+            </div>
+            <div class="pr-ladder" id="pr-ladder">
+              <svg class="pr-arcs" id="pr-arcs" aria-hidden="true"></svg>
+              <table class="pr-table" id="pr-table"></table>
+            </div>
+            <p class="hint" id="pr-arc-note"></p>
+          </div>
+        </div>
+        <aside class="pr-detail" id="pr-detail"></aside>
+      </div>
+    </section>
+    <section class="view" id="view-heatmap" hidden>
+      <div class="hm">
+        <div class="hm-main" id="hm-main">
+          <div class="hm-bar">
+            <div class="col-head">End-of-day interview</div>
+            <label class="check">Order
+              <select id="hm-order">
+                <option value="id">By agent id</option>
+                <option value="talk">By who talked to whom</option>
+              </select>
+            </label>
+            <label class="check" id="hm-verdicts-label"><input type="checkbox" id="hm-verdicts" checked> Verdicts from verify.py</label>
+            <label class="check" id="hm-heard-label"><input type="checkbox" id="hm-heard" checked> Mark heard answers</label>
+          </div>
+          <p class="hint" id="hm-summary"></p>
+          <div class="hm-legend">
+            <span><span class="sw cat-0"></span>most common answer in the column</span>
+            <span><span class="sw cat-1"></span><span class="sw cat-2"></span>other answers</span>
+            <span><span class="sw unknown">·</span>unknown</span>
+            <span id="hm-legend-heard" hidden><span class="sw p-heard"><span class="hmark">H</span></span>heard in a conversation</span>
+            <span id="hm-legend-verdicts" hidden>
+              <span class="sw v-supported">✓</span>supported
+              <span class="sw v-contradicted">✗</span>contradicted
+              <span class="sw v-unverifiable">?</span>unverifiable
+            </span>
+          </div>
+          <div class="hm-scroll"><table class="hm-table" id="hm-table"></table></div>
+          <p class="dlg-empty" id="hm-empty" hidden>No interview in this run.</p>
+        </div>
+        <aside class="hm-detail" id="hm-detail"></aside>
+      </div>
+    </section>
+    <section class="view" id="view-cost" hidden>
+      <div class="cost">
+        <p class="cost-empty" id="cost-empty-all" hidden>No run with cost figures. Run export_viz.py again: index.json needs the cost fields.</p>
+        <div id="cost-body">
+          <div class="hm-bar cost-bar">
+            <label class="cost-pick">Compare
+              <select id="cost-group"></select>
+            </label>
+            <label class="check"><input type="checkbox" id="cost-mock"> Include mock runs</label>
+          </div>
+          <p class="hint cost-note" id="cost-note"></p>
+          <div class="cost-grid">
+            <div class="cost-left">
+              <section class="cost-panel cost-main">
+                <h2 class="col-head">Tokens per agent-day, by phase</h2>
+                <div class="cost-legend">
+                  <span><span class="sw ph-shared"></span>shared description</span>
+                  <span><span class="sw ph-plan"></span>plan</span>
+                  <span><span class="sw ph-repair"></span>repair</span>
+                  <span><span class="sw ph-dialogue"></span>dialogue</span>
+                  <span><span class="sw ph-interview"></span>interview</span>
+                  <span><span class="sw ph-plan cachedkey"></span>pale, hatched: served from the cache</span>
+                </div>
+                <div id="cost-bars"></div>
+              </section>
+              <section class="cost-panel">
+                <h2 class="col-head">Time</h2>
+                <div id="cost-time"></div>
+              </section>
+              <section class="cost-panel">
+                <h2 class="col-head">Scale (P10)</h2>
+                <div id="cost-scale"></div>
+              </section>
+            </div>
+            <section class="cost-panel cost-side" id="cost-ratios"></section>
+            <section class="cost-panel cost-wide">
+              <h2 class="col-head">The open run, call by call</h2>
+              <div id="cost-calls"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="side-block" id="side-event"></div>
+      <div class="side-block" id="side-agent">
+        <div class="side-label">Selected agent</div>
+        <p class="muted">Click a dot on the map.</p>
+      </div>
+      <div class="side-block" id="side-parcel">
+        <div class="side-label">Parcel under the pointer</div>
+        <p class="muted">Hover over a pin.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="timebar">
+    <div class="density-row">
+      <div class="density-label"><span><span class="key meetings"></span>Meetings /</span><span><span class="key dialogues"></span>dialogues</span></div>
+      <svg id="density" aria-label="Mutual meetings and dialogues per hour" role="img"></svg>
+    </div>
+    <div class="controls">
+      <button id="play" aria-label="Play">▶</button>
+      <button id="prev" aria-label="Previous hour">‹</button>
+      <button id="next" aria-label="Next hour">›</button>
+      <label class="sr-only" for="hour">Hour</label>
+      <input type="range" id="hour" min="6" max="21" step="1" value="6">
+      <output id="hour-out" for="hour">06:00</output>
+      <label class="sr-only" for="speed">Speed</label>
+      <select id="speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+      </select>
+    </div>
+    <div class="ticks" id="ticks"></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="dialogue.js?v=2026-11-10.1"></script>
+  <script src="heatmap.js?v=2026-11-11.1"></script>
+  <script src="protocol.js?v=2026-11-11.1"></script>
+  <script src="cost.js?v=2026-11-10.1"></script>
+  <script src="app.js?v=2026-11-10.1"></script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+/* Venice 1740 replay viewer: page skeleton, map replay, time slider (step 1); the dialogue panel is in dialogue.js,
+   the knowledge heatmap in heatmap.js, the protocol trace in protocol.js, the cost view in cost.js.
+   Reads only the files export_viz.py writes (viz/data/). Field names follow run_day.py; see viz/PLAN.md.
+   Nothing here assumes a parish, a number of agents or a number of parcels. */
+(() => {
+  "use strict";
+
+  const CHURCH = "PARISH_CHURCH";
+  const OUTSIDE = "OUTSIDE_PARISH";
+  const HOURS = d3.range(6, 22);          // constraints.HOURS
+  const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  const STEP_MS = 1200;                   // one hour at 1x
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const byId = (a, b) => {
+    const na = +String(a).replace(/\D/g, ""), nb = +String(b).replace(/\D/g, "");
+    return na - nb || String(a).localeCompare(String(b));
+  };
+
+  // ---- state: one object, every view redraws from it -------------------------------------------------
+  const S = {
+    index: [], city: null, data: null, prep: null,
+    hour: 6, selected: null, hovered: null, view: "map",
+    dialogue: null, dialogueFrom: null, focus: null, fact: null,   // dialogue panel
+    cell: null,                                                    // heatmap: "agent|object|field"
+    expanded: new Set(), playing: false, showCity: true, hovering: false, speed: 1, timer: null,
+    t: d3.zoomIdentity, base: null, size: { w: 0, h: 0 },
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const svg = d3.select("#map-svg");
+  const L = {
+    halo: d3.select("#layer-halo"), parcels: d3.select("#layer-parcels"), church: d3.select("#layer-church"),
+    links: d3.select("#layer-links"), agents: d3.select("#layer-agents"), badges: d3.select("#layer-badges"),
+    expanded: d3.select("#layer-expanded"),
+  };
+  const canvas = $("city-layer");
+  const ctx = canvas.getContext("2d");
+
+  // ---- data ------------------------------------------------------------------------------------------
+  async function getJSON(path) {
+    const r = await fetch(path);
+    if (!r.ok) throw new Error(`${path}: ${r.status}`);
+    return r.json();
+  }
+
+  function prepare(data) {
+    const w = data.world;
+    const parcels = w.parcels.filter((p) => p.x != null && p.y != null);
+    const parcelBy = new Map(w.parcels.map((p) => [p.uid, p]));
+    const agentBy = new Map(w.agents.map((a) => [a.id, a]));
+    const ran = Object.keys(data.schedules || {}).sort(byId);
+    const locXY = new Map(parcels.map((p) => [p.uid, [p.x, p.y]]));
+    const church = data.derived?.locations?.[CHURCH];
+    if (church) locXY.set(CHURCH, church);
+
+    // slot of each agent at each hour (first slot if the model wrote two)
+    const slotAt = {};
+    for (const aid of ran) {
+      slotAt[aid] = {};
+      for (const s of data.schedules[aid].slots || []) if (!(s.hour in slotAt[aid])) slotAt[aid][s.hour] = s;
+    }
+
+    // cluster slots: an agent keeps its slot at a place for as long as it stays there (consecutive hours);
+    // arrivals take the lowest free slot, in id order. Nobody who stays moves, and a cluster is only as large
+    // as the number of people there at the same time (not everyone who passes by during the day).
+    const slotOf = {};                       // slotOf[h][aid] = slot number at that hour's place
+    let prev = new Map();                    // aid -> {loc, slot} at the previous hour
+    for (const h of HOURS) {
+      slotOf[h] = {};
+      const here = new Map();
+      for (const aid of ran) {
+        const loc = slotAt[aid][h]?.location;
+        if (loc && locXY.has(loc)) (here.get(loc) || here.set(loc, []).get(loc)).push(aid);
+      }
+      const now = new Map();
+      for (const [loc, members] of here) {
+        const taken = new Set();
+        const arrivals = [];
+        for (const aid of members.sort(byId)) {
+          const p = prev.get(aid);
+          if (p && p.loc === loc) { taken.add(p.slot); now.set(aid, { loc, slot: p.slot }); }
+          else arrivals.push(aid);
+        }
+        let s = 0;
+        for (const aid of arrivals) { while (taken.has(s)) s++; taken.add(s); now.set(aid, { loc, slot: s }); }
+      }
+      for (const [aid, v] of now) slotOf[h][aid] = v.slot;
+      prev = now;
+    }
+
+    // meetings per hour, same rule as constraints.meeting_ok
+    const meetings = {};
+    for (const h of HOURS) {
+      const mutual = [], unilateral = [], seen = new Set();
+      for (const a of ran) {
+        const sa = slotAt[a][h];
+        for (const b of sa?.meets || []) {
+          if (b === a) continue;
+          const sb = slotAt[b]?.[h];
+          const ok = sb && sb.location === sa.location && (sb.meets || []).includes(a);
+          const key = [a, b].sort(byId).join("|");
+          if (ok) { if (!seen.has(key)) { seen.add(key); mutual.push([a, b, sa.location]); } }
+          else unilateral.push([a, b, sa.location]);
+        }
+      }
+      meetings[h] = { mutual, unilateral };
+    }
+    const talks = d3.rollup(data.dialogues || [], (v) => v.length, (d) => d.hour);
+
+    // on-screen size unit: median nearest-neighbour distance between parcels, in metres
+    const nn = parcels.map((p) => d3.min(parcels, (q) => (q === p ? Infinity : Math.hypot(p.x - q.x, p.y - q.y))));
+    const nnMetres = d3.median(nn.filter(Number.isFinite)) || 10;
+
+    const pts = [...locXY.values()];
+    const extent = { x0: d3.min(pts, (p) => p[0]), x1: d3.max(pts, (p) => p[0]),
+                     y0: d3.min(pts, (p) => p[1]), y1: d3.max(pts, (p) => p[1]) };
+    const residents = d3.group(w.agents.filter((a) => a.home_uid), (a) => a.home_uid);
+    const event = data.shared_memory?.event_description || null;
+    return { parcels, parcelBy, agentBy, ran, locXY, slotAt, slotOf, meetings, talks, nnMetres, extent, residents, event };
+  }
+
+  // ---- geometry: parish extent fitted to the map, then the zoom transform ------------------------------
+  function fit() {
+    const box = $("map").getBoundingClientRect();
+    S.size = { w: box.width, h: box.height };
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(box.width * dpr);
+    canvas.height = Math.round(box.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!S.prep) return;
+    const e = S.prep.extent;
+    const dx = Math.max(e.x1 - e.x0, 1), dy = Math.max(e.y1 - e.y0, 1);
+    // keep the parish clear of the open legend on the right (it would hide parcels under it)
+    const leg = $("legend");
+    const right = leg.open && box.width > 600 ? leg.offsetWidth + 24 : 0;
+    const usableW = box.width - right;
+    const k = Math.min((usableW * 0.9) / dx, (box.height * 0.9) / dy);
+    S.base = { k, cx: (e.x0 + e.x1) / 2, cy: (e.y0 + e.y1) / 2, ox: usableW / 2, oy: box.height / 2 };
+    zoomLimits();
+  }
+
+  // Zoom and pan stay inside the city: zooming out stops when the whole city (city.json, 5% margin) fits the
+  // map, zooming in stops when the typical spacing between parcels is a third of the map's short side (about
+  // one parcel and its neighbours), and dragging stops at the city's edge. Without city.json: 3x the parish.
+  const ZOOM_MARGIN = 0.05, ZOOM_IN_SPACING = 1 / 3;
+  function cityExtent() {
+    if (S.city && !S.cityExtent) {
+      const [x0, x1] = d3.extent(S.city.x), [y0, y1] = d3.extent(S.city.y);
+      S.cityExtent = { x0, x1, y0, y1 };
+    }
+    if (S.cityExtent) return S.cityExtent;
+    const e = S.prep.extent, cx = (e.x0 + e.x1) / 2, cy = (e.y0 + e.y1) / 2;
+    const hx = Math.max(e.x1 - e.x0, 1) * 1.5, hy = Math.max(e.y1 - e.y0, 1) * 1.5;
+    return { x0: cx - hx, x1: cx + hx, y0: cy - hy, y1: cy + hy };
+  }
+  function zoomLimits() {
+    if (!S.base || !S.prep || !S.size.w) return;
+    const b = S.base, c = cityExtent(), W = S.size.w, H = S.size.h;
+    // the city in base pixels (y grows downwards on screen), plus the margin
+    let X0 = b.ox + (c.x0 - b.cx) * b.k, X1 = b.ox + (c.x1 - b.cx) * b.k;
+    let Y0 = b.oy - (c.y1 - b.cy) * b.k, Y1 = b.oy - (c.y0 - b.cy) * b.k;
+    const mx = (X1 - X0) * ZOOM_MARGIN, my = (Y1 - Y0) * ZOOM_MARGIN;
+    X0 -= mx; X1 += mx; Y0 -= my; Y1 += my;
+    const kMin = Math.min(1, W / (X1 - X0), H / (Y1 - Y0));
+    const kMax = Math.max(1, (Math.min(W, H) * ZOOM_IN_SPACING) / (S.prep.nnMetres * b.k));
+    zoom.extent([[0, 0], [W, H]]).scaleExtent([kMin, kMax]).translateExtent([[X0, Y0], [X1, Y1]]);
+    S.zoomLimits = { kMin, kMax };
+    // a resize or a new run can leave the current view outside the new limits: pull it back in
+    const t = d3.zoomTransform(svg.node());
+    const k = Math.max(kMin, Math.min(kMax, t.k));
+    const tx = Math.min(-X0 * k, Math.max(W - X1 * k, t.x)), ty = Math.min(-Y0 * k, Math.max(H - Y1 * k, t.y));
+    const fx = W > (X1 - X0) * k ? (W - (X0 + X1) * k) / 2 : tx, fy = H > (Y1 - Y0) * k ? (H - (Y0 + Y1) * k) / 2 : ty;
+    if (k !== t.k || fx !== t.x || fy !== t.y) {
+      const nt = d3.zoomIdentity.translate(fx, fy).scale(k);
+      svg.property("__zoom", nt);
+      S.t = nt;
+    }
+  }
+  function screen(xy) {
+    const b = S.base;
+    const px = b.ox + (xy[0] - b.cx) * b.k, py = b.oy - (xy[1] - b.cy) * b.k;
+    return [S.t.x + S.t.k * px, S.t.y + S.t.k * py];
+  }
+  const unit = () => S.prep.nnMetres * S.base.k * S.t.k;     // d in viz/PLAN.md
+
+  // pin with its tip at (0,0); head is a circle, sides are tangents from the tip; inner hole via evenodd
+  function pinPath(h) {
+    const r = h * 0.38, cy = -h + r, dist = -cy;
+    const tx = r * Math.sqrt(1 - (r / dist) ** 2), ty = cy + (r * r) / dist, ri = r * 0.42;
+    return `M0,0L${-tx},${ty}A${r},${r} 0 1 1 ${tx},${ty}Z`
+      + `M${ri},${cy}a${ri},${ri} 0 1 0 ${-2 * ri},0a${ri},${ri} 0 1 0 ${2 * ri},0Z`;
+  }
+  function useOf(uid) { return S.data.derived?.parcel_use?.[uid] || "other"; }
+  const USE_LABEL = { casa: "house", bottega: "bottega", mixed: "house and workplace", magazzino: "warehouse", other: "other", vacant: "vacant" };
+
+  // ---- city base layer (canvas) -------------------------------------------------------------------------
+  let cityQueued = false;
+  function drawCity() {
+    if (cityQueued) return;
+    cityQueued = true;
+    requestAnimationFrame(() => {
+      cityQueued = false;
+      ctx.clearRect(0, 0, S.size.w, S.size.h);
+      const c = S.city;
+      if (!c || !S.base) return;
+      const here = c.parishes.indexOf(S.data.world.parish);
+      const css = getComputedStyle(document.documentElement);
+      if (!S.showCity) return;
+      const s = clamp(0.07 * unit(), 1.2, 2);   // the base layer is context: keep it faint and small
+      const b = S.base, t = S.t, k = b.k * t.k;
+      const W = S.size.w, H = S.size.h;
+      for (const [colour, wantHere] of [[css.getPropertyValue("--city"), false], [css.getPropertyValue("--city-here"), true]]) {
+        ctx.fillStyle = colour;
+        for (let i = 0; i < c.x.length; i++) {
+          if ((c.p[i] === here) !== wantHere) continue;
+          const x = t.x + t.k * b.ox + (c.x[i] - b.cx) * k, y = t.y + t.k * b.oy - (c.y[i] - b.cy) * k;
+          if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
+          ctx.fillRect(x - s / 2, y - s / 2, s, s);
+        }
+      }
+    });
+  }
+
+  // ---- map ------------------------------------------------------------------------------------------------
+  function render(animate = false) {
+    if (!S.prep || !S.base) return;
+    drawCity();
+    const P = S.prep, d = unit(), h = S.hour;
+    const asPins = d >= 12;           // below this, pins would touch: dots until the user zooms in
+    const pinH = clamp(0.6 * d, 8, 16);
+    const dotR = clamp(0.3 * d, 2, 4);
+    const ra = clamp(0.18 * d, 2.5, 6);
+    const stepR = ra * 2.3;
+    const dur = animate ? STEP_MS / S.speed * 0.6 : 0;
+
+    // event halo (shared mode only: one common description with place and hours)
+    const ev = P.event;
+    const haloOn = ev && P.locXY.has(ev.location) && h >= ev.start_hour && h < ev.end_hour;
+    L.halo.selectAll("circle").data(haloOn ? [ev] : []).join("circle").attr("class", "halo")
+      .attr("r", clamp(2.2 * d, 14, 60))
+      .attr("cx", (e) => screen(P.locXY.get(e.location))[0]).attr("cy", (e) => screen(P.locXY.get(e.location))[1]);
+
+    // parcels: pins when there is room, dots when there is not
+    const g = L.parcels.selectAll("g.parcel").data(P.parcels, (p) => p.uid).join("g")
+      .attr("class", (p) => `parcel${S.hovering && S.hovered === p.uid ? " hovered" : ""}`)
+      .attr("transform", (p) => `translate(${screen([p.x, p.y])})`)
+      .on("mouseenter", (ev2, p) => { S.hovered = p.uid; S.hovering = true; showTooltip(ev2, p); renderSide(); L.parcels.selectAll("g.parcel").classed("hovered", (q) => q.uid === p.uid); })
+      .on("mousemove", (ev2, p) => showTooltip(ev2, p))
+      .on("mouseleave", () => { S.hovering = false; $("tooltip").hidden = true; L.parcels.selectAll("g.parcel").classed("hovered", false); });
+    g.selectAll("*").remove();
+    if (asPins) g.append("path").attr("class", (p) => `pin use-${useOf(p.uid)}`).attr("fill-rule", "evenodd").attr("d", pinPath(pinH));
+    else g.append("circle").attr("class", (p) => `pin use-${useOf(p.uid)}`).attr("r", dotR);
+
+    // church: a separate mark, not a parcel
+    const cxy = P.locXY.get(CHURCH);
+    const cs = clamp(0.7 * d, 9, 16);
+    const cg = L.church.selectAll("g").data(cxy ? [cxy] : []).join("g").attr("transform", (xy) => `translate(${screen(xy)})`);
+    cg.selectAll("*").remove();
+    cg.append("rect").attr("class", "church-mark").attr("x", -cs / 2).attr("y", -cs / 2).attr("width", cs).attr("height", cs).attr("rx", 1.5);
+    cg.append("path").attr("class", "church-mark").attr("fill", "none")
+      .attr("d", `M0,${-cs * 0.32}V${cs * 0.32}M${-cs * 0.22},${-cs * 0.08}H${cs * 0.22}`);
+    cg.append("title").text("Parish church (PARISH_CHURCH: not a register record; placed at the centroid of the records near the church)");
+
+    // agents: group by place at this hour, fixed slots, collapse crowded places into badges
+    const groups = new Map(), outside = [];
+    for (const aid of P.ran) {
+      const loc = P.slotAt[aid][h]?.location;
+      if (!loc) continue;
+      if (loc === OUTSIDE || !P.locXY.has(loc)) outside.push(aid);
+      else (groups.get(loc) || groups.set(loc, []).get(loc)).push(aid);
+    }
+    const pos = new Map(), badges = [], expandedBg = [];
+    const mutualHere = P.meetings[h].mutual;
+    for (const [loc, members] of groups) {
+      const [ax, ay] = screen(P.locXY.get(loc));
+      const slotNow = P.slotOf[h];
+      const maxSlot = d3.max(members, (a) => slotNow[a]);
+      const radius = stepR * Math.sqrt(maxSlot + 1.5) + ra;
+      const crowded = members.length > 1 && radius > 1.5 * d;
+      // a selected agent is never hidden in a badge (e.g. restored from the URL, or opened from a dialogue)
+      if (crowded && !S.expanded.has(loc) && !members.includes(S.selected)) {
+        badges.push({ loc, n: members.length, x: ax, y: ay, meet: mutualHere.some((m) => m[2] === loc) });
+        continue;
+      }
+      if (crowded) expandedBg.push({ loc, x: ax, y: ay, r: radius + ra });
+      for (const aid of members) {
+        const i = slotNow[aid], rr = stepR * Math.sqrt(i + 0.5), th = i * GOLDEN;
+        pos.set(aid, { x: ax + rr * Math.cos(th), y: ay + rr * Math.sin(th), top: crowded, ax, ay });
+      }
+    }
+
+    const partners = new Set();
+    if (S.selected) for (const [a, b] of mutualHere) { if (a === S.selected) partners.add(b); if (b === S.selected) partners.add(a); }
+
+    // links
+    const lw = clamp(0.12 * d, 1.2, 3);
+    const links = [
+      ...mutualHere.map(([a, b]) => ({ a, b, kind: "mutual" })),
+      ...P.meetings[h].unilateral.map(([a, b]) => ({ a, b, kind: "unilateral" })),
+    ].filter((l) => pos.has(l.a) && pos.has(l.b));
+    // two agents at the same place sit a few pixels apart, so a straight line would hide under the dots:
+    // bend it outwards, away from the cluster centre, so every meeting stays visible
+    const linkPath = (l) => {
+      const p = pos.get(l.a), q = pos.get(l.b);
+      if (p.ax !== q.ax || p.ay !== q.ay) return `M${p.x},${p.y}L${q.x},${q.y}`;
+      const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+      let vx = mx - p.ax, vy = my - p.ay;
+      if (Math.hypot(vx, vy) < 0.5) { vx = -(q.y - p.y); vy = q.x - p.x; }
+      const n = Math.hypot(vx, vy) || 1, bulge = Math.max(4 * ra, 14);
+      return `M${p.x},${p.y}Q${mx + (vx / n) * bulge},${my + (vy / n) * bulge} ${q.x},${q.y}`;
+    };
+    L.links.selectAll("path.link").data(links, (l) => `${l.a}|${l.b}|${l.kind}`).join("path")
+      .attr("class", (l) => `link ${l.kind}`).attr("stroke-width", (l) => (l.kind === "mutual" ? lw * 1.4 : lw))
+      .attr("d", linkPath);
+    // a wide invisible stroke on each mutual arc: click opens that pair's dialogue
+    const dlgKey = (l) => window.DialogueView?.keyForPair(l.a, l.b);
+    L.links.selectAll("path.link-hit").data(links.filter((l) => l.kind === "mutual"), (l) => `${l.a}|${l.b}`).join("path")
+      .attr("class", "link-hit").attr("d", linkPath)
+      .on("click", (ev2, l) => {
+        ev2.stopPropagation();
+        const k = dlgKey(l);
+        if (k) window.DialogueView.open(k, { fromHour: h });
+      })
+      .selectAll("title").data((l) => [l]).join("title")
+      .text((l) => { const k = dlgKey(l); return `${l.a} ↔ ${l.b} · ${k ? `dialogue at ${k.split("|")[2]}:00, click to open` : "no dialogue"}`; });
+
+    // expanded clusters sit on top, with a backdrop so they read over pins
+    L.expanded.selectAll("circle.expanded-bg").data(expandedBg, (e) => e.loc).join("circle")
+      .attr("class", "expanded-bg").attr("cx", (e) => e.x).attr("cy", (e) => e.y).attr("r", (e) => e.r)
+      .on("click", (ev2, e) => { ev2.stopPropagation(); S.expanded.delete(e.loc); render(); });
+
+    const agentRows = [...pos].map(([aid, p]) => ({ aid, ...p }));
+    for (const layer of [L.agents, L.expanded]) {
+      const rows = agentRows.filter((r) => (layer === L.expanded) === r.top);
+      const sel = layer.selectAll("g.agent").data(rows, (r) => r.aid).join(
+        (enter) => enter.append("g").attr("transform", (r) => `translate(${r.x},${r.y})`).call((e) => e.append("circle")),
+      );
+      sel.attr("class", (r) => {
+        const a = P.agentBy.get(r.aid);
+        const dim = S.selected && r.aid !== S.selected && !partners.has(r.aid);
+        return `agent${a?.attested === false ? " hollow" : ""}${r.aid === S.selected ? " selected" : ""}${dim ? " dim" : ""}`;
+      })
+        .on("click", (ev2, r) => { ev2.stopPropagation(); select(r.aid); });
+      sel.select("circle").attr("r", ra);
+      sel.selectAll("title").data((r) => [r]).join("title").text((r) => `${r.aid} · ${P.agentBy.get(r.aid)?.name || ""} · ${P.slotAt[r.aid][h]?.activity || ""}`);
+      (dur ? sel.transition().duration(dur).ease(d3.easeCubicInOut) : sel).attr("transform", (r) => `translate(${r.x},${r.y})`);
+    }
+
+    // badges for crowded places
+    const br = clamp(0.5 * d, 8, 13);
+    const bg = L.badges.selectAll("g.badge").data(badges, (b) => b.loc).join((enter) => {
+      const e = enter.append("g").attr("class", "badge");
+      e.append("circle").attr("class", "body");
+      e.append("text");
+      e.append("circle").attr("class", "meet");
+      e.append("title");
+      return e;
+    });
+    bg.attr("transform", (b) => `translate(${b.x},${b.y})`)
+      .on("click", (ev2, b) => { ev2.stopPropagation(); S.expanded.add(b.loc); render(); });
+    bg.select("circle.body").attr("r", br);
+    bg.select("text").text((b) => b.n);
+    bg.select("circle.meet").attr("r", (b) => (b.meet ? 3 : 0)).attr("cx", br * 0.75).attr("cy", -br * 0.75);
+    bg.select("title").text((b) => `${b.loc}: ${b.n} agents${b.meet ? ", with a meeting" : ""}. Click to expand`);
+
+    renderOutside(outside);
+    renderTopbarCount();
+    S.lastUnit = d;
+  }
+
+  function renderOutside(list) {
+    const P = S.prep;
+    $("outside-box").querySelector(".overlay-title").textContent = `Outside the parish (${list.length})`;
+    d3.select("#outside-dots").selectAll("button").data(list, (a) => a).join("button")
+      .attr("class", (a) => `${P.agentBy.get(a)?.attested === false ? "hollow" : ""}${a === S.selected ? " selected" : ""}`)
+      .attr("title", (a) => `${a} · ${P.agentBy.get(a)?.name || ""} · ${P.slotAt[a][S.hour]?.activity || ""}`)
+      .attr("aria-label", (a) => `Select ${a}`)
+      .on("click", (ev, a) => select(a));
+  }
+
+  function showTooltip(ev, p) {
+    const P = S.prep, tip = $("tooltip"), box = $("map").getBoundingClientRect();
+    const here = P.ran.filter((a) => P.slotAt[a][S.hour]?.location === p.uid);
+    const res = (P.residents.get(p.uid) || []).map((a) => a.id);
+    tip.innerHTML = "";
+    const line = document.createElement("div");
+    line.className = "register-line";
+    line.textContent = S.data.derived?.register_line?.[p.uid] || p.uid;
+    const meta = document.createElement("div");
+    meta.textContent = `Here now: ${here.length}${res.length ? ` · residents: ${res.join(", ")}` : ""}`;
+    tip.append(line, meta);
+    tip.hidden = false;
+    const x = ev.clientX - box.left + 12, y = ev.clientY - box.top + 12;
+    tip.style.left = `${Math.min(x, box.width - tip.offsetWidth - 8)}px`;
+    tip.style.top = `${Math.min(y, box.height - tip.offsetHeight - 8)}px`;
+  }
+
+  // ---- sidebar ------------------------------------------------------------------------------------------
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function renderSide() {
+    const P = S.prep, D = S.data;
+    const evBox = $("side-event");
+    evBox.replaceChildren(el("div", "side-label", "Event of the day"));
+    const ev = D.shared_memory?.event;
+    if (ev) evBox.append(el("div", "side-title", `${ev.id} · ${ev.date}`), el("p", "identity", ev.name));
+    if (P.event) evBox.append(el("p", "muted", `Common description: ${P.event.location}, ${P.event.start_hour}:00–${P.event.end_hour}:00, ${String(P.event.kind).replace(/\+/g, " and ")}`));
+    else evBox.append(el("p", "muted", "No common description (local knowledge): each agent imagines the event."));
+
+    const aBox = $("side-agent");
+    aBox.replaceChildren(el("div", "side-label", "Selected agent"));
+    const a = S.selected && P.agentBy.get(S.selected);
+    if (!a) aBox.append(el("p", "muted", "Click a dot on the map."));
+    else {
+      aBox.append(el("div", "side-title", [a.id, a.name, a.tenure, a.occupation].filter(Boolean).join(" · ")));
+      aBox.append(el("span", "chip", a.attested === false ? "Has synthesised attributes" : "In the register"));
+      aBox.append(el("p", "identity", a.identity));
+      aBox.append(el("div", "side-label", `Memory stream up to ${String(S.hour).padStart(2, "0")}:00, newest first`));
+      const ul = el("ul", "memory");
+      // newest first; entries of the same hour keep their reversed file order (a conversation after the plan slot)
+      for (const [hh, text] of (D.memories?.[a.id] || []).filter(([hh]) => hh <= S.hour).reverse()) {
+        const li = el("li");
+        li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(text));
+        const talk = /^talked with (\S+)/.exec(text);
+        const k = talk && window.DialogueView?.keyForPair(a.id, talk[1]);
+        if (k) {
+          const b = el("button", "linklike", "Open dialogue");
+          b.type = "button";
+          b.onclick = () => window.DialogueView.open(k);
+          li.append(" ", b);
+        }
+        ul.append(li);
+      }
+      if (!ul.children.length) ul.append(el("li", "muted", "(nothing yet)"));
+      aBox.append(ul);
+    }
+
+    const pBox = $("side-parcel");
+    pBox.replaceChildren(el("div", "side-label", "Parcel under the pointer"));
+    const p = S.hovered && P.parcelBy.get(S.hovered);
+    if (!p) pBox.append(el("p", "muted", "Hover over a pin."));
+    else pBox.append(el("div", "mono", D.derived?.register_line?.[p.uid] || p.uid), el("p", "muted", `Display category: ${USE_LABEL[useOf(p.uid)] || useOf(p.uid)}`));
+  }
+
+  // ---- top bar, tabs ------------------------------------------------------------------------------------
+  function renderTopbar() {
+    const D = S.data, m = D.metrics || {}, f = m.factors || {};
+    $("parish-name").textContent = `${D.world.parish} 1740`;
+    d3.select("#factor-chips").selectAll("span").data([f.knowledge, f.mode, f.dialogue && `dialogue ${f.dialogue}`].filter(Boolean))
+      .join("span").attr("class", "chip").text((x) => x).attr("title", (x) => FACTOR_HELP[x] || null);
+    $("model-chip").textContent = (m.model || m.backend || "").split("/").pop();
+    $("mock-banner").hidden = !D.run?.mock;
+    $("run-picker").value = D.run.name;
+  }
+  // one line per experimental factor, shown on hover over the chips in the top bar
+  const FACTOR_HELP = {
+    shared: "Shared knowledge: every agent sees the whole parish register and one common description of the event",
+    local: "Local knowledge: each agent sees only its own street; the event is imagined by each agent",
+    coordinated: "Coordinated: agents plan one after another and answer each other's invitations",
+    independent: "Independent: agents plan alone; nobody checks a meeting",
+    "dialogue on": "Dialogue on: agents who meet talk, and the facts they say enter memory",
+    "dialogue off": "Dialogue off: meetings happen without conversation",
+  };
+  function renderTopbarCount() {
+    $("count-chip").textContent = `${S.prep.ran.length} / ${S.data.world.agents.length} agents run`;
+  }
+  // the selected tab and its one-line note (shown in the tab on wide screens, on its own line on phones)
+  function syncTabs(v) {
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+    $("tab-caption").textContent = document.querySelector(`.tabs button[data-view="${v}"] .tab-note`)?.textContent || "";
+  }
+  function setView(v) {
+    const entering = S.view !== v;
+    S.view = v;
+    document.body.dataset.view = v;
+    syncTabs(v);
+    document.querySelectorAll(".view").forEach((s) => { s.hidden = s.id !== `view-${v}`; });
+    if (v === "map") { fit(); render(); }
+    if (v === "dialogue" && entering) window.DialogueView?.onShow();
+    refreshViews();
+    writeHash();
+  }
+  function refreshViews() {
+    if (S.view === "dialogue") window.DialogueView?.render();
+    if (S.view === "heatmap") window.HeatmapView?.render();
+    if (S.view === "protocol") window.ProtocolView?.render();
+    if (S.view === "cost") window.CostView?.render();
+  }
+
+  // ---- time slider --------------------------------------------------------------------------------------
+  function sliderGeometry() {
+    const input = $("hour"), bar = document.querySelector(".timebar");
+    const a = input.getBoundingClientRect(), b = bar.getBoundingClientRect();
+    const thumb = 16;
+    const left = a.left - b.left + thumb / 2, width = a.width - thumb;
+    return (hh) => left + ((hh - 6) / 15) * width;
+  }
+  function renderTimebar() {
+    const P = S.prep, x = sliderGeometry();
+    // two bars per hour, side by side: mutual meetings and dialogues (kept apart: one meeting can yield a dialogue)
+    const rows = HOURS.flatMap((hh) => [
+      { h: hh, kind: "meetings", n: P.meetings[hh].mutual.length },
+      { h: hh, kind: "dialogues", n: P.talks.get(hh) || 0 },
+    ]);
+    const max = d3.max(rows, (r) => r.n) || 1, H = $("density").clientHeight || 26;
+    const bw = Math.max(2, (x(7) - x(6)) * 0.28), gap = 1;
+    const dens = d3.select("#density");
+    dens.selectAll("rect").data(rows, (r) => `${r.h}|${r.kind}`).join("rect")
+      .attr("class", (r) => `${r.kind}${r.h === S.hour ? " now" : ""}`)
+      .attr("x", (r) => x(r.h) - 16 + (r.kind === "meetings" ? -bw - gap / 2 : gap / 2)).attr("width", bw)
+      .attr("y", (r) => H - Math.max(1, (r.n / max) * H)).attr("height", (r) => Math.max(1, (r.n / max) * H))
+      .selectAll("title").data((r) => [r]).join("title").text((r) => `${r.kind}: ${r.n}`);
+    d3.select("#ticks").selectAll("span").data(HOURS.filter((hh) => hh % 3 === 0 || hh === 21), (hh) => hh).join("span")
+      .style("left", (hh) => `${x(hh) - 16}px`).text((hh) => String(hh).padStart(2, "0"));
+  }
+  function setHour(hh, animate = true) {
+    S.hour = clamp(hh, 6, 21);
+    $("hour").value = S.hour;
+    $("hour-out").textContent = `${String(S.hour).padStart(2, "0")}:00`;
+    S.expanded.clear();
+    render(animate);
+    renderSide();
+    d3.selectAll("#density rect").attr("class", (r) => `${r.kind}${r.h === S.hour ? " now" : ""}`);
+    writeHash();
+    refreshViews();
+  }
+  function play(on) {
+    S.playing = on;
+    $("play").textContent = on ? "❚❚" : "▶";
+    $("play").setAttribute("aria-label", on ? "Pause" : "Play");
+    clearInterval(S.timer);
+    if (!on) return;
+    if (S.hour >= 21) setHour(6, false);
+    S.timer = setInterval(() => { if (S.hour >= 21) play(false); else setHour(S.hour + 1); }, STEP_MS / S.speed);
+  }
+  function select(aid) { setSelected(S.selected === aid ? null : aid); }
+  function setSelected(aid, redraw = true) {
+    S.selected = aid;
+    if (!redraw) return;
+    render();
+    renderSide();
+    writeHash();
+    refreshViews();
+  }
+
+  // ---- URL hash -------------------------------------------------------------------------------------------
+  function readHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d"), c: p.get("c") };
+  }
+  function writeHash() {
+    if (!S.data) return;
+    const p = new URLSearchParams({ run: S.data.run.name, h: S.hour });
+    if (S.selected) p.set("a", S.selected);
+    if (S.view !== "map") p.set("v", S.view);
+    if (S.view === "dialogue" && S.dialogue) p.set("d", S.dialogue);
+    if (S.view === "heatmap" && S.cell) p.set("c", S.cell);
+    history.replaceState(null, "", `#${p}`);
+  }
+
+  // ---- loading --------------------------------------------------------------------------------------------
+  async function loadRun(name, opts = {}) {
+    const row = S.index.find((r) => r.name === name) || S.index[0];
+    S.data = await getJSON(`data/${row.file}`);
+    S.prep = prepare(S.data);
+    S.selected = opts.a && S.prep.agentBy.has(opts.a) ? opts.a : null;
+    S.hovered = null;
+    S.expanded.clear();
+    S.dialogue = opts.d || null; S.dialogueFrom = null; S.focus = null; S.fact = null;
+    S.cell = opts.c || null;
+    window.DialogueView?.reset();
+    window.HeatmapView?.reset();
+    window.ProtocolView?.reset();
+    window.CostView?.reset();
+    S.t = d3.zoomIdentity;
+    svg.call(zoom.transform, d3.zoomIdentity);
+    fit();
+    renderTopbar();
+    renderTimebar();
+    setHour(opts.h ?? 6, false);
+    if (opts.v && opts.v !== S.view) setView(opts.v);
+  }
+
+  const zoom = d3.zoom().scaleExtent([0.05, 40]).on("zoom", (ev) => { S.t = ev.transform; render(); });   // real limits: zoomLimits()
+
+  function legendPins() {
+    document.querySelectorAll("#legend path.pin").forEach((p) => {
+      p.setAttribute("d", pinPath(12));
+      p.setAttribute("fill-rule", "evenodd");
+      p.setAttribute("transform", "translate(6,13)");
+    });
+  }
+
+  async function init() {
+    const viewApi = {
+      S, byId, CHURCH, OUTSIDE, setHour, setSelected, setView, writeHash,
+      useLabel: (uid) => USE_LABEL[useOf(uid)] || useOf(uid),
+      useOf,
+      redrawMapSide: () => { render(); renderSide(); },
+    };
+    window.DialogueView?.init(viewApi);
+    window.HeatmapView?.init(viewApi);
+    window.ProtocolView?.init(viewApi);
+    window.CostView?.init(viewApi);
+    document.body.dataset.view = S.view;
+    syncTabs(S.view);
+    legendPins();
+    if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;
+    $("legend").addEventListener("toggle", () => { if (S.prep) { fit(); render(); } });
+    svg.call(zoom).on("dblclick.zoom", null).on("click", () => { if (S.expanded.size) { S.expanded.clear(); render(); } });
+    $("zoom-reset").onclick = () => { S.expanded.clear(); svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity); };
+    $("toggle-city").onchange = (e) => { S.showCity = e.target.checked; drawCity(); };
+    $("hour").oninput = (e) => setHour(+e.target.value);
+    $("prev").onclick = () => setHour(S.hour - 1);
+    $("next").onclick = () => setHour(S.hour + 1);
+    $("play").onclick = () => play(!S.playing);
+    $("speed").onchange = (e) => { S.speed = +e.target.value; if (S.playing) play(true); };
+    $("run-picker").onchange = (e) => { play(false); loadRun(e.target.value, { h: S.hour }); };
+    document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
+    document.addEventListener("keydown", (e) => {
+      const tag = e.target.tagName;
+      if (tag === "SELECT" || (tag === "INPUT" && e.target.type !== "range")) return;
+      if (e.key === " ") { e.preventDefault(); play(!S.playing); }
+      else if (e.key === "ArrowLeft" && tag !== "INPUT") setHour(S.hour - 1);
+      else if (e.key === "ArrowRight" && tag !== "INPUT") setHour(S.hour + 1);
+    });
+    new ResizeObserver(() => { if (S.view === "map" && S.prep) { fit(); render(); renderTimebar(); } }).observe($("map"));
+    window.addEventListener("resize", () => S.prep && renderTimebar());
+
+    try {
+      S.index = await getJSON("data/index.json");
+    } catch (err) {
+      document.querySelector(".layout").innerHTML =
+        `<p class="muted" style="padding:2rem">viz/data/index.json not found. From the repository root run <code>python export_viz.py</code>, then <code>python -m http.server</code> and open /viz/.</p>`;
+      return;
+    }
+    d3.select("#run-picker").selectAll("option").data(S.index).join("option")
+      .attr("value", (r) => r.name)
+      .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? " (mock)" : ""} · ${r.agents_run ?? "?"} agents`);
+    getJSON("data/city.json").then((c) => { S.city = c; S.cityExtent = null; zoomLimits(); drawCity(); }).catch(() => {});
+    const hsh = readHash();
+    await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
+    // a link pasted into an open tab only changes the hash: follow it (writeHash uses replaceState, which does not fire this)
+    window.addEventListener("hashchange", () => applyHash(readHash()));
+  }
+
+  async function applyHash(hsh) {
+    play(false);
+    if (hsh.run && hsh.run !== S.data?.run.name) {
+      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
+      return;
+    }
+    S.dialogue = hsh.d || S.dialogue;
+    S.cell = hsh.c || S.cell;
+    setSelected(hsh.a && S.prep.agentBy.has(hsh.a) ? hsh.a : null, false);
+    setHour(hsh.h ?? S.hour, false);
+    setView(hsh.v || "map");
+  }
+
+  window.__viz = S;   // for debugging in the console and for automated checks
+  init();
+})();

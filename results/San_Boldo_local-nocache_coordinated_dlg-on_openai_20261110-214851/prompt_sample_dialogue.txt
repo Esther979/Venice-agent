@@ -1,0 +1,117 @@
+You simulate inhabitants of a Venetian parish in 1740, bound by the 1740 land register (Catastici).
+General rules for every task:
+- Use only location ids that appear in the register, or PARISH_CHURCH, or OUTSIDE_PARISH.
+- Never write the name of any person (inhabitant, owner, tenant or anyone else). Refer to an inhabitant only by directory id, e.g. A7.
+- Do not describe what other inhabitants look like, do, think or feel. Describe only places, properties and the day's event.
+- Plain, concrete language. No literary flourishes.
+Return JSON only.
+
+=== REGISTER LINES KNOWN FIRST-HAND (3 of 59) ===
+BLD-0038 | Calle delle Ocche | Casa in due soleri | owner: Alvise e Fratelli Civrani | tenant: Francesco Battagia | rent: 36
+BLD-0039 | Calle delle Ocche | Casa vuota | owner: Alvise e Fratelli Civrani | tenant: - | rent: 36
+BLD-0040 | Calle delle Ocche | Casa in soler | owner: Giacomo Corner | tenant: Cattarina Bosella | rent: 40
+PARISH_CHURCH | the parish church
+OUTSIDE_PARISH | anywhere outside the parish
+Other parcel ids exist in the parish, but you do not know what they are.
+
+=== DIRECTORY OF INHABITANTS (attested) ===
+A1 | Giovanni Maria Gregorin | home BLD-0001
+A2 | Agostin Mauro | home BLD-0002
+A3 | Girolamo e Fratelli Zorzi | home BLD-0003
+A4 | Andrea Pasta | home BLD-0004
+A5 | Giacomo e Fratello Modena | home BLD-0006
+A6 | Antonio Tavelli | home BLD-0007
+A7 | Alessandro Basi | home BLD-0008
+A8 | Francesco Battaglini | home BLD-0009
+A9 | Christoforo Scarello | home BLD-0010
+A10 | Comin Giacomo Gregorin | home BLD-0011
+A11 | Salvador Orselli | home BLD-0013
+A12 | Gabriel Rombenchi | home BLD-0014
+A13 | Cattarina Rossi | home BLD-0015
+A14 | Domenico Farbis | home BLD-0016
+A15 | Michiel Pianton | home BLD-0017
+A16 | Francesco Ferandini | home BLD-0018
+A17 | Zamaria Fontana | home BLD-0020
+A18 | Isabetta Michieli Poma | home BLD-0021
+A19 | Zuanne Valle | home BLD-0022
+A20 | Antonio e Fratelli Grimani | home BLD-0025
+A21 | Paolo Emilio Marcobruni | home BLD-0026
+A22 | Giacomo Zuffolutto | home BLD-0028
+A23 | Antonio Rossi | home BLD-0029
+A24 | Paula Zalivani | home BLD-0030
+A25 | Giovanni Battista dal Polo | home BLD-0031
+A26 | Carlo Zane | home BLD-0032
+A27 | Battista Cosmo | home BLD-0033
+A28 | Lorenzo Piccioni | home BLD-0034
+A29 | Andrea Michieli | home BLD-0035
+A30 | Giacomo Cavaletti | home BLD-0036
+A31 | Nicolò Panciera | home BLD-0037
+A32 | Francesco Battagia | home BLD-0038
+A33 | Cattarina Bosella | home BLD-0040
+A34 | Andrea Folin | home BLD-0041
+A35 | Domenico Cleani | home BLD-0042
+A36 | Lunardo Bernardi | home BLD-0043
+A37 | Zuanne Battagia | home BLD-0044
+A38 | Giovanni Andrea Cornello | home BLD-0047
+A39 | Giovanni Andrea, Fratelli e Sorelle Cornello | home BLD-0048
+A40 | Giovanni Battista Bonatello | home BLD-0049
+A41 | Domenico Zender | home BLD-0050
+A42 | Zuanne Bellatto | home BLD-0051
+A43 | Francesco Carrara | home BLD-0052
+A44 | Silvestro Ricci | home BLD-0053
+A45 | Antonio Rodea | home BLD-0054
+A46 | Giacomo Lavagi | home BLD-0056
+A47 | Gasparo Montan | home BLD-0058
+A48 | Cattarina e Sorelle Rossi | home BLD-0059
+A49 | Giacomo Modena | home OUTSIDE_PARISH
+A50 | Giacomo Gregorin | home OUTSIDE_PARISH
+A51 | Zuanne e Giulio Fratelli Roselli | home OUTSIDE_PARISH
+A52 | Pietro Salamon | home OUTSIDE_PARISH
+
+=== TODAY'S EVENT ===
+EV1: Feast of Sant'Ubaldo (San Boldo), titular saint of the parish church, 1740-05-16.
+There is no common description of it. Decide for yourself, as this inhabitant, where and when it happens.
+
+=== A32: IDENTITY (from the register) ===
+Francesco Battagia is an inhabitant of the parish of San Boldo, Venice, in 1740; Francesco Battagia lives in BLD-0038 (Casa in due soleri, Calle delle Ocche), rented from Alvise e Fratelli Civrani for a recorded annual rent of 36; neighbours on Calle delle Ocche: A33 (Cattarina Bosella).
+=== A32: MEMORY OF TODAY ===
+06:00 at BLD-0038: Wake and dress in the rented house on Calle delle Ocche.
+07:00 at PARISH_CHURCH: Attend early Mass for the feast of Sant'Ubaldo.
+08:00 at PARISH_CHURCH: Remain in church for the sung service of the titular saint.
+09:00 at BLD-0038: Return home and eat a small breakfast.
+10:00 at BLD-0040: Call at the neighbouring house on Calle delle Ocche on an errand. (with A33)
+11:00 at OUTSIDE_PARISH: Walk to the Rialto market to buy provisions for the feast day.
+12:00 at OUTSIDE_PARISH: Buy fish, bread and wine at the market stalls.
+13:00 at BLD-0038: Return home and prepare the midday meal.
+14:00 at BLD-0038: Eat the midday meal at home.
+15:00 at BLD-0038: Rest indoors after the meal.
+16:00 at BLD-0038: Repair a shutter and tidy the courtyard of the house.
+17:00 at PARISH_CHURCH: Go to the church for the vespers of the feast.
+18:00 at PARISH_CHURCH: Attend vespers and the blessing at the parish church.
+19:00 at BLD-0038: Return home and light the lamp.
+20:00 at BLD-0038: Take a light supper at home.
+21:00 at BLD-0038: Prepare for sleep; the feast day is ended.
+=== A33: IDENTITY (from the register) ===
+Cattarina Bosella is an inhabitant of the parish of San Boldo, Venice, in 1740; Cattarina Bosella lives in BLD-0040 (Casa in soler, Calle delle Ocche), rented from Giacomo Corner for a recorded annual rent of 40; Cattarina Bosella has the same landlord as A28 (Lorenzo Piccioni), A29 (Andrea Michieli); neighbours on Calle delle Ocche: A32 (Francesco Battagia).
+=== A33: MEMORY OF TODAY ===
+06:00 at BLD-0040: Waking, sweeping the floor of the casa in soler and setting the fire.
+07:00 at PARISH_CHURCH: Attending early Mass for the Feast of Sant'Ubaldo.
+08:00 at PARISH_CHURCH: Staying in the church for the blessing and the procession with the parish.
+09:00 at BLD-0040: Returning home, putting bread and a pot of water on the fire.
+10:00 at BLD-0040: Sitting at the table with the neighbour from the next house, talking over the feast day. (with A32)
+11:00 at BLD-0040: Clearing the table and washing the dishes.
+12:00 at BLD-0040: Eating a midday meal of bread, cheese and watered wine.
+13:00 at BLD-0040: Resting indoors with the shutters half closed.
+14:00 at BLD-0040: Mending a hem and folding linen.
+15:00 at BLD-0040: Sweeping the step and the strip of calle in front of the door.
+16:00 at BLD-0040: Standing at the door of the casa in soler, watching the calle.
+17:00 at PARISH_CHURCH: Praying at the altar of Sant'Ubaldo in the late afternoon.
+18:00 at BLD-0040: Lighting the lamp and preparing a small supper.
+19:00 at BLD-0040: Eating supper and listening to the bells and noise from the feast.
+20:00 at BLD-0040: Banking the fire and closing the shutters for the night.
+21:00 at BLD-0040: Going to bed.
+=== TASK ===
+At 10:00, A32 and A33 meet at BLD-0040. Write their conversation, 4 to 8 lines. They talk only about parcels of the parish (by parcel id) and about today's event (EV1). No person is named and nobody's actions are described. Each speaker says only what that speaker knows: register lines known first-hand, the common event description if given, or the speaker's memory of today. They do not talk about each other or about other people.
+Then list every fact about a parcel or the event that was stated in the conversation, with closed values.
+{"lines": [{"speaker": "<agent id>", "text": "<one line>"}],
+ "mentions": [{"about": "<parcel id or EV1>", "field": "use|vacant|location|start_hour|kind", "value": "<use: house|bottega|house_and_bottega|warehouse|school|other; vacant: yes|no; location: location id; start_hour: 6-21; kind: one of mass|procession|market|fair|other, one mention per activity>"}]}

@@ -1,0 +1,992 @@
+{
+ "A1": [
+  [
+   6,
+   "at BLD-0001: Rising, private prayer, dressing in vestments for the feast"
+  ],
+  [
+   7,
+   "at PARISH_CHURCH: Opening the church, preparing the altar and vessels for Mass"
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Celebrating the first Mass of Sant'Ubaldo"
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Hearing confessions before the principal Mass"
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Celebrating the principal Mass with procession around the church"
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Blessing the congregation and finishing the procession"
+  ],
+  [
+   12,
+   "at BLD-0001: Dinner at home, rest"
+  ],
+  [
+   13,
+   "at BLD-0001: Reading the office, private prayer"
+  ],
+  [
+   14,
+   "at BLD-0001: Reviewing parish accounts and register entries"
+  ],
+  [
+   15,
+   "at BLD-0001: Receiving parishioners on parish business"
+  ],
+  [
+   16,
+   "at BLD-0001: Continuing to receive parishioners on parish business (with A4)"
+  ],
+  [
+   17,
+   "at PARISH_CHURCH: Evening prayer and benediction of the sacrament"
+  ],
+  [
+   18,
+   "at PARISH_CHURCH: Closing the church, returning vessels to the sacristy"
+  ],
+  [
+   19,
+   "at BLD-0001: Supper at home"
+  ],
+  [
+   20,
+   "at BLD-0001: Reading, private prayer"
+  ],
+  [
+   21,
+   "at BLD-0001: Retiring for the night"
+  ]
+ ],
+ "A3": [
+  [
+   6,
+   "at BLD-0003: Rise and dress in the palazzo; household accounts reviewed at the table."
+  ],
+  [
+   7,
+   "at BLD-0003: Breakfast with the household; check rent ledger for the property let to A49."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attend morning Mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Remain in church for the sung office of the titular saint."
+  ],
+  [
+   10,
+   "at OUTSIDE_PARISH: Walk to the Rialto area on household business."
+  ],
+  [
+   11,
+   "at OUTSIDE_PARISH: Purchase cloth and candles for the feast day."
+  ],
+  [
+   12,
+   "at OUTSIDE_PARISH: Return toward San Boldo through the Mercerie."
+  ],
+  [
+   13,
+   "at BLD-0003: Midday meal at the palazzo with the brothers."
+  ],
+  [
+   14,
+   "at BLD-0003: Rest and review of rent accounts at the desk."
+  ],
+  [
+   15,
+   "at BLD-0003: Speak with A49 about the tenancy and rent due. (with A49)"
+  ],
+  [
+   16,
+   "at BLD-0003: Settle the meeting and write receipts in the ledger."
+  ],
+  [
+   17,
+   "at BLD-0003: Stand at the bridge by the palazzo watching the feast procession pass."
+  ],
+  [
+   18,
+   "at PARISH_CHURCH: Vespers for Sant'Ubaldo; light candles at the altar."
+  ],
+  [
+   19,
+   "at BLD-0003: Greet neighbours gathered by the bridge after Vespers."
+  ],
+  [
+   20,
+   "at BLD-0003: Supper at the palazzo; the feast day ends quietly."
+  ],
+  [
+   21,
+   "at BLD-0003: Lock the doors and retire for the night."
+  ]
+ ],
+ "A4": [
+  [
+   6,
+   "at BLD-0004: Waking and dressing at home."
+  ],
+  [
+   7,
+   "at BLD-0004: Breakfast of bread and wine."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Hearing the feast Mass for Sant'Ubaldo."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Standing in the churchyard as the procession forms."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Watching the procession return to the church."
+  ],
+  [
+   11,
+   "at BLD-0004: Returning home and putting away the feast clothes."
+  ],
+  [
+   12,
+   "at BLD-0004: Midday meal at home."
+  ],
+  [
+   13,
+   "at BLD-0004: Walking the street by the shops."
+  ],
+  [
+   14,
+   "at BLD-0005: Looking at goods at the salumi shop."
+  ],
+  [
+   15,
+   "at BLD-0004: Standing near the houses talking of the feast."
+  ],
+  [
+   16,
+   "at BLD-0001: Calling at the house as arranged for the feast. (with A1)"
+  ],
+  [
+   17,
+   "at BLD-0004: Leaving the house and walking home."
+  ],
+  [
+   18,
+   "at BLD-0004: Resting at home."
+  ],
+  [
+   19,
+   "at BLD-0004: Evening meal at home."
+  ],
+  [
+   20,
+   "at BLD-0004: Sitting by the window."
+  ],
+  [
+   21,
+   "at BLD-0004: Going to bed."
+  ]
+ ],
+ "A5": [
+  [
+   6,
+   "at BLD-0006: Rising and dressing; sweeping the ground floor of the house."
+  ],
+  [
+   7,
+   "at BLD-0006: Breakfast of bread and wine; checking the shop stock with my brother."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Hearing Mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Standing in the churchyard while the procession forms."
+  ],
+  [
+   10,
+   "at BLD-0005: Calling at the salumi shop next door about a delivery. (with A49)"
+  ],
+  [
+   11,
+   "at BLD-0006: Unlocking the house and setting out goods for the feast-day trade."
+  ],
+  [
+   12,
+   "at BLD-0006: Serving customers in the house; counting coins."
+  ],
+  [
+   13,
+   "at BLD-0006: Midday meal with my brother at the table."
+  ],
+  [
+   14,
+   "at BLD-0006: Resting indoors; shutters half closed against the sun."
+  ],
+  [
+   15,
+   "at BLD-0006: Sorting sacks and crates in the storeroom."
+  ],
+  [
+   16,
+   "at BLD-0006: Staying in the house, settling the small account at the door."
+  ],
+  [
+   17,
+   "at BLD-0006: Back home; writing entries in the ledger."
+  ],
+  [
+   18,
+   "at BLD-0006: Closing up and putting goods away."
+  ],
+  [
+   19,
+   "at BLD-0007: Brief call at the next house on parish business. (with A6)"
+  ],
+  [
+   20,
+   "at BLD-0006: Supper with my brother; lamp lit."
+  ],
+  [
+   21,
+   "at BLD-0006: Bolting the door and going to bed."
+  ]
+ ],
+ "A6": [
+  [
+   6,
+   "at BLD-0007: Waking and dressing at home in the Calesella."
+  ],
+  [
+   7,
+   "at PARISH_CHURCH: Attending early Mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Standing outside the church as the procession forms."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Following the procession with the parish confraternity."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Solemn High Mass for the titular saint."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Listening to the sermon and the singing."
+  ],
+  [
+   12,
+   "at BLD-0007: Returning home for the midday meal."
+  ],
+  [
+   13,
+   "at BLD-0007: Resting at home after the meal."
+  ],
+  [
+   14,
+   "at BLD-0007: Repairing a shutter on the street-side window."
+  ],
+  [
+   15,
+   "at BLD-0007: Sweeping the entrance and courtyard."
+  ],
+  [
+   16,
+   "at BLD-0005: Buying salumi from the shop in the Calesella."
+  ],
+  [
+   17,
+   "at BLD-0004: Passing the house next door and greeting nobody."
+  ],
+  [
+   18,
+   "at BLD-0007: Setting the table and lighting the lamp."
+  ],
+  [
+   19,
+   "at BLD-0007: Receiving a visit from a neighbour about the feast. (with A5)"
+  ],
+  [
+   20,
+   "at BLD-0007: Supper at home with the household."
+  ],
+  [
+   21,
+   "at BLD-0007: Closing up the house for the night."
+  ]
+ ],
+ "A10": [
+  [
+   6,
+   "at BLD-0011: Wake, dress, eat bread and water in the house."
+  ],
+  [
+   7,
+   "at BLD-0012: Open the wood store and count the day's stock."
+  ],
+  [
+   8,
+   "at BLD-0012: Weigh and stack firewood for sale."
+  ],
+  [
+   9,
+   "at BLD-0012: Sell firewood to a buyer who comes to the store."
+  ],
+  [
+   10,
+   "at BLD-0012: Sweep the store and note sales in the ledger."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Attend the feast Mass for Sant'Ubaldo. (with A11)"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Stand outside the church after Mass, greet neighbours. (with A11)"
+  ],
+  [
+   13,
+   "at BLD-0011: Return home for a meal of polenta and cheese."
+  ],
+  [
+   14,
+   "at BLD-0011: Rest indoors during the afternoon heat."
+  ],
+  [
+   15,
+   "at BLD-0012: Reopen the wood store and serve customers."
+  ],
+  [
+   16,
+   "at BLD-0012: Load firewood onto a cart for delivery."
+  ],
+  [
+   17,
+   "at BLD-0012: Deliver firewood to a house on the street."
+  ],
+  [
+   18,
+   "at BLD-0011: Return home, wash, and change clothes."
+  ],
+  [
+   19,
+   "at BLD-0013: Visit the neighbour's house for the feast evening. (with A11)"
+  ],
+  [
+   20,
+   "at BLD-0013: Eat and talk at the neighbour's table. (with A11)"
+  ],
+  [
+   21,
+   "at BLD-0011: Go home and go to bed."
+  ]
+ ],
+ "A11": [
+  [
+   6,
+   "at BLD-0013: Waking and dressing in the rented house on Zo del Ponte Storto."
+  ],
+  [
+   7,
+   "at BLD-0013: Breakfast of bread and wine at home."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attending early Mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Standing in the churchyard as the parish gathers."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Waiting near the church door before the procession."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Talking with A10 outside the church during the feast. (with A10)"
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Still at the church with A10 as the bells ring noon. (with A10)"
+  ],
+  [
+   13,
+   "at OUTSIDE_PARISH: Walking to the Rialto market for feast-day provisions."
+  ],
+  [
+   14,
+   "at OUTSIDE_PARISH: Buying cheese, oil and candles at the market stalls."
+  ],
+  [
+   15,
+   "at OUTSIDE_PARISH: Returning through the streets toward San Boldo."
+  ],
+  [
+   16,
+   "at BLD-0013: Putting away purchases and resting at home."
+  ],
+  [
+   17,
+   "at BLD-0013: Sweeping the ground floor and checking the rent account."
+  ],
+  [
+   18,
+   "at BLD-0013: Setting the table and lighting the lamp."
+  ],
+  [
+   19,
+   "at BLD-0013: Supper at home with A10, who calls at the house. (with A10)"
+  ],
+  [
+   20,
+   "at BLD-0013: Sitting with A10 after supper, talking of the feast. (with A10)"
+  ],
+  [
+   21,
+   "at BLD-0013: Bolting the door and going to bed."
+  ]
+ ],
+ "A17": [
+  [
+   6,
+   "at BLD-0020: Rise, wash, and eat a small breakfast of bread and wine."
+  ],
+  [
+   7,
+   "at BLD-0020: Open the workshop room and lay out tools, wood strips, and glass panes."
+  ],
+  [
+   8,
+   "at BLD-0020: Cut and plane wood strips for a window frame."
+  ],
+  [
+   9,
+   "at BLD-0020: Fit glass panes into the prepared frame with lead strips."
+  ],
+  [
+   10,
+   "at BLD-0020: Sweep shavings and stack finished frames against the wall."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Attend the feast Mass for Sant'Ubaldo and sit in the pews."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Stand in the churchyard after Mass and exchange greetings."
+  ],
+  [
+   13,
+   "at BLD-0020: Return home and eat a midday meal of polenta and cheese."
+  ],
+  [
+   14,
+   "at BLD-0020: Rest briefly, then check the day's glass stock."
+  ],
+  [
+   15,
+   "at BLD-0020: Repair a cracked pane brought in for mending."
+  ],
+  [
+   16,
+   "at BLD-0019: Call at the oil warehouse next door about a window frame. (with A51)"
+  ],
+  [
+   17,
+   "at BLD-0020: Return and finish the mended pane, setting it aside."
+  ],
+  [
+   18,
+   "at BLD-0020: Sweep the workshop and close up the tool chest."
+  ],
+  [
+   19,
+   "at BLD-0020: Eat supper of soup and bread with the household."
+  ],
+  [
+   20,
+   "at BLD-0020: Sit by the door in the evening air and talk with neighbours."
+  ],
+  [
+   21,
+   "at BLD-0020: Put out the lamp and go to bed."
+  ]
+ ],
+ "A22": [
+  [
+   6,
+   "at BLD-0028: Waking in the casetta a pepian; sweeping the floor and setting the fire."
+  ],
+  [
+   7,
+   "at BLD-0028: Breakfast of bread and water at the table."
+  ],
+  [
+   8,
+   "at BLD-0028: Washing the dishes and tidying the single ground-floor room."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending the feast mass of Sant'Ubaldo, standing near the door."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Remaining in the churchyard after mass, listening to the bell."
+  ],
+  [
+   11,
+   "at BLD-0029: Calling on the neighbour's house to borrow a rope; speaking at the doorway."
+  ],
+  [
+   12,
+   "at BLD-0028: Returning home and mending a broken shutter hinge."
+  ],
+  [
+   13,
+   "at BLD-0028: Midday meal of polenta and cheese alone."
+  ],
+  [
+   14,
+   "at BLD-0036: Walking to the murer's yard to ask about repairs to the casetta wall."
+  ],
+  [
+   15,
+   "at BLD-0036: Discussing the cost of lime and stones with the murer in his yard."
+  ],
+  [
+   16,
+   "at BLD-0028: Returning home; checking the wall and measuring the cracked section."
+  ],
+  [
+   17,
+   "at BLD-0028: Sitting outside the door in the corte, resting."
+  ],
+  [
+   18,
+   "at BLD-0032: Stopping at a neighbour's door to pass word of the morrow's work."
+  ],
+  [
+   19,
+   "at BLD-0028: Supper of soup and bread by candlelight."
+  ],
+  [
+   20,
+   "at BLD-0028: Washing up and banking the fire for the night."
+  ],
+  [
+   21,
+   "at BLD-0028: Bolting the door and going to bed."
+  ]
+ ],
+ "A31": [
+  [
+   6,
+   "at BLD-0037: Wake, sweep the bottega floor, open the shutters onto the salizada."
+  ],
+  [
+   7,
+   "at BLD-0037: Take bread and coffee in the back room of the house."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Hear the first mass of the feast and stand at the side aisle."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attend the sung mass for Sant'Ubaldo, remain near the door."
+  ],
+  [
+   10,
+   "at BLD-0037: Return to the bottega and set out the tentor's cloth and tools."
+  ],
+  [
+   11,
+   "at BLD-0037: Serve a customer over the counter, write the sale in the ledger."
+  ],
+  [
+   12,
+   "at BLD-0037: Close the bottega for the midday meal with the household."
+  ],
+  [
+   13,
+   "at BLD-0037: Rest in the house during the heat of the afternoon."
+  ],
+  [
+   14,
+   "at BLD-0037: Reopen the bottega and mend a torn awning cloth."
+  ],
+  [
+   15,
+   "at BLD-0037: Talk with a neighbour at the shop door about the feast procession. (with A32)"
+  ],
+  [
+   16,
+   "at BLD-0037: Measure cloth for a customer and cut it on the counter."
+  ],
+  [
+   17,
+   "at BLD-0037: Sweep the shop, roll up the cloth, count the day's takings."
+  ],
+  [
+   18,
+   "at PARISH_CHURCH: Walk to the church for the vespers of the feast."
+  ],
+  [
+   19,
+   "at PARISH_CHURCH: Vespers and the blessing; stand at the back with the parishioners."
+  ],
+  [
+   20,
+   "at BLD-0037: Supper at home after the church, lamp lit in the back room."
+  ],
+  [
+   21,
+   "at BLD-0037: Lock the bottega door and put out the lamp for the night."
+  ]
+ ],
+ "A32": [
+  [
+   6,
+   "at BLD-0038: Wake and dress in the rented house on Calle delle Ocche."
+  ],
+  [
+   7,
+   "at BLD-0038: Eat a small breakfast of bread and water."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Attend morning mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Remain at the church for the blessing and prayers."
+  ],
+  [
+   10,
+   "at BLD-0038: Return home and tidy the two-storey house."
+  ],
+  [
+   11,
+   "at BLD-0038: Sweep the entrance and check the rent ledger notes."
+  ],
+  [
+   12,
+   "at BLD-0038: Eat a midday meal of polenta and cheese."
+  ],
+  [
+   13,
+   "at BLD-0039: Look over the empty house next door on Calle delle Ocche."
+  ],
+  [
+   14,
+   "at BLD-0038: Rest indoors during the afternoon heat."
+  ],
+  [
+   15,
+   "at BLD-0037: Call at the neighbouring house on Calle delle Ocche as arranged. (with A31)"
+  ],
+  [
+   16,
+   "at BLD-0038: Return home and mend a wooden shutter."
+  ],
+  [
+   17,
+   "at OUTSIDE_PARISH: Walk beyond the parish boundary toward the market stalls."
+  ],
+  [
+   18,
+   "at OUTSIDE_PARISH: Buy candles and a little oil at the market."
+  ],
+  [
+   19,
+   "at BLD-0038: Return home and light the lamp."
+  ],
+  [
+   20,
+   "at BLD-0038: Eat supper of bread, soup and wine."
+  ],
+  [
+   21,
+   "at BLD-0038: Put out the lamp and go to bed."
+  ]
+ ],
+ "A33": [
+  [
+   6,
+   "at BLD-0040: Waking and dressing in the rented casa in soler."
+  ],
+  [
+   7,
+   "at BLD-0040: Preparing the room and a small meal before going out."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Arriving at the parish church for the feast of Sant'Ubaldo."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending the sung mass for the titular saint."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Standing in the church during the blessing and prayers."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Leaving the church after the service."
+  ],
+  [
+   12,
+   "at BLD-0040: Returning home to eat and rest."
+  ],
+  [
+   13,
+   "at BLD-0040: Resting indoors after the midday meal."
+  ],
+  [
+   14,
+   "at BLD-0040: Tidying the room and mending a garment."
+  ],
+  [
+   15,
+   "at BLD-0040: Sitting by the window; the calle is quiet after the feast."
+  ],
+  [
+   16,
+   "at BLD-0040: Sweeping the floor and putting the room in order."
+  ],
+  [
+   17,
+   "at BLD-0040: Preparing a small supper for the evening."
+  ],
+  [
+   18,
+   "at BLD-0040: Eating supper alone at the table."
+  ],
+  [
+   19,
+   "at BLD-0040: Clearing the table and washing the few dishes."
+  ],
+  [
+   20,
+   "at BLD-0040: Sitting by the window as the light fades over the calle."
+  ],
+  [
+   21,
+   "at BLD-0040: Going to bed in the rented casa in soler."
+  ]
+ ],
+ "A49": [
+  [
+   6,
+   "at OUTSIDE_PARISH: Leave home outside the parish and walk toward San Boldo."
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: Cross the bridge and enter the parish of San Boldo."
+  ],
+  [
+   8,
+   "at BLD-0005: Open the magazen da salumi and set out the counter."
+  ],
+  [
+   9,
+   "at BLD-0005: Weigh and sell salumi to customers."
+  ],
+  [
+   10,
+   "at BLD-0005: Talk with A5 at the magazen about the feast day trade. (with A5)"
+  ],
+  [
+   11,
+   "at BLD-0005: Serve customers and restock the salumi."
+  ],
+  [
+   12,
+   "at BLD-0005: Close the magazen for the midday meal."
+  ],
+  [
+   13,
+   "at BLD-0005: Eat and rest at the magazen."
+  ],
+  [
+   14,
+   "at PARISH_CHURCH: Attend the feast Mass of Sant'Ubaldo at the parish church."
+  ],
+  [
+   15,
+   "at BLD-0003: Call on A3 about the magazen and the feast. (with A3)"
+  ],
+  [
+   16,
+   "at BLD-0005: Reopen the magazen and serve the feast-day crowd."
+  ],
+  [
+   17,
+   "at BLD-0005: Sell salumi and settle accounts."
+  ],
+  [
+   18,
+   "at BLD-0005: Close the magazen and lock the shutters."
+  ],
+  [
+   19,
+   "at OUTSIDE_PARISH: Walk back outside the parish toward home."
+  ],
+  [
+   20,
+   "at OUTSIDE_PARISH: Supper at home outside the parish."
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: Rest at home outside the parish."
+  ]
+ ],
+ "A50": [
+  [
+   6,
+   "at OUTSIDE_PARISH: Rise at home outside the parish and prepare for the feast day."
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: Walk from home toward San Boldo parish."
+  ],
+  [
+   8,
+   "at BLD-0012: Open the wood warehouse and check stock before the feast."
+  ],
+  [
+   9,
+   "at BLD-0012: Sweep the warehouse floor and stack loose timber."
+  ],
+  [
+   10,
+   "at BLD-0012: Continue stacking and counting timber in the warehouse."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Attend Mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Remain at the church for the procession of the titular saint."
+  ],
+  [
+   13,
+   "at BLD-0012: Return to the warehouse and lock it for the midday meal."
+  ],
+  [
+   14,
+   "at BLD-0012: Eat the midday meal at the warehouse."
+  ],
+  [
+   15,
+   "at BLD-0012: Reopen the warehouse and serve a customer with firewood."
+  ],
+  [
+   16,
+   "at BLD-0012: Measure and record timber in the warehouse ledger."
+  ],
+  [
+   17,
+   "at BLD-0012: Load a cart of firewood for delivery outside the parish."
+  ],
+  [
+   18,
+   "at BLD-0012: Finish loading the cart and close the warehouse for the day."
+  ],
+  [
+   19,
+   "at OUTSIDE_PARISH: Walk home outside the parish after the feast day."
+  ],
+  [
+   20,
+   "at OUTSIDE_PARISH: Supper at home outside the parish."
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: Rest at home outside the parish."
+  ]
+ ],
+ "A51": [
+  [
+   6,
+   "at OUTSIDE_PARISH: Rise and load oil sacks for the day's delivery into the parish."
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: Travel by boat toward San Boldo with the goods."
+  ],
+  [
+   8,
+   "at BLD-0019: Unload and stack oil sacks in the magazeni."
+  ],
+  [
+   9,
+   "at BLD-0019: Check stock against the ledger and sweep the floor."
+  ],
+  [
+   10,
+   "at BLD-0019: Weigh and mark sacks for customers."
+  ],
+  [
+   11,
+   "at BLD-0019: Receive a delivery of empty barrels at the door."
+  ],
+  [
+   12,
+   "at BLD-0019: Eat bread and cheese in the magazeni."
+  ],
+  [
+   13,
+   "at PARISH_CHURCH: Attend the feast Mass for Sant'Ubaldo."
+  ],
+  [
+   14,
+   "at OUTSIDE_PARISH: Return home outside the parish for a short rest."
+  ],
+  [
+   15,
+   "at OUTSIDE_PARISH: Set out again toward the parish with a handcart."
+  ],
+  [
+   16,
+   "at BLD-0019: Meet the neighbour about shared use of the courtyard and the day's stock. (with A17)"
+  ],
+  [
+   17,
+   "at BLD-0019: Settle accounts and lock the magazeni."
+  ],
+  [
+   18,
+   "at PARISH_CHURCH: Hear vespers for the feast."
+  ],
+  [
+   19,
+   "at OUTSIDE_PARISH: Supper at home outside the parish."
+  ],
+  [
+   20,
+   "at OUTSIDE_PARISH: Rest at home; note tomorrow's orders."
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: Sleep."
+  ]
+ ]
+}

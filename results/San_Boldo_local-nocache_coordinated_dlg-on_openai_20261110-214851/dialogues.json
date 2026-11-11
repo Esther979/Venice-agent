@@ -1,0 +1,813 @@
+[
+ {
+  "a": "A32",
+  "b": "A33",
+  "hour": 10,
+  "location": "BLD-0040",
+  "lines": [
+   {
+    "speaker": "A32",
+    "text": "I live at BLD-0038, a casa in due soleri on Calle delle Ocche, for which the rent is 36."
+   },
+   {
+    "speaker": "A33",
+    "text": "I live at BLD-0040, a casa in soler on the same calle, and the rent there is 40."
+   },
+   {
+    "speaker": "A32",
+    "text": "BLD-0039, the casa vuota next to mine, also has a rent of 36."
+   },
+   {
+    "speaker": "A33",
+    "text": "Today is the Feast of Sant'Ubaldo, and Mass at the parish church was at 7 o'clock."
+   },
+   {
+    "speaker": "A32",
+    "text": "At 8 o'clock there was the sung service at the parish church for the titular saint."
+   },
+   {
+    "speaker": "A33",
+    "text": "At 8 o'clock there was also a blessing and a procession with the parish."
+   },
+   {
+    "speaker": "A32",
+    "text": "At 11 o'clock I will go to the Rialto market to buy provisions for the feast day."
+   },
+   {
+    "speaker": "A33",
+    "text": "At 17 o'clock I will pray at the altar of Sant'Ubaldo in the late afternoon."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0038",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0038",
+    "field": "location",
+    "value": "Calle delle Ocche"
+   },
+   {
+    "about": "BLD-0040",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0040",
+    "field": "location",
+    "value": "Calle delle Ocche"
+   },
+   {
+    "about": "BLD-0039",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 7
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 8
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 8
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "market"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 11
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 17
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0038 use=house",
+   "BLD-0040 use=house",
+   "BLD-0039 vacant=yes",
+   "EV1 kind=mass",
+   "EV1 start_hour=7",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=8",
+   "EV1 kind=market",
+   "EV1 start_hour=11",
+   "EV1 start_hour=17"
+  ],
+  "facts_not_said": [
+   "EV1 kind=other",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A10",
+  "b": "A11",
+  "hour": 11,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A10",
+    "text": "BLD-0012 is the magazen da legne I keep on Zo del Ponte Storto; the timber is counted and stacked there this morning."
+   },
+   {
+    "speaker": "A11",
+    "text": "BLD-0013, the casa in due soleri on Zo del Ponte Storto, stands next to yours, and the bench and chairs are set out in its courtyard."
+   },
+   {
+    "speaker": "A10",
+    "text": "BLD-0011 is the casa in due soleri I rent on Zo del Ponte Storto, and I ate bread and water there before opening the magazine."
+   },
+   {
+    "speaker": "A11",
+    "text": "The feast of Sant'Ubaldo has its Mass at PARISH_CHURCH at 11:00."
+   },
+   {
+    "speaker": "A10",
+    "text": "The procession at PARISH_CHURCH follows at 12:00, and I will stand outside for it."
+   },
+   {
+    "speaker": "A11",
+    "text": "After the procession I return to BLD-0013 for the midday meal."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0012",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0013",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0011",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0012 use=warehouse",
+   "BLD-0013 use=house",
+   "BLD-0011 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=11",
+   "EV1 kind=procession",
+   "EV1 start_hour=12"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A17",
+  "b": "A51",
+  "hour": 11,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A17",
+    "text": "The feast of Sant'Ubaldo brings the parish together at the church this morning."
+   },
+   {
+    "speaker": "A51",
+    "text": "Yes, and after Mass I return to BLD-0019, the oil warehouse, to check the stock."
+   },
+   {
+    "speaker": "A17",
+    "text": "BLD-0020, my house with the garden, is where I work today after the service."
+   },
+   {
+    "speaker": "A51",
+    "text": "The warehouse at BLD-0019 is rented for storage, and I must weigh oil measures there."
+   },
+   {
+    "speaker": "A17",
+    "text": "The church is where we stand now for the feast, and the day's event is well attended."
+   },
+   {
+    "speaker": "A51",
+    "text": "BLD-0019 is in fondo al campo di S. Agostin, near your BLD-0020."
+   },
+   {
+    "speaker": "A17",
+    "text": "BLD-0020 is also in fondo al campo di S. Agostin, with an orto for the garden."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0019",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0019",
+    "field": "location",
+    "value": "In fondo al campo di S. Agostin"
+   },
+   {
+    "about": "BLD-0020",
+    "field": "use",
+    "value": "house_and_bottega"
+   },
+   {
+    "about": "BLD-0020",
+    "field": "location",
+    "value": "In fondo al campo di S. Agostin"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0019 use=warehouse",
+   "EV1 kind=mass"
+  ],
+  "facts_not_said": [
+   "BLD-0020 use=house_and_bottega",
+   "EV1 start_hour=11"
+  ]
+ },
+ {
+  "a": "A4",
+  "b": "A49",
+  "hour": 11,
+  "location": "BLD-0005",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "Today is the feast of Sant'Ubaldo, and I heard Mass at the parish church at eight."
+   },
+   {
+    "speaker": "A49",
+    "text": "I attended the feast service at the parish church at one this afternoon."
+   },
+   {
+    "speaker": "A4",
+    "text": "At BLD-0004, my casa in due soleri on Nella Calesella, the rent is 50 a year."
+   },
+   {
+    "speaker": "A49",
+    "text": "BLD-0005 is the magazen da salumi I rent here on Nella Calesella, at 30 a year."
+   },
+   {
+    "speaker": "A4",
+    "text": "I know BLD-0006 is a casa in due soleri let at 116, and BLD-0007 a casa in due soleri let at 85."
+   },
+   {
+    "speaker": "A49",
+    "text": "I came in from outside the parish this morning and opened the shop at seven."
+   },
+   {
+    "speaker": "A4",
+    "text": "I came to BLD-0005 to buy salumi for the feast day."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "13"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "use",
+    "value": "bottega"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 start_hour=13",
+   "BLD-0004 use=house",
+   "BLD-0006 use=house",
+   "BLD-0007 use=house"
+  ],
+  "facts_not_said": [
+   "BLD-0005 use=bottega"
+  ]
+ },
+ {
+  "a": "A4",
+  "b": "A6",
+  "hour": 14,
+  "location": "BLD-0007",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "At BLD-0004, my casa in due soleri on Nella Calesella, the rent is 50 a year."
+   },
+   {
+    "speaker": "A6",
+    "text": "At BLD-0007, my casa in due soleri on Nella Calesella, the rent is 85 a year."
+   },
+   {
+    "speaker": "A4",
+    "text": "I know BLD-0006 is a casa in due soleri let at 116."
+   },
+   {
+    "speaker": "A4",
+    "text": "The feast of Sant'Ubaldo is today, and I heard Mass at the parish church at eight this morning."
+   },
+   {
+    "speaker": "A6",
+    "text": "I attended early Mass for the feast of Sant'Ubaldo at the parish church at seven."
+   },
+   {
+    "speaker": "A4",
+    "text": "I will attend the afternoon office for the titular saint at the parish church at four."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "7"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "16"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0004 use=house",
+   "BLD-0007 use=house",
+   "BLD-0006 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 start_hour=7",
+   "EV1 start_hour=16"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A3",
+  "b": "A49",
+  "hour": 15,
+  "location": "BLD-0003",
+  "lines": [
+   {
+    "speaker": "A3",
+    "text": "The shop you rent, BLD-0005, is a magazen da salumi on Nella Calesella, at 30 a year."
+   },
+   {
+    "speaker": "A49",
+    "text": "Yes, BLD-0005 is my working premises. Today I closed for the midday meal and attended the feast service at the parish church at 13."
+   },
+   {
+    "speaker": "A3",
+    "text": "I attended the first Mass at 8 and the sung Mass at 9. The procession is at 17."
+   },
+   {
+    "speaker": "A49",
+    "text": "I reopened the shop after the feast at 16. The feast service I attended was at 13."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003, my palazzo sopra il Ponte, is where we are now."
+   },
+   {
+    "speaker": "A49",
+    "text": "I know BLD-0004 is a casa in due soleri let at 50, and BLD-0006 is a casa in due soleri let at 116."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0005",
+    "field": "use",
+    "value": "bottega"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 13
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 8
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 9
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 17
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "location",
+    "value": "sopra il Ponte"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0005 use=bottega",
+   "EV1 start_hour=13",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 start_hour=17",
+   "EV1 kind=procession",
+   "BLD-0004 use=house",
+   "BLD-0006 use=house"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A4",
+  "b": "A5",
+  "hour": 15,
+  "location": "BLD-0006",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "At BLD-0004, my casa in due soleri on Nella Calesella, the rent is 50 a year."
+   },
+   {
+    "speaker": "A5",
+    "text": "At BLD-0006, my casa in due soleri on Nella Calesella, the rent is 116 a year."
+   },
+   {
+    "speaker": "A4",
+    "text": "I know BLD-0007 is a casa in due soleri let at 85."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0005 is the magazen da salumi on Nella Calesella, let at 30 a year."
+   },
+   {
+    "speaker": "A4",
+    "text": "The feast of Sant'Ubaldo is today, and I heard Mass at the parish church at eight this morning."
+   },
+   {
+    "speaker": "A5",
+    "text": "I heard the sung Mass for the feast at the parish church at eight, and vespers are at five this afternoon."
+   },
+   {
+    "speaker": "A4",
+    "text": "I will attend the afternoon office for the titular saint at the parish church at four."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "use",
+    "value": "bottega"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "5"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "4"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0004 use=house",
+   "BLD-0006 use=house",
+   "BLD-0007 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8"
+  ],
+  "facts_not_said": [
+   "BLD-0005 use=bottega"
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A6",
+  "hour": 17,
+  "location": "BLD-0001",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is the casa di residenza del pievano, vicin alla chiesa."
+   },
+   {
+    "speaker": "A6",
+    "text": "BLD-0007 is a casa in due soleri on Nella Calesella, rented at 85."
+   },
+   {
+    "speaker": "A1",
+    "text": "The feast of Sant'Ubaldo is today, and I celebrated the feast Mass at 10."
+   },
+   {
+    "speaker": "A6",
+    "text": "I attended early Mass for the feast at 7."
+   },
+   {
+    "speaker": "A1",
+    "text": "I led the procession with the relic around the church at 11."
+   },
+   {
+    "speaker": "A6",
+    "text": "I heard that the afternoon office for the titular saint is at 16."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0004 is a casa in due soleri on Nella Calesella, rented at 50."
+   },
+   {
+    "speaker": "A6",
+    "text": "BLD-0006 is a casa in due soleri, rented at 116."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "7"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "16"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "Nella Calesella"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0001 use=house",
+   "BLD-0007 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=10",
+   "EV1 kind=mass",
+   "EV1 start_hour=7",
+   "EV1 kind=procession",
+   "EV1 start_hour=11",
+   "EV1 start_hour=16",
+   "BLD-0004 use=house",
+   "BLD-0006 use=house"
+  ],
+  "facts_not_said": [
+   "EV1 kind=other"
+  ]
+ }
+]

@@ -1,0 +1,337 @@
+[
+ {
+  "a": "A10",
+  "b": "A11",
+  "hour": 15,
+  "location": "BLD-0011",
+  "lines": [
+   {
+    "speaker": "A10",
+    "text": "My house at BLD-0011 on Zo del Ponte Storto pays 56 a year to the owner."
+   },
+   {
+    "speaker": "A11",
+    "text": "Mine at BLD-0013 on the same street is a casa in due soleri at 90."
+   },
+   {
+    "speaker": "A10",
+    "text": "The wood warehouse at BLD-0012 on Zo del Ponte Storto is rented at 10."
+   },
+   {
+    "speaker": "A11",
+    "text": "The feast of Sant'Ubaldo began at 9:00 with mass at the parish church."
+   },
+   {
+    "speaker": "A10",
+    "text": "Then the procession went from the church through the Campo and the Calesella and back."
+   },
+   {
+    "speaker": "A11",
+    "text": "The banners are hung at the church door, and shops and warehouses stay closed this morning."
+   },
+   {
+    "speaker": "A10",
+    "text": "The mass and procession ran from 9:00 to 12:00."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0011",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0011",
+    "field": "location",
+    "value": "BLD-0011"
+   },
+   {
+    "about": "BLD-0013",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0013",
+    "field": "location",
+    "value": "BLD-0013"
+   },
+   {
+    "about": "BLD-0012",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0012",
+    "field": "location",
+    "value": "BLD-0012"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0011 use=house",
+   "BLD-0013 use=house",
+   "BLD-0012 use=warehouse",
+   "EV1 kind=mass",
+   "EV1 kind=procession",
+   "EV1 start_hour=9"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A17",
+  "b": "A51",
+  "hour": 15,
+  "location": "BLD-0019",
+  "lines": [
+   {
+    "speaker": "A17",
+    "text": "BLD-0019 is a magazeni da oglio, and today it stays closed through the morning for the feast."
+   },
+   {
+    "speaker": "A51",
+    "text": "Yes, BLD-0019 is closed this morning, as required for Sant'Ubaldo."
+   },
+   {
+    "speaker": "A17",
+    "text": "The procession for Sant'Ubaldo started at 10:00 from the parish church."
+   },
+   {
+    "speaker": "A51",
+    "text": "The mass for Sant'Ubaldo was at 9:00 at the parish church."
+   },
+   {
+    "speaker": "A17",
+    "text": "BLD-0020, where I live, is a casa con orto."
+   },
+   {
+    "speaker": "A51",
+    "text": "BLD-0019 is in fondo al campo di S. Agostin."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0019",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0019",
+    "field": "location",
+    "value": "In fondo al campo di S. Agostin"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0020",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 start_hour=10",
+   "EV1 kind=procession",
+   "BLD-0020 use=house"
+  ],
+  "facts_not_said": [
+   "BLD-0019 use=warehouse"
+  ]
+ },
+ {
+  "a": "A32",
+  "b": "A33",
+  "hour": 17,
+  "location": "BLD-0038",
+  "lines": [
+   {
+    "speaker": "A32",
+    "text": "The procession passed by BLD-0004 this morning on its way along the Calesella."
+   },
+   {
+    "speaker": "A33",
+    "text": "Yes, and the church door at PARISH_CHURCH had banners hung for the feast."
+   },
+   {
+    "speaker": "A32",
+    "text": "BLD-0038 is where I live, and the shops and warehouses stayed closed during the morning."
+   },
+   {
+    "speaker": "A33",
+    "text": "BLD-0040 is my home, and the mass at PARISH_CHURCH began at 9 o'clock."
+   },
+   {
+    "speaker": "A32",
+    "text": "The procession left PARISH_CHURCH at 10 o'clock and returned at 12 o'clock."
+   },
+   {
+    "speaker": "A33",
+    "text": "BLD-0004 is on the Calesella, and that is where the procession passed at 11 o'clock."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "BLD-0004"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "location",
+    "value": "PARISH_CHURCH"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0038",
+    "field": "location",
+    "value": "BLD-0038"
+   },
+   {
+    "about": "BLD-0040",
+    "field": "location",
+    "value": "BLD-0040"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 kind=procession",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 start_hour=10",
+   "EV1 start_hour=12",
+   "EV1 start_hour=11"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A5",
+  "b": "A6",
+  "hour": 20,
+  "location": "BLD-0006",
+  "lines": [
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is a casa in due soleri, and the rent recorded is 116."
+   },
+   {
+    "speaker": "A6",
+    "text": "BLD-0007 is also a casa in due soleri, with a rent of 85."
+   },
+   {
+    "speaker": "A5",
+    "text": "The mass for Sant'Ubaldo at the parish church began at 9:00."
+   },
+   {
+    "speaker": "A6",
+    "text": "At 10:00 the procession went from the church through the Campo."
+   },
+   {
+    "speaker": "A5",
+    "text": "The procession also went along the Calesella and then returned to the church."
+   },
+   {
+    "speaker": "A6",
+    "text": "Banners were hung at the church door for the feast."
+   },
+   {
+    "speaker": "A5",
+    "text": "Shops and warehouses stayed closed during the morning."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0006 use=house",
+   "BLD-0007 use=house",
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 kind=procession"
+  ],
+  "facts_not_said": []
+ }
+]

@@ -341,5 +341,202 @@
     "mass+procession": 5
    }
   }
+ },
+ "provenance": {
+  "A1": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0019": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0020": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0024": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0039": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "EV1": {
+    "location": "first_hand",
+    "start_hour": "first_hand",
+    "kind": "first_hand"
+   }
+  },
+  "A3": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "first_hand",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "first_hand",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "first_hand",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "first_hand",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "EV1": {
+    "location": "first_hand",
+    "start_hour": "first_hand",
+    "kind": "first_hand"
+   }
+  },
+  "A17": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0019": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0020": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0024": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0039": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "EV1": {
+    "location": "first_hand",
+    "start_hour": "first_hand",
+    "kind": "first_hand"
+   }
+  },
+  "A49": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "first_hand",
+    "start_hour": "first_hand",
+    "kind": "first_hand"
+   }
+  },
+  "A51": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0019": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0020": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0024": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0039": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "EV1": {
+    "location": "first_hand",
+    "start_hour": "first_hand",
+    "kind": "first_hand"
+   }
+  }
  }
 }

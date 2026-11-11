@@ -1,0 +1,1040 @@
+{
+ "A1": [
+  [
+   6,
+   "at BLD-0001: Rising, private prayer, preparing vestments for the feast."
+  ],
+  [
+   7,
+   "at BLD-0001: Breakfast and reviewing notes for the mass."
+  ],
+  [
+   8,
+   "at PARISH_CHURCH: Sacristy preparations, vesting, checking candles and altar."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Saying mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Leading the procession from the church through the Campo and Calesella."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Procession returns; closing prayers in the church."
+  ],
+  [
+   12,
+   "at BLD-0001: Midday meal at the priest's residence."
+  ],
+  [
+   13,
+   "at BLD-0001: Rest and quiet reading."
+  ],
+  [
+   14,
+   "at BLD-0001: Reviewing parish accounts and register notes."
+  ],
+  [
+   15,
+   "at PARISH_CHURCH: Afternoon prayers and tidying the church after the feast."
+  ],
+  [
+   16,
+   "at BLD-0001: Writing in the parish book."
+  ],
+  [
+   17,
+   "at BLD-0001: Receiving parishioners on parish business."
+  ],
+  [
+   18,
+   "at PARISH_CHURCH: Evening prayers."
+  ],
+  [
+   19,
+   "at BLD-0001: Supper."
+  ],
+  [
+   20,
+   "at BLD-0001: Reading and private prayer."
+  ],
+  [
+   21,
+   "at BLD-0001: Retiring for the night."
+  ]
+ ],
+ "A3": [
+  [
+   6,
+   "at BLD-0003: Rising and dressing at home in the palazzo sopra il Ponte."
+  ],
+  [
+   7,
+   "at BLD-0003: Breakfast and household matters at home."
+  ],
+  [
+   8,
+   "at BLD-0003: Reviewing rent accounts for the property let to A49."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joining the procession from the church through the Campo."
+  ],
+  [
+   11,
+   "at BLD-0004: Walking the procession route along the Calesella past the houses and shops."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Returning to the church as the procession ends."
+  ],
+  [
+   13,
+   "at BLD-0003: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0003: Resting at home after the feast day observances."
+  ],
+  [
+   15,
+   "at BLD-0005: Inspecting the magazen da salumi held by the household."
+  ],
+  [
+   16,
+   "at BLD-0003: Checking household accounts and the palazzo."
+  ],
+  [
+   17,
+   "at BLD-0003: Receiving A49 on business concerning the let property. (with A49)"
+  ],
+  [
+   17,
+   "talked with A49 at BLD-0003: A3: The magazen da salumi at BLD-0005 is held by the household and let to you. / A49: Yes, BLD-0005 is my working premises, in the Calesella. / A3: The palazzo at BLD-0003, sopra il Ponte, is where the household lives. / A49: Today began with mass at the parish church for Sant'Ubaldo at 9:00. / A3: Afterward the procession went from the church through the Campo and along the Calesella. / A49: It returned to the church, and the day is observed throughout the parish. / A3: The magazen da salumi at BLD-0005 stands in the Calesella. [facts: BLD-0005 use=warehouse; BLD-0003 use=house; EV1 kind=mass; EV1 start_hour=9; EV1 kind=procession]"
+  ],
+  [
+   18,
+   "at BLD-0003: Supper at home."
+  ],
+  [
+   19,
+   "at BLD-0003: Evening at home with the household."
+  ],
+  [
+   20,
+   "at BLD-0003: Quiet hour at home before retiring."
+  ],
+  [
+   21,
+   "at BLD-0003: Retiring for the night."
+  ]
+ ],
+ "A4": [
+  [
+   6,
+   "at BLD-0004: Rise and dress in the rented house."
+  ],
+  [
+   7,
+   "at BLD-0004: Breakfast and tidy the rooms."
+  ],
+  [
+   8,
+   "at BLD-0004: Prepare for the feast day."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attend mass for Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Join the procession leaving the church."
+  ],
+  [
+   11,
+   "at BLD-0004: Walk back along the Calesella past the houses and shops."
+  ],
+  [
+   12,
+   "at BLD-0004: Return home after the procession."
+  ],
+  [
+   13,
+   "at BLD-0004: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0004: Rest indoors."
+  ],
+  [
+   15,
+   "at BLD-0007: Call at the neighbouring house on the Calesella. (with A6)"
+  ],
+  [
+   15,
+   "talked with A6 at BLD-0007: A4: BLD-0004 is the casa in due soleri where I live, rented at 50. / A6: BLD-0007 is my casa in due soleri, rented at 85. / A4: The procession today went from the church through the Campo and along the Calesella, past the houses and shops, then back to the church. / A6: Mass for Sant'Ubaldo was said this morning at the parish church before the procession. / A4: BLD-0006 is a casa in due soleri on the Calesella, held by the Scola de Mercanti alla Madonna dell'Orto. / A6: BLD-0005 is a magazen da salumi on the Calesella. / A4: BLD-0008 and BLD-0009 are both case in due soleri on the Calesella a man sinistra. [facts: BLD-0004 use=house; BLD-0007 use=house; EV1 kind=procession; EV1 kind=mass; EV1 location=PARISH_CHURCH; BLD-0006 use=house; BLD-0005 use=warehouse]"
+  ],
+  [
+   16,
+   "at BLD-0006: Talk with the tenant of the nearby casa in two soleri. (with A5)"
+  ],
+  [
+   16,
+   "talked with A5 at BLD-0006: A4: BLD-0004 is the casa in due soleri where I live, rented at 50. / A5: BLD-0006 is the casa in due soleri where I live, rented at 116. / A4: The procession today went from the church through the Campo and along the Calesella, past the houses and shops, and returned to the church. / A5: Mass for Sant'Ubaldo was said this morning at the parish church before the procession. / A4: BLD-0007 is a casa in due soleri on the Calesella. / A5: BLD-0005 is a magazen da salumi on the Calesella. / A4: BLD-0008 and BLD-0009 are both case in due soleri on the Calesella a man sinistra. [facts: BLD-0004 use=house; BLD-0006 use=house; BLD-0007 use=house; BLD-0005 use=warehouse; EV1 kind=mass; EV1 kind=procession; EV1 location=PARISH_CHURCH]"
+  ],
+  [
+   17,
+   "at BLD-0004: Return home and check the day's accounts."
+  ],
+  [
+   18,
+   "at BLD-0004: Sweep the entrance and shutters."
+  ],
+  [
+   19,
+   "at BLD-0004: Evening meal at home."
+  ],
+  [
+   20,
+   "at BLD-0004: Sit by the window; the feast day ends."
+  ],
+  [
+   21,
+   "at BLD-0004: Prepare for bed."
+  ]
+ ],
+ "A5": [
+  [
+   6,
+   "at BLD-0006: Waking and preparing the house for the feast day."
+  ],
+  [
+   7,
+   "at BLD-0006: Breakfast and tidying the rented rooms."
+  ],
+  [
+   8,
+   "at BLD-0006: Dressing for mass and locking the door."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending mass for Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joining the procession from the church."
+  ],
+  [
+   11,
+   "at BLD-0006: Following the procession along the Calesella past the houses and shops."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Procession returns to the church; standing in the Campo."
+  ],
+  [
+   13,
+   "at BLD-0006: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0006: Resting and airing the upper rooms."
+  ],
+  [
+   15,
+   "at BLD-0006: Sweeping the entrance and checking the shop below."
+  ],
+  [
+   16,
+   "at BLD-0006: Receiving A4 at the house as arranged. (with A4)"
+  ],
+  [
+   16,
+   "talked with A4 at BLD-0006: A4: BLD-0004 is the casa in due soleri where I live, rented at 50. / A5: BLD-0006 is the casa in due soleri where I live, rented at 116. / A4: The procession today went from the church through the Campo and along the Calesella, past the houses and shops, and returned to the church. / A5: Mass for Sant'Ubaldo was said this morning at the parish church before the procession. / A4: BLD-0007 is a casa in due soleri on the Calesella. / A5: BLD-0005 is a magazen da salumi on the Calesella. / A4: BLD-0008 and BLD-0009 are both case in due soleri on the Calesella a man sinistra. [facts: BLD-0004 use=house; BLD-0006 use=house; BLD-0007 use=house; BLD-0005 use=warehouse; EV1 kind=mass; EV1 kind=procession; EV1 location=PARISH_CHURCH]"
+  ],
+  [
+   17,
+   "at BLD-0006: Closing up after the visit and putting the rooms in order."
+  ],
+  [
+   18,
+   "at BLD-0006: Closing up and preparing the evening meal."
+  ],
+  [
+   19,
+   "at BLD-0006: Supper at home."
+  ],
+  [
+   20,
+   "at BLD-0006: Sitting by the door in the cool evening."
+  ],
+  [
+   21,
+   "at BLD-0006: Turning in for the night."
+  ]
+ ],
+ "A6": [
+  [
+   6,
+   "at BLD-0007: Waking and preparing at home before the feast day."
+  ],
+  [
+   7,
+   "at BLD-0007: Breakfast and tidying the rented rooms."
+  ],
+  [
+   8,
+   "at BLD-0007: Leaving the house and walking toward the parish church."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Following the procession out through the Campo."
+  ],
+  [
+   11,
+   "at BLD-0007: Procession passes along the Calesella past the houses and shops."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Procession returns to the church; day observed."
+  ],
+  [
+   13,
+   "at BLD-0007: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0007: Resting at home after the morning observance."
+  ],
+  [
+   15,
+   "at BLD-0007: Receiving A4 at the house as arranged. (with A4)"
+  ],
+  [
+   15,
+   "talked with A4 at BLD-0007: A4: BLD-0004 is the casa in due soleri where I live, rented at 50. / A6: BLD-0007 is my casa in due soleri, rented at 85. / A4: The procession today went from the church through the Campo and along the Calesella, past the houses and shops, then back to the church. / A6: Mass for Sant'Ubaldo was said this morning at the parish church before the procession. / A4: BLD-0006 is a casa in due soleri on the Calesella, held by the Scola de Mercanti alla Madonna dell'Orto. / A6: BLD-0005 is a magazen da salumi on the Calesella. / A4: BLD-0008 and BLD-0009 are both case in due soleri on the Calesella a man sinistra. [facts: BLD-0004 use=house; BLD-0007 use=house; EV1 kind=procession; EV1 kind=mass; EV1 location=PARISH_CHURCH; BLD-0006 use=house; BLD-0005 use=warehouse]"
+  ],
+  [
+   16,
+   "at BLD-0007: Remaining at home after the visit."
+  ],
+  [
+   17,
+   "at BLD-0007: Brief walk along the Calesella near the house."
+  ],
+  [
+   18,
+   "at BLD-0007: Returning home and closing up for the evening."
+  ],
+  [
+   19,
+   "at BLD-0007: Supper at home."
+  ],
+  [
+   20,
+   "at BLD-0007: Evening quiet indoors."
+  ],
+  [
+   21,
+   "at BLD-0007: Retiring for the night."
+  ]
+ ],
+ "A10": [
+  [
+   6,
+   "at BLD-0011: Rises and prepares for the feast day."
+  ],
+  [
+   7,
+   "at BLD-0011: Breakfast and tidying the rented house."
+  ],
+  [
+   8,
+   "at BLD-0011: Dresses and walks toward the church."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attends mass for Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joins the procession leaving the church."
+  ],
+  [
+   11,
+   "at BLD-0010: Procession passes through the Campo past the Palazzo."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Procession returns to the church; greets neighbours. (with A11)"
+  ],
+  [
+   12,
+   "talked with A11 at PARISH_CHURCH: A10: The procession has returned to the church; it went from here through the Campo and along the Calesella and back. / A11: At eleven it passed by BLD-0013, and I came back to the house then. / A10: I live at BLD-0011 on Zo del Ponte Storto, a casa in due soleri rented at 56. / A11: I live at BLD-0013, also on Zo del Ponte Storto, a casa in due soleri rented at 90. / A10: Mass for Sant'Ubaldo began at nine and the procession left the church at ten. / A11: The day is observed throughout the parish for the feast. [facts: EV1 kind=mass; EV1 kind=procession; EV1 start_hour=9; BLD-0011 use=house; BLD-0013 use=house]"
+  ],
+  [
+   13,
+   "at BLD-0011: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0011: Rests at home after the feast."
+  ],
+  [
+   15,
+   "at BLD-0011: Checks the house and courtyard."
+  ],
+  [
+   16,
+   "at BLD-0013: Calls at the neighbouring casa on Zo del Ponte Storto. (with A11)"
+  ],
+  [
+   17,
+   "at BLD-0011: Returns home; small tasks about the house."
+  ],
+  [
+   18,
+   "at BLD-0011: Sits by the door in the evening light."
+  ],
+  [
+   19,
+   "at BLD-0011: Evening meal at home."
+  ],
+  [
+   20,
+   "at BLD-0011: Quiet evening indoors."
+  ],
+  [
+   21,
+   "at BLD-0011: Prepares for the night's rest."
+  ]
+ ],
+ "A11": [
+  [
+   6,
+   "at BLD-0013: Waking and dressing at home."
+  ],
+  [
+   7,
+   "at BLD-0013: Breakfast and tidying the house."
+  ],
+  [
+   8,
+   "at BLD-0013: Sweeping the doorway and the street in front."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Procession leaves the church through the Campo and the Calesella."
+  ],
+  [
+   11,
+   "at BLD-0013: Returning home after the procession passes."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Standing in the church square after the procession. (with A10)"
+  ],
+  [
+   12,
+   "talked with A10 at PARISH_CHURCH: A10: The procession has returned to the church; it went from here through the Campo and along the Calesella and back. / A11: At eleven it passed by BLD-0013, and I came back to the house then. / A10: I live at BLD-0011 on Zo del Ponte Storto, a casa in due soleri rented at 56. / A11: I live at BLD-0013, also on Zo del Ponte Storto, a casa in due soleri rented at 90. / A10: Mass for Sant'Ubaldo began at nine and the procession left the church at ten. / A11: The day is observed throughout the parish for the feast. [facts: EV1 kind=mass; EV1 kind=procession; EV1 start_hour=9; BLD-0011 use=house; BLD-0013 use=house]"
+  ],
+  [
+   13,
+   "at BLD-0013: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0013: Resting indoors."
+  ],
+  [
+   15,
+   "at BLD-0013: Mending a stool and putting things in order."
+  ],
+  [
+   16,
+   "at BLD-0013: At home, speaking with a neighbour at the door. (with A10)"
+  ],
+  [
+   17,
+   "at BLD-0013: Sitting outside the house in the evening air."
+  ],
+  [
+   18,
+   "at BLD-0013: Supper preparations."
+  ],
+  [
+   19,
+   "at BLD-0013: Eating supper."
+  ],
+  [
+   20,
+   "at BLD-0013: Lighting the lamp and closing the shutters."
+  ],
+  [
+   21,
+   "at BLD-0013: Going to bed."
+  ]
+ ],
+ "A17": [
+  [
+   6,
+   "at BLD-0020: Waking and dressing at home; opening the shutters of the casa con orto."
+  ],
+  [
+   7,
+   "at BLD-0020: Breakfast in the kitchen; sweeping the floor of the workshop corner."
+  ],
+  [
+   8,
+   "at BLD-0020: Sorting timber and glass panes for window work; checking tools."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joining the procession leaving the church through the Campo."
+  ],
+  [
+   11,
+   "at BLD-0006: Walking in the procession along the Calesella past the houses and shops."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Procession returns to the church; standing in the Campo as it ends."
+  ],
+  [
+   13,
+   "at BLD-0020: Midday meal at home; rest by the orto."
+  ],
+  [
+   14,
+   "at BLD-0020: Returning to the workshop; measuring a frame for a window."
+  ],
+  [
+   15,
+   "at BLD-0020: Planed wood and fitted joints at the bench in the orto."
+  ],
+  [
+   16,
+   "at BLD-0020: Glazing a small pane; setting it aside to dry."
+  ],
+  [
+   17,
+   "at BLD-0019: Walking to the magazeni da oglio to speak about a repair job. (with A51)"
+  ],
+  [
+   17,
+   "talked with A51 at BLD-0019: A17: The procession passed by BLD-0006 this morning, and the street was full. / A51: I saw it from near BLD-0019; it went along the Calesella and returned to the church. / A17: BLD-0019 is where I am to speak about a repair job. / A51: BLD-0019 is a warehouse for oil, and it is open today after the mass. / A17: The mass at the parish church began at 9:00 and the procession left after it. / A51: The procession returned to the church at 12:00, and then BLD-0019 was open again. [facts: BLD-0019 use=warehouse; EV1 start_hour=9; EV1 kind=mass; EV1 kind=procession]"
+  ],
+  [
+   18,
+   "at BLD-0020: Back home; putting tools away and washing hands."
+  ],
+  [
+   19,
+   "at BLD-0020: Evening meal with the household."
+  ],
+  [
+   20,
+   "at BLD-0020: Sitting by the door in the cool; noting the next day's work."
+  ],
+  [
+   21,
+   "at BLD-0020: Closing up the house and going to bed."
+  ]
+ ],
+ "A22": [
+  [
+   6,
+   "at BLD-0028: Wakes and dresses in the casetta."
+  ],
+  [
+   7,
+   "at BLD-0028: Eats bread and drinks water."
+  ],
+  [
+   8,
+   "at BLD-0028: Sweeps the floor of the casetta."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attends mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joins the procession leaving the church."
+  ],
+  [
+   11,
+   "at BLD-0001: Walks in the procession past the church and Campo."
+  ],
+  [
+   12,
+   "at BLD-0028: Returns home and rests."
+  ],
+  [
+   13,
+   "at BLD-0028: Eats a meal of bread and cheese."
+  ],
+  [
+   14,
+   "at BLD-0029: Stands at the door of the neighbouring casa."
+  ],
+  [
+   15,
+   "at BLD-0028: Mends a wooden stool."
+  ],
+  [
+   16,
+   "at BLD-0030: Passes the casetta and speaks briefly at the door."
+  ],
+  [
+   17,
+   "at BLD-0028: Fetches water from the courtyard well."
+  ],
+  [
+   18,
+   "at BLD-0028: Sits outside the casetta in the courtyard."
+  ],
+  [
+   19,
+   "at BLD-0028: Eats supper."
+  ],
+  [
+   20,
+   "at BLD-0028: Lights a lamp and sits indoors."
+  ],
+  [
+   21,
+   "at BLD-0028: Goes to bed."
+  ]
+ ],
+ "A31": [
+  [
+   6,
+   "at BLD-0037: Rises and opens the tentor's shop on the Salizada."
+  ],
+  [
+   7,
+   "at BLD-0037: Works at the shop, sorting cloth and tools."
+  ],
+  [
+   8,
+   "at BLD-0037: Keeps the shop open for morning customers."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attends mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joins the procession leaving the church."
+  ],
+  [
+   11,
+   "at BLD-0006: Procession passes along the Calesella past the houses and shops."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Procession returns to the church; the feast day continues."
+  ],
+  [
+   13,
+   "at BLD-0037: Returns home for the midday meal."
+  ],
+  [
+   14,
+   "at BLD-0037: Rests at home after the meal."
+  ],
+  [
+   15,
+   "at BLD-0037: Reopens the shop for the afternoon."
+  ],
+  [
+   16,
+   "at BLD-0037: Serves customers at the tentor's shop."
+  ],
+  [
+   17,
+   "at BLD-0037: Continues work in the shop."
+  ],
+  [
+   18,
+   "at BLD-0037: Closes the shop and puts away goods."
+  ],
+  [
+   19,
+   "at BLD-0037: Takes the evening meal at home."
+  ],
+  [
+   20,
+   "at BLD-0037: Stays at home for the evening."
+  ],
+  [
+   21,
+   "at BLD-0037: Retires for the night."
+  ]
+ ],
+ "A32": [
+  [
+   6,
+   "at BLD-0038: Wakes and dresses at home."
+  ],
+  [
+   7,
+   "at BLD-0038: Breakfast and prepares for the feast day."
+  ],
+  [
+   8,
+   "at BLD-0038: Sweeps the doorstep and sets the house in order."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attends mass for Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joins the procession leaving the church."
+  ],
+  [
+   11,
+   "at BLD-0038: Procession passes along the Calesella past the house; watches from the door."
+  ],
+  [
+   12,
+   "at PARISH_CHURCH: Procession returns to the church; stands at the back."
+  ],
+  [
+   13,
+   "at BLD-0038: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0038: Rests indoors."
+  ],
+  [
+   15,
+   "at BLD-0038: Mends a stool and tidies the storeroom."
+  ],
+  [
+   16,
+   "at BLD-0038: Sits at the door on the Calle delle Ocche. (with A33)"
+  ],
+  [
+   16,
+   "talked with A33 at BLD-0038: A32: Today the mass at PARISH_CHURCH began at 9:00 and the procession left the church after it. / A33: The procession went through the Campo and along the Calesella, past the houses and shops. / A32: It passed BLD-0038, my house on the Calle delle Ocche, at 11:00. / A33: From BLD-0010 in the Campo I watched it go by. / A32: By 12:00 it was back at PARISH_CHURCH. / A33: BLD-0038 is a Casa in due soleri, and BLD-0040, where I live, is a Casa in soler. / A32: Both stand on the Calle delle Ocche, and the feast of Sant'Ubaldo is observed throughout the parish. [facts: EV1 start_hour=9; EV1 kind=mass; EV1 kind=procession; BLD-0038 use=house; BLD-0040 use=house]"
+  ],
+  [
+   17,
+   "at BLD-0038: Talks with the neighbour at the doorway. (with A33)"
+  ],
+  [
+   18,
+   "at BLD-0038: Lights the lamp and prepares supper."
+  ],
+  [
+   19,
+   "at BLD-0038: Supper at home."
+  ],
+  [
+   20,
+   "at BLD-0038: Sits by the window; feast day ends."
+  ],
+  [
+   21,
+   "at BLD-0038: Goes to bed."
+  ]
+ ],
+ "A33": [
+  [
+   6,
+   "at BLD-0040: Waking and dressing at home."
+  ],
+  [
+   7,
+   "at BLD-0040: Light breakfast and tidying the room."
+  ],
+  [
+   8,
+   "at BLD-0040: Preparing to go out for the feast."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attending mass for Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Following the procession from the church."
+  ],
+  [
+   11,
+   "at BLD-0010: Procession passes through the Campo past the palazzo."
+  ],
+  [
+   12,
+   "at BLD-0040: Returning home after the procession."
+  ],
+  [
+   13,
+   "at BLD-0040: Midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0040: Resting indoors."
+  ],
+  [
+   15,
+   "at BLD-0040: Mending and small chores at home."
+  ],
+  [
+   16,
+   "at BLD-0038: Calling on the neighbour in the Calle delle Ocche. (with A32)"
+  ],
+  [
+   16,
+   "talked with A32 at BLD-0038: A32: Today the mass at PARISH_CHURCH began at 9:00 and the procession left the church after it. / A33: The procession went through the Campo and along the Calesella, past the houses and shops. / A32: It passed BLD-0038, my house on the Calle delle Ocche, at 11:00. / A33: From BLD-0010 in the Campo I watched it go by. / A32: By 12:00 it was back at PARISH_CHURCH. / A33: BLD-0038 is a Casa in due soleri, and BLD-0040, where I live, is a Casa in soler. / A32: Both stand on the Calle delle Ocche, and the feast of Sant'Ubaldo is observed throughout the parish. [facts: EV1 start_hour=9; EV1 kind=mass; EV1 kind=procession; BLD-0038 use=house; BLD-0040 use=house]"
+  ],
+  [
+   17,
+   "at BLD-0038: Still visiting at the neighbour's house. (with A32)"
+  ],
+  [
+   18,
+   "at BLD-0040: Back home; preparing the evening."
+  ],
+  [
+   19,
+   "at BLD-0040: Supper at home."
+  ],
+  [
+   20,
+   "at BLD-0040: Sitting by the window in the Calle."
+  ],
+  [
+   21,
+   "at BLD-0040: Going to bed."
+  ]
+ ],
+ "A49": [
+  [
+   6,
+   "at OUTSIDE_PARISH: Rise and prepare to leave for the parish."
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: Walk toward San Boldo."
+  ],
+  [
+   8,
+   "at BLD-0005: Open the salami shop and arrange goods."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attend mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Join the procession from the church."
+  ],
+  [
+   11,
+   "at BLD-0005: Return to the shop; serve customers."
+  ],
+  [
+   12,
+   "at BLD-0005: Close for the midday meal."
+  ],
+  [
+   13,
+   "at OUTSIDE_PARISH: Take the midday meal at home."
+  ],
+  [
+   14,
+   "at BLD-0005: Reopen the shop; weigh and sell salumi."
+  ],
+  [
+   15,
+   "at BLD-0005: Continue trade in the shop."
+  ],
+  [
+   16,
+   "at BLD-0005: Settle accounts and tidy the shop."
+  ],
+  [
+   17,
+   "at BLD-0003: Call at the landlord's palazzo on business. (with A3)"
+  ],
+  [
+   17,
+   "talked with A3 at BLD-0003: A3: The magazen da salumi at BLD-0005 is held by the household and let to you. / A49: Yes, BLD-0005 is my working premises, in the Calesella. / A3: The palazzo at BLD-0003, sopra il Ponte, is where the household lives. / A49: Today began with mass at the parish church for Sant'Ubaldo at 9:00. / A3: Afterward the procession went from the church through the Campo and along the Calesella. / A49: It returned to the church, and the day is observed throughout the parish. / A3: The magazen da salumi at BLD-0005 stands in the Calesella. [facts: BLD-0005 use=warehouse; BLD-0003 use=house; EV1 kind=mass; EV1 start_hour=9; EV1 kind=procession]"
+  ],
+  [
+   18,
+   "at BLD-0005: Lock up the shop for the evening."
+  ],
+  [
+   19,
+   "at OUTSIDE_PARISH: Walk home outside the parish."
+  ],
+  [
+   20,
+   "at OUTSIDE_PARISH: Supper at home."
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: Rest at home."
+  ]
+ ],
+ "A50": [
+  [
+   6,
+   "at OUTSIDE_PARISH: Rises and prepares to leave for the parish."
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: Walks toward San Boldo."
+  ],
+  [
+   8,
+   "at BLD-0012: Opens the wood store and checks the stock."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attends mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joins the procession leaving the church."
+  ],
+  [
+   11,
+   "at BLD-0012: Returns to the wood store as the procession passes."
+  ],
+  [
+   12,
+   "at BLD-0012: Sorts and counts timber in the store."
+  ],
+  [
+   13,
+   "at BLD-0012: Eats a midday meal at the store."
+  ],
+  [
+   14,
+   "at BLD-0012: Serves a customer and records the sale."
+  ],
+  [
+   15,
+   "at BLD-0012: Stays at the wood store, tending the timber stock."
+  ],
+  [
+   16,
+   "at BLD-0012: Loads wood for delivery."
+  ],
+  [
+   17,
+   "at BLD-0012: Stays at the store, stacking and counting timber."
+  ],
+  [
+   18,
+   "at BLD-0012: Closes the store and secures the timber."
+  ],
+  [
+   19,
+   "at OUTSIDE_PARISH: Walks home outside the parish."
+  ],
+  [
+   20,
+   "at OUTSIDE_PARISH: Takes supper at home."
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: Rests at home."
+  ]
+ ],
+ "A51": [
+  [
+   6,
+   "at OUTSIDE_PARISH: At home outside the parish; prepares for the feast day and the work at the warehouse."
+  ],
+  [
+   7,
+   "at OUTSIDE_PARISH: Leaves home outside the parish and walks toward San Boldo."
+  ],
+  [
+   8,
+   "at BLD-0019: Opens the oil warehouse, checks stock and sweeps the floor."
+  ],
+  [
+   9,
+   "at PARISH_CHURCH: Attends mass for the feast of Sant'Ubaldo."
+  ],
+  [
+   10,
+   "at PARISH_CHURCH: Joins the procession from the church through the Campo and along the Calesella."
+  ],
+  [
+   11,
+   "at PARISH_CHURCH: Procession returns to the church; remains for the close of the rite."
+  ],
+  [
+   12,
+   "at BLD-0019: Returns to the oil warehouse and takes stock after the morning away."
+  ],
+  [
+   13,
+   "at BLD-0019: Eats a midday meal at the warehouse and rests briefly."
+  ],
+  [
+   14,
+   "at BLD-0019: Weighs and records oil; serves a customer at the counter."
+  ],
+  [
+   15,
+   "at BLD-0019: Continues work in the warehouse; checks barrels and lids."
+  ],
+  [
+   16,
+   "at BLD-0019: Sweeps and tidies the warehouse before the evening call."
+  ],
+  [
+   17,
+   "at BLD-0019: Meets A17 at the oil warehouse to discuss business. (with A17)"
+  ],
+  [
+   17,
+   "talked with A17 at BLD-0019: A17: The procession passed by BLD-0006 this morning, and the street was full. / A51: I saw it from near BLD-0019; it went along the Calesella and returned to the church. / A17: BLD-0019 is where I am to speak about a repair job. / A51: BLD-0019 is a warehouse for oil, and it is open today after the mass. / A17: The mass at the parish church began at 9:00 and the procession left after it. / A51: The procession returned to the church at 12:00, and then BLD-0019 was open again. [facts: BLD-0019 use=warehouse; EV1 start_hour=9; EV1 kind=mass; EV1 kind=procession]"
+  ],
+  [
+   18,
+   "at BLD-0019: Closes the warehouse and locks the doors."
+  ],
+  [
+   19,
+   "at OUTSIDE_PARISH: Walks back outside the parish."
+  ],
+  [
+   20,
+   "at OUTSIDE_PARISH: At home outside the parish; evening meal."
+  ],
+  [
+   21,
+   "at OUTSIDE_PARISH: At home outside the parish; rest."
+  ]
+ ]
+}

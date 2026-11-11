@@ -1,0 +1,15 @@
+{"agent_id": "A22", "layer": "schedule", "kind": "unknown_location", "hour": 15, "detail": "Corte di Ca' da Mula"}
+{"agent_id": "A22", "layer": "schedule", "kind": "unknown_location", "hour": 17, "detail": "Corte di Ca' da Mula"}
+{"agent_id": "A22", "layer": "schedule", "kind": "unknown_location", "hour": 20, "detail": "Corte di Ca' da Mula"}
+{"agent_id": "A1", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A7 at BLD-0001; A7 is at no slot"}
+{"agent_id": "A4", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A6 at BLD-0004; A6 is at BLD-0007"}
+{"agent_id": "A10", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A11 at BLD-0013; A11 is at BLD-0011"}
+{"agent_id": "A11", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 9, "detail": "meets A12 at PARISH_CHURCH; A12 is at no slot"}
+{"agent_id": "A11", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A10 at BLD-0011; A10 is at BLD-0013"}
+{"agent_id": "A22", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 15, "detail": "meets A23 at Corte di Ca' da Mula; A23 is at no slot"}
+{"agent_id": "A22", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 20, "detail": "meets A24 at Corte di Ca' da Mula; A24 is at no slot"}
+{"agent_id": "A33", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 17, "detail": "meets A40 at BLD-0049; A40 is at no slot"}
+{"agent_id": "A49", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 14, "detail": "meets A5 at BLD-0005; A5 is at BLD-0006"}
+{"agent_id": "A49", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 15, "detail": "meets A5 at BLD-0005; A5 is at BLD-0006"}
+{"agent_id": "A49", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 18, "detail": "meets A5 at BLD-0006; A5 is at BLD-0006"}
+{"agent_id": "A50", "layer": "meetings", "kind": "meeting_not_mutual", "hour": 16, "detail": "meets A10 at BLD-0011; A10 is at BLD-0012"}

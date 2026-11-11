@@ -1,0 +1,186 @@
+{
+  "parish": "San Boldo",
+  "factors": {
+    "knowledge": "shared",
+    "cache": "implicit",
+    "explicit_cache_used": false,
+    "mode": "independent",
+    "dialogue": "on"
+  },
+  "backend": "openai",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "model_options": {
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_tokens": 4096
+  },
+  "run": {
+    "resumed": false,
+    "trace_events": 78,
+    "workers": 4,
+    "agents_selected": [
+      "A1",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A10",
+      "A11",
+      "A17",
+      "A22",
+      "A31",
+      "A32",
+      "A33",
+      "A49",
+      "A50",
+      "A51"
+    ],
+    "seconds_by_phase_this_process": {
+      "plan": 95.9,
+      "dialogue": 0.0,
+      "interview": 127.3
+    }
+  },
+  "population": {
+    "records": 59,
+    "vacant_parcels": 3,
+    "occupied_unknown_occupant": 0,
+    "households_attested": 48,
+    "non_resident_workers": 4,
+    "mixed_without_work_use": 1,
+    "agents": 52,
+    "agents_attested": 52,
+    "agents_with_relations": 42,
+    "agents_run": 15,
+    "share_attested": 1.0
+  },
+  "schedule": {
+    "agents_with_any_violation": 0,
+    "violations_by_kind": {
+      "meetings:meeting_not_mutual": 15
+    }
+  },
+  "meetings": {
+    "meetings_declared": 15,
+    "meetings_mutual": 0,
+    "meeting_mutual_rate": 0.0,
+    "meetings_distinct": 0
+  },
+  "conversations": {
+    "held": 0,
+    "pairs_that_talked": 0,
+    "facts_listed": 0,
+    "facts_said_and_kept": 0,
+    "facts_listed_but_not_said": 0
+  },
+  "interview_consistency": {
+    "by_field": {
+      "event.kind": {
+        "mean_choices_per_answer": 2.0,
+        "coverage": 1.0,
+        "pairwise_agreement": 1.0,
+        "pairs": 105,
+        "mean_jaccard": 1.0
+      },
+      "event.location": {
+        "coverage": 1.0,
+        "pairwise_agreement": 1.0,
+        "pairs": 105
+      },
+      "event.start_hour": {
+        "coverage": 0.933,
+        "pairwise_agreement": 1.0,
+        "pairs": 91
+      },
+      "parcel.use": {
+        "coverage": 1.0,
+        "pairwise_agreement": 0.957,
+        "pairs": 840
+      },
+      "parcel.vacant": {
+        "coverage": 0.842,
+        "pairwise_agreement": 1.0,
+        "pairs": 595
+      }
+    },
+    "agreement_all": 0.979,
+    "pairs_all": 1736,
+    "agreement_event": 1.0,
+    "pairs_event": 301,
+    "agreement_event.not_talked": 1.0,
+    "pairs_event.not_talked": 301,
+    "agreement_not_talked": 0.979,
+    "pairs_not_talked": 1736,
+    "agreement_parcel": 0.975,
+    "pairs_parcel": 1435,
+    "agreement_parcel.not_talked": 0.975,
+    "pairs_parcel.not_talked": 1435
+  },
+  "protocol": {
+    "violations_before_repair": 0,
+    "violations_after_repair": 0,
+    "repeat_meetings_without_new_conversation": 0
+  },
+  "cost": {
+    "by_phase": {
+      "shared": {
+        "calls": 1,
+        "prompt_tokens": 3695,
+        "output_tokens": 103,
+        "cached_tokens": 3648,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 3798,
+        "uncached_tokens": 150
+      },
+      "plan": {
+        "calls": 15,
+        "prompt_tokens": 59093,
+        "output_tokens": 8954,
+        "cached_tokens": 54656,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 68047,
+        "uncached_tokens": 13391
+      },
+      "interview": {
+        "calls": 15,
+        "prompt_tokens": 70270,
+        "output_tokens": 3619,
+        "cached_tokens": 56832,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 73889,
+        "uncached_tokens": 17057
+      }
+    },
+    "tokens_total": 145734,
+    "cached_tokens_total": 115136,
+    "uncached_tokens_total": 30598,
+    "uncached_tokens_per_agent_day": 2040,
+    "tokens_per_agent_day": 9716,
+    "calls_per_agent_day": 2.07
+  },
+  "answer_provenance": {
+    "parcel": {
+      "unknown": 19,
+      "first_hand": 221,
+      "heard": 0,
+      "guess": 0,
+      "questions": 240,
+      "answered": 221,
+      "heard_matches_heard_value": 0,
+      "heard_share_of_answers_beyond_first_hand": null
+    },
+    "event": {
+      "unknown": 1,
+      "first_hand": 44,
+      "heard": 0,
+      "imagined": 0
+    },
+    "backfilled": true
+  }
+}

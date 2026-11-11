@@ -1,7 +1,8 @@
 /* Protocol view (viz/PLAN.md, step 4): how agents schedule meetings in coordinated mode.
    Reads trace.jsonl (data.trace), the raw plans before coordination (data.plans_raw) and the final schedules.
    Every meeting written in a raw plan ends in exactly one state: kept, removed by the repair call, declined by the
-   invitee, aborted (the partner had already planned and was elsewhere), or dropped because the invitee was not run.
+   invitee, aborted (the partner had already planned and was elsewhere), dropped because it was set outside the parish,
+   or dropped because the invitee was not run.
    The states come from trace events; "removed by repair" is what is left for an agent whose repair call parsed.
    Nothing here re-runs the protocol: it only lines up what run_day.py logged. */
 (() => {
@@ -20,6 +21,7 @@
     ["repair", "removed by repair", "Removed by the repair call (the model dropped it while fixing violations)"],
     ["declined", "declined", "Declined: the invitee planned something else at that hour"],
     ["aborted", "aborted", "Aborted: the partner had already planned and was not there"],
+    ["outside", "dropped: outside parish", "Dropped: the meeting was set at OUTSIDE_PARISH, which is the rest of the city, not a place (meeting_dropped_outside_parish)"],
     ["not_run", "invitee not run", "The invitee is not in this run (agent sample): not a protocol failure"],
     ["unexplained", "unexplained", "Removed without a trace event or a repair call that explains it (for example a partner id that is not an agent)"],
   ];
@@ -61,7 +63,7 @@
     const rows = new Map();
     const row = (aid) => rows.get(aid) || rows.set(aid, {
       aid, order: 0, inN: null, plan: null, repair: null, before: null, after: null,
-      replies: { committed: [], declined: [] }, aborted: [], sent: [], received: [], skipped: false,
+      replies: { committed: [], declined: [] }, aborted: [], outside: [], sent: [], received: [], skipped: false,
       tStart: null, tEnd: null,
     }).get(aid);
     let tPrev = null, runStart = null;
@@ -103,6 +105,9 @@
         row(e.agent).replies[outcome].push({ with: d.with, hour: e.hour, location: d.location, was_at: d.was_at ?? null });
       } else if (e.kind === "meeting_aborted_mismatch") {
         row(e.agent).aborted.push({ with: d.with, hour: e.hour, location: d.location });
+      } else if (e.kind === "meeting_dropped_outside_parish") {
+        // logged on the inviter's side after repair; no invitation is sent for it
+        row(e.agent).outside.push({ with: d.with, hour: e.hour });
       } else if (e.kind === "invitation_to_agent_not_run") {
         // logged on the inviter's side; the invitee is detail.to
         const inv = pending(key(e.agent, d.to, e.hour));
@@ -123,6 +128,7 @@
     const reasons = new Map();                // key(agent, partner, hour) -> {fate, ...}
     for (const r of ordered) {
       for (const a of r.aborted) reasons.set(key(r.aid, a.with, a.hour), { fate: "aborted", with: a.with });
+      for (const o of r.outside) reasons.set(key(r.aid, o.with, o.hour), { fate: "outside", with: o.with });
       for (const dcl of r.replies.declined) reasons.set(key(dcl.with, r.aid, dcl.hour), { fate: "declined", by: r.aid, was_at: dcl.was_at });
     }
     for (const inv of invites) if (inv.outcome === "not_run") reasons.set(key(inv.from, inv.to, inv.hour), { fate: "not_run", to: inv.to });
@@ -260,7 +266,7 @@
       ["Before", "Violations before repair"],
       ["Repair", "Tokens of the repair call; – when no repair was needed"],
       ["After", "Violations after repair"],
-      ["Replies", "Answers to the invitations received: ✓ committed, ✗ declined; ≠ meetings with an agent who had already planned elsewhere (aborted)"],
+      ["Replies", "Answers to the invitations received: ✓ committed, ✗ declined; ≠ meetings with an agent who had already planned elsewhere (aborted); ⌂ meetings set outside the parish, dropped"],
       ["Out", "Invitations sent to agents planning later"],
       ["Time", "Wall-clock time of this agent's planning step (plan call, checks, repair)"],
     ];
@@ -298,11 +304,13 @@
         if (r.replies.committed.length) bits.push(`✓${r.replies.committed.length}`);
         if (r.replies.declined.length) bits.push(`✗${r.replies.declined.length}`);
         if (r.aborted.length) bits.push(`≠${r.aborted.length}`);
+        if (r.outside.length) bits.push(`⌂${r.outside.length}`);
         rp.textContent = bits.join(" ") || (r.inN ? "" : "–");
         rp.title = [
           ...r.replies.committed.map((x) => `✓ ${x.with} at ${hh(x.hour)}, ${x.location}`),
           ...r.replies.declined.map((x) => `✗ ${x.with} at ${hh(x.hour)}: invited to ${x.location}, was at ${x.was_at ?? "no slot"}`),
           ...r.aborted.map((x) => `≠ ${x.with} at ${hh(x.hour)}, ${x.location}: ${x.with} had already planned and was not there`),
+          ...r.outside.map((x) => `⌂ ${x.with} at ${hh(x.hour)}: set outside the parish, dropped`),
         ].join("\n");
         if (!bits.length) rp.classList.add("muted");
       } else { rp.textContent = "–"; rp.classList.add("muted"); }
@@ -465,6 +473,7 @@
       case "repair": return [`meeting with ${c.with}`, "removed by repair"];
       case "declined": return [`meeting with ${c.with}`, `declined by ${c.with}${c.was_at ? `, who was at ${c.was_at}` : ""}`];
       case "aborted": return [`meeting with ${c.with}`, `aborted: ${c.with} had already planned${c.partnerAt ? ` and was at ${c.partnerAt}` : ""}`];
+      case "outside": return [`meeting with ${c.with}`, "dropped: set at OUTSIDE_PARISH, where no meeting can be held"];
       case "not_run": return [`meeting with ${c.with}`, `invitee not run (${c.with} is not in this run)`];
       case "unexplained": return [`meeting with ${c.with}`, "removed, no trace event explains it"];
       case "added": return [`meeting with ${c.with}`, "added by repair"];

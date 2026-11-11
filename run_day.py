@@ -53,7 +53,7 @@ from constraints import (check_schedule, check_meetings, meeting_ok, interview_c
                          mention_supported, choices, PARCEL_FIELDS, EVENT_FIELDS, MULTI_FIELDS)
 from llm import Usage, make_llm, TOP_TO_USE
 from memory import SharedMemory, AgentMemory, load_event, EVENT_ID
-from world import build_world, WORK_TOP
+from world import build_world, WORK_TOP, OUTSIDE, CHURCH
 
 # Arguments that define a run. --resume takes them from state.json and refuses conflicting values.
 RUN_ARGS = ("tsv", "parish", "events", "backend", "model", "knowledge", "cache", "mode", "dialogue",
@@ -303,8 +303,16 @@ def main() -> None:
             if args.max_partners and len(partners) > args.max_partners:
                 v.append({"agent_id": agent.id, "layer": "meetings", "kind": "too_many_partners", "hour": None,
                           "detail": f"{len(partners)} different people; keep at most {args.max_partners}"})
+            for slot in s["slots"]:                      # no meeting outside the parish: it is not one place
+                if slot.get("location") == OUTSIDE:
+                    for b in slot.get("meets", []) or []:
+                        v.append({"agent_id": agent.id, "layer": "meetings", "kind": "meeting_outside_parish",
+                                  "hour": slot.get("hour"),
+                                  "detail": f"cannot meet {b} at {OUTSIDE}; meet at a register parcel or {CHURCH}"})
             if coordinated:
                 for slot in s["slots"]:
+                    if slot.get("location") == OUTSIDE:
+                        continue
                     for b in slot.get("meets", []) or []:
                         if b in schedules and not meeting_ok(schedules, agent.id, b, slot.get("hour"), slot.get("location")):
                             v.append({"agent_id": agent.id, "layer": "meetings", "kind": "meeting_not_mutual",
@@ -349,7 +357,11 @@ def main() -> None:
             for s in sched["slots"]:
                 keep = []
                 for b in s.get("meets", []) or []:
-                    if b in schedules:
+                    if s.get("location") == OUTSIDE:          # survived repair: drop it, never invite anyone there
+                        counters["meetings_dropped_outside_parish"] += 1
+                        trace.log("plan", "meeting_dropped_outside_parish", agent=agent.id, hour=s.get("hour"),
+                                  detail={"with": b})
+                    elif b in schedules:
                         if meeting_ok(schedules, agent.id, b, s.get("hour"), s.get("location")):
                             keep.append(b)
                         else:
@@ -508,6 +520,42 @@ def main() -> None:
     consistency = interview_consistency(answers, objects, talked)
     llm.delete_cache(cache)
 
+    # ---- where each interview answer comes from (P7b) -----------------------------------------------------
+    # first_hand: the parcel is in the agent's own register lines (whole register in shared mode);
+    # heard: a fact about it entered memory from a conversation; guess: neither; the event in local mode is imagined.
+    provenance: dict[str, dict[str, dict[str, str]]] = {}
+    prov_counts = {"parcel": Counter(), "event": Counter()}
+    heard_matches = 0
+    for aid, got in answers.items():
+        agent = ag[aid]
+        first_hand = set(world.parcels) if knowledge == "shared" else world.known_parcels(agent)
+        provenance[aid] = {}
+        for obj, flds in got.items():
+            kind = objects.get(obj, "parcel")
+            provenance[aid][obj] = {}
+            for fld, val in flds.items():
+                if val == "unknown":
+                    src = "unknown"
+                elif kind == "event":
+                    src = "first_hand" if knowledge == "shared" else ("heard" if (obj, fld) in heard[aid] else "imagined")
+                elif obj in first_hand:
+                    src = "first_hand"
+                elif (obj, fld) in heard[aid]:
+                    src = "heard"
+                    heard_matches += int(heard[aid][(obj, fld)] == val)
+                else:
+                    src = "guess"
+                provenance[aid][obj][fld] = src
+                prov_counts[kind][src] += 1
+    pc = prov_counts["parcel"]
+    beyond = pc["heard"] + pc["guess"]                   # answers beyond first-hand knowledge
+    answer_provenance = {
+        "parcel": {k: pc.get(k, 0) for k in ("unknown", "first_hand", "heard", "guess")} | {"questions": sum(pc.values()), "answered": sum(pc.values()) - pc["unknown"],
+                              "heard_matches_heard_value": heard_matches,
+                              "heard_share_of_answers_beyond_first_hand": round(pc["heard"] / beyond, 3) if beyond else None},
+        "event": {k: prov_counts["event"].get(k, 0) for k in ("unknown", "first_hand", "heard", "imagined")},
+    }
+
     # ---- metrics -------------------------------------------------------------------------------------------
     n_ok = len(schedules)
     total = Usage()
@@ -536,6 +584,7 @@ def main() -> None:
                           "facts_said_and_kept": counters.get("mentions_supported", 0),
                           "facts_listed_but_not_said": counters.get("mentions_unsupported", 0)},
         "interview_consistency": {k: v for k, v in consistency.items() if k != "by_object"},
+        "answer_provenance": answer_provenance,
         "protocol": dict(counters),
         "cost": {"by_phase": {ph: dict(u) | {"tokens": tok(u), "uncached_tokens": fresh(u)} for ph, u in usage.items()},
                  "tokens_total": tok(total), "cached_tokens_total": total.get("cached_tokens", 0),
@@ -549,7 +598,7 @@ def main() -> None:
     (out / "schedules.json").write_text(json.dumps(schedules, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "dialogues.json").write_text(json.dumps(dialogues, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "memories.json").write_text(json.dumps({a: m.entries for a, m in memories.items()}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / "interviews.json").write_text(json.dumps({"objects": objects, "answers": answers,
+    (out / "interviews.json").write_text(json.dumps({"objects": objects, "answers": answers, "provenance": provenance,
                                                      "by_object": consistency["by_object"]}, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "violations.jsonl").write_text("\n".join(json.dumps(v, ensure_ascii=False) for v in all_viol), encoding="utf-8")
     (out / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")

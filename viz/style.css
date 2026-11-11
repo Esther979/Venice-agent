@@ -316,6 +316,11 @@ body[data-view="dialogue"] .sidebar, body[data-view="heatmap"] .sidebar, body[da
 .v-unverifiable { border: 1px dotted var(--ink-2); }
 .vmark { position: absolute; top: 1px; right: 3px; font-size: max(9px, calc(var(--cell-fs) * 0.75)); line-height: 1; }
 .v-contradicted .vmark { color: var(--bad); font-weight: 500; }
+/* heard: a filled corner and a letter, so it reads without colour and does not clash with the verdict border */
+.p-heard::before { content: ""; position: absolute; top: 0; left: 0; border-style: solid; border-width: max(8px, calc(var(--cell-fs) * 0.8)) max(8px, calc(var(--cell-fs) * 0.8)) 0 0; border-color: var(--ink) transparent transparent transparent; }
+.hmark { position: absolute; bottom: 1px; left: 3px; font-size: max(8px, calc(var(--cell-fs) * 0.62)); line-height: 1; font-weight: 600; color: var(--ink-2); }
+.sw.p-heard { position: relative; width: 16px; height: 14px; border-radius: 2px; border: 0.5px solid var(--line-strong); --cell-fs: 11px; overflow: hidden; }
+.prov-heard { font-weight: 500; }
 .sw.v-contradicted { color: var(--bad); }
 .key-row td.answer-key {
   font-family: var(--mono); font-size: calc(var(--cell-fs) * 0.92); text-align: center; color: var(--ink-2);
@@ -373,6 +378,7 @@ body[data-view="dialogue"] .sidebar, body[data-view="heatmap"] .sidebar, body[da
 .f-repair { background: var(--f-repair); }
 .f-declined { background: var(--f-declined); color: #fff; }
 .f-aborted { background: var(--f-aborted); }
+.f-outside { background: repeating-linear-gradient(45deg, var(--f-aborted) 0 3px, transparent 3px 6px); }
 .f-not_run { background: repeating-linear-gradient(135deg, var(--f-notrun) 0 4px, transparent 4px 7px); }
 .f-unexplained { background: var(--ink-3); }
 .pr-bar .f-declined { color: #fff; }
@@ -436,6 +442,7 @@ circle.pr-end-key.a-not_run, circle.pr-end-key.a-declared { fill: var(--bg); str
 .pr-changes .ch-repair { border-left-color: var(--f-repair); }
 .pr-changes .ch-declined { border-left-color: var(--f-declined); }
 .pr-changes .ch-aborted { border-left-color: var(--f-aborted); }
+.pr-changes .ch-outside { border-left-color: var(--f-aborted); border-left-style: dotted; }
 .pr-changes .ch-not_run { border-left-style: dashed; }
 .pr-changes .ch-added, .pr-changes .ch-moved { border-left-color: var(--agent); }
 .pr-why { color: var(--ink-2); }

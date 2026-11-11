@@ -1,7 +1,9 @@
 /* Knowledge heatmap (viz/PLAN.md, step 5): the end-of-day interview, one row per agent, one column per question.
    Colours show which agents gave the same answer; agreement and coverage come from interviews.json (A's numbers).
    The answer key and the verdict borders come from B's verify.py (data.verdicts) or, for the event in shared mode,
-   from the common description. This view never decides what is true itself. */
+   from the common description. This view never decides what is true itself.
+   Where each answer came from (provenance: first_hand / heard / guess / imagined / unknown) is A's label in
+   interviews.json, or the same label on B's verdict rows for runs exported before interviews.json carried it. */
 (() => {
   "use strict";
 
@@ -12,10 +14,19 @@
     mass: "mass", procession: "proc.", market: "market", fair: "fair", shop: "shop", workshop: "wkshop",
   };
   const VERDICT_MARK = { supported: "✓", contradicted: "✗", unverifiable: "?" };
+  // run_day.py v13: first_hand = in the agent's own register lines (the whole register in shared mode);
+  // heard = a fact about it entered memory from a conversation; guess = neither; imagined = the event in local mode
+  const PROVENANCE = {
+    first_hand: "first-hand: in this agent's own register lines",
+    heard: "heard: a fact about it entered this agent's memory in a conversation",
+    guess: "guess: neither in its register lines nor heard",
+    imagined: "imagined: local mode has no common event description, and nothing was heard about it",
+    unknown: "answered unknown",
+  };
   const N_COLOURS = 6;                              // --cat-0 .. --cat-5 in style.css; rarer values share the last
 
   let api = null;
-  const ui = { order: "id", verdicts: true };
+  const ui = { order: "id", verdicts: true, heard: true };
   let cache = { run: null };
 
   const $ = (id) => document.getElementById(id);
@@ -63,6 +74,13 @@
       verdict.set(`${v.agent}|${v.object}|${v.field}`, v);
       if (v.evidence != null && v.evidence !== "" && !evidence.has(`${v.object}.${v.field}`)) evidence.set(`${v.object}.${v.field}`, v.evidence);
     }
+    // provenance per answer: interviews.json first, else the verdict rows (same label, copied by verify.py)
+    const prov = new Map();
+    for (const [aid, objs] of Object.entries(iv.provenance || {})) {
+      for (const [obj, flds] of Object.entries(objs || {})) for (const [f, p] of Object.entries(flds || {})) prov.set(`${aid}|${obj}|${f}`, p);
+    }
+    const provSource = prov.size ? "interviews.json" : null;
+    if (!prov.size) for (const [k, v] of verdict) if (v.provenance) prov.set(k, v.provenance);
     const shared = D.shared_memory?.event_description || null;
     const eventId = D.shared_memory?.event?.id;
 
@@ -94,8 +112,10 @@
       while (stack.length) for (const b of talked.get(stack.pop()) || []) if (!groupOf.has(b)) { groupOf.set(b, g); stack.push(b); }
       g += 1;
     }
+    const heardCells = [...prov].filter(([, p]) => p === "heard").map(([k]) => k);
     cache = { run: D.run.name, iv, agents, cols, verdict, evidence, shared, eventId, talked, heard, groupOf,
-              hasVerdicts: verdict.size > 0 };
+              hasVerdicts: verdict.size > 0, prov, hasProv: prov.size > 0, heardCells,
+              provSource: provSource || (prov.size ? "verdicts.jsonl" : null) };
     return cache;
   }
 
@@ -134,6 +154,7 @@
     }
     $("hm-empty").hidden = true;
     const showV = ui.verdicts && C.hasVerdicts;
+    const showH = ui.heard && C.hasProv;
 
     // header: object row (merged over its fields) and field row
     const thead = el("thead");
@@ -200,7 +221,13 @@
           btn.classList.add(`v-${vd.verdict}`);
           btn.append(el("span", "vmark", VERDICT_MARK[vd.verdict] || ""));
         }
-        btn.title = `${aid} · ${c.obj} ${c.field}: ${unknown ? "unknown" : v}${showV && claim ? ` · ${vd.verdict} (${vd.reason})` : ""}`;
+        const pv = C.prov.get(`${aid}|${c.obj}|${c.field}`);
+        if (showH && pv === "heard" && !unknown) {
+          btn.classList.add("p-heard");
+          btn.append(el("span", "hmark", "H"));
+        }
+        btn.title = `${aid} · ${c.obj} ${c.field}: ${unknown ? "unknown" : v}`
+          + `${pv && !unknown ? ` · ${pv.replace("_", "-")}` : ""}${showV && claim ? ` · ${vd.verdict} (${vd.reason})` : ""}`;
         const ck = `${aid}|${c.obj}|${c.field}`;
         if (S.cell === ck) btn.classList.add("focused");
         btn.onclick = () => { S.cell = ck; api.setSelected(aid, false); api.writeHash(); render(); api.redrawMapSide(); };
@@ -285,6 +312,10 @@
     box.append(el("h3", null, `${obj} · ${field.replace("_", " ")}`));
     box.append(el("p", "card-text", [aid, a?.name, a?.occupation || a?.tenure].filter(Boolean).join(" · ")));
     box.append(el("div", "big-answer", isUnknown(v) ? "unknown" : String(v)));
+    const pv = C.prov.get(S.cell);
+    box.append(el("div", "side-label", "Where the answer came from"));
+    box.append(el("p", `card-text${pv === "heard" ? " prov-heard" : ""}`,
+      pv ? (PROVENANCE[pv] || pv) : "Not recorded for this run (interviews.json has no provenance and no verdict row carries one)."));
 
     if (obj.startsWith("BLD-")) box.append(el("div", "register-line", S.data.derived?.register_line?.[obj] || obj));
     const k = answerKey(C, col);
@@ -327,10 +358,25 @@
     $("hm-verdicts").disabled = !C.hasVerdicts;
     $("hm-verdicts-label").title = C.hasVerdicts ? "Borders from verify.py" : "No verdicts in this export: run verify.py, then export_viz.py";
     $("hm-legend-verdicts").hidden = !(ui.verdicts && C.hasVerdicts);
+    $("hm-heard").checked = ui.heard && C.hasProv;
+    $("hm-heard").disabled = !C.hasProv;
+    $("hm-heard-label").title = C.hasProv
+      ? `Mark answers the agent heard in a conversation (provenance from ${C.provSource})`
+      : "This run has no answer provenance (interviews.json before v13, and no verdict row carries one)";
+    $("hm-legend-heard").hidden = !(ui.heard && C.hasProv);
     const f = api.S.data.metrics?.interview_consistency || {};
     const fmt = (x) => (x == null ? "–" : x.toFixed(2));
     $("hm-summary").textContent = `${C.agents.length} agents · ${C.cols.length} questions · agreement: all ${fmt(f.agreement_all)}, `
-      + `talked ${fmt(f.agreement_talked)} (${f.pairs_talked ?? 0} pairs), not talked ${fmt(f.agreement_not_talked)} (${f.pairs_not_talked ?? 0} pairs)`;
+      + `talked ${fmt(f.agreement_talked)} (${f.pairs_talked ?? 0} pairs), not talked ${fmt(f.agreement_not_talked)} (${f.pairs_not_talked ?? 0} pairs)`
+      + (C.hasProv ? ` · ${C.heardCells.length} heard${heardVerdicts(C)}` : " · provenance not recorded");
+  }
+
+  // verdicts on the heard answers, e.g. " (5 supported, 2 contradicted)"; only claims, as on the cells
+  function heardVerdicts(C) {
+    if (!C.hasVerdicts || !C.heardCells.length) return "";
+    const n = d3.rollup(C.heardCells.map((k) => C.verdict.get(k)).filter((v) => v && v.verdict !== "no_claim"), (x) => x.length, (v) => v.verdict);
+    const parts = ["supported", "contradicted", "unverifiable"].filter((x) => n.get(x)).map((x) => `${n.get(x)} ${x}`);
+    return parts.length ? ` (${parts.join(", ")})` : "";
   }
 
   function render() {
@@ -346,6 +392,7 @@
     new ResizeObserver(() => { if (api.S.view === "heatmap") fit(); }).observe($("hm-main"));
     $("hm-order").onchange = (e) => { ui.order = e.target.value; render(); };
     $("hm-verdicts").onchange = (e) => { ui.verdicts = e.target.checked; render(); };
+    $("hm-heard").onchange = (e) => { ui.heard = e.target.checked; render(); };
   }
   function reset() { cache = { run: null }; }
 

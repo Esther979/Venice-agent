@@ -165,6 +165,8 @@
     const kMax = Math.max(1, (Math.min(W, H) * ZOOM_IN_SPACING) / (S.prep.nnMetres * b.k));
     zoom.extent([[0, 0], [W, H]]).scaleExtent([kMin, kMax]).translateExtent([[X0, Y0], [X1, Y1]]);
     S.zoomLimits = { kMin, kMax };
+    // the view at the widest zoom: the whole city, centred (the start of the intro zoom in setView)
+    S.overview = d3.zoomIdentity.translate((W - (X0 + X1) * kMin) / 2, (H - (Y0 + Y1) * kMin) / 2).scale(kMin);
     // a resize or a new run can leave the current view outside the new limits: pull it back in
     const t = d3.zoomTransform(svg.node());
     const k = Math.max(kMin, Math.min(kMax, t.k));
@@ -475,10 +477,23 @@
     document.body.dataset.view = v;
     syncTabs(v);
     document.querySelectorAll(".view").forEach((s) => { s.hidden = s.id !== `view-${v}`; });
-    if (v === "map") { fit(); render(); }
+    if (v === "map") { fit(); if (entering) introZoom(); else render(); }
     if (v === "dialogue" && entering) window.DialogueView?.onShow();
     refreshViews();
     writeHash();
+  }
+  // Switching to the map tab: start at the widest zoom (the whole city on the base map), then fly to the parish
+  // (the ⌂ view). Any zoom or drag by the user stops it where it is. Skipped when the system asks for less motion.
+  const INTRO_DELAY_MS = 250, INTRO_MS = 1400;
+  function introZoom() {
+    svg.interrupt("intro");
+    if (!S.overview || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      svg.call(zoom.transform, d3.zoomIdentity);
+      return;
+    }
+    svg.call(zoom.transform, S.overview);
+    svg.transition("intro").delay(INTRO_DELAY_MS).duration(INTRO_MS).ease(d3.easeCubicInOut)
+      .call(zoom.transform, d3.zoomIdentity);
   }
   function refreshViews() {
     if (S.view === "dialogue") window.DialogueView?.render();
@@ -607,8 +622,10 @@
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;
     $("legend").addEventListener("toggle", () => { if (S.prep) { fit(); render(); } });
+    // a wheel, drag or touch on the map ends the intro zoom (d3.zoom only interrupts unnamed transitions)
+    svg.on("wheel.intro mousedown.intro touchstart.intro", () => svg.interrupt("intro"));
     svg.call(zoom).on("dblclick.zoom", null).on("click", () => { if (S.expanded.size) { S.expanded.clear(); render(); } });
-    $("zoom-reset").onclick = () => { S.expanded.clear(); svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity); };
+    $("zoom-reset").onclick = () => { S.expanded.clear(); svg.interrupt("intro"); svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity); };
     $("toggle-city").onchange = (e) => { S.showCity = e.target.checked; drawCity(); };
     $("hour").oninput = (e) => setHour(+e.target.value);
     $("prev").onclick = () => setHour(S.hour - 1);

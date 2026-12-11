@@ -111,6 +111,11 @@ class Parcel:
             return bool(WORK_MID & set((self.mid or "").split(",")))
         return self.top in WORK_TOP
 
+    @property
+    def private_house(self) -> bool:
+        """A dwelling with no working use: under the access rule (2026-12-11) only its own household may be there."""
+        return self.dwelling_use and not self.work_use
+
     def register_line(self) -> str:
         return (f"{self.uid} | {self.place or '-'} | {self.function or '-'} | "
                 f"owner: {self.owner or '-'} | tenant: {self.tenant or '-'} | "
@@ -164,6 +169,38 @@ class World:
         own = set(agent.workplaces) | ({agent.home_uid} if agent.home_uid else set())
         streets = {self.parcels[u].place for u in own if u in self.parcels} - {None}
         return {p.uid for p in self.parcels.values() if p.uid in own or p.place in streets}
+
+    # Access rule (2026-12-11, --access private): a private house is open only to its own household; working
+    # premises are open to everyone from OPEN_FROM to OPEN_TO and to their own household or workers at any hour;
+    # the church and the rest of the city are open at any hour. A model rule, not a register fact.
+    OPEN_FROM, OPEN_TO = 8, 18
+
+    def open_premises(self) -> list[str]:
+        """Parcels where anyone may be during opening hours: every entry with a working use."""
+        return [p.uid for p in self.parcels.values() if p.work_use]
+
+    def may_enter(self, agent: Agent, location: str, hour: int | None) -> bool:
+        p = self.parcels.get(location)
+        if p is None:                                   # PARISH_CHURCH, OUTSIDE_PARISH or an unknown id (schedule check)
+            return True
+        own = location == agent.home_uid or location in agent.workplaces
+        if own:
+            return True
+        if p.private_house:
+            return False
+        if p.work_use:
+            return hour is None or self.OPEN_FROM <= hour <= self.OPEN_TO
+        return True                                     # courtyards, gardens, schools: open
+
+    def access_rule_text(self, agent: Agent) -> str:
+        shops = ", ".join(self.open_premises()) or "none"
+        home = f"your own home {agent.home_uid}" if agent.home_uid else "no house in the parish"
+        return ("=== WHERE YOU MAY BE (access rule) ===\n"
+                f"Private houses are open only to their own household: of all the houses you may be at {home}, "
+                "and you may not enter or meet anyone at another house.\n"
+                f"Shops, workshops and warehouses are open to everyone from {self.OPEN_FROM}:00 to {self.OPEN_TO}:00: "
+                f"{shops}.\n{CHURCH} and {OUTSIDE} are open at any hour. Meet other people only at an open shop or "
+                f"warehouse, or at {CHURCH}.\n")
 
     def local_context(self, *agents: Agent) -> str:
         """Register lines known first-hand by the given agent(s), plus the directory."""

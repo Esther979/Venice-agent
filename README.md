@@ -32,7 +32,11 @@ describe places, properties and the event, never each other.
 - `summarize.py`: predictions table over `results/` (and `runs/`), means per configuration
 - `backfill_provenance.py`: adds the answer provenance of v13 (first_hand / heard / guess) to older runs
 - `spread.py`: follows every parcel fact said in a conversation (true or false against the truth table) to the
-  agents who absorbed it in the interview and those who passed it on; lists contested parcels
+  agents who absorbed it in the interview and those who passed it on; lists contested parcels. Since v15 it also
+  gives each fact an origin (first_hand, first_hand_misread, hearsay, speaker_guess, extraction_error) and
+  computes the `misinformation` block per run (`--write-metrics` stores it in metrics.json): false-fact rate,
+  absorption of false vs true facts, fidelity, contamination share, two-hop spread, corrections, conversation
+  places, seat concentration, and the information-volume table
 - `llm.py`: OpenAI-compatible backend (school server), Gemini backend with explicit cache, offline mock
 - `check_llm.py`: lists the server's models and tests one JSON call
 - `run_day.py`: phases 1 shared memory, 2 plans, 3 conversations, 4 interviews; writes `runs/<name>/`
@@ -100,7 +104,8 @@ it were absent. The shared event description is never regenerated. Test offline:
   "bottega" (one word in the register) and "house_and_bottega" was added for mixed parcels, because the two
   disagreements observed (BLD-0027, BLD-0037) came from the answer set, not from the agents.
 - Instrument changes after the same run: no person may be named in any output (a conversation had named tenants);
-  at most 3 meeting partners per agent per day (`--max-partners`); one conversation per pair per day, at their first
+  at most 3 meeting partners per agent per day (`--max-partners`; `--min-partners N` since v15 asks for at least N,
+  the frequency factor of P11, counted as `agents_below_min_partners`, never repaired); one conversation per pair per day, at their first
   meeting (the same pair met at 11, 12, 13 and 19 and produced four conversations); `plans_raw.json` keeps plans before
   coordination; aborted meetings are split into mismatches and invitations to agents not run (`--limit`).
 - A fact extracted from a conversation enters memory only if the conversation text states it (`mention_supported`
@@ -128,6 +133,14 @@ it were absent. The shared event description is never regenerated. Test offline:
 - A meeting can only be held at a register parcel or `PARISH_CHURCH`. `OUTSIDE_PARISH` stands for the rest of the
   city, so two agents who both write it at the same hour are not in one place: it is a violation
   (`meeting_outside_parish`), repaired like the others, and never becomes an invitation or a conversation.
+- Access rule (`--access private`, v15, after the mid-term review): a register entry with a dwelling use and no
+  working use is a private house, open only to its own household; entries with a working use are open to everyone
+  from 8:00 to 18:00 and to their own household or workers at any hour; `PARISH_CHURCH` and `OUTSIDE_PARISH` at any
+  hour (`World.may_enter`). The rule is written into the plan prompt (`access_rule_text`), checked before commit
+  (`access:in_private_house`, `access:premises_closed`, `meetings:meeting_in_private_house`), listed in the repair
+  prompt, dropped in coordinated mode if it survives (`meeting_dropped_private_house`), and after planning a mutual
+  meeting that breaks it counts as declared, not held (`meeting_not_allowed_here`). The default `open` leaves every
+  earlier run unchanged; the run name gains `_acc-private` (and `_minN` for a partner target).
 - Known limits: name matching is exact after normalisation, so family variants ("Giacomo Modena" and
   "Giacomo e Fratello Modena") stay separate agents; agents are planned in register order, which may bias who gets
   to propose meetings.

@@ -50,16 +50,19 @@ def event_prompt(shared: SharedMemory) -> str:
 
 
 def plan_prompt(world: World, agent: Agent, knowledge: str, shared: SharedMemory, invitations: list[dict],
-                include_shared: bool, max_partners: int = 3) -> str:
+                include_shared: bool, max_partners: int = 3, min_partners: int = 0, access: str = "open") -> str:
     parts = [context_for(world, knowledge, shared, agent, include_shared=include_shared), *_who(agent, None)]
+    if access == "private":
+        parts.append(world.access_rule_text(agent))
     if invitations:
         parts.append("=== OTHERS EXPECT TO MEET YOU ===")
         parts += [f"{i['from']} expects you at {i['location']} at {i['hour']}:00. Either be there with "
                   f"meets [\"{i['from']}\"], or do not list {i['from']} at that hour." for i in invitations]
+    how_many = (f"at least {min_partners} and at most {max_partners} different people in the whole day"
+                if min_partners else f"at most {max_partners} different people in the whole day")
     parts += ["=== TASK ===",
               f"Plan the day of {agent.id}, hour by hour. A meeting is only real if the other person is at the same "
-              f"place at the same hour. List in \"meets\" only people you actually talk to, at most {max_partners} "
-              "different people in the whole day.", PLAN_FORMAT]
+              f"place at the same hour. List in \"meets\" only people you actually talk to, {how_many}.", PLAN_FORMAT]
     return "\n".join(parts)
 
 

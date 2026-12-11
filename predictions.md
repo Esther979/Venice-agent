@@ -111,3 +111,47 @@ memory of an agent who did not know the parcel first-hand (`spread.py`, "with a 
 dialogue off), at least 1 per run; and fidelity, the share of heard interview answers that repeat the heard
 value, at least 0.80. P7 stays in the table as pre-registered and is reported as refuted;
 P7b is a post-hoc restatement and is reported as such. Guess counts with dialogue on and off are reported next to it.
+
+## Amendment, 2026-12-11 (after the mid-term review, before any run with the new factors)
+
+The mid-term review asked three things: where an error enters and which measures show that it travelled; which
+factors move meetings and knowledge (frequency, information volume); and a constraint on who may talk where.
+Runs stay one day long. Three predictions are added, stated before the first run with `--min-partners` or
+`--access private`. P1-P10 and P7b are unchanged and keep being judged on the baseline runs only (no partner
+target, open access).
+
+**Error origin and misinformation measures (`spread.py`, v15).** Every parcel fact that entered memory now
+carries an origin: `first_hand` (the speaker knows the parcel from its own register lines and said the
+register's value), `first_hand_misread` (knows it first-hand, said a false value), `hearsay` (had it from an
+earlier conversation), `speaker_guess` (neither), `extraction_error` (no transcript line naming the parcel
+carries a word for the value: the fact-extraction step wrote it, nobody said it). Per run `metrics.json`
+gets a `misinformation` block: false-fact rate among facts with a hearer, absorption rate of false vs true
+facts, fidelity, contamination share (contradicted interview answers whose provenance is heard, over all
+contradicted answers), two-hop spread, corrections (a hearer of a false fact later hears the true value /
+answers the true value), conversation places and the seat share of the three most-talking agents. These are
+descriptive; the predictions below use some of them.
+
+**Frequency factor (`--min-partners N`).** The plan prompt asks every agent to meet at least N and at most
+3 different people; nothing else changes, and falling short is counted (`agents_below_min_partners`), not
+repaired. Levels: 0 (the baseline runs of 2026-11-10), 2, 3; local knowledge, coordinated, dialogue on,
+the 15 agents of the evening amendment, 3 runs per level.
+
+**Access rule (`--access private`).** A register entry with a dwelling use and no working use is a private
+house, open only to its own household (home or workplace of the agent); entries with a working use are open
+to everyone from 8:00 to 18:00 and to their own household or workers at any hour; PARISH_CHURCH and
+OUTSIDE_PARISH at any hour. The rule is given in the plan prompt, checked before commit
+(`access:in_private_house`, `access:premises_closed`, `meetings:meeting_in_private_house`), listed in the
+repair prompt, and a meeting that survives repair is dropped in coordinated mode
+(`meeting_dropped_private_house`), as for OUTSIDE_PARISH since 2026-11-10. Same configuration as the
+frequency factor, 3 runs.
+
+| # | Prediction | Configuration | Refuted if |
+|---|---|---|---|
+| P11 | Asking for more meetings raises how far facts travel: talked pairs per run rise, two-hop spread appears, and the event-agreement gain of talking does not fall | local, coordinated, dialogue on; min-partners 0 vs 3 | talked pairs per run at level 3 < 1.5 × level 0, or no two-hop fact in the three level-3 runs pooled, or (talked − not talked) at level 3 < 0.10 |
+| P12 | More information per conversation is not more accurate information: among facts with a hearer, the false-fact rate in conversations that wrote 3 or more facts into memory is not lower than in conversations that wrote 1 | local, dialogue on, all levels pooled (observational) | false-fact rate (3 or more) < false-fact rate (1) − 0.10, with at least 20 facts in each bin; fewer facts: too few to say |
+| P13 | With the access rule, talk concentrates at the open premises and on the people who hold them: every conversation is at a working parcel or the church, the three most-talking agents fill at least half the conversation seats, and conversations per run stay at least half the baseline | local, coordinated, dialogue on; access private vs open | conversations at open places < 1.00, or top-3 seat share < 0.50, or conversations per run < 0.5 × baseline |
+
+Information volume is not a run factor: it is read off the conversations that happened (facts entering memory
+per conversation, binned 1 / 2 / 3 or more), because a cap on facts per conversation would change the
+extraction step, not what the agents say. The 52-agent full-parish runs, if time allows, use the baseline
+configurations and are reported in the same tables; they do not change P1-P13.

@@ -89,8 +89,29 @@ def meeting_ok(schedules: dict[str, dict], a: str, b: str, hour: int, location: 
     return bool(other and other.get("location") == location and a in (other.get("meets") or []))
 
 
-def check_meetings(schedules: dict[str, dict]) -> tuple[list[Violation], dict, list[tuple[str, str, int, str]]]:
-    """Returns violations, stats, and the list of mutual meetings (a < b, hour, location)."""
+def check_access(sched: dict, agent: Agent, world: World) -> list[Violation]:
+    """Access rule (--access private, 2026-12-11): a slot in a private house of another household, or in a shop
+    outside its opening hours, is a violation; with a meeting there it is a meeting violation too."""
+    v: list[Violation] = []
+    for s in sched.get("slots", []):
+        h, loc = s.get("hour"), s.get("location")
+        if loc not in world.parcels or world.may_enter(agent, loc, h):
+            continue
+        p = world.parcels[loc]
+        kind = "in_private_house" if p.private_house else "premises_closed"
+        why = ("a private house of another household" if p.private_house
+               else f"closed at {h}:00 (open {world.OPEN_FROM}:00-{world.OPEN_TO}:00)")
+        v.append(Violation(agent.id, "access", kind, h, f"cannot be at {loc}: {why}"))
+        for b in s.get("meets", []) or []:
+            v.append(Violation(agent.id, "meetings", "meeting_in_private_house" if p.private_house else "meeting_premises_closed",
+                               h, f"cannot meet {b} at {loc}: {why}; meet at an open shop or {CHURCH}"))
+    return v
+
+
+def check_meetings(schedules: dict[str, dict], can_meet=None) -> tuple[list[Violation], dict, list[tuple[str, str, int, str]]]:
+    """Returns violations, stats, and the list of mutual meetings (a < b, hour, location).
+    can_meet(agent_id, hour, location) -> bool: the access rule, when one is in force; a meeting that breaks it
+    is declared but not held, like one at OUTSIDE_PARISH."""
     v: list[Violation] = []
     declared = mutual = 0
     pairs: set[tuple[str, str, int, str]] = set()
@@ -104,6 +125,9 @@ def check_meetings(schedules: dict[str, dict]) -> tuple[list[Violation], dict, l
                 if loc == OUTSIDE:
                     v.append(Violation(aid, "meetings", "meeting_outside_parish", h,
                                        f"meets {b} at {OUTSIDE}; a meeting needs a register parcel or {CHURCH}"))
+                elif can_meet and not (can_meet(aid, h, loc) and can_meet(b, h, loc)):
+                    v.append(Violation(aid, "meetings", "meeting_not_allowed_here", h,
+                                       f"meets {b} at {loc}, which the access rule closes to one of them"))
                 elif meeting_ok(schedules, aid, b, h, loc):
                     mutual += 1
                     pairs.add((min(aid, b), max(aid, b), h, loc))

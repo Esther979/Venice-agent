@@ -49,15 +49,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from agents import (SYSTEM, event_prompt, plan_prompt, repair_prompt, dialogue_prompt, interview_prompt, parse)
-from constraints import (check_schedule, check_meetings, meeting_ok, interview_consistency, normalise_answer,
-                         mention_supported, choices, PARCEL_FIELDS, EVENT_FIELDS, MULTI_FIELDS)
+from constraints import (check_schedule, check_access, check_meetings, meeting_ok, interview_consistency,
+                         normalise_answer, mention_supported, choices, PARCEL_FIELDS, EVENT_FIELDS, MULTI_FIELDS)
 from llm import Usage, make_llm, TOP_TO_USE
 from memory import SharedMemory, AgentMemory, load_event, EVENT_ID
 from world import build_world, WORK_TOP, OUTSIDE, CHURCH
 
 # Arguments that define a run. --resume takes them from state.json and refuses conflicting values.
 RUN_ARGS = ("tsv", "parish", "events", "backend", "model", "knowledge", "cache", "mode", "dialogue",
-            "questions", "repairs", "max_dialogues", "max_partners", "limit", "agents", "seed")
+            "questions", "repairs", "max_dialogues", "max_partners", "min_partners", "access", "limit", "agents", "seed")
 
 
 class Trace:
@@ -100,6 +100,10 @@ def main() -> None:
     ap.add_argument("--repairs", type=int, default=1, help="max repair calls per agent (coordinated)")
     ap.add_argument("--max-dialogues", type=int, default=0, help="0 = every pair that met")
     ap.add_argument("--max-partners", type=int, default=3, help="max different people one agent meets per day")
+    ap.add_argument("--min-partners", type=int, default=0,
+                    help="ask every agent to meet at least N different people (0 = no target); the frequency factor")
+    ap.add_argument("--access", choices=["open", "private"], default="open",
+                    help="private: a house is open only to its household, shops 8-18 to all, church always (access rule)")
     ap.add_argument("--limit", type=int, default=0, help="only the first N agents (0 = all)")
     ap.add_argument("--agents", default=None, metavar="IDS",
                     help="only these agents, comma-separated, e.g. A1,A3,A17 (run in register order); not with --limit")
@@ -141,6 +145,12 @@ def main() -> None:
     llm = make_llm(args.backend, args.model, args.seed)
     coordinated, knowledge = args.mode == "coordinated", args.knowledge
     tag = f"{knowledge}-{args.cache if knowledge == 'shared' else 'nocache'}_{args.mode}_dlg-{args.dialogue}"
+    if args.min_partners:                                 # extra factors appear in the name only when set
+        tag += f"_min{args.min_partners}"
+    if args.access != "open":
+        tag += f"_acc-{args.access}"
+    private = args.access == "private"
+    can_meet = (lambda aid, h, loc: world.may_enter(ag[aid], loc, h)) if private else None
     if not args.resume:
         out = Path(args.out) / f"{args.parish.replace(' ', '_')}_{tag}_{args.backend}_{time.strftime('%Y%m%d-%H%M%S')}"
         out.mkdir(parents=True, exist_ok=True)
@@ -280,7 +290,8 @@ def main() -> None:
         if agent.id in plan_done:
             continue
         invitations = inbox[agent.id] if coordinated else []
-        prompt = plan_prompt(world, agent, knowledge, shared, invitations, include_shared, args.max_partners)
+        prompt = plan_prompt(world, agent, knowledge, shared, invitations, include_shared, args.max_partners,
+                             args.min_partners, args.access)
         if n == 1:
             (out / "prompt_sample_plan.txt").write_text(SYSTEM + "\n\n" + prompt, encoding="utf-8")
         meta = {"task": "plan", "agent_id": agent.id, "home": agent.home_uid, "workplaces": agent.workplaces,
@@ -309,10 +320,14 @@ def main() -> None:
                         v.append({"agent_id": agent.id, "layer": "meetings", "kind": "meeting_outside_parish",
                                   "hour": slot.get("hour"),
                                   "detail": f"cannot meet {b} at {OUTSIDE}; meet at a register parcel or {CHURCH}"})
+            if private:                                  # access rule: private houses, opening hours
+                v += [x.as_dict() for x in check_access(s, agent, world)]
             if coordinated:
                 for slot in s["slots"]:
                     if slot.get("location") == OUTSIDE:
                         continue
+                    if private and not world.may_enter(agent, slot.get("location"), slot.get("hour")):
+                        continue                         # already reported by check_access
                     for b in slot.get("meets", []) or []:
                         if b in schedules and not meeting_ok(schedules, agent.id, b, slot.get("hour"), slot.get("location")):
                             v.append({"agent_id": agent.id, "layer": "meetings", "kind": "meeting_not_mutual",
@@ -361,6 +376,11 @@ def main() -> None:
                         counters["meetings_dropped_outside_parish"] += 1
                         trace.log("plan", "meeting_dropped_outside_parish", agent=agent.id, hour=s.get("hour"),
                                   detail={"with": b})
+                    elif private and not (world.may_enter(agent, s.get("location"), s.get("hour"))
+                                          and (b not in ag or world.may_enter(ag[b], s.get("location"), s.get("hour")))):
+                        counters["meetings_dropped_private_house"] += 1   # survived repair: the access rule drops it
+                        trace.log("plan", "meeting_dropped_private_house", agent=agent.id, hour=s.get("hour"),
+                                  detail={"with": b, "location": s.get("location")})
                     elif b in schedules:
                         if meeting_ok(schedules, agent.id, b, s.get("hour"), s.get("location")):
                             keep.append(b)
@@ -375,6 +395,8 @@ def main() -> None:
                                   detail={"to": b, "location": s.get("location")})
                 s["meets"] = keep
         sched_viol += [x.as_dict() for x in check_schedule(sched, agent, world)]
+        if private:
+            sched_viol += [x.as_dict() for x in check_access(sched, agent, world) if x.layer == "access"]
         schedules[agent.id] = sched
         plan_done.append(agent.id)
         snapshot("plan")
@@ -393,7 +415,9 @@ def main() -> None:
         snapshot("plan")
 
     elapsed["plan"] = round(time.time() - t_mark, 1)
-    meet_v, meet_stats, pairs = check_meetings(schedules)   # deterministic: recomputed, never stored
+    meet_v, meet_stats, pairs = check_meetings(schedules, can_meet)   # deterministic: recomputed, never stored
+    partners = {aid: len({b for s in sc["slots"] for b in (s.get("meets") or []) if b != aid}) for aid, sc in schedules.items()}
+    counters["agents_below_min_partners"] = sum(1 for n in partners.values() if n < args.min_partners) if args.min_partners else 0
 
     memories = {aid: AgentMemory() for aid in schedules}
     for aid, sc in schedules.items():
@@ -568,7 +592,8 @@ def main() -> None:
     metrics = {
         "parish": args.parish, "factors": {"knowledge": knowledge, "cache": args.cache if knowledge == "shared" else None,
                                            "explicit_cache_used": cache is not None, "mode": args.mode,
-                                           "dialogue": args.dialogue},
+                                           "dialogue": args.dialogue, "min_partners": args.min_partners,
+                                           "max_partners": args.max_partners, "access": args.access},
         "backend": args.backend, "model": getattr(llm, "model", "mock"),
         "model_options": {"extra_body": getattr(llm, "extra_body", None), "max_tokens": getattr(llm, "max_tokens", None)},
         "run": {"resumed": bool(saved), "trace_events": trace.seq, "workers": args.workers,

@@ -213,5 +213,55 @@
     "uncached_tokens_per_agent_day": 2926,
     "tokens_per_agent_day": 12752,
     "calls_per_agent_day": 2.6
+  },
+  "misinformation": {
+    "parcel_facts_said": 22,
+    "facts_with_hearer": 0,
+    "false_facts_said": 0,
+    "false_facts_with_hearer": 0,
+    "false_fact_rate_among_heard": null,
+    "false_facts_absorbed": 0,
+    "true_facts_absorbed": 0,
+    "false_absorption_rate": null,
+    "true_absorption_rate": null,
+    "fidelity": null,
+    "heard_answers": 0,
+    "origin": {
+      "first_hand": 22
+    },
+    "false_origin": {},
+    "contradicted_answers": 2,
+    "contradicted_by_provenance": {
+      "first_hand": 2
+    },
+    "contamination_share": 0.0,
+    "answers_checked": 208,
+    "two_hop": 0,
+    "false_two_hop": 0,
+    "corrections": {
+      "false_facts_with_hearer": 0,
+      "hearer_heard_truth_later": 0,
+      "hearer_answered_truth": 0
+    },
+    "contested_objects": 0,
+    "conversation_places": {
+      "work": 3,
+      "house": 3
+    },
+    "conversations_at_open_places": 0.5,
+    "seats_top3_share": 0.333,
+    "seats_by_agent": {
+      "A4": 2,
+      "A3": 1,
+      "A49": 1,
+      "A31": 1,
+      "A32": 1,
+      "A10": 1,
+      "A11": 1,
+      "A6": 1,
+      "A17": 1,
+      "A51": 1,
+      "A5": 1
+    }
   }
 }

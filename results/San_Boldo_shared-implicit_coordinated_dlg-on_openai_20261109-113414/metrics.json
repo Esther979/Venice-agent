@@ -202,5 +202,43 @@
       "imagined": 0
     },
     "backfilled": true
+  },
+  "misinformation": {
+    "parcel_facts_said": 1,
+    "facts_with_hearer": 0,
+    "false_facts_said": 0,
+    "false_facts_with_hearer": 0,
+    "false_fact_rate_among_heard": null,
+    "false_facts_absorbed": 0,
+    "true_facts_absorbed": 0,
+    "false_absorption_rate": null,
+    "true_absorption_rate": null,
+    "fidelity": null,
+    "heard_answers": 0,
+    "origin": {
+      "first_hand": 1
+    },
+    "false_origin": {},
+    "contradicted_answers": 0,
+    "contradicted_by_provenance": {},
+    "contamination_share": null,
+    "answers_checked": 62,
+    "two_hop": 0,
+    "false_two_hop": 0,
+    "corrections": {
+      "false_facts_with_hearer": 0,
+      "hearer_heard_truth_later": 0,
+      "hearer_answered_truth": 0
+    },
+    "contested_objects": 0,
+    "conversation_places": {
+      "work": 1
+    },
+    "conversations_at_open_places": 1.0,
+    "seats_top3_share": 1.0,
+    "seats_by_agent": {
+      "A3": 1,
+      "A49": 1
+    }
   }
 }

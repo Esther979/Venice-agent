@@ -213,5 +213,52 @@
       "imagined": 0
     },
     "backfilled": true
+  },
+  "misinformation": {
+    "parcel_facts_said": 6,
+    "facts_with_hearer": 0,
+    "false_facts_said": 0,
+    "false_facts_with_hearer": 0,
+    "false_fact_rate_among_heard": null,
+    "false_facts_absorbed": 0,
+    "true_facts_absorbed": 0,
+    "false_absorption_rate": null,
+    "true_absorption_rate": null,
+    "fidelity": null,
+    "heard_answers": 0,
+    "origin": {
+      "first_hand": 6
+    },
+    "false_origin": {},
+    "contradicted_answers": 4,
+    "contradicted_by_provenance": {
+      "first_hand": 4
+    },
+    "contamination_share": 0.0,
+    "answers_checked": 225,
+    "two_hop": 0,
+    "false_two_hop": 0,
+    "corrections": {
+      "false_facts_with_hearer": 0,
+      "hearer_heard_truth_later": 0,
+      "hearer_answered_truth": 0
+    },
+    "contested_objects": 0,
+    "conversation_places": {
+      "house": 3,
+      "work": 1
+    },
+    "conversations_at_open_places": 0.25,
+    "seats_top3_share": 0.375,
+    "seats_by_agent": {
+      "A10": 1,
+      "A11": 1,
+      "A17": 1,
+      "A51": 1,
+      "A32": 1,
+      "A33": 1,
+      "A5": 1,
+      "A6": 1
+    }
   }
 }

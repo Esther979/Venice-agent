@@ -203,5 +203,61 @@
     "uncached_tokens_per_agent_day": 3412,
     "tokens_per_agent_day": 7252,
     "calls_per_agent_day": 2.8
+  },
+  "misinformation": {
+    "parcel_facts_said": 23,
+    "facts_with_hearer": 7,
+    "false_facts_said": 1,
+    "false_facts_with_hearer": 1,
+    "false_fact_rate_among_heard": 0.143,
+    "false_facts_absorbed": 1,
+    "true_facts_absorbed": 0,
+    "false_absorption_rate": 1.0,
+    "true_absorption_rate": 0.0,
+    "fidelity": 1.0,
+    "heard_answers": 1,
+    "origin": {
+      "first_hand": 21,
+      "speaker_guess": 2
+    },
+    "false_origin": {
+      "speaker_guess": 1
+    },
+    "contradicted_answers": 6,
+    "contradicted_by_provenance": {
+      "heard": 1,
+      "first_hand": 5
+    },
+    "contamination_share": 0.167,
+    "answers_checked": 40,
+    "two_hop": 0,
+    "false_two_hop": 0,
+    "corrections": {
+      "false_facts_with_hearer": 1,
+      "hearer_heard_truth_later": 0,
+      "hearer_answered_truth": 0
+    },
+    "contested_objects": 0,
+    "conversation_places": {
+      "house": 5,
+      "church": 2,
+      "work": 1
+    },
+    "conversations_at_open_places": 0.375,
+    "seats_top3_share": 0.438,
+    "seats_by_agent": {
+      "A4": 3,
+      "A49": 2,
+      "A6": 2,
+      "A32": 1,
+      "A33": 1,
+      "A10": 1,
+      "A11": 1,
+      "A17": 1,
+      "A51": 1,
+      "A3": 1,
+      "A5": 1,
+      "A1": 1
+    }
   }
 }

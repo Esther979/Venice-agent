@@ -1,0 +1,183 @@
+[
+ {
+  "a": "A22",
+  "b": "A23",
+  "hour": 15,
+  "location": "BLD-0029",
+  "lines": [
+   {
+    "speaker": "A22",
+    "text": "BLD-0028 is a casetta a pepian in the Corte di Ca' da Mula, and I rent it for 14."
+   },
+   {
+    "speaker": "A23",
+    "text": "BLD-0029 is a casa a pepian in the same corte, and my rent is 24."
+   },
+   {
+    "speaker": "A22",
+    "text": "The mass for Sant'Ubaldo at the parish church began at 9:00."
+   },
+   {
+    "speaker": "A23",
+    "text": "The procession went out into the Calesella and later turned back over the Ponte."
+   },
+   {
+    "speaker": "A22",
+    "text": "Walking the Calesella, I passed BLD-0004, which is a casa in two soleri."
+   },
+   {
+    "speaker": "A23",
+    "text": "I crossed at BLD-0002, a casa in two soleri above the Ponte near the church."
+   },
+   {
+    "speaker": "A22",
+    "text": "The shops along the Calesella stayed open through the morning, and the street before the church was swept."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0028",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0028",
+    "field": "location",
+    "value": "BLD-0028"
+   },
+   {
+    "about": "BLD-0029",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0029",
+    "field": "location",
+    "value": "BLD-0029"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "BLD-0004"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "BLD-0002"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0029 use=house",
+   "BLD-0004 use=house",
+   "BLD-0002 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=procession"
+  ],
+  "facts_not_said": [
+   "BLD-0028 use=house"
+  ]
+ },
+ {
+  "a": "A7",
+  "b": "A8",
+  "hour": 16,
+  "location": "BLD-0009",
+  "lines": [
+   {
+    "speaker": "A7",
+    "text": "BLD-0008 was swept before the bells this morning; the shop front is open again now."
+   },
+   {
+    "speaker": "A8",
+    "text": "BLD-0009 is quiet since the procession went back over the Ponte; the street before it was swept."
+   },
+   {
+    "speaker": "A7",
+    "text": "The mass for Sant'Ubaldo at PARISH_CHURCH ran from nine to twelve, and the procession went through the Calesella."
+   },
+   {
+    "speaker": "A8",
+    "text": "From BLD-0009 the bells were heard and the procession passed; the shops along the Calesella stayed open."
+   },
+   {
+    "speaker": "A7",
+    "text": "BLD-0008 is a casa in due soleri rented at 48, and BLD-0009 next door is a casa in due soleri at 48."
+   },
+   {
+    "speaker": "A8",
+    "text": "BLD-0009 is held from Silvan Capello; BLD-0008 is held from Monache d'Ogni Santi."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0008",
+    "field": "location",
+    "value": "Nella Calesella a man sinistra"
+   },
+   {
+    "about": "BLD-0008",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0009",
+    "field": "location",
+    "value": "Nella Calesella a man sinistra"
+   },
+   {
+    "about": "BLD-0009",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0008 use=house",
+   "BLD-0009 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=procession"
+  ],
+  "facts_not_said": []
+ }
+]

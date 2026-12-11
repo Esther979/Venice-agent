@@ -48,7 +48,7 @@ def load_runs(dirs: list[str], include_mock: bool) -> list[dict]:
 
 def agents_key(m: dict) -> str:
     sel = (m.get("run") or {}).get("agents_selected")
-    if sel:
+    if isinstance(sel, list) and sel:
         return ",".join(sel)
     n = m["population"].get("agents_run", m["population"]["agents"])
     return "all" if n == m["population"]["agents"] else f"first{n}"

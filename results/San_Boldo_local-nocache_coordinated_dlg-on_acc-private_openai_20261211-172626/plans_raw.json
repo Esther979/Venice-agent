@@ -1,0 +1,1536 @@
+{
+ "A1": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0001",
+    "activity": "Rise, dress in vestments, private prayers at home.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "PARISH_CHURCH",
+    "activity": "Open the church, prepare altar and vessels for the feast Mass.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Hear confessions before the feast Mass.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Celebrate the feast Mass of Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Procession with the sacrament around the church.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Blessing and dismissal of the congregation.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0001",
+    "activity": "Midday meal at home alone.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0001",
+    "activity": "Rest and read the office.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "PARISH_CHURCH",
+    "activity": "Return to church, check vestments and registers.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "PARISH_CHURCH",
+    "activity": "Recite afternoon prayers, tend the altar candles.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0001",
+    "activity": "Review parish accounts and the register at home.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0001",
+    "activity": "Write notes on the feast day in the parish book.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "PARISH_CHURCH",
+    "activity": "Evening prayers and closing of the church.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0001",
+    "activity": "Supper at home alone.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0001",
+    "activity": "Recite compline, prepare for the night.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0001",
+    "activity": "Retire to bed.",
+    "meets": []
+   }
+  ]
+ },
+ "A3": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0003",
+    "activity": "Wake and dress; check the accounts for the Palazzo Dominical.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0003",
+    "activity": "Breakfast with the household; give orders for the feast day.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0003",
+    "activity": "Review rent matters and the condition of the palazzo.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0003",
+    "activity": "Inspect the courtyard and stairwell of the palazzo.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend the feast Mass of Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Remain in church for the blessing and prayers.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0003",
+    "activity": "Return home for the midday meal.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0003",
+    "activity": "Rest at home after the meal.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0005",
+    "activity": "Visit the shop to discuss building repairs.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0005",
+    "activity": "Settle an order for timber and lime.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0012",
+    "activity": "Call at the warehouse about stored goods.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0012",
+    "activity": "Check inventory and arrange delivery dates.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0003",
+    "activity": "Return home and close the day's business.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0003",
+    "activity": "Supper with the household.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0003",
+    "activity": "Review accounts and rent ledger by candlelight.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0003",
+    "activity": "Retire for the night.",
+    "meets": []
+   }
+  ]
+ },
+ "A4": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0004",
+    "activity": "Rise and dress at home before the feast.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0004",
+    "activity": "Eat a small breakfast and tidy the house.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0005",
+    "activity": "Walk to the salumi shop on Nella Calesella.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0005",
+    "activity": "Buy salt pork and cheese for the feast day.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend the morning Mass for Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Remain in church for the procession prayers.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0004",
+    "activity": "Return home and eat the midday meal.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0004",
+    "activity": "Rest at home after the meal.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0004",
+    "activity": "Sit by the window and mend a coat.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0004",
+    "activity": "Sweep the room and put things in order.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0005",
+    "activity": "Go to the salumi shop for a few more provisions.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0005",
+    "activity": "Talk with the shopkeeper about the feast crowds.",
+    "meets": [
+     "A49"
+    ]
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0005",
+    "activity": "Finish errands at the shop before it closes.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0004",
+    "activity": "Return home and prepare the evening meal.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0004",
+    "activity": "Eat supper at home.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0004",
+    "activity": "Put out the lamp and go to bed.",
+    "meets": []
+   }
+  ]
+ },
+ "A5": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0006",
+    "activity": "Rising and dressing at home; sweeping the ground floor.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0006",
+    "activity": "Breakfast with the household; checking the day's accounts.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0006",
+    "activity": "Reviewing rent and household expenses at home.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending morning Mass for the feast of Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Standing in the church during the feast service.",
+    "meets": [
+     "A4"
+    ]
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Greeting neighbours after the service at the church door.",
+    "meets": [
+     "A6"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0006",
+    "activity": "Midday meal at home with the household.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0006",
+    "activity": "Resting at home after the meal.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0005",
+    "activity": "Visiting the salumi warehouse to arrange goods.",
+    "meets": [
+     "A49"
+    ]
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0005",
+    "activity": "Discussing orders and prices in the warehouse.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0006",
+    "activity": "Back home; writing notes on the day's business.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0006",
+    "activity": "Checking the house and courtyard at home.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0006",
+    "activity": "Supper preparation at home.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0006",
+    "activity": "Supper with the household.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0006",
+    "activity": "Sitting by the fire; evening talk at home.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0006",
+    "activity": "Retiring for the night.",
+    "meets": []
+   }
+  ]
+ },
+ "A6": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0007",
+    "activity": "Waking at home, preparing for the feast day.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0007",
+    "activity": "Breakfast at home.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending morning Mass for Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Remaining in church during the feast services.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Praying before the altar of Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Standing in the church during the feast, talking with A5.",
+    "meets": [
+     "A5"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0007",
+    "activity": "Returning home for the midday meal.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0007",
+    "activity": "Resting at home after the meal.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0005",
+    "activity": "Visiting the salami warehouse on Nella Calesella.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0005",
+    "activity": "Speaking with the shopkeeper about provisions.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "PARISH_CHURCH",
+    "activity": "Returning to church for the afternoon office.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "PARISH_CHURCH",
+    "activity": "Listening to the feast sermon.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0007",
+    "activity": "Supper at home.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0007",
+    "activity": "Sitting at home in the evening.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0007",
+    "activity": "Preparing to sleep.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0007",
+    "activity": "Asleep at home.",
+    "meets": []
+   }
+  ]
+ },
+ "A10": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0011",
+    "activity": "Waking and dressing at home before the feast day begins.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0011",
+    "activity": "Breakfast of bread and watered wine in the kitchen.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending the first morning Mass for Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Hearing the sung Mass and the sermon for the titular saint.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Standing at the church door as the procession forms.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Following the procession of the sacrament around the parish.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0011",
+    "activity": "Returning home for the midday meal.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0011",
+    "activity": "Resting at home after the meal.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0012",
+    "activity": "Checking the wood store's stock and lock.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0012",
+    "activity": "Sitting in the warehouse doorway greeting passers-by.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0012",
+    "activity": "Weighing and stacking firewood in the warehouse.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0012",
+    "activity": "Talking with a neighbour who comes by the wood store.",
+    "meets": [
+     "A11"
+    ]
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0012",
+    "activity": "Closing the warehouse and counting the day's takings.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0011",
+    "activity": "Supper at home with the household.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0011",
+    "activity": "Sitting by the door in the evening air.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0011",
+    "activity": "Locking up and going to bed.",
+    "meets": []
+   }
+  ]
+ },
+ "A11": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0013",
+    "activity": "Wake and dress at home.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0013",
+    "activity": "Breakfast at home.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0012",
+    "activity": "Walk to the wood warehouse and check the store.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0012",
+    "activity": "Sort and count firewood in the warehouse.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend morning Mass for the feast of Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Remain in church for the feast prayers.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0013",
+    "activity": "Return home for the midday meal.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0013",
+    "activity": "Rest at home after eating.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0012",
+    "activity": "Resume work at the wood warehouse.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0012",
+    "activity": "Load and stack timber in the warehouse.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0012",
+    "activity": "Sweep the warehouse floor and tidy the stock.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0012",
+    "activity": "Meet A10 at the warehouse to discuss the day's business.",
+    "meets": [
+     "A10"
+    ]
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0012",
+    "activity": "Close up the warehouse for the evening.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "PARISH_CHURCH",
+    "activity": "Evening prayers at the parish church for the feast.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0013",
+    "activity": "Supper at home.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0013",
+    "activity": "Retire to bed at home.",
+    "meets": []
+   }
+  ]
+ },
+ "A17": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0020",
+    "activity": "Waking, lighting the fire, and preparing for the feast day.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0020",
+    "activity": "Sweeping the house and courtyard, setting tools aside for the holiday.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending morning Mass for Sant'Ubaldo, the parish titular saint.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Remaining in church for the sung office and prayers of the feast.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Standing near the church door during the procession of the saint's image.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0019",
+    "activity": "Visiting the oil warehouse to buy a small measure of oil for the feast meal.",
+    "meets": [
+     "A51"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0020",
+    "activity": "Eating the midday feast meal at home with the household.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0020",
+    "activity": "Resting after the meal, door open to the campo.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0020",
+    "activity": "Checking window frames and glazing stock in the house.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "PARISH_CHURCH",
+    "activity": "Returning to church for afternoon devotions and blessing.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "PARISH_CHURCH",
+    "activity": "Listening to the sermon and vespers for the feast.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0020",
+    "activity": "Back home, watering the vegetable plot behind the house.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0020",
+    "activity": "Supper preparation and closing the shutters for the evening.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0020",
+    "activity": "Eating a light evening meal at home.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0020",
+    "activity": "Sitting in the courtyard as the feast day ends.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0020",
+    "activity": "Bolting the door and going to bed.",
+    "meets": []
+   }
+  ]
+ },
+ "A22": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0028",
+    "activity": "Waking, dressing, sweeping the floor of the casetta.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0028",
+    "activity": "Bread and water for breakfast; checking the rent money set aside for Polo Donà.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending early Mass for the feast of Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Standing through the sung Mass; the church is full for the titular saint.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0027",
+    "activity": "Looking over the empty bottegha in the corte; the shutters are open.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0027",
+    "activity": "Waiting in the bottegha, talking with a neighbour about the procession.",
+    "meets": [
+     "A23"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0028",
+    "activity": "Dinner at home: polenta and cheese.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0028",
+    "activity": "Resting indoors after dinner.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "PARISH_CHURCH",
+    "activity": "Returning for the afternoon office and the blessing.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "PARISH_CHURCH",
+    "activity": "Watching the procession pass with candles and the banner of Sant'Ubaldo.",
+    "meets": [
+     "A24"
+    ]
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0027",
+    "activity": "Sheltering in the bottegha doorway while the crowd thins.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0037",
+    "activity": "Stepping into the shop to buy a candle and salt.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0028",
+    "activity": "Back home; putting away the purchases.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0028",
+    "activity": "Supper of soup and bread.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0028",
+    "activity": "Sitting by the door in the cooling air.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0028",
+    "activity": "Bolting the door and going to bed.",
+    "meets": []
+   }
+  ]
+ },
+ "A31": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0037",
+    "activity": "Wake at home; sweep the shop floor and open the shutters.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0037",
+    "activity": "Arrange the tentor's stock and tools in the shop.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0037",
+    "activity": "Open the bottega for customers; begin cutting cloth.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0037",
+    "activity": "Serve a customer and measure canvas at the counter.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0037",
+    "activity": "Sew a tent cover in the workshop.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0037",
+    "activity": "Continue sewing; check the rent receipt in the drawer.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0037",
+    "activity": "Eat a midday meal in the back room.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0037",
+    "activity": "Return to the shop and mend a customer's awning.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0037",
+    "activity": "Cut and stitch canvas for a new tent.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "PARISH_CHURCH",
+    "activity": "Hear Mass for the feast of Sant'Ubaldo and light a candle.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0037",
+    "activity": "Reopen the shop and serve a customer.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0037",
+    "activity": "Tidy the workshop and fold finished cloth.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0037",
+    "activity": "Close the bottega; put away tools and lock the shutters.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0037",
+    "activity": "Supper at home with the household.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0037",
+    "activity": "Rest by the window; note the day's takings.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0037",
+    "activity": "Prepare for sleep.",
+    "meets": []
+   }
+  ]
+ },
+ "A32": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0038",
+    "activity": "Wake, dress, light the fire and eat bread and wine.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0038",
+    "activity": "Sweep the two floors and check the shutters.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend the first mass of Sant'Ubaldo.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Stay for the second mass and the blessing.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0038",
+    "activity": "Return home, put on the good coat, take the rent money.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0044",
+    "activity": "Pay the quarter's rent to the Civrani agent at the shop.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Walk to the Rialto stalls for oil and salt.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Eat a plate of soup at a tavern near the market.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Buy oil, salt and a candle, then start back.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0038",
+    "activity": "Put away the purchases and rest a while.",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "PARISH_CHURCH",
+    "activity": "Vespers for the feast, seated at the back.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "PARISH_CHURCH",
+    "activity": "Watch the procession pass through the church.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0038",
+    "activity": "Supper of bread, cheese and watered wine.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0038",
+    "activity": "Sit at the window above Calle delle Ocche.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0038",
+    "activity": "Trim the lamp and mend a shirt.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0038",
+    "activity": "Bolts drawn, lamp out, to bed.",
+    "meets": []
+   }
+  ]
+ },
+ "A33": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "BLD-0040",
+    "activity": "Wake, sweep the floor, put bread and water on the table.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "BLD-0040",
+    "activity": "Wash and dress, mend a seam on the spare shift.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0040",
+    "activity": "Tidy the single room, fold bedding, set the shutters open.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend the feast mass of Sant'Ubaldo, stand near the side door.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "PARISH_CHURCH",
+    "activity": "Remain for the procession, follow the banner out and back.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "PARISH_CHURCH",
+    "activity": "Light a candle at the altar and wait by the font.",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0040",
+    "activity": "Return home, eat bread and cheese, rest on the bench.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0040",
+    "activity": "Sit by the window, air the room, drink water.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0040",
+    "activity": "Wash cups and plates, sweep again, check the rent purse.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0037",
+    "activity": "Go to the shop to buy thread and a little soap.",
+    "meets": [
+     "A31"
+    ]
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0037",
+    "activity": "Talk at the counter about the feast and the price of thread.",
+    "meets": [
+     "A31"
+    ]
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0040",
+    "activity": "Carry purchases home, put them away, fold the cloth.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0040",
+    "activity": "Prepare a small supper, set the table for one.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "BLD-0040",
+    "activity": "Eat supper, then sit by the door in the cool air.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "BLD-0040",
+    "activity": "Trim the lamp, close the shutters, bolt the door.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "BLD-0040",
+    "activity": "Lie down on the bed and sleep.",
+    "meets": []
+   }
+  ]
+ },
+ "A49": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Breakfast and walk toward the parish",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Walk to San Boldo",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0005",
+    "activity": "Open the salumi shop, sweep and set out goods",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0005",
+    "activity": "Serve customers at the counter",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0005",
+    "activity": "Weigh and wrap salumi for customers",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0005",
+    "activity": "Serve customers at the counter",
+    "meets": []
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0005",
+    "activity": "Midday break, eat behind the counter",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0005",
+    "activity": "Restock shelves and clean the shop",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0005",
+    "activity": "Attend to shop business with A5",
+    "meets": [
+     "A5"
+    ]
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0005",
+    "activity": "Serve customers at the counter",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0005",
+    "activity": "Wrap and weigh salumi for customers",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0005",
+    "activity": "Attend to shop business with A4",
+    "meets": [
+     "A4"
+    ]
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0005",
+    "activity": "Close the shop and lock the shutters",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend vespers for the feast of Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Walk home outside the parish",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Supper at home",
+    "meets": []
+   }
+  ]
+ },
+ "A50": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Leave home outside the parish and walk toward San Boldo.",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Cross the bridge into the parish on foot.",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0012",
+    "activity": "Open the magazen da legne and check the stock of firewood.",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0012",
+    "activity": "Sweep the floor and set out the day's wood for sale.",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0012",
+    "activity": "Weigh and stack bundles of firewood.",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0012",
+    "activity": "Serve a customer at the warehouse counter.",
+    "meets": [
+     "A10"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "BLD-0012",
+    "activity": "Eat a midday meal at the back of the warehouse.",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0012",
+    "activity": "Record sales in the ledger and count coin.",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0012",
+    "activity": "Load a cart with firewood for delivery.",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0012",
+    "activity": "Sell firewood and settle accounts with a neighbour.",
+    "meets": [
+     "A11"
+    ]
+   },
+   {
+    "hour": 16,
+    "location": "PARISH_CHURCH",
+    "activity": "Attend the feast of Sant'Ubaldo in the parish church.",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "PARISH_CHURCH",
+    "activity": "Remain at the church for the feast devotions.",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "BLD-0012",
+    "activity": "Close the warehouse and lock the door.",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Walk out of the parish toward home.",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Reach home outside the parish and take supper.",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Rest at home after the day's work.",
+    "meets": []
+   }
+  ]
+ },
+ "A51": {
+  "slots": [
+   {
+    "hour": 6,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Leaving home outside the parish, walking toward San Boldo",
+    "meets": []
+   },
+   {
+    "hour": 7,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Walking through the streets toward the parish",
+    "meets": []
+   },
+   {
+    "hour": 8,
+    "location": "BLD-0019",
+    "activity": "Opening the oil warehouse, checking sacks and stock",
+    "meets": []
+   },
+   {
+    "hour": 9,
+    "location": "BLD-0019",
+    "activity": "Weighing and recording oil in the warehouse",
+    "meets": []
+   },
+   {
+    "hour": 10,
+    "location": "BLD-0019",
+    "activity": "Serving a customer at the warehouse counter",
+    "meets": []
+   },
+   {
+    "hour": 11,
+    "location": "BLD-0019",
+    "activity": "Talking with neighbour A17 at the warehouse",
+    "meets": [
+     "A17"
+    ]
+   },
+   {
+    "hour": 12,
+    "location": "PARISH_CHURCH",
+    "activity": "Attending the feast Mass of Sant'Ubaldo",
+    "meets": []
+   },
+   {
+    "hour": 13,
+    "location": "BLD-0019",
+    "activity": "Back at the warehouse, counting barrels",
+    "meets": []
+   },
+   {
+    "hour": 14,
+    "location": "BLD-0019",
+    "activity": "Sweeping the warehouse floor and tidying",
+    "meets": []
+   },
+   {
+    "hour": 15,
+    "location": "BLD-0019",
+    "activity": "Checking oil measures and lids",
+    "meets": []
+   },
+   {
+    "hour": 16,
+    "location": "BLD-0019",
+    "activity": "Serving a buyer of oil",
+    "meets": []
+   },
+   {
+    "hour": 17,
+    "location": "BLD-0019",
+    "activity": "Locking up stock, closing the warehouse",
+    "meets": []
+   },
+   {
+    "hour": 18,
+    "location": "PARISH_CHURCH",
+    "activity": "Praying at the parish church on the feast day",
+    "meets": []
+   },
+   {
+    "hour": 19,
+    "location": "OUTSIDE_PARISH",
+    "activity": "Walking home outside the parish",
+    "meets": []
+   },
+   {
+    "hour": 20,
+    "location": "OUTSIDE_PARISH",
+    "activity": "At home outside the parish, supper",
+    "meets": []
+   },
+   {
+    "hour": 21,
+    "location": "OUTSIDE_PARISH",
+    "activity": "At home outside the parish, resting",
+    "meets": []
+   }
+  ]
+ }
+}

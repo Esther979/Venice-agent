@@ -1,0 +1,270 @@
+{
+  "parish": "San Boldo",
+  "factors": {
+    "knowledge": "shared",
+    "cache": "implicit",
+    "explicit_cache_used": false,
+    "mode": "coordinated",
+    "dialogue": "on",
+    "min_partners": 0,
+    "max_partners": 3,
+    "access": "open"
+  },
+  "backend": "openai",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "model_options": {
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_tokens": 4096
+  },
+  "run": {
+    "resumed": false,
+    "trace_events": 349,
+    "workers": 4,
+    "agents_selected": "all",
+    "seconds_by_phase_this_process": {
+      "plan": 1096.6,
+      "dialogue": 100.9,
+      "interview": 185.9
+    }
+  },
+  "population": {
+    "records": 59,
+    "vacant_parcels": 3,
+    "occupied_unknown_occupant": 0,
+    "households_attested": 48,
+    "non_resident_workers": 4,
+    "mixed_without_work_use": 1,
+    "agents": 52,
+    "agents_attested": 52,
+    "agents_with_relations": 42,
+    "agents_run": 52,
+    "share_attested": 1.0
+  },
+  "schedule": {
+    "agents_with_any_violation": 0,
+    "violations_by_kind": {}
+  },
+  "meetings": {
+    "meetings_declared": 34,
+    "meetings_mutual": 34,
+    "meeting_mutual_rate": 1.0,
+    "meetings_distinct": 17
+  },
+  "conversations": {
+    "held": 14,
+    "pairs_that_talked": 14,
+    "facts_listed": 102,
+    "facts_said_and_kept": 67,
+    "facts_listed_but_not_said": 11
+  },
+  "interview_consistency": {
+    "by_field": {
+      "event.kind": {
+        "mean_choices_per_answer": 2.0,
+        "coverage": 1.0,
+        "pairwise_agreement": 1.0,
+        "pairs": 1326,
+        "mean_jaccard": 1.0
+      },
+      "event.location": {
+        "coverage": 1.0,
+        "pairwise_agreement": 1.0,
+        "pairs": 1326
+      },
+      "event.start_hour": {
+        "coverage": 1.0,
+        "pairwise_agreement": 1.0,
+        "pairs": 1326
+      },
+      "parcel.use": {
+        "coverage": 0.983,
+        "pairwise_agreement": 0.986,
+        "pairs": 10251
+      },
+      "parcel.vacant": {
+        "coverage": 0.964,
+        "pairwise_agreement": 1.0,
+        "pairs": 9853
+      }
+    },
+    "agreement_all": 0.994,
+    "pairs_all": 24082,
+    "agreement_event": 1.0,
+    "pairs_event": 3978,
+    "agreement_event.not_talked": 1.0,
+    "pairs_event.not_talked": 3936,
+    "agreement_event.talked": 1.0,
+    "pairs_event.talked": 42,
+    "agreement_not_talked": 0.994,
+    "pairs_not_talked": 23834,
+    "agreement_parcel": 0.993,
+    "pairs_parcel": 20104,
+    "agreement_parcel.not_talked": 0.993,
+    "pairs_parcel.not_talked": 19898,
+    "agreement_parcel.talked": 0.99,
+    "pairs_parcel.talked": 206,
+    "agreement_talked": 0.992,
+    "pairs_talked": 248
+  },
+  "answer_provenance": {
+    "parcel": {
+      "unknown": 22,
+      "first_hand": 810,
+      "heard": 0,
+      "guess": 0,
+      "questions": 832,
+      "answered": 810,
+      "heard_matches_heard_value": 0,
+      "heard_share_of_answers_beyond_first_hand": null
+    },
+    "event": {
+      "unknown": 0,
+      "first_hand": 156,
+      "heard": 0,
+      "imagined": 0
+    }
+  },
+  "protocol": {
+    "violations_before_repair": 55,
+    "violations_after_repair": 3,
+    "meetings_committed": 17,
+    "repairs": 21,
+    "meetings_aborted_mismatch": 3,
+    "agents_below_min_partners": 0,
+    "repeat_meetings_without_new_conversation": 3,
+    "dialogue_waves": 2,
+    "mentions_unsupported": 11,
+    "mentions_dropped": 24,
+    "mentions_supported": 67
+  },
+  "cost": {
+    "by_phase": {
+      "shared": {
+        "calls": 1,
+        "prompt_tokens": 3695,
+        "output_tokens": 92,
+        "cached_tokens": 0,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 3787,
+        "uncached_tokens": 3787
+      },
+      "plan": {
+        "calls": 52,
+        "prompt_tokens": 205385,
+        "output_tokens": 31140,
+        "cached_tokens": 189568,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 236525,
+        "uncached_tokens": 46957
+      },
+      "repair": {
+        "calls": 21,
+        "prompt_tokens": 98725,
+        "output_tokens": 12659,
+        "cached_tokens": 82304,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 111384,
+        "uncached_tokens": 29080
+      },
+      "dialogue": {
+        "calls": 14,
+        "prompt_tokens": 68584,
+        "output_tokens": 5615,
+        "cached_tokens": 53312,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 74199,
+        "uncached_tokens": 20887
+      },
+      "interview": {
+        "calls": 52,
+        "prompt_tokens": 249549,
+        "output_tokens": 12475,
+        "cached_tokens": 199936,
+        "thinking_tokens": 0,
+        "reasoning_tokens_in_output": 0,
+        "tokens": 262024,
+        "uncached_tokens": 62088
+      }
+    },
+    "tokens_total": 687919,
+    "cached_tokens_total": 525120,
+    "uncached_tokens_total": 162799,
+    "uncached_tokens_per_agent_day": 3131,
+    "tokens_per_agent_day": 13229,
+    "calls_per_agent_day": 2.69
+  },
+  "misinformation": {
+    "parcel_facts_said": 24,
+    "facts_with_hearer": 0,
+    "false_facts_said": 0,
+    "false_facts_with_hearer": 0,
+    "false_fact_rate_among_heard": null,
+    "false_facts_absorbed": 0,
+    "true_facts_absorbed": 0,
+    "false_absorption_rate": null,
+    "true_absorption_rate": null,
+    "fidelity": null,
+    "heard_answers": 0,
+    "origin": {
+      "first_hand": 24
+    },
+    "false_origin": {},
+    "contradicted_answers": 3,
+    "contradicted_by_provenance": {
+      "first_hand": 3
+    },
+    "contamination_share": 0.0,
+    "answers_checked": 810,
+    "two_hop": 0,
+    "false_two_hop": 0,
+    "corrections": {
+      "false_facts_with_hearer": 0,
+      "hearer_heard_truth_later": 0,
+      "hearer_answered_truth": 0
+    },
+    "contested_objects": 0,
+    "conversation_places": {
+      "house": 9,
+      "church": 2,
+      "work": 3
+    },
+    "conversations_at_open_places": 0.357,
+    "seats_top3_share": 0.179,
+    "seats_by_agent": {
+      "A1": 2,
+      "A22": 2,
+      "A7": 1,
+      "A8": 1,
+      "A2": 1,
+      "A23": 1,
+      "A3": 1,
+      "A49": 1,
+      "A36": 1,
+      "A37": 1,
+      "A25": 1,
+      "A26": 1,
+      "A38": 1,
+      "A40": 1,
+      "A11": 1,
+      "A50": 1,
+      "A32": 1,
+      "A33": 1,
+      "A34": 1,
+      "A35": 1,
+      "A42": 1,
+      "A44": 1,
+      "A13": 1,
+      "A24": 1,
+      "A5": 1,
+      "A6": 1
+    }
+  }
+}

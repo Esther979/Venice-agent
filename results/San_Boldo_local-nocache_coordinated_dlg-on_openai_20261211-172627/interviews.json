@@ -1,0 +1,4213 @@
+{
+ "objects": {
+  "BLD-0005": "parcel",
+  "BLD-0012": "parcel",
+  "BLD-0019": "parcel",
+  "BLD-0020": "parcel",
+  "BLD-0024": "parcel",
+  "BLD-0027": "parcel",
+  "BLD-0037": "parcel",
+  "BLD-0039": "parcel",
+  "EV1": "event"
+ },
+ "answers": {
+  "A1": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "9",
+    "kind": "market+mass+procession"
+   }
+  },
+  "A2": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "market+mass+procession"
+   }
+  },
+  "A3": {
+   "BLD-0005": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "9",
+    "kind": "mass+procession"
+   }
+  },
+  "A4": {
+   "BLD-0005": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A5": {
+   "BLD-0005": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A6": {
+   "BLD-0005": {
+    "use": "bottega",
+    "vacant": "no"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass"
+   }
+  },
+  "A7": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "11",
+    "kind": "mass"
+   }
+  },
+  "A8": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "11",
+    "kind": "mass"
+   }
+  },
+  "A9": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+other"
+   }
+  },
+  "A10": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A11": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A12": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A13": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A14": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A15": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A16": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A17": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass"
+   }
+  },
+  "A18": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A19": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A20": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A21": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A22": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A23": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A24": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A25": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A26": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A27": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A28": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A29": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A30": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A31": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house_and_bottega",
+    "vacant": "no"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A32": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "house",
+    "vacant": "yes"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A33": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "house",
+    "vacant": "yes"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A34": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A35": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A36": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A37": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A38": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass"
+   }
+  },
+  "A39": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass"
+   }
+  },
+  "A40": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "house",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A41": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass+procession"
+   }
+  },
+  "A42": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A43": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "7",
+    "kind": "mass+procession"
+   }
+  },
+  "A44": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "9",
+    "kind": "mass+procession"
+   }
+  },
+  "A45": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "9",
+    "kind": "mass+procession"
+   }
+  },
+  "A46": {
+   "BLD-0005": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A47": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A48": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass"
+   }
+  },
+  "A49": {
+   "BLD-0005": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass+procession"
+   }
+  },
+  "A50": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "8",
+    "kind": "mass"
+   }
+  },
+  "A51": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   "BLD-0020": {
+    "use": "house",
+    "vacant": "no"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": "mass"
+   }
+  },
+  "A52": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "PARISH_CHURCH",
+    "start_hour": "9",
+    "kind": "mass+procession"
+   }
+  }
+ },
+ "provenance": {
+  "A1": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "guess"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "guess"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A2": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A3": {
+   "BLD-0005": {
+    "use": "heard",
+    "vacant": "guess"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A4": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A5": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A6": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A7": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A8": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A9": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "imagined",
+    "kind": "imagined"
+   }
+  },
+  "A10": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A11": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A12": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A13": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A14": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A15": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A16": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A17": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0020": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A18": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A19": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A20": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A21": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A22": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A23": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A24": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A25": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A26": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A27": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A28": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A29": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A30": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "imagined",
+    "kind": "imagined"
+   }
+  },
+  "A31": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "imagined",
+    "kind": "imagined"
+   }
+  },
+  "A32": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A33": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A34": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A35": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "guess"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "guess"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "imagined",
+    "kind": "imagined"
+   }
+  },
+  "A36": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "guess"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "guess"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A37": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A38": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A39": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A40": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "guess",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A41": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "imagined",
+    "kind": "heard"
+   }
+  },
+  "A42": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A43": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A44": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A45": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A46": {
+   "BLD-0005": {
+    "use": "heard",
+    "vacant": "guess"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A47": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A48": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A49": {
+   "BLD-0005": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A50": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "imagined",
+    "kind": "imagined"
+   }
+  },
+  "A51": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0020": {
+    "use": "first_hand",
+    "vacant": "first_hand"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  },
+  "A52": {
+   "BLD-0005": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0012": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0019": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0020": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0024": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0027": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0037": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "BLD-0039": {
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   "EV1": {
+    "location": "imagined",
+    "start_hour": "heard",
+    "kind": "heard"
+   }
+  }
+ },
+ "by_object": {
+  "BLD-0005.use": {
+   "coverage": 0.115,
+   "pairwise_agreement": 0.667,
+   "answers": {
+    "bottega": 1,
+    "warehouse": 5
+   }
+  },
+  "BLD-0005.vacant": {
+   "coverage": 0.115,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "no": 6
+   }
+  },
+  "BLD-0012.use": {
+   "coverage": 0.058,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "warehouse": 3
+   }
+  },
+  "BLD-0012.vacant": {
+   "coverage": 0.058,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "no": 3
+   }
+  },
+  "BLD-0019.use": {
+   "coverage": 0.038,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "warehouse": 2
+   }
+  },
+  "BLD-0019.vacant": {
+   "coverage": 0.038,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "no": 2
+   }
+  },
+  "BLD-0020.use": {
+   "coverage": 0.269,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "house": 14
+   }
+  },
+  "BLD-0020.vacant": {
+   "coverage": 0.096,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "no": 5
+   }
+  },
+  "BLD-0024.use": {
+   "coverage": 0.0,
+   "pairwise_agreement": null,
+   "answers": {}
+  },
+  "BLD-0024.vacant": {
+   "coverage": 0.0,
+   "pairwise_agreement": null,
+   "answers": {}
+  },
+  "BLD-0027.use": {
+   "coverage": 0.173,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "bottega": 9
+   }
+  },
+  "BLD-0027.vacant": {
+   "coverage": 0.173,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "yes": 9
+   }
+  },
+  "BLD-0037.use": {
+   "coverage": 0.192,
+   "pairwise_agreement": 0.8,
+   "answers": {
+    "house": 9,
+    "house_and_bottega": 1
+   }
+  },
+  "BLD-0037.vacant": {
+   "coverage": 0.077,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "no": 4
+   }
+  },
+  "BLD-0039.use": {
+   "coverage": 0.038,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "house": 2
+   }
+  },
+  "BLD-0039.vacant": {
+   "coverage": 0.038,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "yes": 2
+   }
+  },
+  "EV1.location": {
+   "coverage": 1.0,
+   "pairwise_agreement": 1.0,
+   "answers": {
+    "PARISH_CHURCH": 52
+   }
+  },
+  "EV1.start_hour": {
+   "coverage": 1.0,
+   "pairwise_agreement": 0.302,
+   "answers": {
+    "10": 10,
+    "11": 2,
+    "7": 10,
+    "8": 25,
+    "9": 5
+   }
+  },
+  "EV1.kind": {
+   "coverage": 1.0,
+   "pairwise_agreement": 0.616,
+   "answers": {
+    "market+mass+procession": 2,
+    "mass": 9,
+    "mass+other": 1,
+    "mass+procession": 40
+   }
+  }
+ }
+}

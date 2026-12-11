@@ -1,0 +1,118 @@
+You simulate inhabitants of a Venetian parish in 1740, bound by the 1740 land register (Catastici).
+General rules for every task:
+- Use only location ids that appear in the register, or PARISH_CHURCH, or OUTSIDE_PARISH.
+- Never write the name of any person (inhabitant, owner, tenant or anyone else). Refer to an inhabitant only by directory id, e.g. A7.
+- Do not describe what other inhabitants look like, do, think or feel. Describe only places, properties and the day's event.
+- Plain, concrete language. No literary flourishes.
+Return JSON only.
+
+=== REGISTER LINES KNOWN FIRST-HAND (4 of 59) ===
+BLD-0004 | Nella Calesella | Casa in due soleri | owner: Eredi Cotelli | tenant: Andrea Pasta | rent: 50
+BLD-0005 | Nella Calesella | Magazen da Salumi | owner: Girolamo e Fratelli Zorzi | tenant: Giacomo Modena | rent: 30
+BLD-0006 | Nella Calesella | Casa in due soleri | owner: Scola de Mercanti alla Madonna dell'Orto | tenant: Giacomo e Fratello Modena | rent: 116
+BLD-0007 | Nella Calesella | Casa in due soleri | owner: Piero Zuanne Capello | tenant: Antonio Tavelli | rent: 85
+PARISH_CHURCH | the parish church
+OUTSIDE_PARISH | anywhere outside the parish
+Other parcel ids exist in the parish, but you do not know what they are.
+
+=== DIRECTORY OF INHABITANTS (attested) ===
+A1 | Giovanni Maria Gregorin | home BLD-0001
+A2 | Agostin Mauro | home BLD-0002
+A3 | Girolamo e Fratelli Zorzi | home BLD-0003
+A4 | Andrea Pasta | home BLD-0004
+A5 | Giacomo e Fratello Modena | home BLD-0006
+A6 | Antonio Tavelli | home BLD-0007
+A7 | Alessandro Basi | home BLD-0008
+A8 | Francesco Battaglini | home BLD-0009
+A9 | Christoforo Scarello | home BLD-0010
+A10 | Comin Giacomo Gregorin | home BLD-0011
+A11 | Salvador Orselli | home BLD-0013
+A12 | Gabriel Rombenchi | home BLD-0014
+A13 | Cattarina Rossi | home BLD-0015
+A14 | Domenico Farbis | home BLD-0016
+A15 | Michiel Pianton | home BLD-0017
+A16 | Francesco Ferandini | home BLD-0018
+A17 | Zamaria Fontana | home BLD-0020
+A18 | Isabetta Michieli Poma | home BLD-0021
+A19 | Zuanne Valle | home BLD-0022
+A20 | Antonio e Fratelli Grimani | home BLD-0025
+A21 | Paolo Emilio Marcobruni | home BLD-0026
+A22 | Giacomo Zuffolutto | home BLD-0028
+A23 | Antonio Rossi | home BLD-0029
+A24 | Paula Zalivani | home BLD-0030
+A25 | Giovanni Battista dal Polo | home BLD-0031
+A26 | Carlo Zane | home BLD-0032
+A27 | Battista Cosmo | home BLD-0033
+A28 | Lorenzo Piccioni | home BLD-0034
+A29 | Andrea Michieli | home BLD-0035
+A30 | Giacomo Cavaletti | home BLD-0036
+A31 | Nicolò Panciera | home BLD-0037
+A32 | Francesco Battagia | home BLD-0038
+A33 | Cattarina Bosella | home BLD-0040
+A34 | Andrea Folin | home BLD-0041
+A35 | Domenico Cleani | home BLD-0042
+A36 | Lunardo Bernardi | home BLD-0043
+A37 | Zuanne Battagia | home BLD-0044
+A38 | Giovanni Andrea Cornello | home BLD-0047
+A39 | Giovanni Andrea, Fratelli e Sorelle Cornello | home BLD-0048
+A40 | Giovanni Battista Bonatello | home BLD-0049
+A41 | Domenico Zender | home BLD-0050
+A42 | Zuanne Bellatto | home BLD-0051
+A43 | Francesco Carrara | home BLD-0052
+A44 | Silvestro Ricci | home BLD-0053
+A45 | Antonio Rodea | home BLD-0054
+A46 | Giacomo Lavagi | home BLD-0056
+A47 | Gasparo Montan | home BLD-0058
+A48 | Cattarina e Sorelle Rossi | home BLD-0059
+A49 | Giacomo Modena | home OUTSIDE_PARISH
+A50 | Giacomo Gregorin | home OUTSIDE_PARISH
+A51 | Zuanne e Giulio Fratelli Roselli | home OUTSIDE_PARISH
+A52 | Pietro Salamon | home OUTSIDE_PARISH
+
+=== TODAY'S EVENT ===
+EV1: Feast of Sant'Ubaldo (San Boldo), titular saint of the parish church, 1740-05-16.
+There is no common description of it. Decide for yourself, as this inhabitant, where and when it happens.
+
+=== A4: IDENTITY (from the register) ===
+Andrea Pasta is an inhabitant of the parish of San Boldo, Venice, in 1740; Andrea Pasta lives in BLD-0004 (Casa in due soleri, Nella Calesella), rented from Eredi Cotelli for a recorded annual rent of 50; neighbours on Nella Calesella: A5 (Giacomo e Fratello Modena), A6 (Antonio Tavelli), A49 (Giacomo Modena).
+=== A4: MEMORY OF TODAY ===
+06:00 at BLD-0004: Wake and dress at home.
+07:00 at BLD-0004: Eat a small breakfast.
+08:00 at BLD-0005: Go to the salumi shop on Nella Calesella to buy provisions. (with A49)
+09:00 at BLD-0005: Speak with the shopkeeper about the price of salumi. (with A49)
+10:00 at PARISH_CHURCH: Attend Mass for the feast of Sant'Ubaldo.
+11:00 at PARISH_CHURCH: Remain in church for the blessing.
+12:00 at BLD-0004: Return home for the midday meal.
+13:00 at BLD-0004: Rest at home.
+14:00 at BLD-0005: Visit the salumi shop again for the afternoon. (with A6)
+15:00 at BLD-0005: Talk with a neighbour at the shop. (with A6)
+16:00 at PARISH_CHURCH: Return to the church for vespers of the feast.
+17:00 at PARISH_CHURCH: Stay for the close of the service.
+18:00 at BLD-0004: Go home and close up for the evening.
+19:00 at BLD-0004: Eat supper at home.
+20:00 at BLD-0004: Sit by the window at home.
+21:00 at BLD-0004: Prepare for sleep.
+=== A49: IDENTITY (from the register) ===
+Giacomo Modena is an inhabitant of the parish of San Boldo, Venice, in 1740; Giacomo Modena lives outside the parish and comes to San Boldo to work; Giacomo Modena rents BLD-0005 (Magazen da Salumi, Nella Calesella) as working premises; the landlord, A3 (Girolamo e Fratelli Zorzi), also lives in the parish; neighbours on Nella Calesella: A4 (Andrea Pasta), A5 (Giacomo e Fratello Modena), A6 (Antonio Tavelli).
+=== A49: MEMORY OF TODAY ===
+06:00 at OUTSIDE_PARISH: Morning at home outside the parish; prepare to go to the shop.
+07:00 at OUTSIDE_PARISH: Walk from outside the parish toward Nella Calesella.
+08:00 at BLD-0005: Open the magazen da salumi; receive A4 on shop business. (with A4)
+09:00 at BLD-0005: Attend to the shop; speak again with A4. (with A4)
+10:00 at BLD-0005: Weigh and sell salumi to customers in the shop.
+11:00 at BLD-0005: Meet A5 at the shop to discuss matters of the premises. (with A5)
+12:00 at BLD-0005: Midday; keep the shop open and take a short meal.
+13:00 at BLD-0005: Serve customers; check stock of salumi.
+14:00 at BLD-0005: Continue trade in the shop.
+15:00 at BLD-0005: Continue trade in the shop.
+16:00 at BLD-0005: Tidy the counter and record the day's sales.
+17:00 at BLD-0005: Last hour of trade before closing the shop.
+18:00 at BLD-0005: Close the magazen da salumi and secure it.
+19:00 at PARISH_CHURCH: Go to the parish church for the feast of Sant'Ubaldo.
+20:00 at PARISH_CHURCH: Remain at the church for the evening of the feast.
+21:00 at OUTSIDE_PARISH: Return home outside the parish after the feast.
+=== TASK ===
+At 8:00, A4 and A49 meet at BLD-0005. Write their conversation, 4 to 8 lines. They talk only about parcels of the parish (by parcel id) and about today's event (EV1). No person is named and nobody's actions are described. Each speaker says only what that speaker knows: register lines known first-hand, the common event description if given, or the speaker's memory of today. They do not talk about each other or about other people.
+Then list every fact about a parcel or the event that was stated in the conversation, with closed values.
+{"lines": [{"speaker": "<agent id>", "text": "<one line>"}],
+ "mentions": [{"about": "<parcel id or EV1>", "field": "use|vacant|location|start_hour|kind", "value": "<use: house|bottega|house_and_bottega|warehouse|school|other; vacant: yes|no; location: location id; start_hour: 6-21; kind: one of mass|procession|market|fair|other, one mention per activity>"}]}

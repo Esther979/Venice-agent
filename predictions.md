@@ -155,3 +155,30 @@ Information volume is not a run factor: it is read off the conversations that ha
 per conversation, binned 1 / 2 / 3 or more), because a cap on facts per conversation would change the
 extraction step, not what the agents say. The 52-agent full-parish runs, if time allows, use the baseline
 configurations and are reported in the same tables; they do not change P1-P13.
+
+## Amendment, 2026-12-14 (post hoc: a truth-table row, stated after the results were seen)
+
+Reading every false fact in the 36 published runs (`results/spread.md`, "Where false facts enter") gives 8
+records of 3 parcels. Five are BLD-0005 said to be a `bottega`. The register line is "Magazen da Salumi",
+coded MAGAZZINO, so the truth table says `warehouse`; in the transcripts the tenant (A49) says he sells
+salumi behind the counter, the neighbours call it a shop, and the fact-extraction step codes it `bottega`
+every time. That is not a false belief that travelled: it is the boundary between the register's fiscal
+category and the model's reading of the same words, and the most credible source in the parish (the tenant)
+sits on the model's side of it. The other three records stay false: BLD-0006 said to be `house_and_bottega`
+twice by its own household (the register says "Casa in due soleri"; the model added a shop that is not
+there), and BLD-0048 said to be vacant once (a "Casa dominical" with its owner in it).
+
+Proposed change, for B to apply in `validation/truth_table.csv` as for FAN-0054d: BLD-0005 `proposed_use_truth`
+= `composite`, `components` = `warehouse|bottega`, `use_truth_status` = `group_decision` once the group
+confirms, `review_note` naming this amendment. Under the existing rules a `bottega` answer about a
+`composite` parcel is `unverifiable` in `verify.py` and `partial`, not false, in `spread.py`; nothing in the
+code changes and no run is repeated. The published tables are regenerated after the row changes.
+
+What this does and does not change. The truth table was fixed before the runs and is changed after seeing
+them, so both counts are reported: 8 false facts with the pre-registered table, 3 with the amended row. No
+prediction's verdict moves: P12 stays "too few facts", the contamination share of the two baseline runs that
+had BLD-0005 among their contradicted answers is recomputed and shown next to the old value. The general
+lesson goes into the report: a credibility rule inside the simulation (rank a heard value by the speaker's
+relation to the parcel, then by whether the speaker had it first-hand, then by the number of independent
+sources; never by recency) can pick the most likely source, but it cannot settle a disagreement about the
+category itself, which belongs to the truth table and its human review.

@@ -3,7 +3,7 @@ BLD-0001,San Boldo,CASA,CASA,house,house,draft_rule,RESIDENZA,no,register,Casa d
 BLD-0002,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due soleri,
 BLD-0003,San Boldo,PALAZZO,PALAZZO,house,house,draft_rule,DOMINICALE,no,register,Palazzo Dominical,
 BLD-0004,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due soleri,
-BLD-0005,San Boldo,MAGAZZINO,MAGAZZINO,warehouse,warehouse,draft_rule,,no,register,Magazen da Salumi,
+BLD-0005,San Boldo,MAGAZZINO,MAGAZZINO,composite,warehouse|bottega,manual_review_requested,,no,register,Magazen da Salumi,2026-12-14 audit: the register lists storage; the tenant and neighbours describe retail.
 BLD-0006,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due soleri,
 BLD-0007,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due soleri,
 BLD-0008,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due soleri,
@@ -18,7 +18,7 @@ BLD-0016,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due sol
 BLD-0017,San Boldo,CASA,CASA,house,house,draft_rule,DOMINICALE,no,register,Casa Dominical,
 BLD-0018,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due soleri,
 BLD-0019,San Boldo,MAGAZZINO,MAGAZZINO,warehouse,warehouse,draft_rule,,no,register,Magazeni da Oglio,
-BLD-0020,San Boldo,"CASA,ORTO","CASA,ORTO",house,house,draft_rule,,no,register,Casa con orto,
+BLD-0020,San Boldo,"CASA,ORTO","CASA,ORTO",composite,house|bottega,manual_review_requested,,no,register,Casa con orto,2026-12-14 audit: the register lists Casa con orto; the model infers a workshop from the tenant's trade.
 BLD-0021,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in due soleri,
 BLD-0022,San Boldo,CASA,CASA,house,house,draft_rule,,no,register,Casa in più solari,
 BLD-0023,San Boldo,"LOCO,SCUOLA","LOCO,SCUOLA",school,school,draft_rule,,no,register,Luoco a pepian serve per scuola di devozione,

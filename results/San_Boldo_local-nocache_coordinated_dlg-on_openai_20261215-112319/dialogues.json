@@ -1,0 +1,2879 @@
+[
+ {
+  "a": "A12",
+  "b": "A15",
+  "hour": 8,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A12",
+    "text": "Today is the feast of Sant'Ubaldo, and the sung Mass begins at eight."
+   },
+   {
+    "speaker": "A15",
+    "text": "I will stay at the church for the feast service after the Mass."
+   },
+   {
+    "speaker": "A12",
+    "text": "The procession leaves the church and returns along the calesella."
+   },
+   {
+    "speaker": "A15",
+    "text": "BLD-0017 is a Casa Dominical on the calesella, held by the household."
+   },
+   {
+    "speaker": "A12",
+    "text": "BLD-0014 is a Palazzo Dominical on the same calesella, also held by the household."
+   },
+   {
+    "speaker": "A15",
+    "text": "BLD-0016 is a house in two soleri, with a rent of 65."
+   },
+   {
+    "speaker": "A12",
+    "text": "BLD-0015 is a house in two soleri, with a rent of 38."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0017",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0017",
+    "field": "location",
+    "value": "Nella Calesella giù del detto Ponte"
+   },
+   {
+    "about": "BLD-0014",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0014",
+    "field": "location",
+    "value": "Nella Calesella giù del detto Ponte"
+   },
+   {
+    "about": "BLD-0016",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0015",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 kind=mass",
+   "EV1 kind=procession",
+   "BLD-0017 use=house",
+   "BLD-0014 use=house",
+   "BLD-0016 use=house",
+   "BLD-0015 use=house"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A1",
+  "b": "A2",
+  "hour": 9,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "At 9:00 the solemn Mass for Sant'Ubaldo begins here at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A2",
+    "text": "I live at BLD-0002, the Casa in due soleri sopra il Ponte vicin alla Chiesa, for which I pay rent to Serenissimo Alvise Pisani."
+   },
+   {
+    "speaker": "A1",
+    "text": "My residence is BLD-0001, the Casa di residenza del pievano, vicin alla Chiesa."
+   },
+   {
+    "speaker": "A2",
+    "text": "After Mass, at 10:00, blessed bread is distributed at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A1",
+    "text": "At 11:00 a procession passes by the church door."
+   },
+   {
+    "speaker": "A2",
+    "text": "At 16:00 there are evening prayers and benediction at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A1",
+    "text": "I will receive parishioners on parish business at BLD-0001 at 15:00."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0002",
+    "field": "location",
+    "value": "sopra il Ponte vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "16"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "BLD-0002 use=house",
+   "BLD-0001 use=house",
+   "EV1 start_hour=10",
+   "EV1 kind=procession",
+   "EV1 start_hour=11",
+   "EV1 start_hour=16"
+  ],
+  "facts_not_said": [
+   "EV1 kind=other",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A38",
+  "b": "A39",
+  "hour": 9,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A38",
+    "text": "The casa in soler at BLD-0047 is where I live, and the rent is 36."
+   },
+   {
+    "speaker": "A39",
+    "text": "I hold the casa dominical at BLD-0048; it is not rented out."
+   },
+   {
+    "speaker": "A38",
+    "text": "At 9:00 we stand at the church door during the procession for Sant'Ubaldo."
+   },
+   {
+    "speaker": "A39",
+    "text": "Yes, the procession is part of the feast; earlier there was Mass at 7:00 and sung Mass at 8:00."
+   },
+   {
+    "speaker": "A38",
+    "text": "After that I go to the market square outside the parish for the fair at 10:00."
+   },
+   {
+    "speaker": "A39",
+    "text": "I remain in the church for the offices, including the sermon at 11:00 and High Mass at 12:00."
+   },
+   {
+    "speaker": "A38",
+    "text": "At 12:00 I eat a midday meal by the church."
+   },
+   {
+    "speaker": "A39",
+    "text": "And at 18:00 there is Vespers for Sant'Ubaldo at the parish church."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0047",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "7"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "fair"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0047 use=house",
+   "BLD-0048 use=house",
+   "EV1 start_hour=7",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=procession",
+   "EV1 start_hour=10",
+   "EV1 kind=fair",
+   "EV1 start_hour=11",
+   "EV1 start_hour=12",
+   "EV1 kind=mass",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": [
+   "BLD-0048 vacant=no",
+   "EV1 kind=other",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A18",
+  "b": "A19",
+  "hour": 10,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A18",
+    "text": "The church is full for the feast of Sant'Ubaldo this morning."
+   },
+   {
+    "speaker": "A19",
+    "text": "Yes, I came from paying the rent for BLD-0022 at the Madonna dell'Orto before the Mass."
+   },
+   {
+    "speaker": "A18",
+    "text": "BLD-0021 is also a casa in due soleri, and my rent is due today as well."
+   },
+   {
+    "speaker": "A19",
+    "text": "The procession should form soon; last year it went well."
+   },
+   {
+    "speaker": "A18",
+    "text": "I saw the church door blessed after the sung office."
+   },
+   {
+    "speaker": "A19",
+    "text": "BLD-0022 has più solari, so the rent is 73, but the Scola is fair."
+   },
+   {
+    "speaker": "A18",
+    "text": "After the procession, I will return to BLD-0021 to rest."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0022",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0021",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 kind=mass",
+   "EV1 kind=procession",
+   "BLD-0021 use=house"
+  ],
+  "facts_not_said": [
+   "BLD-0022 use=house"
+  ]
+ },
+ {
+  "a": "A22",
+  "b": "A23",
+  "hour": 10,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A22",
+    "text": "At eight the first mass at PARISH_CHURCH was already full, and by nine the sung mass had the whole parish inside."
+   },
+   {
+    "speaker": "A23",
+    "text": "At ten I was to be in the churchyard at PARISH_CHURCH while the procession formed."
+   },
+   {
+    "speaker": "A22",
+    "text": "At eleven the procession of Sant'Ubaldo goes through the streets outside the parish, so I will walk with it."
+   },
+   {
+    "speaker": "A23",
+    "text": "My house BLD-0029 is a casa a pepian in the Corte di Ca' da Mula, and I carried a bench out for the feast day."
+   },
+   {
+    "speaker": "A22",
+    "text": "Mine BLD-0028 is a casetta a pepian in the same corte, and at noon I return there to eat polenta and cheese."
+   },
+   {
+    "speaker": "A23",
+    "text": "At one I eat polenta and fish at BLD-0029, and at five I go to vespers at PARISH_CHURCH for the patron saint."
+   },
+   {
+    "speaker": "A22",
+    "text": "At three I sit outside the door of BLD-0028 in the corte, and at seven I listen to the bells of the feast."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "PARISH_CHURCH",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 8
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 9
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 10
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 11
+   },
+   {
+    "about": "BLD-0029",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0029",
+    "field": "location",
+    "value": "BLD-0029"
+   },
+   {
+    "about": "BLD-0028",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0028",
+    "field": "location",
+    "value": "BLD-0028"
+   },
+   {
+    "about": "PARISH_CHURCH",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 17
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=8",
+   "EV1 start_hour=9",
+   "EV1 start_hour=10",
+   "EV1 kind=procession",
+   "EV1 start_hour=11",
+   "BLD-0029 use=house",
+   "EV1 start_hour=17"
+  ],
+  "facts_not_said": [
+   "BLD-0028 use=house"
+  ]
+ },
+ {
+  "a": "A34",
+  "b": "A37",
+  "hour": 10,
+  "location": "BLD-0044",
+  "lines": [
+   {
+    "speaker": "A34",
+    "text": "The rent receipt for BLD-0041 is in my chest; the rent of 12 is set aside for the landlord."
+   },
+   {
+    "speaker": "A37",
+    "text": "At BLD-0044 the magazen and mezadi rent is 66, and the ledger is done before the feast."
+   },
+   {
+    "speaker": "A34",
+    "text": "I heard Mass at the parish church at 08:00 for Sant'Ubaldo and stood near the door."
+   },
+   {
+    "speaker": "A37",
+    "text": "I go to the parish church at 12:00 for the feast Mass, then stay in the square for the blessing and procession."
+   },
+   {
+    "speaker": "A34",
+    "text": "At 15:00 there is the afternoon office at the parish church, and a candle is lit."
+   },
+   {
+    "speaker": "A37",
+    "text": "The procession passes along the street at 18:00, and the evening service and blessing are at 19:00."
+   },
+   {
+    "speaker": "A34",
+    "text": "At BLD-0043 the neighbour and I spoke of the feast and the water cistern."
+   },
+   {
+    "speaker": "A37",
+    "text": "The market at Rialto is where candles, bread and wine are bought for the feast day."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0041",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0044",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0043",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "19"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "market"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0044 use=warehouse",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=12",
+   "EV1 kind=procession",
+   "EV1 start_hour=18",
+   "EV1 start_hour=19",
+   "EV1 kind=market"
+  ],
+  "facts_not_said": [
+   "BLD-0041 use=house",
+   "BLD-0043 use=house",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A44",
+  "b": "A45",
+  "hour": 10,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A44",
+    "text": "At BLD-0053 the rent is 20, and it is a casa a pepian e in soler on the Calle dell'ocche sotto il Portico."
+   },
+   {
+    "speaker": "A45",
+    "text": "BLD-0054, where I live, is a casa a pepian e in soler as well, on the same calle, at a rent of 45."
+   },
+   {
+    "speaker": "A44",
+    "text": "BLD-0055 is a magazen under the portico, and I have a small debt to settle there this afternoon."
+   },
+   {
+    "speaker": "A45",
+    "text": "The feast of Sant'Ubaldo began with mass at the parish church this morning, and the churchyard is still full."
+   },
+   {
+    "speaker": "A44",
+    "text": "I stood near the door for the mass and stayed for the blessing and the incense at the altar."
+   },
+   {
+    "speaker": "A45",
+    "text": "The feast mass is the only activity I know of today at the parish church; the rest of the day is the calle and the portico."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0053",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0053",
+    "field": "location",
+    "value": "BLD-0053"
+   },
+   {
+    "about": "BLD-0054",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0054",
+    "field": "location",
+    "value": "BLD-0054"
+   },
+   {
+    "about": "BLD-0055",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0055",
+    "field": "location",
+    "value": "BLD-0055"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0053 use=house",
+   "BLD-0054 use=house",
+   "BLD-0055 use=warehouse",
+   "EV1 kind=mass"
+  ],
+  "facts_not_said": [
+   "EV1 start_hour=8"
+  ]
+ },
+ {
+  "a": "A46",
+  "b": "A47",
+  "hour": 10,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A46",
+    "text": "The feast of Sant'Ubaldo began at eight with the sung mass at the parish church."
+   },
+   {
+    "speaker": "A47",
+    "text": "I was at BLD-0057 earlier; that casa is empty and the rent is 65."
+   },
+   {
+    "speaker": "A46",
+    "text": "BLD-0056 is my casa in soler, rented for 56."
+   },
+   {
+    "speaker": "A47",
+    "text": "BLD-0058 is my casa in soler, rented for 60."
+   },
+   {
+    "speaker": "A46",
+    "text": "The procession around the parish starts at eleven."
+   },
+   {
+    "speaker": "A47",
+    "text": "After the blessing at twelve, the crowd will leave the church."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0057",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "BLD-0056",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0058",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 kind=procession",
+   "BLD-0056 use=house",
+   "BLD-0058 use=house"
+  ],
+  "facts_not_said": [
+   "BLD-0057 vacant=yes"
+  ]
+ },
+ {
+  "a": "A7",
+  "b": "A8",
+  "hour": 10,
+  "location": "BLD-0009",
+  "lines": [
+   {
+    "speaker": "A7",
+    "text": "BLD-0008 is a casa in due soleri, rented from the Monache d'Ogni Santi at 48 a year."
+   },
+   {
+    "speaker": "A8",
+    "text": "BLD-0009 next door is also a casa in due soleri, rented from Silvan Capello at 48."
+   },
+   {
+    "speaker": "A7",
+    "text": "Both sit on the Calesella a man sinistra, so the feast street is our own."
+   },
+   {
+    "speaker": "A8",
+    "text": "For the feast of Sant'Ubaldo the mass is at 11 and the procession follows at 12."
+   },
+   {
+    "speaker": "A7",
+    "text": "I go to the church for the feast service at 16 and stay for the procession at 17."
+   },
+   {
+    "speaker": "A8",
+    "text": "I am back at the church for evening prayers at 18, when the feast closes."
+   },
+   {
+    "speaker": "A7",
+    "text": "The shop trade on the Calesella will be brisk before and after."
+   },
+   {
+    "speaker": "A8",
+    "text": "Then the day ends with the doors barred and the lamps out."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0008",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0008",
+    "field": "location",
+    "value": "Nella Calesella a man sinistra"
+   },
+   {
+    "about": "BLD-0009",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0009",
+    "field": "location",
+    "value": "Nella Calesella a man sinistra"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0008 use=house",
+   "BLD-0009 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=11",
+   "EV1 kind=procession",
+   "EV1 start_hour=12"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A26",
+  "b": "A28",
+  "hour": 11,
+  "location": "BLD-0032",
+  "lines": [
+   {
+    "speaker": "A26",
+    "text": "BLD-0032 is a casa in due soleri, and the rent is 56 a year."
+   },
+   {
+    "speaker": "A28",
+    "text": "BLD-0034 is also a casa in due soleri, with rent of 40."
+   },
+   {
+    "speaker": "A26",
+    "text": "The first Mass of Sant'Ubaldo was at 9 at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A28",
+    "text": "I was at morning mass at PARISH_CHURCH at 8 for the feast."
+   },
+   {
+    "speaker": "A26",
+    "text": "At 10 the procession formed outside PARISH_CHURCH."
+   },
+   {
+    "speaker": "A28",
+    "text": "The stall of candles is set by the door of BLD-0032."
+   },
+   {
+    "speaker": "A26",
+    "text": "Vespers for the feast is at 15 at PARISH_CHURCH."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0032",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0032",
+    "field": "location",
+    "value": "BLD-0032"
+   },
+   {
+    "about": "BLD-0034",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0034",
+    "field": "location",
+    "value": "BLD-0034"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "market"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "15"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0032 use=house",
+   "BLD-0034 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=10",
+   "EV1 start_hour=15"
+  ],
+  "facts_not_said": [
+   "EV1 kind=market",
+   "EV1 start_hour=11",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A40",
+  "b": "A41",
+  "hour": 12,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A40",
+    "text": "The first Mass of Sant'Ubaldo at 08:00 was well attended; I stood near the door."
+   },
+   {
+    "speaker": "A41",
+    "text": "I heard the morning mass for Sant'Ubaldo at 09:00 and stood near the altar during the blessing."
+   },
+   {
+    "speaker": "A40",
+    "text": "At 10:00 I walked in the procession with the confraternity banner."
+   },
+   {
+    "speaker": "A41",
+    "text": "At 11:00 I waited in the nave as the church filled for the sung Mass."
+   },
+   {
+    "speaker": "A40",
+    "text": "My casa in soler at BLD-0049 on Calle dell'ocche is rented for 26."
+   },
+   {
+    "speaker": "A41",
+    "text": "My casa in soler at BLD-0050 on Calle dell'ocche is rented for 34."
+   },
+   {
+    "speaker": "A40",
+    "text": "The neighbour at BLD-0051 is a casa in soler with a rent of 38."
+   },
+   {
+    "speaker": "A41",
+    "text": "The neighbour at BLD-0052 is a casa in soler with a rent of 26."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0049",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0049",
+    "field": "location",
+    "value": "Calle dell'ocche"
+   },
+   {
+    "about": "BLD-0050",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0050",
+    "field": "location",
+    "value": "Calle dell'ocche"
+   },
+   {
+    "about": "BLD-0051",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0052",
+    "field": "use",
+    "value": "house"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 kind=mass",
+   "EV1 kind=procession",
+   "BLD-0049 use=house",
+   "BLD-0050 use=house",
+   "BLD-0051 use=house",
+   "BLD-0052 use=house"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A14",
+  "b": "A16",
+  "hour": 14,
+  "location": "BLD-0018",
+  "lines": [
+   {
+    "speaker": "A14",
+    "text": "The rent paper for BLD-0016 says 65 each year; I am checking the sum owed."
+   },
+   {
+    "speaker": "A16",
+    "text": "For BLD-0018 the rent is 64, paid to the owner."
+   },
+   {
+    "speaker": "A14",
+    "text": "BLD-0017 is a Casa Dominical with no tenant."
+   },
+   {
+    "speaker": "A16",
+    "text": "BLD-0015 is a Casa in due soleri, rented for 38."
+   },
+   {
+    "speaker": "A14",
+    "text": "Today, for the Feast of Sant'Ubaldo, the first mass at the parish church was at 8 o'clock."
+   },
+   {
+    "speaker": "A16",
+    "text": "The sung mass followed at 9 o'clock, and the sermon was heard."
+   },
+   {
+    "speaker": "A14",
+    "text": "At 17 o'clock there is the procession of the relic around the church."
+   },
+   {
+    "speaker": "A16",
+    "text": "At 18 o'clock are the closing prayers and the blessing of the bread."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0016",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0016",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0018",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0018",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0017",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "BLD-0015",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0015",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0015 use=house",
+   "BLD-0015 vacant=no",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=procession",
+   "EV1 start_hour=17",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": [
+   "BLD-0016 use=house",
+   "BLD-0016 vacant=no",
+   "BLD-0018 use=house",
+   "BLD-0018 vacant=no",
+   "BLD-0017 vacant=yes",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A32",
+  "b": "A33",
+  "hour": 14,
+  "location": "BLD-0040",
+  "lines": [
+   {
+    "speaker": "A32",
+    "text": "The house at BLD-0038 is a casa in due soleri, rented at 36, and the one at BLD-0039 stands empty at the same rent."
+   },
+   {
+    "speaker": "A33",
+    "text": "I know BLD-0040, a casa in soler, at 40, and BLD-0038 and BLD-0039 are the two houses beside it on Calle delle Ocche."
+   },
+   {
+    "speaker": "A32",
+    "text": "This morning the feast of Sant'Ubaldo began with the first mass at 8 and the second at 9."
+   },
+   {
+    "speaker": "A33",
+    "text": "I heard Mass at 7 and again at 11, and the church was hung with cloth for the titular saint."
+   },
+   {
+    "speaker": "A32",
+    "text": "At 17 there is the afternoon office, and at 18 the banner of the saint is carried out in procession."
+   },
+   {
+    "speaker": "A33",
+    "text": "I will go back for vespers at 17; the blessing on the feast day is at that hour."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0038",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0039",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "BLD-0040",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0038",
+    "field": "location",
+    "value": "Calle delle Ocche"
+   },
+   {
+    "about": "BLD-0039",
+    "field": "location",
+    "value": "Calle delle Ocche"
+   },
+   {
+    "about": "BLD-0040",
+    "field": "location",
+    "value": "Calle delle Ocche"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "7"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0038 use=house",
+   "BLD-0039 vacant=yes",
+   "BLD-0040 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 start_hour=9",
+   "EV1 start_hour=7",
+   "EV1 start_hour=11",
+   "EV1 start_hour=17",
+   "EV1 kind=procession",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A20",
+  "b": "A21",
+  "hour": 15,
+  "location": "BLD-0025",
+  "lines": [
+   {
+    "speaker": "A20",
+    "text": "The Palazzo Dominical at BLD-0025, in the Calle vicin alla Chiesa, is where we stand now."
+   },
+   {
+    "speaker": "A21",
+    "text": "I rent the Palazzo soler di sopra at BLD-0026, Zo dal Ponte per andar a S. Giacomo dall'Orio, for 105 each year."
+   },
+   {
+    "speaker": "A20",
+    "text": "The feast of Sant'Ubaldo began with Mass at 8 at the parish church."
+   },
+   {
+    "speaker": "A21",
+    "text": "I was at the parish church at 7 for early Mass, and the blessing and procession followed at 8."
+   },
+   {
+    "speaker": "A20",
+    "text": "Vespers for the feast is at 17 at the parish church."
+   },
+   {
+    "speaker": "A21",
+    "text": "The rent of 105 for BLD-0026 is what I have brought papers to discuss."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0025",
+    "field": "location",
+    "value": "BLD-0025"
+   },
+   {
+    "about": "BLD-0026",
+    "field": "location",
+    "value": "BLD-0026"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 8
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 7
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 8
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 17
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=7",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=17"
+  ],
+  "facts_not_said": [
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A4",
+  "b": "A5",
+  "hour": 15,
+  "location": "BLD-0006",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "The wall between BLD-0004 and BLD-0006 needs looking at again; it is the shared wall of the two houses on the Calesella."
+   },
+   {
+    "speaker": "A5",
+    "text": "BLD-0006 is a casa in due soleri, rented from the Scola de Mercanti alla Madonna dell'Orto at 116 a year, and the wall is part of it."
+   },
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is also a casa in due soleri, on the Calesella, at 50 a year."
+   },
+   {
+    "speaker": "A5",
+    "text": "The feast of Sant'Ubaldo began this morning with the first mass at the parish church at 08:00."
+   },
+   {
+    "speaker": "A4",
+    "text": "At 10:00 the procession of Sant'Ubaldo went from the church, and at 11:00 the sung mass was held."
+   },
+   {
+    "speaker": "A5",
+    "text": "At 17:00 there are vespers of the feast at the parish church."
+   },
+   {
+    "speaker": "A4",
+    "text": "And at 18:00 the fair stalls are set up outside the parish, in the campo beyond."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0004",
+    "field": "location",
+    "value": "BLD-0004"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "location",
+    "value": "BLD-0006"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "fair"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0004 use=house",
+   "BLD-0006 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=10",
+   "EV1 kind=mass",
+   "EV1 start_hour=11",
+   "EV1 kind=mass",
+   "EV1 start_hour=17",
+   "EV1 kind=fair",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A10",
+  "b": "A11",
+  "hour": 16,
+  "location": "BLD-0011",
+  "lines": [
+   {
+    "speaker": "A10",
+    "text": "BLD-0011 is a casa in due soleri on Zo del Ponte Storto, held for a rent of 56."
+   },
+   {
+    "speaker": "A11",
+    "text": "BLD-0013 is a casa in due soleri on the same street, held for a rent of 90."
+   },
+   {
+    "speaker": "A10",
+    "text": "BLD-0012 is a magazen da legne on Zo del Ponte Storto, held for a rent of 10."
+   },
+   {
+    "speaker": "A11",
+    "text": "The feast of Sant'Ubaldo began this morning with mass at the parish church at 7."
+   },
+   {
+    "speaker": "A10",
+    "text": "There is sung mass and a sermon for the titular saint at 8."
+   },
+   {
+    "speaker": "A11",
+    "text": "Vespers and the procession for Sant'Ubaldo are at 17."
+   },
+   {
+    "speaker": "A10",
+    "text": "After the procession at 18 there is the church square."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0011",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0011",
+    "field": "location",
+    "value": "Zo del Ponte Storto"
+   },
+   {
+    "about": "BLD-0013",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0013",
+    "field": "location",
+    "value": "Zo del Ponte Storto"
+   },
+   {
+    "about": "BLD-0012",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0012",
+    "field": "location",
+    "value": "Zo del Ponte Storto"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "7"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0011 use=house",
+   "BLD-0013 use=house",
+   "BLD-0012 use=warehouse",
+   "EV1 kind=mass",
+   "EV1 start_hour=7",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=17",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": [
+   "EV1 kind=other",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A34",
+  "b": "A36",
+  "hour": 11,
+  "location": "BLD-0043",
+  "lines": [
+   {
+    "speaker": "A34",
+    "text": "At BLD-0041 the rent is 12, and the receipt is in the chest."
+   },
+   {
+    "speaker": "A36",
+    "text": "At BLD-0043 the rent is 13, and the casetta is held from the same hospital and Celeste Cattaneo."
+   },
+   {
+    "speaker": "A34",
+    "text": "At BLD-0044 the magazen e mezadi rent is 66."
+   },
+   {
+    "speaker": "A36",
+    "text": "There is a mass for Sant'Ubaldo at 8 at the parish church."
+   },
+   {
+    "speaker": "A34",
+    "text": "There is another mass for the feast at 12."
+   },
+   {
+    "speaker": "A36",
+    "text": "The procession is at 18 along the street."
+   },
+   {
+    "speaker": "A34",
+    "text": "At 19 there is the evening service and blessing at the parish church."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0041",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0043",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0044",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "12"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "19"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0044 use=warehouse",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=12",
+   "EV1 kind=procession",
+   "EV1 start_hour=18",
+   "EV1 start_hour=19"
+  ],
+  "facts_not_said": [
+   "BLD-0041 use=house",
+   "BLD-0043 use=house"
+  ]
+ },
+ {
+  "a": "A44",
+  "b": "A52",
+  "hour": 14,
+  "location": "BLD-0055",
+  "lines": [
+   {
+    "speaker": "A44",
+    "text": "This magazen at BLD-0055 is where I have a small debt to settle this afternoon."
+   },
+   {
+    "speaker": "A52",
+    "text": "BLD-0055 is a magazen under the portico on the Calle dell'ocche sotto il Portico, and I keep the day's ledger here."
+   },
+   {
+    "speaker": "A44",
+    "text": "The feast of Sant'Ubaldo began with mass at the parish church this morning, and I stood near the door."
+   },
+   {
+    "speaker": "A52",
+    "text": "I came to the feast mass for Sant'Ubaldo at the parish church at eleven."
+   },
+   {
+    "speaker": "A44",
+    "text": "My house at BLD-0053 is a casa a pepian e in soler on the same calle, at a rent of 20."
+   },
+   {
+    "speaker": "A52",
+    "text": "The crowd from the feast has been through the portico today; the price of oil is what I am asked about most."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0055",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0055",
+    "field": "location",
+    "value": "Calle dell'ocche sotto il Portico"
+   },
+   {
+    "about": "BLD-0053",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0053",
+    "field": "location",
+    "value": "Calle dell'ocche sotto il Portico"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": 8
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0055 use=warehouse",
+   "BLD-0053 use=house",
+   "EV1 kind=mass"
+  ],
+  "facts_not_said": [
+   "EV1 start_hour=8"
+  ]
+ },
+ {
+  "a": "A1",
+  "b": "A3",
+  "hour": 15,
+  "location": "BLD-0001",
+  "lines": [
+   {
+    "speaker": "A1",
+    "text": "At 9:00 the solemn Mass for Sant'Ubaldo began at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A3",
+    "text": "At 10:00 blessed bread was distributed at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A1",
+    "text": "At 11:00 a procession passed by the church door."
+   },
+   {
+    "speaker": "A3",
+    "text": "At 16:00 there are evening prayers and benediction at PARISH_CHURCH."
+   },
+   {
+    "speaker": "A1",
+    "text": "BLD-0001 is my residence, the Casa di residenza del pievano, vicin alla Chiesa."
+   },
+   {
+    "speaker": "A3",
+    "text": "BLD-0003 is the Palazzo Dominical, sopra il Ponte."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "16"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0001",
+    "field": "location",
+    "value": "Vicin alla Chiesa"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0003",
+    "field": "location",
+    "value": "sopra il Ponte"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 start_hour=10",
+   "EV1 start_hour=11",
+   "EV1 kind=procession",
+   "EV1 start_hour=16",
+   "BLD-0001 use=house",
+   "BLD-0003 use=house"
+  ],
+  "facts_not_said": [
+   "EV1 kind=other",
+   "EV1 kind=other"
+  ]
+ },
+ {
+  "a": "A13",
+  "b": "A16",
+  "hour": 15,
+  "location": "BLD-0018",
+  "lines": [
+   {
+    "speaker": "A13",
+    "text": "I have come about the basin; I live at BLD-0015, the Casa in due soleri on the Calesella."
+   },
+   {
+    "speaker": "A16",
+    "text": "BLD-0018 is where I live; it is a Casa in due soleri, and I pay 64 each year to the owner."
+   },
+   {
+    "speaker": "A13",
+    "text": "At BLD-0015 the rent is 38, and the house is not vacant."
+   },
+   {
+    "speaker": "A16",
+    "text": "BLD-0017 is a Casa Dominical with no tenant."
+   },
+   {
+    "speaker": "A13",
+    "text": "For the feast of Sant'Ubaldo, the first mass at the parish church was at 8 o'clock, and the sung mass at 9."
+   },
+   {
+    "speaker": "A16",
+    "text": "At 17 o'clock there is the procession of the relic around the church, and at 18 o'clock the closing prayers and the blessing of the bread."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0015",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0015",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "BLD-0018",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0017",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0015 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=procession",
+   "EV1 start_hour=17",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": [
+   "BLD-0015 vacant=no",
+   "BLD-0018 use=house",
+   "BLD-0017 vacant=yes"
+  ]
+ },
+ {
+  "a": "A22",
+  "b": "A24",
+  "hour": 15,
+  "location": "BLD-0028",
+  "lines": [
+   {
+    "speaker": "A22",
+    "text": "At eleven the procession of Sant'Ubaldo goes through the streets outside the parish, and I walk with it."
+   },
+   {
+    "speaker": "A24",
+    "text": "At nine I follow the procession with the parish confraternity, starting from the church."
+   },
+   {
+    "speaker": "A22",
+    "text": "My BLD-0028 is a casetta a pepian in the Corte di Ca' da Mula, and at noon I come back here to eat."
+   },
+   {
+    "speaker": "A24",
+    "text": "My BLD-0030 is a casa a pepian in the same corte, and at twelve I return there to cook."
+   },
+   {
+    "speaker": "A22",
+    "text": "At three I sit outside the door of BLD-0028 in the corte."
+   },
+   {
+    "speaker": "A24",
+    "text": "At five I go to vespers at the parish church for the patron saint."
+   },
+   {
+    "speaker": "A22",
+    "text": "At seven I listen to the bells of the feast from BLD-0028."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "BLD-0028",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0028",
+    "field": "location",
+    "value": "BLD-0028"
+   },
+   {
+    "about": "BLD-0030",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0030",
+    "field": "location",
+    "value": "BLD-0030"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=11",
+   "EV1 kind=procession",
+   "EV1 start_hour=9",
+   "BLD-0030 use=house",
+   "EV1 start_hour=17"
+  ],
+  "facts_not_said": [
+   "BLD-0028 use=house"
+  ]
+ },
+ {
+  "a": "A40",
+  "b": "A42",
+  "hour": 15,
+  "location": "BLD-0051",
+  "lines": [
+   {
+    "speaker": "A40",
+    "text": "My casa in soler at BLD-0049 on Calle dell'ocche is rented for 26."
+   },
+   {
+    "speaker": "A42",
+    "text": "My casa in soler at BLD-0051 is rented for 38 from its owner."
+   },
+   {
+    "speaker": "A40",
+    "text": "The neighbour at BLD-0050 is a casa in soler with a rent of 34."
+   },
+   {
+    "speaker": "A42",
+    "text": "The neighbour at BLD-0052 is a casa in soler with a rent of 26."
+   },
+   {
+    "speaker": "A40",
+    "text": "BLD-0048 on Calle dell'ocche is a casa dominical with no tenant and no rent."
+   },
+   {
+    "speaker": "A42",
+    "text": "I heard the morning mass for Sant'Ubaldo at 09:00 and stood at the church door."
+   },
+   {
+    "speaker": "A40",
+    "text": "The first Mass of Sant'Ubaldo at 08:00 was well attended, and at 10:00 I walked in the procession with the confraternity banner."
+   },
+   {
+    "speaker": "A42",
+    "text": "At 16:00 I will attend the afternoon service for the feast, and at 17:00 the sermon and singing."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0049",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0051",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0050",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0052",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "16"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0049 use=house",
+   "BLD-0051 use=house",
+   "BLD-0050 use=house",
+   "BLD-0052 use=house",
+   "BLD-0048 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=10",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 start_hour=16"
+  ],
+  "facts_not_said": [
+   "BLD-0048 vacant=yes"
+  ]
+ },
+ {
+  "a": "A4",
+  "b": "A6",
+  "hour": 16,
+  "location": "BLD-0007",
+  "lines": [
+   {
+    "speaker": "A4",
+    "text": "BLD-0004 is a casa in due soleri on the Calesella, rented at 50 a year."
+   },
+   {
+    "speaker": "A6",
+    "text": "BLD-0007 is also a casa in due soleri, on the Calesella, at 85 a year."
+   },
+   {
+    "speaker": "A4",
+    "text": "The wall shared by BLD-0004 and BLD-0006 is part of BLD-0006, a casa in due soleri rented at 116."
+   },
+   {
+    "speaker": "A6",
+    "text": "The feast of Sant'Ubaldo had its first mass at the parish church at 08:00."
+   },
+   {
+    "speaker": "A4",
+    "text": "At 10:00 the procession went from the church, and at 11:00 there was the sung mass."
+   },
+   {
+    "speaker": "A6",
+    "text": "At 17:00 there are vespers of the feast at the parish church."
+   },
+   {
+    "speaker": "A4",
+    "text": "And at 18:00 the fair stalls are set up outside the parish, in the campo beyond."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0004",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0007",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0006",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "fair"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0004 use=house",
+   "BLD-0007 use=house",
+   "BLD-0006 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=10",
+   "EV1 kind=mass",
+   "EV1 start_hour=11",
+   "EV1 kind=mass",
+   "EV1 start_hour=17",
+   "EV1 kind=fair",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A46",
+  "b": "A49",
+  "hour": 17,
+  "location": "PARISH_CHURCH",
+  "lines": [
+   {
+    "speaker": "A46",
+    "text": "The feast of Sant'Ubaldo began at eight with the sung mass at the parish church."
+   },
+   {
+    "speaker": "A49",
+    "text": "BLD-0005 is the magazen da salumi where I work, rented for 30."
+   },
+   {
+    "speaker": "A46",
+    "text": "BLD-0056 is my casa in soler, rented for 56."
+   },
+   {
+    "speaker": "A49",
+    "text": "The procession around the parish starts at eleven."
+   },
+   {
+    "speaker": "A46",
+    "text": "After the blessing at twelve, the crowd will leave the church."
+   },
+   {
+    "speaker": "A49",
+    "text": "BLD-0005 is on Nella Calesella, next to BLD-0004, BLD-0006 and BLD-0007."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "use",
+    "value": "warehouse"
+   },
+   {
+    "about": "BLD-0056",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "BLD-0005",
+    "field": "location",
+    "value": "Nella Calesella"
+   }
+  ],
+  "facts_in_memory": [
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "BLD-0005 use=warehouse",
+   "BLD-0056 use=house",
+   "EV1 kind=procession"
+  ],
+  "facts_not_said": []
+ },
+ {
+  "a": "A14",
+  "b": "A15",
+  "hour": 20,
+  "location": "BLD-0017",
+  "lines": [
+   {
+    "speaker": "A14",
+    "text": "The rent paper for BLD-0016 says 65 each year; I am checking the sum owed."
+   },
+   {
+    "speaker": "A15",
+    "text": "BLD-0017 is a Casa Dominical on the calesella, held by the household."
+   },
+   {
+    "speaker": "A14",
+    "text": "BLD-0015 is a Casa in due soleri, rented for 38."
+   },
+   {
+    "speaker": "A15",
+    "text": "Today, for the Feast of Sant'Ubaldo, the first mass at the parish church was at 8 o'clock."
+   },
+   {
+    "speaker": "A14",
+    "text": "The sung mass followed at 9 o'clock, and the sermon was heard."
+   },
+   {
+    "speaker": "A15",
+    "text": "At 17 o'clock there is the procession of the relic around the church."
+   },
+   {
+    "speaker": "A14",
+    "text": "At 18 o'clock are the closing prayers and the blessing of the bread."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0016",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0017",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0015",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0015",
+    "field": "vacant",
+    "value": "no"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0017 use=house",
+   "BLD-0015 use=house",
+   "BLD-0015 vacant=no",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=procession",
+   "EV1 start_hour=17",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": [
+   "BLD-0016 use=house"
+  ]
+ },
+ {
+  "a": "A40",
+  "b": "A43",
+  "hour": 16,
+  "location": "BLD-0052",
+  "lines": [
+   {
+    "speaker": "A40",
+    "text": "The crowd along Calle dell'ocche today is thick; my casa in soler at BLD-0049 is rented for 26, and the noise carries up from the street."
+   },
+   {
+    "speaker": "A43",
+    "text": "My casa in soler at BLD-0052 is rented for 26 from its owner; the shutters are open onto the same street, and the feast brings many past the door."
+   },
+   {
+    "speaker": "A40",
+    "text": "At 10:00 I walked in the procession with the confraternity banner; the first Mass at 08:00 was well attended."
+   },
+   {
+    "speaker": "A43",
+    "text": "I heard the morning Mass for Sant'Ubaldo at 08:00 and stayed for the second Mass and the blessing at 09:00."
+   },
+   {
+    "speaker": "A40",
+    "text": "The neighbour at BLD-0051 is a casa in soler with a rent of 38, and BLD-0050 is a casa in soler with a rent of 34."
+   },
+   {
+    "speaker": "A43",
+    "text": "BLD-0048 on Calle dell'ocche is a casa dominical with no tenant and no rent."
+   },
+   {
+    "speaker": "A40",
+    "text": "At 18:00 there are evening prayers and benediction for the feast at the parish church."
+   },
+   {
+    "speaker": "A43",
+    "text": "I will go to the church for evening prayers and the litany of Sant'Ubaldo at 18:00."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0049",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0049",
+    "field": "location",
+    "value": "Calle dell'ocche"
+   },
+   {
+    "about": "BLD-0052",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0052",
+    "field": "location",
+    "value": "Calle dell'ocche"
+   },
+   {
+    "about": "BLD-0051",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0050",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "procession"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "10"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "18"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0049 use=house",
+   "BLD-0052 use=house",
+   "BLD-0051 use=house",
+   "BLD-0050 use=house",
+   "BLD-0048 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=procession",
+   "EV1 start_hour=10",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 start_hour=18"
+  ],
+  "facts_not_said": [
+   "BLD-0048 vacant=yes"
+  ]
+ },
+ {
+  "a": "A41",
+  "b": "A42",
+  "hour": 20,
+  "location": "BLD-0050",
+  "lines": [
+   {
+    "speaker": "A41",
+    "text": "My casa in soler at BLD-0050 is rented for 34."
+   },
+   {
+    "speaker": "A42",
+    "text": "My casa in soler at BLD-0051 is rented for 38 from its owner."
+   },
+   {
+    "speaker": "A41",
+    "text": "The neighbour at BLD-0052 is a casa in soler with a rent of 26."
+   },
+   {
+    "speaker": "A42",
+    "text": "BLD-0048 on Calle dell'ocche is a casa dominical with no tenant and no rent."
+   },
+   {
+    "speaker": "A41",
+    "text": "I heard the morning mass for Sant'Ubaldo at 09:00 and stood near the altar during the blessing."
+   },
+   {
+    "speaker": "A42",
+    "text": "At 08:00 I attended early Mass for the feast of Sant'Ubaldo."
+   },
+   {
+    "speaker": "A41",
+    "text": "At 11:00 I waited in the nave as the church filled for the sung Mass."
+   },
+   {
+    "speaker": "A42",
+    "text": "At 17:00 I listened to the sermon and the singing."
+   }
+  ],
+  "mentions": [
+   {
+    "about": "BLD-0050",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0051",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0052",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "use",
+    "value": "house"
+   },
+   {
+    "about": "BLD-0048",
+    "field": "vacant",
+    "value": "yes"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "9"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "8"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "mass"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "11"
+   },
+   {
+    "about": "EV1",
+    "field": "kind",
+    "value": "other"
+   },
+   {
+    "about": "EV1",
+    "field": "start_hour",
+    "value": "17"
+   }
+  ],
+  "facts_in_memory": [
+   "BLD-0050 use=house",
+   "BLD-0051 use=house",
+   "BLD-0052 use=house",
+   "BLD-0048 use=house",
+   "EV1 kind=mass",
+   "EV1 start_hour=9",
+   "EV1 kind=mass",
+   "EV1 start_hour=8",
+   "EV1 kind=mass",
+   "EV1 start_hour=11",
+   "EV1 start_hour=17"
+  ],
+  "facts_not_said": [
+   "BLD-0048 vacant=yes",
+   "EV1 kind=other"
+  ]
+ }
+]

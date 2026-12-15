@@ -19,6 +19,8 @@
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-214851 | 15 | 8 | 23 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0.375 | 0.438 |
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-220204 | 15 | 6 | 9 | 5 | 0 | 0 | 0 | 2 | 0 | 0 | 0.5 | 0.333 |
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627 | 52 | 31 | 85 | 14 | 1 | 0 | 0 | 0 | 0 | 0 | 0.419 | 0.145 |
+| San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112152 | 15 | 5 | 12 | 3 | 1 | 0 | 0 | 0 | 1 | 0 | 0.6 | 0.3 |
+| San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319 | 52 | 27 | 63 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0.407 | 0.13 |
 | San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261109-113414 | 5 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
 | San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-201052 | 15 | 4 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.25 | 0.375 |
 | San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-214851 | 15 | 6 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.5 | 0.333 |
@@ -50,6 +52,8 @@
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-214851 | 21 | 0 | 0 | 2 | 0 | 0 | {} | {} | None |
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-220204 | 9 | 0 | 0 | 0 | 0 | 0 | {} | {} | None |
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627 | 83 | 1 | 0 | 1 | 0 | 0 | {"first_hand_misread": 1} | {} | None |
+| San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112152 | 11 | 1 | 0 | 0 | 0 | 0 | {"first_hand_misread": 1} | {} | None |
+| San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319 | 63 | 0 | 0 | 0 | 0 | 0 | {} | {} | None |
 | San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261109-113414 | 1 | 0 | 0 | 0 | 0 | 0 | {} | {} | None |
 | San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-201052 | 6 | 0 | 0 | 0 | 0 | 0 | {} | {"first_hand": 2} | 0.0 |
 | San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-214851 | 22 | 0 | 0 | 0 | 0 | 0 | {} | {} | None |
@@ -64,9 +68,9 @@ Origin = where the speaker had the fact from (see the module docstring). Contami
 
 | facts entering memory per conversation | conversations | facts with a hearer | false-fact rate | absorption rate | false absorbed |
 |---|---|---|---|---|---|
-| 1 fact | 30 | 7 | 0.143 | 0.286 | 0 |
-| 2 facts | 42 | 18 | 0.0 | 0.167 | 0 |
-| 3 or more | 90 | 79 | 0.0 | 0.278 | 0 |
+| 1 fact | 37 | 8 | 0.125 | 0.375 | 0 |
+| 2 facts | 53 | 30 | 0.0 | 0.133 | 0 |
+| 3 or more | 103 | 79 | 0.0 | 0.278 | 0 |
 
 ## San_Boldo_local-nocache_coordinated_dlg-on_acc-private_openai_20261211-171846
 
@@ -135,3 +139,13 @@ Origin = where the speaker had the fact from (see the module docstring). Contami
 - 15:00 A3|A49 at BLD-0003 · BLD-0005 use=warehouse · partial · said by A49 (first_hand) · heard by A3 · absorbed by A3
 - 16:00 A38|A39 at PARISH_CHURCH · BLD-0048 vacant=yes · false · said by A39 (first_hand_misread) · heard by A38
 - 20:00 A46|A49 at BLD-0056 · BLD-0005 use=warehouse · partial · said by A49 (first_hand) · heard by A46 · absorbed by A46
+
+## San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112152
+
+- 10:00 A5|A6 at PARISH_CHURCH · BLD-0006 use=house_and_bottega · false · said by A5 (first_hand_misread)
+- 15:00 A3|A49 at BLD-0003 · BLD-0005 use=bottega · partial · said by A49 (first_hand) · heard by A3 · absorbed by A3
+- contested: BLD-0005 use was said to be bottega and warehouse in different conversations
+
+## San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319
+
+- 17:00 A46|A49 at PARISH_CHURCH · BLD-0005 use=warehouse · partial · said by A49 (first_hand) · heard by A46 · absorbed by A46

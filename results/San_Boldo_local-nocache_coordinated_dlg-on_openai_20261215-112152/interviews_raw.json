@@ -1,0 +1,766 @@
+{
+ "note": "the model's interview answers as parsed from its JSON, before normalise_answer (2026-12-15, for the normalisation audit of README step 7); interviews.json holds the normalised values",
+ "answers": {
+  "A1": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "house",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "house",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 9,
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A3": [
+   {
+    "about": "BLD-0005",
+    "use": "bottega",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "house",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "house",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 8,
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A4": [
+   {
+    "about": "BLD-0005",
+    "use": "bottega",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "house",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "house",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": "9",
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A5": [
+   {
+    "about": "BLD-0005",
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 10,
+    "kind": [
+     "mass"
+    ]
+   }
+  ],
+  "A6": [
+   {
+    "about": "BLD-0005",
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 10,
+    "kind": [
+     "mass"
+    ]
+   }
+  ],
+  "A10": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 11,
+    "kind": [
+     "mass"
+    ]
+   }
+  ],
+  "A11": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": "11",
+    "kind": [
+     "mass"
+    ]
+   }
+  ],
+  "A17": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "house_and_bottega",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 13,
+    "kind": [
+     "mass",
+     "other"
+    ]
+   }
+  ],
+  "A22": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "bottega",
+    "vacant": "yes"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 9,
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A31": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "house",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "house_and_bottega",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 10,
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A32": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "house",
+    "vacant": "yes"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": "9",
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A33": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "house",
+    "vacant": "yes"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": "10",
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A49": [
+   {
+    "about": "BLD-0005",
+    "use": "bottega",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "house",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "house",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": 8,
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A50": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": "13",
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ],
+  "A51": [
+   {
+    "about": "BLD-0005",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0012",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0019",
+    "use": "warehouse",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0020",
+    "use": "house_and_bottega",
+    "vacant": "no"
+   },
+   {
+    "about": "BLD-0024",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0027",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0037",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "BLD-0039",
+    "use": "unknown",
+    "vacant": "unknown"
+   },
+   {
+    "about": "EV1",
+    "location": "PARISH_CHURCH",
+    "start_hour": "14",
+    "kind": [
+     "mass",
+     "procession"
+    ]
+   }
+  ]
+ }
+}

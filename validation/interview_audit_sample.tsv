@@ -1,21 +1,21 @@
-run	agent	object	field	normalized_value	raw_value	audit_status
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A49	BLD-0005	use	warehouse		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A17	BLD-0020	use	house		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A22	BLD-0027	use	bottega		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A6	EV1	start_hour	8		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A28	EV1	location	PARISH_CHURCH		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A16	EV1	location	PARISH_CHURCH		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A29	EV1	kind	mass+procession		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A30	EV1	location	PARISH_CHURCH		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A35	EV1	kind	mass+procession		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A20	BLD-0037	use	house		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A30	EV1	kind	mass+procession		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A7	EV1	location	PARISH_CHURCH		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A43	EV1	start_hour	7		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A13	EV1	location	PARISH_CHURCH		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A49	EV1	kind	mass+procession		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A3	EV1	kind	mass+procession		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A31	EV1	location	PARISH_CHURCH		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A15	EV1	start_hour	7		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A5	BLD-0005	vacant	no		awaiting_raw_response
-San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627	A31	BLD-0020	use	house		awaiting_raw_response
+run	agent	object	field	normalized_value	raw_value	audit_status	review_note
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A49	BLD-0005	use	warehouse	warehouse	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A17	BLD-0020	use	house_and_bottega	house_and_bottega	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A33	BLD-0039	use	house	house	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A22	BLD-0027	use	bottega	bottega	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A43	BLD-0037	use	house	house	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A26	BLD-0027	vacant	yes	yes	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A32	BLD-0039	vacant	yes	yes	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A46	BLD-0020	vacant	no	no	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A27	BLD-0027	vacant	yes	yes	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A33	BLD-0039	vacant	yes	yes	pass	Same closed-vocabulary label.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A50	EV1	kind	mass+other	"[""mass"", ""other""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A18	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A23	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A13	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A43	EV1	kind	mass+other+procession	"[""mass"", ""procession"", ""other""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A25	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A14	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A42	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A27	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.
+San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319	A11	EV1	kind	mass+procession	"[""mass"", ""procession""]"	pass	Same event labels; JSON list encoded as a plus-delimited string.

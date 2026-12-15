@@ -38,10 +38,15 @@
   const isPilot = (r) => r.agents_selected !== "all";
   function config(r) {
     const f = r.factors || {};
-    return { knowledge: f.knowledge, mode: f.mode, dialogue: f.dialogue, key: `${f.knowledge}|${f.mode}|${f.dialogue}` };
+    // runs from before 2026-12-11 do not have the last two factors: they ran without a partner rule and with every house open
+    const partners = f.min_partners || 0, access = f.access || "open";
+    return {
+      knowledge: f.knowledge, mode: f.mode, dialogue: f.dialogue, partners, access, baseline: partners === 0 && access === "open",
+      key: [f.knowledge, f.mode, f.dialogue, partners, access].join("|"),
+    };
   }
-  const configLabel = (c) => `${c.knowledge} · ${c.mode} · dialogue ${c.dialogue}`;
-  const CONFIG_ORDER = (c) => [c.knowledge === "shared" ? 0 : 1, c.mode === "coordinated" ? 0 : 1, c.dialogue === "on" ? 0 : 1];
+  const configLabel = (c) => `${c.knowledge} · ${c.mode} · dialogue ${c.dialogue}${c.partners ? ` · asked for ${c.partners} partners` : ""}${c.access === "private" ? " · private houses closed" : ""}`;
+  const CONFIG_ORDER = (c) => [c.knowledge === "shared" ? 0 : 1, c.mode === "coordinated" ? 0 : 1, c.dialogue === "on" ? 0 : 1, c.access === "private" ? 1 : 0, c.partners];
 
   function perAgent(r) {
     const n = r.agents_run || 1, c = r.cost || {}, by = c.by_phase || {};
@@ -190,8 +195,9 @@
   function renderRatios(g) {
     const box = $("cost-ratios");
     box.replaceChildren();
+    // every ratio and difference below compares baseline runs only: a partner rule or closed houses change the cost by themselves
     const confMean = (pred) => {
-      const rs = g.runs.filter((r) => pred(config(r)));
+      const rs = g.runs.filter((r) => config(r).baseline && pred(config(r)));
       if (!rs.length) return null;
       const pas = rs.map(perAgent);
       return { n: rs.length, total: d3.mean(pas, (x) => x.total), uncached: d3.mean(pas, (x) => x.uncached), repair: d3.mean(pas, (x) => x.phases.repair?.total || 0), dialogue: d3.mean(pas, (x) => x.phases.dialogue?.total || 0) };
@@ -333,7 +339,7 @@
     const peers = S.index.filter((r) => r.cost && r.model === g.model && (ui.mock || !r.mock) && agentsKey(r.agents_selected) === agentsKey(g.agents) && r.records);
     const pts = [];
     for (const k of ["shared", "local"]) {
-      const byP = d3.group(peers.filter((r) => config(r).knowledge === k && config(r).mode === "coordinated" && config(r).dialogue === "on"), (r) => r.records);
+      const byP = d3.group(peers.filter((r) => config(r).baseline && config(r).knowledge === k && config(r).mode === "coordinated" && config(r).dialogue === "on"), (r) => r.records);
       for (const [rec, rs] of byP) pts.push({ k, rec, parish: rs[0].parish, n: rs.length, prompt: d3.mean(rs, (r) => perAgent(r).prompt), uncached: d3.mean(rs, (r) => perAgent(r).uncached) });
     }
     const parishes = new Set(pts.map((p) => p.rec));

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-Agent Interaction in Venice 1740</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-16.4">
+  <link rel="stylesheet" href="style.css?v=2026-12-16.5">
 </head>
 <body>
   <script>document.body.dataset.view = /^#?$|(^#|&)v=home(&|$)/.test(location.hash) ? "home" : "map";   // before the first paint</script>
@@ -25,6 +25,7 @@
     <label class="sr-only" for="run-picker">Run</label>
     <select id="run-picker"></select>
     <p id="run-about"></p>
+    <span class="banner" id="load-notice" role="alert" hidden></span>
     <span class="banner" id="mock-banner" hidden>Mock data: numbers are meaningless</span>
   </div>
 
@@ -56,11 +57,11 @@
         <svg id="map-svg" role="img" aria-label="Parish map: register records and agent positions">
           <g id="layer-halo"></g>
           <g id="layer-parcels"></g>
-          <g id="layer-church"></g>
           <g id="layer-links"></g>
           <g id="layer-agents"></g>
           <g id="layer-badges"></g>
           <g id="layer-expanded"></g>
+          <g id="layer-church"></g>
         </svg>
         <div class="tooltip" id="tooltip" hidden></div>
 
@@ -281,6 +282,6 @@
   <script src="cost.js?v=2026-12-15.2"></script>
   <script src="home.js?v=2026-12-16.1"></script>
   <script src="basemap.js?v=2026-12-16.1"></script>
-  <script src="app.js?v=2026-12-16.4"></script>
+  <script src="app.js?v=2026-12-16.5"></script>
 </body>
 </html>

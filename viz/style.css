@@ -125,6 +125,7 @@ button, select {
   flex: none; font-size: var(--fs-4); padding: 2px 10px; border-radius: var(--radius);
   background: var(--banner-bg); color: var(--banner-ink);
 }
+#load-notice { flex: 0 1 auto; max-width: 34rem; padding: 4px 10px; overflow-wrap: anywhere; }
 
 /* ---- home page ---- */
 .home { display: none; font-size: 16px; }

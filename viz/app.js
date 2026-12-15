@@ -302,20 +302,24 @@
     }
     const pos = new Map(), badges = [], expandedBg = [];
     const mutualHere = P.meetings[h].mutual;
+    // the church mark stays in sight: agents there stand around it, and their badge sits at its upper right corner
+    const br = clamp(0.5 * d, 8, 13), badgeOff = cs / 2 + br * 0.75;
+    const churchRoom = ((cs * 0.6 + ra + 2) / stepR) ** 2 - 0.5;         // slots left empty in the middle of the spiral
     for (const [loc, members] of groups) {
+      const atChurch = loc === CHURCH, room = atChurch ? Math.max(0, churchRoom) : 0;
       const [ax, ay] = screen(P.locXY.get(loc));
       const slotNow = P.slotOf[h];
       const maxSlot = d3.max(members, (a) => slotNow[a]);
-      const radius = stepR * Math.sqrt(maxSlot + 1.5) + ra;
+      const radius = stepR * Math.sqrt(maxSlot + 1.5 + room) + ra;
       const crowded = members.length > 1 && radius > 1.5 * d;
       // a selected agent is never hidden in a badge (e.g. restored from the URL, or opened from a dialogue)
       if (crowded && !S.expanded.has(loc) && !members.includes(S.selected)) {
-        badges.push({ loc, n: members.length, x: ax, y: ay, meet: mutualHere.some((m) => m[2] === loc) });
+        badges.push({ loc, n: members.length, x: ax + (atChurch ? badgeOff : 0), y: ay - (atChurch ? badgeOff : 0), meet: mutualHere.some((m) => m[2] === loc) });
         continue;
       }
       if (crowded) expandedBg.push({ loc, x: ax, y: ay, r: radius + ra });
       for (const aid of members) {
-        const i = slotNow[aid], rr = stepR * Math.sqrt(i + 0.5), th = i * GOLDEN;
+        const i = slotNow[aid], rr = stepR * Math.sqrt(i + 0.5 + room), th = i * GOLDEN;
         pos.set(aid, { x: ax + rr * Math.cos(th), y: ay + rr * Math.sin(th), top: crowded, ax, ay });
       }
     }
@@ -378,7 +382,6 @@
     }
 
     // badges for crowded places
-    const br = clamp(0.5 * d, 8, 13);
     const bg = L.badges.selectAll("g.badge").data(badges, (b) => b.loc).join((enter) => {
       const e = enter.append("g").attr("class", "badge");
       e.append("circle").attr("class", "body");
@@ -430,6 +433,7 @@
 
   function renderSide() {
     const P = S.prep, D = S.data;
+    if (!D) return;
     const evBox = $("side-event");
     evBox.replaceChildren(el("div", "side-label", "Event of the day"));
     const ev = D.shared_memory?.event;
@@ -480,12 +484,13 @@
   // ---- title bar, question line ---------------------------------------------------------------------------
   function renderLede() {
     const D = S.data, pick = $("run-picker");
-    if (!D || S.view === "home") return;
+    if (S.view === "home") return;
     $("view-question").textContent = T.QUESTIONS[S.view];
     const oneRun = S.view !== "factors";           // the factors page compares runs and has no run to choose
     pick.hidden = !oneRun;
-    $("run-about").textContent = oneRun ? T.aboutRun(D.metrics?.factors) : window.FactorsView?.about() || "";
-    $("mock-banner").hidden = !oneRun || !D.run?.mock;
+    $("run-about").textContent = oneRun ? (D ? T.aboutRun(D.metrics?.factors) : "") : window.FactorsView?.about() || "";
+    $("mock-banner").hidden = !oneRun || !D?.run?.mock;
+    if (!D) return;                                // the first run could not be read: loadFailed says so
     pick.value = D.run.name;
     pick.title = D.run.name;
   }
@@ -565,7 +570,7 @@
     return (hh) => left + ((hh - 6) / 15) * width;
   }
   function renderTimebar() {
-    if (!TIME_VIEWS.has(S.view)) return;
+    if (!S.prep || !TIME_VIEWS.has(S.view)) return;
     const P = S.prep, x = sliderGeometry();
     // two bars per hour, side by side: mutual meetings and dialogues (kept apart: one meeting can yield a dialogue)
     const rows = HOURS.flatMap((hh) => [
@@ -634,11 +639,19 @@
   async function loadRun(name, opts = {}) {
     const ticket = ++loading;
     const row = S.index.find((r) => r.name === name) || S.index.find((r) => r.name === DEFAULT_RUN) || S.index[0];
-    const data = await getJSON(`data/${row.file}`);
+    let data;
+    try {
+      data = await getJSON(`data/${row.file}`);
+    } catch (err) {
+      if (ticket === loading) loadFailed(row.name, opts, err);
+      return;
+    }
     if (ticket !== loading) return;                // another run was asked for in the meantime
+    notice(name && row.name !== name ? `The link asks for a run that is not here (${name}). Showing ${T.runName(row.name)} instead.` : "");
     S.data = data;
     S.prep = prepare(S.data);
-    S.selected = opts.a && S.prep.agentBy.has(opts.a) ? opts.a : null;
+    // `a` comes from a link; `keep` is the agent selected in the run before, kept if it also ran here (pilots run 5 or 15)
+    S.selected = opts.a && S.prep.agentBy.has(opts.a) ? opts.a : S.prep.ran.includes(opts.keep) ? opts.keep : null;
     S.hovered = null;
     S.expanded.clear();
     S.dialogue = opts.d || null; S.dialogueFrom = null; S.focus = null; S.fact = null;
@@ -654,6 +667,19 @@
     renderTimebar();
     setHour(opts.h ?? 6, false);
     if (opts.v && opts.v !== S.view) setView(opts.v, true);
+  }
+
+  function notice(text) {
+    $("load-notice").textContent = text;
+    $("load-notice").hidden = !text;
+  }
+  /* The run could not be read: say so, and go on showing the run that was open, if there was one. */
+  function loadFailed(name, opts, err) {
+    console.warn(`${name} could not be loaded: ${err.message}`);
+    if (S.view === "home" && !opts.v) return;      // loaded in the background: nobody asked for it yet
+    if (opts.v && (S.view === "home" || !S.data)) setView(opts.v, true);      // the page that was asked for; home has no notice
+    $("run-picker").value = S.data ? S.data.run.name : name;
+    notice(`${T.runName(name)} could not be loaded. ${S.data ? `Still showing ${T.runName(S.data.run.name)}.` : "Reload the page to try again, or choose another run."}`);
   }
 
   const zoom = d3.zoom().scaleExtent([0.05, 40]).on("zoom", (ev) => { S.t = ev.transform; render(); });   // real limits: zoomLimits()
@@ -702,7 +728,7 @@
     $("next").onclick = () => setHour(S.hour + 1);
     $("play").onclick = () => play(!S.playing);
     $("speed").onchange = (e) => { S.speed = +e.target.value; if (S.playing) play(true); };
-    $("run-picker").onchange = (e) => { play(false); loadRun(e.target.value, { h: S.hour }); };
+    $("run-picker").onchange = (e) => { play(false); loadRun(e.target.value, { h: S.hour, keep: S.selected }); };
     document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
     document.addEventListener("keydown", (e) => {
       const tag = e.target.tagName;

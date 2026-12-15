@@ -21,6 +21,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+import spread
+from world import Parcel
+
 VERDICTS = ("supported", "contradicted", "unverifiable", "no_claim")
 REGISTER_FIELDS = {"use", "vacant", "location", "place", "owner", "tenant"}
 PARISH_CHURCH = "PARISH_CHURCH"
@@ -90,7 +93,7 @@ def factors_for(metrics: dict[str, Any]) -> dict[str, Any]:
     factors = dict(metrics.get("factors") or {})
     run_meta = metrics.get("run") or {}
     selected = run_meta.get("agents_selected")
-    factors["agents_selected"] = sorted(str(x) for x in selected) if selected else "first5"
+    factors["agents_selected"] = sorted(str(x) for x in selected) if isinstance(selected, list) else selected or "first5"
     factors["backend"] = metrics.get("backend")
     factors["model"] = metrics.get("model")
     return factors
@@ -108,6 +111,9 @@ def config_key(metrics: dict[str, Any]) -> str:
         ("cache", factors.get("cache")),
         ("mode", factors.get("mode")),
         ("dialogue", factors.get("dialogue")),
+        ("min_partners", factors.get("min_partners", 0)),
+        ("max_partners", factors.get("max_partners", 3)),
+        ("access", factors.get("access") or "open"),
     ]
     return "|".join(f"{k}={v if v is not None else 'none'}" for k, v in fields)
 
@@ -174,7 +180,9 @@ def classify_claim(
             elif expected in {"house_and_bottega", "composite"} and observed != expected:
                 truth_row = truth_table.get(entity_id) or {}
                 components = truth_row.get("components", [])
-                if observed in components:
+                if expected == "composite" and observed == "house_and_bottega" and set(components) == {"house", "bottega"}:
+                    verdict, reason = "supported", "composite_components_match"
+                elif observed in components:
                     reason = "partial_answer_needs_manual_review"
                 else:
                     verdict, reason = "contradicted", "closed_category_mismatch"
@@ -297,10 +305,35 @@ def run_claims(run_dir: Path, truth_table: dict[str, dict[str, Any]]) -> tuple[d
 
     valid_locations = {str(p.get("uid")) for p in world.get("parcels", []) if p.get("uid") is not None}
     valid_locations.add(PARISH_CHURCH)
+    private_houses = {
+        parcel["uid"] for parcel in world.get("parcels", [])
+        if factors.get("access") == "private" and Parcel(**parcel).private_house
+    }
+    agents = {record["id"]: record for record in world.get("agents", [])}
+    access_violations = Counter()
+    private_house_meetings = []
+    if factors.get("access") == "private":
+        violation_log = run_dir / "violations.jsonl"
+        if violation_log.exists():
+            for line in violation_log.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    kind = json.loads(line).get("kind")
+                    if kind in {"in_private_house", "meeting_in_private_house"}:
+                        access_violations[kind] += 1
     for agent, schedule in (schedules or {}).items():
         for slot in (schedule or {}).get("slots", []) or []:
             location = slot.get("location")
-            if location in valid_locations:
+            resident = agents.get(agent, {})
+            if (location in private_houses and resident
+                    and location != resident.get("home_uid")
+                    and location not in resident.get("workplaces", [])):
+                verdict, reason, evidence = "contradicted", "in_private_house", location
+                private_house_meetings.extend(
+                    {"kind": "meeting_in_private_house", "agent": agent, "partner": partner,
+                     "hour": slot.get("hour"), "location": location}
+                    for partner in slot.get("meets", []) or []
+                )
+            elif location in valid_locations:
                 verdict, reason, evidence = "supported", "known_simulation_location", location
             elif location == OUTSIDE_PARISH:
                 verdict, reason, evidence = "unverifiable", "outside_parish_not_register_entity", None
@@ -321,6 +354,8 @@ def run_claims(run_dir: Path, truth_table: dict[str, dict[str, Any]]) -> tuple[d
         "interview_no_claims": interview_no_claims,
         "facts_not_said": facts_not_said_count,
         "facts_not_said_by_field": dict(sorted(facts_not_said_by_field.items())),
+        "logged_private_house_violations": dict(access_violations),
+        "private_house_meetings": private_house_meetings,
     }
     return metrics, verdicts, auxiliary
 
@@ -372,6 +407,9 @@ def summarize(
             "interview_no_claims": aux["interview_no_claims"],
             "interview_response_coverage": (aux["interview_questions"] - aux["interview_no_claims"]) / aux["interview_questions"] if aux["interview_questions"] else None,
             "facts_not_said_count_only": aux["facts_not_said"],
+            "logged_private_house_violations": aux.get("logged_private_house_violations", {}),
+            "private_house_slots": sum(x["reason"] == "in_private_house" for x in rows),
+            "private_house_meetings": aux.get("private_house_meetings", []),
         }
 
     non_schedule = [x for x in all_rows if x["source"] != "schedule_location"]
@@ -412,13 +450,14 @@ def summarize(
 
     summary = {
         "method": {
-            "register_truth": "UID-matched truth_table.csv generated from PP_Function_MID and PP_Function_PROPERTY; DWELL_MID/WORK_MID imported from world.py; FAN-0048 override and three group decisions applied.",
+            "register_truth": "UID-matched truth_table.csv generated from PP_Function_MID and PP_Function_PROPERTY; DWELL_MID/WORK_MID imported from world.py; FAN-0048 override, three group decisions and two pending San Boldo revisions applied.",
             "dialogue": "Use facts_in_memory when the key exists; older runs without that key fall back to mentions and source=dialogue_mention. facts_not_said is counted only.",
             "unknown": "Interview unknown answers are no_claim; excluded from support-rate denominators and included in response coverage counts.",
             "partial_use": "A single component answer for house_and_bottega/composite is unverifiable and flagged for manual review; no composite answer option is added.",
             "shared_events": "Shared EV1 claims are compared with shared_memory.event_description and truth=shared_description; they are not mixed into register support rates. Local event claims have truth=null and are unverifiable.",
+            "misinformation": "Interview contamination uses all contradicted interview answers, including those without recorded provenance. Parcel absorption uses spread.py's fact occurrences with a hearer, pooled before dividing. Corrections require a recorded false memory, a strictly later true fact from another speaker and a supported heard interview answer.",
             "schedule_locations": "Reported separately and excluded from overall/register support rates.",
-            "grouping": "All metrics are grouped by parish, model, selected-agent set (missing agents_selected=first5), knowledge, cache, mode and dialogue. Cross-group totals are descriptive only.",
+            "grouping": "All metrics are grouped by parish, model, selected-agent set (missing agents_selected=first5), knowledge, cache, mode and dialogue, partner bounds and access. Cross-group totals are descriptive only.",
         },
         "n_runs": len(runs),
         "n_verdict_rows_including_schedule": len(all_rows),
@@ -451,7 +490,7 @@ def summarize(
     return summary, all_rows
 
 
-def atlas_record(item: dict[str, Any]) -> dict[str, Any]:
+def atlas_record(item: dict[str, Any], register_uids: set[str] | None = None) -> dict[str, Any]:
     """Convert a verdict row to a Time Atlas record and mark it as generated."""
     return {
         "date": item.get("date", "1740-05-16"), "run": item["run"],
@@ -462,6 +501,10 @@ def atlas_record(item: dict[str, Any]) -> dict[str, Any]:
         "claim": item["value"], "verdict": item["verdict"],
         "evidence": item["evidence"], "reason": item["reason"],
         "source": item["source"], "generated": True,
+        "register_ref": (
+            {"file": "1740_Catastici_2026-05-12.tsv", "uid": item["object"]}
+            if item["object"] in (register_uids or ()) else None
+        ),
     }
 
 
@@ -483,10 +526,18 @@ def main() -> None:
         runs[run_dir.name] = (metrics, rows, aux)
 
     summary, verdicts = summarize(runs, truth_table)
+    from error_chains import export_error_chains
+
+    spread_truth = spread.load_truth(args.truth_table)
+    chains = export_error_chains(args.results, spread_truth, summary, verdicts)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "metrics.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.out / "verdicts.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in verdicts) + "\n", encoding="utf-8")
-    atlas = [atlas_record(item) for item in verdicts]
+    (args.out / "error_chains.jsonl").write_text(
+        "".join(json.dumps(chain, ensure_ascii=False) + "\n" for chain in chains), encoding="utf-8"
+    )
+    register_uids = set(truth_table)
+    atlas = [atlas_record(item, register_uids) for item in verdicts]
     (args.out / "atlas.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in atlas) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

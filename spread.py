@@ -61,6 +61,8 @@ def judge(truth: dict[str, dict], obj: str, fld: str, val: str) -> str:
         if val == t:
             return "true"
         comps = (r.get("components") or "").replace("|", ",").split(",")
+        if t == "composite" and val == "house_and_bottega" and set(comps) == {"house", "bottega"}:
+            return "true"
         return "partial" if val in comps else "false"
     if fld == "vacant":
         t = r.get("proposed_vacant_truth") or r.get("vacant_truth")

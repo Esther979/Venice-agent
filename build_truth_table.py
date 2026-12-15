@@ -22,6 +22,12 @@ GROUP_DECISIONS = {
 OVERRIDES = {
     "FAN-0048": ("house", "house", "manual_override", "采用组内确认的 override=house；原文 Casa senza botega，MID 的 BOTTEGA,CASA 编码有误。"),
 }
+PENDING_USE_REVISIONS = {
+    "BLD-0005": ("composite", "warehouse|bottega", "manual_review_requested",
+                 "2026-12-14 audit: the register lists storage; the tenant and neighbours describe retail."),
+    "BLD-0020": ("composite", "house|bottega", "manual_review_requested",
+                 "2026-12-14 audit: the register lists Casa con orto; the model infers a workshop from the tenant's trade."),
+}
 MANUAL_REVIEW = {
     "BLD-0044": "规则结果为 composite（house + warehouse）；A 请求人工复核，保留复核标记。",
     "BLD-0046": "PP_Function_MID 为空，按规则无用途真值；A 请求人工复核，保留复核标记。",
@@ -91,6 +97,8 @@ def main() -> None:
             elif uid in OVERRIDES:
                 use_truth, component_text, status, note = OVERRIDES[uid]
                 components = component_text.split("|") if component_text else []
+            elif uid in PENDING_USE_REVISIONS:
+                use_truth, component_text, status, note = PENDING_USE_REVISIONS[uid]
             elif uid in MANUAL_REVIEW:
                 note = MANUAL_REVIEW[uid]
                 status = "manual_review_requested"

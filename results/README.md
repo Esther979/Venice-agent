@@ -22,3 +22,18 @@ Do not pool runs of different models or different agent sets: filter on `model` 
 | 2026-12-11 11:33-11:52 | 4 | deepseek-ai/DeepSeek-V4.1-Flash-1017, reasoning off | the same 15 agents | first runs with the v15 factors (amendment 2026-12-11): `--min-partners 2` three times, `--min-partners 3` once; local, coordinated, dialogue on. The remaining two `--min-partners 3` and the three `--access private` runs are still to do, so P11 and P13 were not judged yet |
 | 2026-12-11 17:05-18:30 | 9 | deepseek-ai/DeepSeek-V4.1-Flash-1017, reasoning off | 15 agents (5 runs); all 52 (4 runs) | completes the v15 design: `--min-partners 3` twice more (3 runs each at levels 0, 2, 3), `--access private` three times; then the first full-parish runs of the four baseline configurations (local coordinated dialogue on; local dialogue off; shared coordinated; shared independent), one run each. P11 judged (holds), P13 judged (refuted on the seat-share criterion), P12 still too few facts per bin. `verify.py` has not yet been run on these nine runs (register column empty) |
 | 2026-12-14 | 0 | – | – | no runs. Post hoc amendment in `predictions.md`: of the 8 false facts in all 36 runs, 5 are BLD-0005 ("Magazen da Salumi", truth `warehouse`) said to be a `bottega`, a category boundary and not a false belief. Proposed truth-table row (B): BLD-0005 `composite`, components `warehouse|bottega`. Until the row is changed the published tables show the pre-registered count (8); after it, both counts are reported |
+
+## Validation audits · 2026-12-15
+
+- README step 2: inspected A1–A18, A49 and A51 from the archived 52-agent
+  run ending `20261211-172627` against the public Catastici TSV (San Boldo
+  rows only, GitHub blob `03da4107d203eea194429f1b93157688ac22a59c`).
+  Result: **18/20**, below the 19/20 gate. A49 and A51 are called parish
+  inhabitants and then described as living outside it. See
+  [identity_audit.tsv](../validation/identity_audit.tsv) for the source UIDs.
+- README step 7: selected A49 on BLD-0005 and A17 on BLD-0020, then sampled
+  18 additional non-unknown answers from the same run with seed 20261215.
+  [interview_audit_sample.tsv](../validation/interview_audit_sample.tsv)
+  lists the answer keys and normalized values. Raw replies or the parsed
+  response objects before normalization are unavailable in the archive.
+  The 18/20 gate remains unscored.

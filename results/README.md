@@ -32,6 +32,9 @@ Do not pool runs of different models or different agent sets: filter on `model` 
   Result: **18/20**, below the 19/20 gate. A49 and A51 are called parish
   inhabitants and then described as living outside it. See
   [identity_audit.tsv](../validation/identity_audit.tsv) for the source UIDs.
+  Re-audit of 2026-12-15 with the fixed identity template (`world.py`, rebuilt with
+  `build_world` and `build_identities`, no run repeated): **20/20**, gate met. Runs
+  archived before 2026-12-15 keep the old sentence for A49 and A51 and the 18/20 result.
 - README step 7: selected A49 on BLD-0005 and A17 on BLD-0020, then sampled
   18 additional non-unknown answers from the same run with seed 20261215.
   [interview_audit_sample.tsv](../validation/interview_audit_sample.tsv)

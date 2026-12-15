@@ -180,6 +180,7 @@ def main() -> None:
     dialogues: list[dict] = saved.get("dialogues", [])
     dialogues_attempted: set[tuple[str, str]] = {tuple(p) for p in saved.get("dialogues_attempted", [])}
     answers: dict[str, dict[str, dict[str, str]]] = saved.get("answers", {})
+    answers_raw: dict[str, list] = saved.get("answers_raw", {})     # the model's answers before normalisation (audit)
     interviews_attempted: set[str] = set(saved.get("interviews_attempted", []))
 
     if saved:
@@ -227,7 +228,7 @@ def main() -> None:
             "heard": {a: {f"{o}|{f}": v for (o, f), v in h.items()} for a, h in heard.items()},
             "talked": sorted(sorted(p) for p in talked),
             "dialogues": dialogues, "dialogues_attempted": sorted(dialogues_attempted),
-            "answers": answers, "interviews_attempted": sorted(interviews_attempted),
+            "answers": answers, "answers_raw": answers_raw, "interviews_attempted": sorted(interviews_attempted),
             "counters": dict(counters), "usage": {ph: dict(u) for ph, u in usage.items()}})
     snapshot(saved.get("phase", "shared"))
 
@@ -537,6 +538,7 @@ def main() -> None:
                     fields = PARCEL_FIELDS if kind == "parcel" else EVENT_FIELDS
                     got[obj] = {f: normalise_answer(kind, f, item.get(f), world) for f in fields}
             answers[aid] = got
+            answers_raw[aid] = r["answers"]
             trace.log("interview", "interview_answered", agent=aid,
                       detail={"objects": len(got), "known": sum(v != "unknown" for o in got.values() for v in o.values())})
             snapshot("interview")
@@ -625,6 +627,10 @@ def main() -> None:
     (out / "memories.json").write_text(json.dumps({a: m.entries for a, m in memories.items()}, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "interviews.json").write_text(json.dumps({"objects": objects, "answers": answers, "provenance": provenance,
                                                      "by_object": consistency["by_object"]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "interviews_raw.json").write_text(json.dumps({
+        "note": "the model's interview answers as parsed from its JSON, before normalise_answer (2026-12-15, for the "
+                "normalisation audit of README step 7); interviews.json holds the normalised values",
+        "answers": answers_raw}, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "violations.jsonl").write_text("\n".join(json.dumps(v, ensure_ascii=False) for v in all_viol), encoding="utf-8")
     (out / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     snapshot("done")

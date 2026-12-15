@@ -92,7 +92,9 @@ it were absent. The shared event description is never regenerated. Test offline:
 6. **Full parish, 3 runs per configuration:** shared-implicit, shared-explicit, local with dialogue on, local with dialogue off
    (all coordinated), plus independent once for P1.
 7. **Audit the instrument.** Take 20 interview answers from `interviews.json` and check by hand that the normalised value
-   is what the model meant. Gate: at least 18 of 20.
+   is what the model meant. Gate: at least 18 of 20. Since 2026-12-15 every run also writes `interviews_raw.json`, the
+   model's answers as parsed from its JSON before `normalise_answer`; runs archived before that date have only the
+   normalised values, so the audit uses a run from this date on.
 8. **Compare with predictions.** `python summarize.py` (add `runs` to include your own runs, `--out results/summary.md`
    to write it) reads every `metrics.json`, averages the runs of each configuration, joins B's
    `validation/metrics.json` when present, and prints the table predicted, measured, refuted or not for P1-P10.

@@ -33,6 +33,10 @@ def export_error_chains(results, truth, summary, verdicts):
         totals["contradicted_missing_provenance"] += sum(r["provenance"] is None for r in contradicted)
 
         analysis = spread.analyse(results / run, truth)
+        spread_metrics = analysis["misinformation"] if analysis else {}
+        hop_counts = {key: spread_metrics.get(key, 0) for key in ("two_hop", "false_two_hop")}
+        summary["per_run"][run].update(hop_counts)
+        totals.update(hop_counts)
         facts = analysis["facts"] if analysis else []
         occurrences = {fact_key(f): f for f in facts}
         memories = json.loads((results / run / "memories.json").read_text(encoding="utf-8")) if facts and (results / run / "memories.json").exists() else {}
@@ -103,6 +107,8 @@ def export_error_chains(results, truth, summary, verdicts):
             "contradicted_missing_provenance": counts["contradicted_missing_provenance"],
             "contamination_share": ratio(counts["contradicted_heard"], counts["contradicted_answers"]),
             "corrections": counts["corrections"],
+            "two_hop": counts["two_hop"],
+            "false_two_hop": counts["false_two_hop"],
         }
         for label in ("false", "true"):
             observed = counts[f"{label}_facts_with_hearer"]

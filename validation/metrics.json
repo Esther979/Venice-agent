@@ -334,6 +334,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -450,6 +452,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -566,6 +570,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -682,6 +688,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 1,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -798,6 +806,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -914,6 +924,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": 0.0,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1030,6 +1042,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1146,6 +1160,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1262,6 +1278,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1378,6 +1396,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1494,6 +1514,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1610,6 +1632,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1726,6 +1750,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 1,
         "false_facts_absorbed": 0,
         "false_absorption_rate": 0.0,
@@ -1842,6 +1868,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -1958,6 +1986,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": 0.0,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -2074,6 +2104,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -2190,6 +2222,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -2306,6 +2340,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -2422,6 +2458,8 @@
         "contradicted_missing_provenance": 0,
         "contamination_share": null,
         "corrections": 0,
+        "two_hop": 0,
+        "false_two_hop": 0,
         "false_facts_with_hearer": 0,
         "false_facts_absorbed": 0,
         "false_absorption_rate": null,
@@ -2496,7 +2534,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261109-113758": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A17,A3,A49,A51|knowledge=local|cache=none|mode=coordinated|dialogue=off|min_partners=0|max_partners=3|access=open",
@@ -2562,7 +2602,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261110-201625": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=off|min_partners=0|max_partners=3|access=open",
@@ -2628,7 +2670,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261110-215547": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=off|min_partners=0|max_partners=3|access=open",
@@ -2694,7 +2738,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261110-221029": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=off|min_partners=0|max_partners=3|access=open",
@@ -2760,7 +2806,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-off_openai_20261211-175236": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=all|knowledge=local|cache=none|mode=coordinated|dialogue=off|min_partners=0|max_partners=3|access=open",
@@ -2826,7 +2874,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_acc-private_openai_20261211-171846": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=private",
@@ -2892,7 +2942,9 @@
       "facts_not_said_count_only": 5,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_acc-private_openai_20261211-171848": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=private",
@@ -2958,7 +3010,9 @@
       "facts_not_said_count_only": 8,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_acc-private_openai_20261211-172626": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=private",
@@ -3024,7 +3078,9 @@
       "facts_not_said_count_only": 4,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-113312": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=2|max_partners=3|access=open",
@@ -3090,7 +3146,9 @@
       "facts_not_said_count_only": 6,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 1,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-113314": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=2|max_partners=3|access=open",
@@ -3156,7 +3214,9 @@
       "facts_not_said_count_only": 8,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-114340": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=2|max_partners=3|access=open",
@@ -3222,7 +3282,9 @@
       "facts_not_said_count_only": 8,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-114342": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=3|max_partners=3|access=open",
@@ -3288,7 +3350,9 @@
       "facts_not_said_count_only": 7,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-170554": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=3|max_partners=3|access=open",
@@ -3354,7 +3418,9 @@
       "facts_not_said_count_only": 9,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-170556": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=3|max_partners=3|access=open",
@@ -3420,7 +3486,9 @@
       "facts_not_said_count_only": 4,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-152619": {
       "config": "parish=San Boldo|model=mistralai/Mistral-Small-3.2-24B-Instruct-2506|agents=first5|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3486,7 +3554,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-153956": {
       "config": "parish=San Boldo|model=mistralai/Mistral-Small-3.2-24B-Instruct-2506|agents=first5|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3552,7 +3622,9 @@
       "facts_not_said_count_only": 2,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-154850": {
       "config": "parish=San Boldo|model=mistralai/Mistral-Small-3.2-24B-Instruct-2506|agents=first5|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3618,7 +3690,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261109-111952": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=first5|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3684,7 +3758,9 @@
       "facts_not_said_count_only": 2,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261109-113414": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A17,A3,A49,A51|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3750,7 +3826,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-201052": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3816,7 +3894,9 @@
       "facts_not_said_count_only": 15,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-214851": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3882,7 +3962,9 @@
       "facts_not_said_count_only": 7,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261110-220204": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -3948,7 +4030,9 @@
       "facts_not_said_count_only": 6,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261211-172627": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=all|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4014,7 +4098,9 @@
       "facts_not_said_count_only": 46,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112152": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4080,7 +4166,9 @@
       "facts_not_said_count_only": 6,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=all|knowledge=local|cache=none|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4146,7 +4234,9 @@
       "facts_not_said_count_only": 38,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261001-150905": {
       "config": "parish=San Boldo|model=mistralai/Mistral-Small-3.2-24B-Instruct-2506|agents=first5|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4212,7 +4302,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261001-151757": {
       "config": "parish=San Boldo|model=mistralai/Mistral-Small-3.2-24B-Instruct-2506|agents=first5|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4278,7 +4370,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261109-113414": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A17,A3,A49,A51|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4344,7 +4438,9 @@
       "facts_not_said_count_only": 1,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-201052": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4410,7 +4506,9 @@
       "facts_not_said_count_only": 1,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-214851": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4476,7 +4574,9 @@
       "facts_not_said_count_only": 6,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261110-220204": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4542,7 +4642,9 @@
       "facts_not_said_count_only": 6,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_coordinated_dlg-on_openai_20261211-175237": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=all|knowledge=shared|cache=implicit|mode=coordinated|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4608,7 +4710,9 @@
       "facts_not_said_count_only": 11,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_independent_dlg-on_openai_20261109-113758": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A17,A3,A49,A51|knowledge=shared|cache=implicit|mode=independent|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4674,7 +4778,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_independent_dlg-on_openai_20261110-201625": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=independent|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4740,7 +4846,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_independent_dlg-on_openai_20261110-215547": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=independent|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4806,7 +4914,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_independent_dlg-on_openai_20261110-221029": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=A1,A10,A11,A17,A22,A3,A31,A32,A33,A4,A49,A5,A50,A51,A6|knowledge=shared|cache=implicit|mode=independent|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4872,7 +4982,9 @@
       "facts_not_said_count_only": 0,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     },
     "San_Boldo_shared-implicit_independent_dlg-on_openai_20261211-181544": {
       "config": "parish=San Boldo|model=deepseek-ai/DeepSeek-V4.1-Flash-1017|agents=all|knowledge=shared|cache=implicit|mode=independent|dialogue=on|min_partners=0|max_partners=3|access=open",
@@ -4938,7 +5050,9 @@
       "facts_not_said_count_only": 1,
       "logged_private_house_violations": {},
       "private_house_slots": 0,
-      "private_house_meetings": []
+      "private_house_meetings": [],
+      "two_hop": 0,
+      "false_two_hop": 0
     }
   },
   "interview_response_coverage": {

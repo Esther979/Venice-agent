@@ -13,6 +13,7 @@
   let cache = { run: null };                      // indexes for the loaded run
   const ui = { agent: "", place: "", thisHour: false, notSaid: false };
 
+  const T = window.Terms;
   const $ = (id) => document.getElementById(id);
   const hh = (h) => `${String(h).padStart(2, "0")}:00`;
   const keyOf = (d) => `${d.a}|${d.b}|${d.hour}`;
@@ -62,7 +63,7 @@
       sel.value = values.some((v) => v.value === current) ? current : "";
     };
     fill($("dlg-agent"), C.people.map((a) => ({ value: a, text: `${a} · ${S.prep.agentBy.get(a)?.name || ""}` })), "All agents", ui.agent);
-    fill($("dlg-place"), C.places.map((p) => ({ value: p, text: p })), "All places", ui.place);
+    fill($("dlg-place"), C.places.map((p) => ({ value: p, text: T.capital(T.place(p)) })), "All places", ui.place);
     $("dlg-hour").checked = ui.thisHour;
     $("dlg-notsaid").checked = ui.notSaid;
     $("dlg-notsaid").disabled = !C.checked;
@@ -101,7 +102,7 @@
       top.append(el("span", "mono", hh(d.hour)), el("span", "dlg-pair", `${d.a} ↔ ${d.b}`));
       if ((d.facts_not_said || []).length) top.append(el("span", "flag", `${d.facts_not_said.length} not said`));
       const kept = d.facts_in_memory ? `${d.facts_in_memory.length} facts stored` : `${(d.mentions || []).length} listed`;
-      btn.append(top, el("span", "dlg-row-meta", `${d.location} · ${d.lines.length} lines · ${kept}`));
+      btn.append(top, el("span", "dlg-row-meta", `${T.capital(T.place(d.location))} · ${d.lines.length} lines · ${kept}`));
       btn.onclick = () => open(k, { jumpHour: true });
       li.append(btn);
       ul.append(li);
@@ -109,8 +110,9 @@
   }
 
   // ---- middle: transcript ------------------------------------------------------------------------------------
+  const nameOf = (id) => (api.S.prep.parcelBy.has(id) ? id : T.place(id));   // parcels keep their number in running text
   function tagFor(id) {
-    const t = el("button", "id-tag", id);
+    const t = el("button", "id-tag", nameOf(id));
     t.type = "button";
     t.dataset.id = id;
     t.onmouseenter = (e) => showTip(e, id);
@@ -149,7 +151,7 @@
       return;
     }
     const head = el("div", "dlg-head");
-    head.append(el("div", "dlg-title", `${hh(d.hour)} · ${d.location}`));
+    head.append(el("div", "dlg-title", `${hh(d.hour)} · ${T.capital(T.placeFull(d.location))}`));
     const meta = el("div", "muted");
     meta.append(`${d.a} ↔ ${d.b} · ${d.lines.length} lines. `);
     if (S.dialogueFrom != null && S.dialogueFrom !== d.hour) {
@@ -178,7 +180,7 @@
     const b = el("button", `fact${extraCls ? ` ${extraCls}` : ""}${S.fact === f ? " focused" : ""}`);
     b.type = "button";
     const p = parseFact(f);
-    b.append(el("span", "fact-about", p.about), ` ${p.field} = `, el("strong", null, p.value));
+    b.append(el("span", "fact-about", nameOf(p.about)), ` ${T.field(p.field)} = `, el("strong", null, T.value(p.value)));
     b.onclick = () => { S.focus = p.about; S.fact = f; render(); };
     return b;
   }
@@ -202,7 +204,7 @@
           for (const f of facts) g.append(factButton(f.raw));
           if (new Set(facts.map((f) => f.value)).size > 1) {
             const flag = el("span", "flag", "several values");
-            flag.title = `${about} ${field} has more than one value here. They may be different activities, or the agents disagree.`;
+            flag.title = `${nameOf(about)}: ${T.field(field)} has more than one value here. They may be different activities, or the agents disagree.`;
             g.append(flag);
           }
           sec.append(g);
@@ -235,7 +237,7 @@
     const ul = el("ul", "raw-list");
     for (const m of mentions) {
       const li = el("li");
-      li.append(tagFor(String(m.about)), ` ${m.field}: `, el("span", "mono", String(m.value)));
+      li.append(tagFor(String(m.about)), ` ${T.field(m.field)}: `, el("span", "mono", T.value(m.value)));
       ul.append(li);
     }
     raw.append(ul);
@@ -253,9 +255,9 @@
     const ev = D.shared_memory?.event;
     if (ev && ev.id === id) {
       const desc = D.shared_memory?.event_description;
-      const lines = [`${ev.name} (${ev.date})`];
+      const lines = [`${ev.name} (${T.dateText(ev.date)})`];
       lines.push(desc
-        ? `Common description (shared knowledge): ${desc.location}, ${desc.start_hour}:00 to ${desc.end_hour}:00, ${String(desc.kind).replace(/\+/g, " and ")}.`
+        ? `Common description (shared knowledge): ${T.place(desc.location)}, ${desc.start_hour}:00 to ${desc.end_hour}:00, ${String(desc.kind).replace(/\+/g, " and ")}.`
         : "No common description: with local knowledge each agent imagines the event.");
       return { kind: "event", lines };
     }
@@ -271,14 +273,14 @@
       return;
     }
     const o = describeObject(id);
-    card.append(el("h3", null, `${id}${o.label ? ` · ${o.label}` : ""}`));
+    card.append(el("h3", null, `${T.capital(nameOf(id))}${o.label ? ` · ${o.label}` : ""}`));
     for (const line of o.lines) card.append(el("div", o.kind === "parcel" ? "register-line" : "card-text", line));
 
     const said = (d.mentions || []).filter((m) => String(m.about) === id);
     if (said.length) {
       card.append(el("div", "side-label", "Said about it in this dialogue (model's list)"));
       const ul = el("ul", "raw-list");
-      for (const m of said) ul.append(el("li", null, `${m.field}: ${m.value}`));
+      for (const m of said) ul.append(el("li", null, `${T.field(m.field)}: ${T.value(m.value)}`));
       card.append(ul);
     }
 
@@ -299,7 +301,7 @@
     const S = api.S;
     const wrap = el("div", "follow");
     wrap.append(el("h3", null, "Follow this fact"));
-    wrap.append(el("div", "follow-fact mono", f.raw));
+    wrap.append(el("div", "follow-fact mono", T.fact(f.raw)));
     if (!C.checked) {
       wrap.append(el("p", "hint", "Not available: this run predates the fact filter."));
       return wrap;
@@ -310,7 +312,7 @@
     for (const d of ds) {
       const li = el("li");
       const k = keyOf(d);
-      const b = el("button", "linklike", `${hh(d.hour)} · ${d.a} ↔ ${d.b} · ${d.location}`);
+      const b = el("button", "linklike", `${hh(d.hour)} · ${d.a} ↔ ${d.b} · ${T.place(d.location)}`);
       b.type = "button";
       b.onclick = () => open(k, { jumpHour: true, keepFocus: true });
       li.append(b);
@@ -326,7 +328,7 @@
     const asked = Object.prototype.hasOwnProperty.call(iv.objects || {}, f.about);
     wrap.append(el("div", "side-label", "End-of-day interview"));
     if (!asked) {
-      wrap.append(el("p", "hint", `${f.about} was not asked about in the interview.`));
+      wrap.append(el("p", "hint", `${T.capital(nameOf(f.about))} was not asked about in the interview.`));
       return wrap;
     }
     const want = choices(f.value);
@@ -339,7 +341,7 @@
       const match = MULTI.has(f.field) ? [...want].every((c) => got.has(c)) && want.size > 0 : String(v) === f.value;
       if (match) n += 1;
       const li = el("li", match ? "match" : null);
-      li.append(el("span", "mono", aid), ` ${String(v)}`);
+      li.append(el("span", "mono", aid), ` ${T.value(v)}`);
       if (match) li.append(el("span", "flag ok", "same value"));
       tbl.append(li);
     }
@@ -353,7 +355,7 @@
     const tip = $("dlg-tip"), box = $("view-dialogue").getBoundingClientRect();
     const o = describeObject(id);
     tip.replaceChildren();
-    if (o.kind !== "parcel") tip.append(el("div", "tip-id", id));   // a register line already starts with the uid
+    if (o.kind !== "parcel") tip.append(el("div", "tip-id", T.capital(nameOf(id))));   // a register line already starts with the uid
     for (const line of o.lines) tip.append(el("div", o.kind === "parcel" ? "register-line" : null, line));
     tip.hidden = false;
     const r = e.target.getBoundingClientRect();

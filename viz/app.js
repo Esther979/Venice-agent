@@ -1,5 +1,6 @@
 /* Venice 1740 replay viewer: page skeleton, map replay, time slider (step 1); the dialogue panel is in dialogue.js,
    the knowledge heatmap in heatmap.js, the protocol trace in protocol.js, the cost view in cost.js.
+   Page questions, run names and the readable form of the data codes are in terms.js.
    Reads only the files export_viz.py writes (viz/data/). Field names follow run_day.py; see viz/PLAN.md.
    Nothing here assumes a parish, a number of agents or a number of parcels. */
 (() => {
@@ -8,6 +9,8 @@
   const CHURCH = "PARISH_CHURCH";
   const OUTSIDE = "OUTSIDE_PARISH";
   const HOURS = d3.range(6, 22);          // constraints.HOURS
+  const TIME_VIEWS = new Set(["map", "dialogue"]);   // the only views that read S.hour, so the only ones with the time bar
+  const T = window.Terms;
   const GOLDEN = Math.PI * (3 - Math.sqrt(5));
   const STEP_MS = 1200;                   // one hour at 1x
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -193,7 +196,6 @@
       + `M${ri},${cy}a${ri},${ri} 0 1 0 ${-2 * ri},0a${ri},${ri} 0 1 0 ${2 * ri},0Z`;
   }
   function useOf(uid) { return S.data.derived?.parcel_use?.[uid] || "other"; }
-  const USE_LABEL = { casa: "house", bottega: "bottega", mixed: "house and workplace", magazzino: "warehouse", other: "other", vacant: "vacant" };
 
   // ---- city base layer (canvas) -------------------------------------------------------------------------
   let cityQueued = false;
@@ -261,7 +263,7 @@
     cg.append("rect").attr("class", "church-mark").attr("x", -cs / 2).attr("y", -cs / 2).attr("width", cs).attr("height", cs).attr("rx", 1.5);
     cg.append("path").attr("class", "church-mark").attr("fill", "none")
       .attr("d", `M0,${-cs * 0.32}V${cs * 0.32}M${-cs * 0.22},${-cs * 0.08}H${cs * 0.22}`);
-    cg.append("title").text("Parish church (PARISH_CHURCH: not a register record; placed at the centroid of the records near the church)");
+    cg.append("title").text("Parish church (not a register record; placed at the centroid of the records near the church)");
 
     // agents: group by place at this hour, fixed slots, collapse crowded places into badges
     const groups = new Map(), outside = [];
@@ -344,7 +346,7 @@
       })
         .on("click", (ev2, r) => { ev2.stopPropagation(); select(r.aid); });
       sel.select("circle").attr("r", ra);
-      sel.selectAll("title").data((r) => [r]).join("title").text((r) => `${r.aid} · ${P.agentBy.get(r.aid)?.name || ""} · ${P.slotAt[r.aid][h]?.activity || ""}`);
+      sel.selectAll("title").data((r) => [r]).join("title").text((r) => `${r.aid} · ${P.agentBy.get(r.aid)?.name || ""} · ${T.memoryLine(P.slotAt[r.aid][h]?.activity || "", r.aid)}`);
       (dur ? sel.transition().duration(dur).ease(d3.easeCubicInOut) : sel).attr("transform", (r) => `translate(${r.x},${r.y})`);
     }
 
@@ -363,10 +365,9 @@
     bg.select("circle.body").attr("r", br);
     bg.select("text").text((b) => b.n);
     bg.select("circle.meet").attr("r", (b) => (b.meet ? 3 : 0)).attr("cx", br * 0.75).attr("cy", -br * 0.75);
-    bg.select("title").text((b) => `${b.loc}: ${b.n} agents${b.meet ? ", with a meeting" : ""}. Click to expand`);
+    bg.select("title").text((b) => `${T.capital(T.place(b.loc))}: ${b.n} agents${b.meet ? ", with a meeting" : ""}. Click to expand`);
 
     renderOutside(outside);
-    renderTopbarCount();
     S.lastUnit = d;
   }
 
@@ -375,7 +376,7 @@
     $("outside-box").querySelector(".overlay-title").textContent = `Outside the parish (${list.length})`;
     d3.select("#outside-dots").selectAll("button").data(list, (a) => a).join("button")
       .attr("class", (a) => `${P.agentBy.get(a)?.attested === false ? "hollow" : ""}${a === S.selected ? " selected" : ""}`)
-      .attr("title", (a) => `${a} · ${P.agentBy.get(a)?.name || ""} · ${P.slotAt[a][S.hour]?.activity || ""}`)
+      .attr("title", (a) => `${a} · ${P.agentBy.get(a)?.name || ""} · ${T.memoryLine(P.slotAt[a][S.hour]?.activity || "", a)}`)
       .attr("aria-label", (a) => `Select ${a}`)
       .on("click", (ev, a) => select(a));
   }
@@ -405,8 +406,12 @@
     const evBox = $("side-event");
     evBox.replaceChildren(el("div", "side-label", "Event of the day"));
     const ev = D.shared_memory?.event;
-    if (ev) evBox.append(el("div", "side-title", `${ev.id} · ${ev.date}`), el("p", "identity", ev.name));
-    if (P.event) evBox.append(el("p", "muted", `Common description: ${P.event.location}, ${P.event.start_hour}:00–${P.event.end_hour}:00, ${String(P.event.kind).replace(/\+/g, " and ")}`));
+    if (ev) {
+      const about = /, (.+)$/.exec(ev.name)?.[1];                  // "titular saint of the parish church"
+      evBox.append(el("div", "side-title", T.eventName()),
+        el("p", "identity", `${T.dateText(ev.date)}.${about ? ` ${T.capital(about)} of ${D.world.parish}.` : ""}`));
+    }
+    if (P.event) evBox.append(el("p", "muted", `Common description: ${T.place(P.event.location)}, ${P.event.start_hour}:00–${P.event.end_hour}:00, ${String(P.event.kind).replace(/\+/g, " and ")}`));
     else evBox.append(el("p", "muted", "No common description (local knowledge): each agent imagines the event."));
 
     const aBox = $("side-agent");
@@ -419,10 +424,11 @@
       aBox.append(el("p", "identity", a.identity));
       aBox.append(el("div", "side-label", `Memory stream up to ${String(S.hour).padStart(2, "0")}:00, newest first`));
       const ul = el("ul", "memory");
+      const seen = new Set((a.identity || "").match(/\b[A-Z]{3}-\d+[a-z]?\b/g) || []);   // parcels the identity above already explains
       // newest first; entries of the same hour keep their reversed file order (a conversation after the plan slot)
       for (const [hh, text] of (D.memories?.[a.id] || []).filter(([hh]) => hh <= S.hour).reverse()) {
         const li = el("li");
-        li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(text));
+        li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(T.memoryLine(text, a.id, seen)));
         const talk = /^talked with (\S+)/.exec(text);
         const k = talk && window.DialogueView?.keyForPair(a.id, talk[1]);
         if (k) {
@@ -441,42 +447,53 @@
     pBox.replaceChildren(el("div", "side-label", "Parcel under the pointer"));
     const p = S.hovered && P.parcelBy.get(S.hovered);
     if (!p) pBox.append(el("p", "muted", "Hover over a pin."));
-    else pBox.append(el("div", "mono", D.derived?.register_line?.[p.uid] || p.uid), el("p", "muted", `Display category: ${USE_LABEL[useOf(p.uid)] || useOf(p.uid)}`));
+    else pBox.append(el("div", "mono", D.derived?.register_line?.[p.uid] || p.uid), el("p", "muted", `Display category: ${T.useLabel(p.uid)}`));
   }
 
-  // ---- top bar, tabs ------------------------------------------------------------------------------------
-  function renderTopbar() {
-    const D = S.data, m = D.metrics || {}, f = m.factors || {};
-    $("parish-name").textContent = `${D.world.parish} 1740`;
-    d3.select("#factor-chips").selectAll("span").data([f.knowledge, f.mode, f.dialogue && `dialogue ${f.dialogue}`].filter(Boolean))
-      .join("span").attr("class", "chip").text((x) => x).attr("title", (x) => FACTOR_HELP[x] || null);
-    $("model-chip").textContent = (m.model || m.backend || "").split("/").pop();
+  // ---- title bar, question line ---------------------------------------------------------------------------
+  function renderLede() {
+    const D = S.data, pick = $("run-picker");
+    $("view-question").textContent = T.QUESTIONS[S.view];
+    $("run-about").textContent = T.aboutRun(D.metrics?.factors);
     $("mock-banner").hidden = !D.run?.mock;
-    $("run-picker").value = D.run.name;
+    pick.value = D.run.name;
+    pick.title = D.run.name;
   }
-  // one line per experimental factor, shown on hover over the chips in the top bar
-  const FACTOR_HELP = {
-    shared: "Shared knowledge: every agent sees the whole parish register and one common description of the event",
-    local: "Local knowledge: each agent sees only its own street; the event is imagined by each agent",
-    coordinated: "Coordinated: agents plan one after another and answer each other's invitations",
-    independent: "Independent: agents plan alone; nobody checks a meeting",
-    "dialogue on": "Dialogue on: agents who meet talk, and the facts they say enter memory",
-    "dialogue off": "Dialogue off: meetings happen without conversation",
-  };
-  function renderTopbarCount() {
-    $("count-chip").textContent = `${S.prep.ran.length} / ${S.data.world.agents.length} agents run`;
+  function fillRunPicker() {
+    $("run-picker").replaceChildren(...T.runGroups(S.index).map((g) => {
+      const og = document.createElement("optgroup");
+      og.label = `${g.title} (${g.runs.length})`;
+      for (const r of g.runs) {
+        const o = el("option", null, r.label);
+        o.value = r.name;
+        o.title = r.name;
+        og.append(o);
+      }
+      return og;
+    }));
   }
-  // the selected tab and its one-line note (shown in the tab on wide screens, on its own line on phones)
   function syncTabs(v) {
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
-    $("tab-caption").textContent = document.querySelector(`.tabs button[data-view="${v}"] .tab-note`)?.textContent || "";
+    document.querySelectorAll(".tabs button").forEach((b) => {
+      const on = b.dataset.view === v;
+      b.setAttribute("aria-selected", String(on));
+      if (on) {                                    // on phones the tabs scroll sideways: keep the open one in sight
+        const bar = b.parentElement;
+        bar.scrollLeft = b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+      }
+    });
   }
   function setView(v) {
+    if (!(v in T.QUESTIONS)) v = "map";             // a link to a page this version does not have
     const entering = S.view !== v;
     S.view = v;
     document.body.dataset.view = v;
     syncTabs(v);
+    renderLede();
+    const timed = TIME_VIEWS.has(v);
+    if (!timed && S.playing) play(false);
+    document.querySelector(".timebar").hidden = !timed;
     document.querySelectorAll(".view").forEach((s) => { s.hidden = s.id !== `view-${v}`; });
+    if (timed) renderTimebar();                     // its width is 0 while hidden: measure it again
     if (v === "map") { fit(); if (entering) introZoom(); else render(); }
     if (v === "dialogue" && entering) window.DialogueView?.onShow();
     refreshViews();
@@ -511,6 +528,7 @@
     return (hh) => left + ((hh - 6) / 15) * width;
   }
   function renderTimebar() {
+    if (!TIME_VIEWS.has(S.view)) return;
     const P = S.prep, x = sliderGeometry();
     // two bars per hour, side by side: mutual meetings and dialogues (kept apart: one meeting can yield a dialogue)
     const rows = HOURS.flatMap((hh) => [
@@ -590,7 +608,7 @@
     S.t = d3.zoomIdentity;
     svg.call(zoom.transform, d3.zoomIdentity);
     fit();
-    renderTopbar();
+    renderLede();
     renderTimebar();
     setHour(opts.h ?? 6, false);
     if (opts.v && opts.v !== S.view) setView(opts.v);
@@ -609,10 +627,11 @@
   async function init() {
     const viewApi = {
       S, byId, CHURCH, OUTSIDE, setHour, setSelected, setView, writeHash,
-      useLabel: (uid) => USE_LABEL[useOf(uid)] || useOf(uid),
+      useLabel: T.useLabel,
       useOf,
       redrawMapSide: () => { render(); renderSide(); },
     };
+    T.init(S);
     window.DialogueView?.init(viewApi);
     window.HeatmapView?.init(viewApi);
     window.ProtocolView?.init(viewApi);
@@ -637,6 +656,7 @@
     document.addEventListener("keydown", (e) => {
       const tag = e.target.tagName;
       if (tag === "SELECT" || (tag === "INPUT" && e.target.type !== "range")) return;
+      if (!TIME_VIEWS.has(S.view)) return;          // no time bar, so the keys must not move the hour unseen
       if (e.key === " ") { e.preventDefault(); play(!S.playing); }
       else if (e.key === "ArrowLeft" && tag !== "INPUT") setHour(S.hour - 1);
       else if (e.key === "ArrowRight" && tag !== "INPUT") setHour(S.hour + 1);
@@ -651,9 +671,7 @@
         `<p class="muted" style="padding:2rem">viz/data/index.json not found. From the repository root run <code>python export_viz.py</code>, then <code>python -m http.server</code> and open /viz/.</p>`;
       return;
     }
-    d3.select("#run-picker").selectAll("option").data(S.index).join("option")
-      .attr("value", (r) => r.name)
-      .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? " (mock)" : ""} · ${r.agents_run ?? "?"} agents`);
+    fillRunPicker();
     getJSON("data/city.json").then((c) => { S.city = c; S.cityExtent = null; zoomLimits(); drawCity(); }).catch(() => {});
     const hsh = readHash();
     await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });

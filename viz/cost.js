@@ -136,11 +136,11 @@
     const labelOf = (row) => (row.kind === "mean" ? `mean of ${row.n}` : `${configLabel(row.conf)}${row.many ? `  ${stamp(row.run.name)}` : ""}`);
     const fs4 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs-4")) || 12;   // row labels are level 4
     const labelW = narrow ? 0 : Math.min(W * 0.42, 16 + 0.55 * fs4 * d3.max(rows, (r) => labelOf(r).length));
-    const endW = narrow ? 0 : Math.round(10.7 * fs4), rowH = narrow ? 44 : 30, barH = 16;
+    const endW = narrow ? 0 : Math.round(10.7 * fs4), rowH = narrow ? 58 : 30, barH = 16;
     const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.pa.total, r.range?.[1] || 0)) || 1]).nice().range([labelW, W - endW - 8]);
     const H = rows.length * rowH + 26;
     const svg = d3.select(box).append("svg").attr("class", "cost-svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H)
-      .attr("role", "img").attr("aria-label", rows.map((r) => `${r.kind === "mean" ? `mean of ${r.n}, ` : ""}${configLabel(r.conf)}: ${k1(r.pa.total)} tokens per agent-day, ${k1(r.pa.uncached)} uncached`).join("; "));
+      .attr("role", "img").attr("aria-label", rows.map((r) => `${r.kind === "mean" ? `mean of ${r.n}, ` : ""}${configLabel(r.conf)}: ${k1(r.pa.total)} tokens per agent-day, ${k1(r.pa.uncached)} not cached`).join("; "));
     const defs = svg.append("defs");
     defs.append("pattern").attr("id", "cost-hatch").attr("width", 4).attr("height", 4).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)")
       .append("rect").attr("width", 1.2).attr("height", 4).attr("class", "hatch-line");
@@ -148,13 +148,14 @@
       .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - labelW - endW) / 90))).tickFormat((v) => k1(v)).tickSizeOuter(0));
 
     rows.forEach((row, i) => {
-      const y0 = i * rowH + (narrow ? 18 : (rowH - barH) / 2);
+      const y0 = i * rowH + (narrow ? 32 : (rowH - barH) / 2);
       const g2 = svg.append("g").attr("class", `cost-row ${row.kind}${row.run && row.run.name === S.data.run.name ? " open" : ""}`);
       const lab = labelOf(row);
       const tx = narrow ? 0 : labelW - 8, ty = narrow ? i * rowH + 12 : y0 + barH / 2 + 4;
       g2.append("text").attr("class", "row-label").attr("x", tx).attr("y", ty).attr("text-anchor", narrow ? "start" : "end")
-        .text(narrow ? `${lab} · ${k1(row.pa.total)} · uncached ${k1(row.pa.uncached)}` : lab)
+        .text(narrow ? lab.replace("coordinated · ", "") : lab)          // phones: no room for the default mode
         .append("title").text(row.run ? row.run.name : `mean of ${row.n} runs with the same configuration`);
+      if (narrow) g2.append("text").attr("class", "row-label").attr("x", 0).attr("y", ty + 14).text(`${k1(row.pa.total)} · not cached ${k1(row.pa.uncached)}`);
       let cur = 0;
       for (const p of PHASES) {
         const ph = row.pa.phases[p];
@@ -175,7 +176,7 @@
         for (const v of row.range) g2.append("line").attr("class", "range").attr("x1", x(v)).attr("x2", x(v)).attr("y1", y0 + 3).attr("y2", y0 + barH - 3);
       }
       if (!narrow) g2.append("text").attr("class", "end-label").attr("x", x(Math.max(row.pa.total, row.range?.[1] || 0)) + 6).attr("y", y0 + barH / 2 + 4)
-        .text(`${k1(row.pa.total)} · uncached ${k1(row.pa.uncached)}`);
+        .text(`${k1(row.pa.total)} · not cached ${k1(row.pa.uncached)}`);
     });
   }
   function phaseTip(p, ph, row) {
@@ -183,7 +184,7 @@
     const lines = [
       `${PHASE_LABEL[p]}${row.kind === "mean" ? ` (mean of ${row.n})` : ""}, per agent-day`,
       `total ${Math.round(ph.total)} = prompt ${Math.round(ph.prompt)} + output ${Math.round(ph.output)}`,
-      `cached ${Math.round(ph.cached)} · uncached ${Math.round(ph.uncached)}`,
+      `cached ${Math.round(ph.cached)} · not cached ${Math.round(ph.uncached)}`,
     ];
     if (ph.thinking) lines.push(`thinking ${Math.round(ph.thinking)}`);
     if (row.run) lines.push(`${ph.raw.calls} call${ph.raw.calls === 1 ? "" : "s"} in the run`);
@@ -205,7 +206,7 @@
     const pilot = g.runs.some(isPilot) ? " (pilot)" : "";
 
     // P8: shared / local, same mode and dialogue
-    const p8 = section(box, "P8 · shared ÷ local", `Same mode and dialogue setting. The P8 criterion uses all tokens; the threshold is ${P8_LINE}.${pilot ? " Pilot runs: shown, not tested." : ""}`);
+    const p8 = section(box, "Shared memory ÷ own street", `Same mode and dialogue setting. The prediction was at least ${P8_LINE}× for all tokens.${pilot ? " Pilot runs: shown, not tested." : ""}`);
     let any = false;
     for (const mode of ["coordinated", "independent"]) for (const dlg of ["on", "off"]) {
       const sh = confMean((c) => c.knowledge === "shared" && c.mode === mode && c.dialogue === dlg);
@@ -215,13 +216,13 @@
       const sub = el("div", "ratio-block");
       sub.append(el("div", "ratio-head", `${mode} · dialogue ${dlg}${sh.n > 1 || lo.n > 1 ? ` · means of ${sh.n} and ${lo.n} runs` : ""}`));
       sub.append(gauge("all tokens", sh.total / lo.total, P8_LINE, `${k1(sh.total)} ÷ ${k1(lo.total)}`),
-        gauge("uncached", sh.uncached / lo.uncached, null, `${k1(sh.uncached)} ÷ ${k1(lo.uncached)}`));
+        gauge("not cached", sh.uncached / lo.uncached, null, `${k1(sh.uncached)} ÷ ${k1(lo.uncached)}`));
       p8.append(sub);
     }
     if (!any) p8.append(el("p", "hint", "Needs a shared and a local run with the same mode and dialogue setting in this group."));
 
     // cache share of prompt tokens (P9, exploratory with the implicit cache)
-    const p9 = section(box, "Cache share of prompt tokens", `Exploratory: this is the server's automatic prefix cache. P9 is about the explicit cache and its line is ${P9_LINE}.`);
+    const p9 = section(box, "Cache share of prompt tokens", `Exploratory: this is the server's automatic prefix cache. The prediction was about an explicit cache, which no run used; its line is ${P9_LINE}.`);
     const shares = g.runs.map((r) => ({ r, s: perAgent(r).cacheShare })).filter((x) => x.s != null);
     if (shares.every((x) => !x.s)) p9.append(el("p", "hint", "No cache reported by this server for these runs (cached tokens are 0)."));
     else {
@@ -278,7 +279,7 @@
     const d = el("div", "diff");
     d.append(el("div", "gauge-label", label));
     const v = el("div", "diff-val");
-    v.append(el("strong", null, signed(dt)), el("span", "hint", ` all tokens · ${signed(du)} uncached`));
+    v.append(el("strong", null, signed(dt)), el("span", "hint", ` all tokens · ${signed(du)} not cached`));
     d.append(v);
     if (sub) d.append(el("div", "hint", sub));
     return d;
@@ -343,7 +344,7 @@
       for (const [rec, rs] of byP) pts.push({ k, rec, parish: rs[0].parish, n: rs.length, prompt: d3.mean(rs, (r) => perAgent(r).prompt), uncached: d3.mean(rs, (r) => perAgent(r).uncached) });
     }
     const parishes = new Set(pts.map((p) => p.rec));
-    box.append(el("p", "hint", `Prompt tokens per agent-day against the number of register records in the parish (P10 uses prompt tokens). Coordinated runs with dialogue on, ${shortModel(g.model)}, agents: ${agentsLabel(g.agents)}.`));
+    box.append(el("p", "hint", `Prompt tokens per agent-day against the number of register records in the parish. Coordinated runs with dialogue on, ${shortModel(g.model)}, agents: ${agentsLabel(g.agents)}.`));
     if (parishes.size < 2) {
       box.append(el("p", "cost-empty", `Only ${[...new Set(pts.map((p) => p.parish))].join(", ") || "one parish"} so far. Needs San Fantin (74 records) and a parish of about 200 records with the same model and agent selection (A, day 5).`));
       return;
@@ -380,7 +381,7 @@
         }
       }
       svg.append("g").selectAll("circle").data(ps).join("circle").attr("class", `scale-pt k-${k}`).attr("cx", (p) => x(p.rec)).attr("cy", (p) => y(p.prompt)).attr("r", 3.5)
-        .append("title").text((p) => `${k} · ${p.parish} (${p.rec} records): ${k1(p.prompt)} prompt tokens, ${k1(p.uncached)} uncached tokens per agent-day${p.n > 1 ? `, mean of ${p.n}` : ""}`);
+        .append("title").text((p) => `${k} · ${p.parish} (${p.rec} records): ${k1(p.prompt)} prompt tokens, ${k1(p.uncached)} not cached, per agent-day${p.n > 1 ? `, mean of ${p.n}` : ""}`);
       const last = ps.at(-1);
       svg.append("text").attr("class", `scale-lab k-${k}`).attr("x", x(last.rec) + 6).attr("y", y(last.prompt) - 6).text(k);
     }
@@ -393,7 +394,7 @@
     const sh = pts.filter((p) => p.k === "shared").sort((a, b) => a.rec - b.rec);
     if (sh.length >= 2) {
       const ratio = sh[1].prompt / sh[0].prompt, rr = sh[1].rec / sh[0].rec;
-      box.append(el("p", "hint", `Shared, ${sh[1].parish} ÷ ${sh[0].parish}: prompt tokens ×${r2(ratio)} for records ×${r2(rr)}. P10 expects ${r2(1.1)} to ${r2(1.4)} for San Fantin ÷ San Boldo.`));
+      box.append(el("p", "hint", `Shared, ${sh[1].parish} ÷ ${sh[0].parish}: prompt tokens ×${r2(ratio)} for records ×${r2(rr)}. The prediction is ${r2(1.1)} to ${r2(1.4)} for San Fantin ÷ San Boldo.`));
     }
     const ex = el("label", "check");
     const cb = el("input"); cb.type = "checkbox"; cb.checked = !!ui.extrapolate;
@@ -407,7 +408,7 @@
     const S = api.S, box = $("cost-calls");
     box.replaceChildren();
     const D = S.data;
-    box.append(el("p", "hint", `Open run: ${D.run.name.replace(/^[^_]+_[^_]+_/, "")}. One bar per model call, in order; height is prompt tokens, the pale part was served from the cache. Hollow outline: a retry after unparseable output.`));
+    box.append(el("p", "hint", `Open run: ${window.Terms.runName(D.run.name)}. One bar per model call, in order; height is prompt tokens, the pale part was served from the cache. Hollow outline: a retry after unparseable output.`));
     const calls = (D.trace || []).filter((e) => e.kind.endsWith("_called") && e.detail);
     if (!calls.length) { box.append(el("p", "cost-empty", "No event log for this run (before trace.jsonl): only the phase totals above are available.")); return; }
     const W = Math.max(280, box.clientWidth || 600), H = 150, m = { l: 44, r: 8, t: 8, b: 22 };

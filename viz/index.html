@@ -3,42 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Venice 1740 replay</title>
-  <link rel="stylesheet" href="style.css?v=2026-11-11.1">
+  <title>Multi-Agent Interaction in Venice 1740</title>
+  <link rel="stylesheet" href="style.css?v=2026-12-15.1">
 </head>
 <body>
-  <header class="topbar">
-    <div class="tb-field">
-      <span class="tb-label">Parish</span>
-      <strong class="brand" id="parish-name">Venice 1740</strong>
-    </div>
-    <div class="tb-field tb-run">
-      <label class="tb-label" for="run-picker">Run</label>
-      <select id="run-picker"></select>
-    </div>
-    <div class="tb-field">
-      <span class="tb-label">Knowledge · Mode · Dialogue</span>
-      <span class="chips" id="factor-chips"></span>
-    </div>
-    <div class="tb-field">
-      <span class="tb-label">Model</span>
-      <span class="chip" id="model-chip"></span>
-    </div>
-    <div class="tb-field">
-      <span class="tb-label">Agents</span>
-      <span class="chip" id="count-chip" title="Agents run / agents in the world"></span>
-    </div>
-    <span class="banner" id="mock-banner" hidden>Mock data: numbers are meaningless</span>
+  <header class="titlebar">
+    <span class="brand">Multi-Agent Interaction in Venice 1740</span>
+    <nav class="tabs" role="tablist" aria-label="Pages">
+      <button role="tab" data-view="map" aria-selected="true">Map</button>
+      <button role="tab" data-view="dialogue" aria-selected="false">Dialogues</button>
+      <button role="tab" data-view="protocol" aria-selected="false">Protocol</button>
+      <button role="tab" data-view="heatmap" aria-selected="false">Heatmap</button>
+      <button role="tab" data-view="cost" aria-selected="false">Cost</button>
+    </nav>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-view="map" aria-selected="true" title="Where everyone is, hour by hour">Map <span class="tab-note">where everyone is, hour by hour</span></button>
-    <button role="tab" data-view="dialogue" aria-selected="false" title="What agents told each other">Dialogues <span class="tab-note">what agents told each other</span></button>
-    <button role="tab" data-view="protocol" aria-selected="false" title="How agents schedule meetings">Protocol <span class="tab-note">how agents schedule meetings</span></button>
-    <button role="tab" data-view="heatmap" aria-selected="false" title="Who knows what at the end of the day">Heatmap <span class="tab-note">who knows what at the end of the day</span></button>
-    <button role="tab" data-view="cost" aria-selected="false" title="Tokens and time per agent-day">Cost <span class="tab-note">tokens and time per agent-day</span></button>
-  </nav>
-  <p class="tab-caption" id="tab-caption" aria-live="polite"></p>
+  <div class="lede">
+    <h1 id="view-question">Where is everyone, hour by hour?</h1>
+    <label class="sr-only" for="run-picker">Run</label>
+    <select id="run-picker"></select>
+    <p id="run-about"></p>
+    <span class="banner" id="mock-banner" hidden>Mock data: numbers are meaningless</span>
+  </div>
 
   <main class="layout">
     <section class="view" id="view-map">
@@ -63,8 +49,8 @@
         <details class="overlay legend" id="legend" open>
           <summary class="overlay-title">Legend</summary>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-casa" d=""/></svg>House</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>Bottega</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>House and workplace</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>Shop</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>House with shop</div>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-magazzino" d=""/></svg>Warehouse</div>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-other" d=""/></svg>Other</div>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-vacant" d=""/></svg>Vacant</div>
@@ -194,7 +180,7 @@
                 <div id="cost-time"></div>
               </section>
               <section class="cost-panel">
-                <h2 class="col-head">Scale (P10)</h2>
+                <h2 class="col-head">Scale</h2>
                 <div id="cost-scale"></div>
               </section>
             </div>
@@ -244,10 +230,11 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="dialogue.js?v=2026-11-10.1"></script>
+  <script src="terms.js?v=2026-12-15.1"></script>
+  <script src="dialogue.js?v=2026-12-15.1"></script>
   <script src="heatmap.js?v=2026-11-11.1"></script>
-  <script src="protocol.js?v=2026-11-11.1"></script>
-  <script src="cost.js?v=2026-12-15.1"></script>
-  <script src="app.js?v=2026-11-12.1"></script>
+  <script src="protocol.js?v=2026-12-15.1"></script>
+  <script src="cost.js?v=2026-12-15.2"></script>
+  <script src="app.js?v=2026-12-15.1"></script>
 </body>
 </html>

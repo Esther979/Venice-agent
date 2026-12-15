@@ -18,10 +18,10 @@
   // fate of each meeting written in a raw plan, in display order
   const FATE = [
     ["kept", "kept", "Kept: in the final schedule"],
-    ["repair", "removed by repair", "Removed by the repair call (the model dropped it while fixing violations)"],
+    ["repair", "removed by repair", "Removed by the repair call (the model dropped it while fixing errors)"],
     ["declined", "declined", "Declined: the invitee planned something else at that hour"],
     ["aborted", "aborted", "Aborted: the partner had already planned and was not there"],
-    ["outside", "dropped: outside parish", "Dropped: the meeting was set at OUTSIDE_PARISH, which is the rest of the city, not a place (meeting_dropped_outside_parish)"],
+    ["outside", "dropped: outside parish", "Dropped: the meeting was set outside the parish, which is the rest of the city, not a place"],
     ["not_run", "invitee not run", "The invitee is not in this run (agent sample): not a protocol failure"],
     ["unexplained", "unexplained", "Removed without a trace event or a repair call that explains it (for example a partner id that is not an agent)"],
   ];
@@ -31,6 +31,7 @@
   let cache = { run: null };
   const ui = { allArcs: null };               // null = default for the run size
 
+  const T = window.Terms;
   const $ = (id) => document.getElementById(id);
   const hh = (h) => `${String(h).padStart(2, "0")}:00`;
   const k1 = (n) => (n == null ? "–" : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
@@ -263,9 +264,9 @@
       ["Agent", null],
       ["In", "Invitations received before planning"],
       ["Plan", "Tokens of the planning call"],
-      ["Before", "Violations before repair"],
+      ["Before", "Errors in the plan, before repair"],
       ["Repair", "Tokens of the repair call; – when no repair was needed"],
-      ["After", "Violations after repair"],
+      ["After", "Errors left after repair"],
       ["Replies", "Answers to the invitations received: ✓ committed, ✗ declined; ≠ meetings with an agent who had already planned elsewhere (aborted); ⌂ meetings set outside the parish, dropped"],
       ["Out", "Invitations sent to agents planning later"],
       ["Time", "Wall-clock time of this agent's planning step (plan call, checks, repair)"],
@@ -307,9 +308,9 @@
         if (r.outside.length) bits.push(`⌂${r.outside.length}`);
         rp.textContent = bits.join(" ") || (r.inN ? "" : "–");
         rp.title = [
-          ...r.replies.committed.map((x) => `✓ ${x.with} at ${hh(x.hour)}, ${x.location}`),
-          ...r.replies.declined.map((x) => `✗ ${x.with} at ${hh(x.hour)}: invited to ${x.location}, was at ${x.was_at ?? "no slot"}`),
-          ...r.aborted.map((x) => `≠ ${x.with} at ${hh(x.hour)}, ${x.location}: ${x.with} had already planned and was not there`),
+          ...r.replies.committed.map((x) => `✓ ${x.with} at ${hh(x.hour)}, ${T.place(x.location)}`),
+          ...r.replies.declined.map((x) => `✗ ${x.with} at ${hh(x.hour)}: invited to ${T.place(x.location)}, was at ${x.was_at ? T.place(x.was_at) : "no slot"}`),
+          ...r.aborted.map((x) => `≠ ${x.with} at ${hh(x.hour)}, ${T.place(x.location)}: ${x.with} had already planned and was not there`),
           ...r.outside.map((x) => `⌂ ${x.with} at ${hh(x.hour)}: set outside the parish, dropped`),
         ].join("\n");
         if (!bits.length) rp.classList.add("muted");
@@ -318,7 +319,7 @@
       const out = el("td", "num");
       if (coord) {
         out.textContent = r.sent.length || "–";
-        out.title = r.sent.map((i) => `${OUTCOME[i.outcome].mark} ${i.to} at ${hh(i.hour)}, ${i.location}: ${OUTCOME[i.outcome].label}`).join("\n");
+        out.title = r.sent.map((i) => `${OUTCOME[i.outcome].mark} ${i.to} at ${hh(i.hour)}, ${T.place(i.location)}: ${OUTCOME[i.outcome].label}`).join("\n");
         if (!r.sent.length) out.classList.add("muted");
       } else { out.textContent = "–"; out.classList.add("muted"); }
       tr.append(out);
@@ -365,7 +366,7 @@
     if (!v) td.classList.add("muted");
     else {
       if (v.n) td.classList.add("pr-hot");
-      const kinds = Object.entries(v.kinds || {}).map(([k, n]) => `${k} ×${n}`).join("\n");
+      const kinds = Object.entries(v.kinds || {}).map(([k, n]) => `${T.errorKind(k)} ×${n}`).join("\n");
       td.title = kinds || "none";
     }
     return td;
@@ -414,7 +415,7 @@
       p.setAttribute("class", `pr-arc a-${o}${sel && !mine ? " faded" : ""}${mine ? " mine" : ""}`);
       const t = svgEl("title");
       const what = C.coordinated || o === "not_run" ? `${OUTCOME[o]?.label || o}` : (o === "mutual" ? "mutual" : "declared, the other side did not list it");
-      t.textContent = `${i.from} → ${i.to} at ${hh(i.hour)}, ${i.location}: ${what}`;
+      t.textContent = `${i.from} → ${i.to} at ${hh(i.hour)}, ${T.place(i.location)}: ${what}`;
       p.append(t);
       svg.append(p);
       // end marks: a dot for committed or mutual, a cross for declined, an open circle for not run
@@ -447,14 +448,14 @@
     svg.setAttribute("preserveAspectRatio", "none");
     svg.setAttribute("class", "pr-strip-svg");
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", `${label}: ${hours.map((h) => `${hh(h.hour)} ${h[which]?.location || "none"}`).join(", ")}`);
+    svg.setAttribute("aria-label", `${label}: ${hours.map((h) => `${hh(h.hour)} ${h[which]?.location ? T.place(h[which].location) : "none"}`).join(", ")}`);
     hours.forEach((h, i) => {
       const s = h[which];
       const r = svgEl("rect");
       r.setAttribute("x", i * 10 + 0.5); r.setAttribute("y", 1); r.setAttribute("width", 9); r.setAttribute("height", 12);
       r.setAttribute("class", `cellr ${locClass(s?.location)}${h.changes.length ? " changed" : ""}`);
       const t = svgEl("title");
-      t.textContent = `${hh(h.hour)} · ${s?.location || "no slot"}${s?.meets?.length ? ` · meets ${s.meets.join(", ")}` : ""}`;
+      t.textContent = `${hh(h.hour)} · ${s?.location ? T.place(s.location) : "no slot"}${s?.meets?.length ? ` · meets ${s.meets.join(", ")}` : ""}`;
       r.append(t);
       svg.append(r);
       if (s?.meets?.length) {
@@ -471,13 +472,13 @@
     switch (c.kind) {
       case "kept": return null;
       case "repair": return [`meeting with ${c.with}`, "removed by repair"];
-      case "declined": return [`meeting with ${c.with}`, `declined by ${c.with}${c.was_at ? `, who was at ${c.was_at}` : ""}`];
-      case "aborted": return [`meeting with ${c.with}`, `aborted: ${c.with} had already planned${c.partnerAt ? ` and was at ${c.partnerAt}` : ""}`];
-      case "outside": return [`meeting with ${c.with}`, "dropped: set at OUTSIDE_PARISH, where no meeting can be held"];
+      case "declined": return [`meeting with ${c.with}`, `declined by ${c.with}${c.was_at ? `, who was at ${T.place(c.was_at)}` : ""}`];
+      case "aborted": return [`meeting with ${c.with}`, `aborted: ${c.with} had already planned${c.partnerAt ? ` and was at ${T.place(c.partnerAt)}` : ""}`];
+      case "outside": return [`meeting with ${c.with}`, "dropped: set outside the parish, where no meeting can be held"];
       case "not_run": return [`meeting with ${c.with}`, `invitee not run (${c.with} is not in this run)`];
       case "unexplained": return [`meeting with ${c.with}`, "removed, no trace event explains it"];
       case "added": return [`meeting with ${c.with}`, "added by repair"];
-      case "moved": return [`moved ${c.from} → ${c.to}`, c.repaired ? "changed by repair" : "changed"];
+      case "moved": return [`moved from ${T.place(c.from)} to ${T.place(c.to)}`, c.repaired ? "changed by repair" : "changed"];
       default: return [c.kind, ""];
     }
   }
@@ -526,7 +527,7 @@
 
     // violations and calls
     box.append(el("div", "side-label pr-sub", "Checks and calls"));
-    const kinds = (v) => Object.entries(v?.kinds || {}).map(([k, n]) => `${k} ×${n}`).join(", ") || "none";
+    const kinds = (v) => Object.entries(v?.kinds || {}).map(([k, n]) => `${T.errorKind(k)} ×${n}`).join(", ") || "none";
     const dl = el("dl", "pr-dl");
     const row = (k, v) => dl.append(el("dt", null, k), el("dd", null, v));
     row("Before repair", r.before ? `${r.before.n}: ${kinds(r.before)}` : "–");
@@ -537,7 +538,7 @@
     box.append(dl);
     if (r.after?.repaired && r.repair && r.after.n === 0 && r.before?.n) {
       const removed = hours.flatMap((x) => x.changes).filter((c) => c.kind === "repair").length;
-      if (removed) box.append(el("p", "hint", `The repair cleared ${plural(r.before.n, "violation")} by removing ${plural(removed, "meeting")}, not by moving them.`));
+      if (removed) box.append(el("p", "hint", `The repair cleared ${plural(r.before.n, "error")} by removing ${plural(removed, "meeting")}, not by moving them.`));
     }
 
     // invitations both ways
@@ -552,8 +553,8 @@
         b.title = C.rowBy.has(other) ? `Select ${other}` : `${other} is not in this run`;
         b.disabled = !C.rowBy.has(other);
         b.onclick = () => select(other);
-        li.append(b, document.createTextNode(` · ${hh(i.hour)} · ${i.location} · ${OUTCOME[i.outcome].label}`));
-        if (i.outcome === "declined" && i.was_at) li.append(document.createTextNode(` (was at ${i.was_at})`));
+        li.append(b, document.createTextNode(` · ${hh(i.hour)} · ${T.place(i.location)} · ${OUTCOME[i.outcome].label}`));
+        if (i.outcome === "declined" && i.was_at) li.append(document.createTextNode(` (was at ${T.place(i.was_at)})`));
         const go = el("button", "linklike pr-go", "map");
         go.title = `Show ${hh(i.hour)} on the map with ${aid} selected`;
         go.onclick = () => { api.setSelected(aid, false); api.setHour(i.hour, false); api.setView("map"); };
@@ -581,11 +582,11 @@
   function renderOrderPlot(C, box) {
     const det = el("details", "pr-order");
     det.open = C.ordered.length >= 10;
-    det.append(el("summary", "side-label", "Planning order and violations"));
-    det.append(el("p", "hint", "Invitations only go down the list, so later agents receive more. Each dot is an agent: across is the planning position, up is violations before repair, size is invitations received."));
+    det.append(el("summary", "side-label", "Planning order and errors"));
+    det.append(el("p", "hint", "Invitations only go down the list, so later agents receive more. Each dot is an agent: across is the planning position, up is errors before repair, size is invitations received."));
     const W = 260, H = 130, m = { l: 26, r: 8, t: 8, b: 22 };
     const svg = d3.select(det).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("class", "pr-order-svg")
-      .attr("role", "img").attr("aria-label", "Planning position against violations before repair");
+      .attr("role", "img").attr("aria-label", "Planning position against errors before repair");
     const n = C.ordered.length;
     const x = d3.scaleLinear().domain([1, Math.max(2, n)]).range([m.l, W - m.r]);
     const y = d3.scaleLinear().domain([0, Math.max(1, d3.max(C.ordered, (r) => r.before?.n || 0))]).nice().range([H - m.b, m.t]);
@@ -595,7 +596,7 @@
     svg.append("g").selectAll("circle").data(C.ordered.filter((r) => r.before)).join("circle")
       .attr("class", "pr-dot").attr("cx", (r) => x(r.order)).attr("cy", (r) => y(r.before.n)).attr("r", (r) => rr(r.inN || 0))
       .on("click", (ev, r) => select(r.aid))
-      .append("title").text((r) => `${r.aid}: position ${r.order}, ${r.before.n} violations, ${r.inN || 0} invitations received`);
+      .append("title").text((r) => `${r.aid}: position ${r.order}, ${plural(r.before.n, "error")}, ${r.inN || 0} invitations received`);
     if (n < 10) det.append(el("p", "hint", `Only ${n} agents: too few to read a trend. Meant for full-parish runs.`));
     box.append(det);
   }

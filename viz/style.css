@@ -71,7 +71,7 @@ body {
   color: var(--ink);
   background: var(--bg);
   display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;   /* top bar, tabs, tab caption (phones only), views, time bar */
+  grid-template-rows: auto auto minmax(0, 1fr) auto;   /* title bar, question line, views, time bar (map and dialogues only) */
   grid-template-columns: minmax(0, 1fr);
   height: 100vh;
 }
@@ -86,34 +86,36 @@ button, select {
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--ink-3); margin: 0; }
 
-.topbar {
-  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 16px;
-  padding: 6px 16px 8px; border-bottom: 0.5px solid var(--line); background: var(--panel);
+.titlebar {
+  display: flex; justify-content: space-between; align-items: stretch; gap: 24px; height: 48px; padding: 0 16px;
+  border-bottom: 0.5px solid var(--line); background: var(--panel);
 }
-/* each top-bar item with a small caption above it (UX 5) */
-.tb-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.tb-label { font-size: var(--fs-5); color: var(--ink-3); line-height: 1.2; white-space: nowrap; }
-.tb-run { max-width: min(26rem, 100%); }
-.chip[title] { cursor: help; }
-.brand { font-weight: 500; font-size: var(--fs-2); }
-#run-picker { max-width: min(26rem, 100%); min-width: 0; text-overflow: ellipsis; }
-.chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.brand { font-size: var(--fs-1); font-weight: 600; align-self: center; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs button {
+  flex: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+  padding: 2px 10px 0; font-size: var(--fs-2); color: var(--ink-2);
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button:focus-visible { outline: 2px solid var(--agent); outline-offset: -2px; }
+
+/* the question this page answers, the run, and what the agents of that run know and may do */
+.lede {
+  display: flex; align-items: center; gap: 8px 24px; min-height: 62px; padding: 8px 16px;
+  border-bottom: 0.5px solid var(--line); background: var(--panel);
+}
+.lede h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; white-space: nowrap; }
+.lede p { flex: 1; min-width: 0; margin: 0; color: var(--ink-2); line-height: 1.4; }
+#run-picker { flex: 0 1 auto; max-width: 31rem; min-width: 12rem; padding: 6px 10px; text-overflow: ellipsis; field-sizing: content; }
 .chip {
   font-size: var(--fs-4); padding: 1px 8px; border-radius: var(--radius);
   border: 0.5px solid var(--line); color: var(--ink-2);
 }
 .banner {
-  margin-left: auto; font-size: var(--fs-4); padding: 2px 10px; border-radius: var(--radius);
+  flex: none; font-size: var(--fs-4); padding: 2px 10px; border-radius: var(--radius);
   background: var(--banner-bg); color: var(--banner-ink);
 }
-
-.tabs { display: flex; gap: 4px; padding: 0 16px; border-bottom: 0.5px solid var(--line); background: var(--panel); }
-.tabs button { border: 0; border-radius: 0; background: none; padding: 8px 10px; color: var(--ink-2); border-bottom: 2px solid transparent; }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.tabs button { font-size: var(--fs-2); }
-.tab-note { font-size: var(--fs-5); color: var(--ink-3); margin-left: 2px; }
-.tabs button[aria-selected="false"] .tab-note { display: none; }   /* UX 4: only the open tab says what it is for */
-.tab-caption { display: block; height: 0; overflow: hidden; margin: 0; padding: 0 16px; font-size: var(--fs-4); color: var(--ink-3); background: var(--panel); }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w); min-height: 0; }
 .view { position: relative; min-height: 0; }
@@ -553,15 +555,20 @@ circle.pr-end-key.a-not_run, circle.pr-end-key.a-declared { fill: var(--bg); str
 }
 
 @media (max-width: 900px) {
-  body { height: auto; min-height: 100vh; grid-template-rows: auto auto auto auto auto; }
+  body { height: auto; min-height: 100vh; grid-template-rows: auto auto auto auto; }
   .layout { grid-template-columns: 1fr; }
   .view { height: 70vh; }
   .sidebar { border-left: 0; border-top: 0.5px solid var(--line); max-height: none; }
-  .banner { margin-left: 0; }
+  .titlebar { flex-direction: column; height: auto; gap: 0; padding: 8px 0 0; }
+  .brand { align-self: flex-start; padding: 0 16px; }
+  .tabs { padding: 0 6px; }
+  .tabs button { padding: 8px 10px; }
+  .lede { flex-wrap: wrap; padding: 10px 16px; }
+  .lede h1 { white-space: normal; flex-basis: 100%; }
+  .lede p { flex-basis: 100%; }
+  #run-picker { flex: 1 1 100%; max-width: 100%; }
   .controls { flex-wrap: wrap; }
   #hour { order: 10; flex-basis: 100%; }
-  .tabs { padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
-  .tabs button { padding: 8px 6px; flex: none; }
   #view-dialogue, #view-heatmap { height: auto; }
   .hm { position: static; grid-template-columns: minmax(0, 1fr); }
   .hm-main { overflow-x: auto; }
@@ -575,8 +582,6 @@ circle.pr-end-key.a-not_run, circle.pr-end-key.a-declared { fill: var(--bg); str
   .bubble-row { max-width: 92%; }
   .density-label { position: static; margin-bottom: 2px; flex-direction: row; gap: 4px; }
   .outside { min-width: 0; }
-  .tab-note { display: none !important; }   /* no room in the tab bar on phones: the caption line below says it */
-  .tab-caption { height: auto; padding: 4px 16px 6px; border-bottom: 0.5px solid var(--line); }
   #view-protocol, #view-cost { height: auto; }
   .cost { position: static; }
   .cost-grid { grid-template-columns: minmax(0, 1fr); }

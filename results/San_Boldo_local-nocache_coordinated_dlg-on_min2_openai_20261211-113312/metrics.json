@@ -230,7 +230,7 @@
     "contradicted_by_provenance": {},
     "contamination_share": null,
     "answers_checked": 39,
-    "two_hop": 3,
+    "two_hop": 1,
     "false_two_hop": 0,
     "corrections": {
       "false_facts_with_hearer": 0,

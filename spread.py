@@ -9,7 +9,9 @@ dialogues.json) through three steps and checks it against the register truth tab
             (origin, below)
   absorbed  a hearer for whom the parcel was NOT first-hand gave that value in the interview
             (provenance "heard" in interviews.json)
-  passed on the hearer repeated the fact in a later conversation with a third agent (two hops in one day)
+  passed on the hearer repeated the fact in a later conversation with a third agent (two hops in one day):
+            the hearer must be the speaker of that later line (since 2026-12-15; before, a fact the third agent
+            said itself was miscounted as passed on)
 
 A fact is false when its value contradicts the truth table (components of house_and_bottega/composite count
 as partial, not false). Objects with different values in different conversations of the same run are contested.
@@ -154,7 +156,8 @@ def analyse(run: Path, truth: dict[str, dict]) -> dict | None:
             rec = {"hour": d["hour"], "pair": f"{d['a']}|{d['b']}", "location": d.get("location"),
                    "object": obj, "field": fld, "value": val, "verdict": verdict, "speaker": speaker,
                    "speaker_first_hand": sp_fh, "origin": origin, "dialogue_facts": len(dfacts),
-                   "hearers": hearers, "absorbed_by": [], "passed_on": [], "heard_truth_later": [], "answered_truth": []}
+                   "hearers": hearers, "absorbed_by": [], "passed_on": [], "co_mentioned": [], "heard_truth_later": [],
+                   "answered_truth": []}
             for h in hearers:
                 ans = answers.get(h, {}).get(obj, {}).get(fld)
                 prov = provenance.get(h, {}).get(obj, {}).get(fld)
@@ -165,7 +168,14 @@ def analyse(run: Path, truth: dict[str, dict]) -> dict | None:
                         continue
                     third = later["b"] if later["a"] == h else later["a"]
                     if fact in (later.get("facts_in_memory") or []) and third not in parties:
-                        rec["passed_on"].append({"by": h, "to": third, "hour": later["hour"]})
+                        # 2026-12-15 (C's check of the transcripts): a fact that reappears is passed on only if the
+                        # hearer is the one who says it; when the third agent says it (its own first-hand parcel,
+                        # typically) the hearer merely listened twice. Counted apart as "co-mentioned".
+                        later_speaker, _ = who_said(later, obj, fld, val)
+                        if later_speaker == h:
+                            rec["passed_on"].append({"by": h, "to": third, "hour": later["hour"]})
+                        else:
+                            rec["co_mentioned"].append({"with": third, "hour": later["hour"], "said_by": later_speaker})
                     if verdict == "false":                        # a correction: the true value reached the hearer later
                         for f2 in later.get("facts_in_memory") or []:
                             o2, r2 = f2.split(" ", 1); f2d, v2 = r2.split("=", 1)

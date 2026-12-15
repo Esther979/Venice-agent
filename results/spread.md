@@ -5,11 +5,11 @@
 | San_Boldo_local-nocache_coordinated_dlg-on_acc-private_openai_20261211-171846 | 15 | 6 | 16 | 4 | 0 | 0 | 0 | 2 | 0 | 0 | 1.0 | 0.417 |
 | San_Boldo_local-nocache_coordinated_dlg-on_acc-private_openai_20261211-171848 | 15 | 7 | 19 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1.0 | 0.357 |
 | San_Boldo_local-nocache_coordinated_dlg-on_acc-private_openai_20261211-172626 | 15 | 5 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.0 | 0.5 |
-| San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-113312 | 15 | 10 | 30 | 13 | 0 | 0 | 0 | 2 | 0 | 3 | 0.5 | 0.35 |
+| San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-113312 | 15 | 10 | 30 | 13 | 0 | 0 | 0 | 2 | 0 | 1 | 0.5 | 0.35 |
 | San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-113314 | 15 | 10 | 28 | 10 | 0 | 0 | 0 | 2 | 0 | 0 | 0.5 | 0.3 |
 | San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-114340 | 15 | 11 | 24 | 7 | 2 | 0 | 0 | 2 | 0 | 0 | 0.545 | 0.318 |
 | San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-114342 | 15 | 11 | 22 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0.545 | 0.364 |
-| San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-170554 | 15 | 10 | 29 | 18 | 0 | 0 | 0 | 2 | 0 | 2 | 0.6 | 0.35 |
+| San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-170554 | 15 | 10 | 29 | 18 | 0 | 0 | 0 | 2 | 0 | 0 | 0.6 | 0.35 |
 | San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-170556 | 15 | 11 | 34 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0.545 | 0.409 |
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-153956 | 5 | 4 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.75 | 0.75 |
 | San_Boldo_local-nocache_coordinated_dlg-on_openai_20261001-154850 | 5 | 3 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 1.0 | 0.833 |
@@ -81,9 +81,7 @@ Origin = where the speaker had the fact from (see the module docstring). Contami
 
 - 10:00 A31|A32 at PARISH_CHURCH · BLD-0037 use=house_and_bottega · true · said by A31 (first_hand) · heard by A32 · absorbed by A32
 - 10:00 A31|A32 at PARISH_CHURCH · BLD-0039 vacant=yes · true · said by A32 (first_hand) · heard by A31 · absorbed by A31
-- 11:00 A3|A4 at PARISH_CHURCH · BLD-0004 use=house · true · said by A4 (first_hand) · heard by A3 · passed on A3→A49 at 15:00
 - 11:00 A3|A4 at PARISH_CHURCH · BLD-0006 use=house · true · said by A4 (first_hand) · heard by A3 · passed on A3→A49 at 15:00
-- 11:00 A3|A4 at PARISH_CHURCH · BLD-0007 use=house · true · said by A4 (first_hand) · heard by A3 · passed on A3→A49 at 15:00
 - 15:00 A3|A49 at BLD-0003 · BLD-0005 use=warehouse · partial · said by A49 (first_hand) · heard by A3 · absorbed by A3
 
 ## San_Boldo_local-nocache_coordinated_dlg-on_min2_openai_20261211-113314
@@ -107,8 +105,7 @@ Origin = where the speaker had the fact from (see the module docstring). Contami
 ## San_Boldo_local-nocache_coordinated_dlg-on_min3_openai_20261211-170554
 
 - 09:00 A1|A4 at PARISH_CHURCH · BLD-0005 use=warehouse · partial · said by A4 (first_hand) · heard by A1 · absorbed by A1
-- 10:00 A3|A4 at PARISH_CHURCH · BLD-0005 use=warehouse · partial · said by A4 (first_hand) · heard by A3 · absorbed by A3 · passed on A3→A49 at 15:00
-- 10:00 A3|A4 at PARISH_CHURCH · BLD-0007 use=house · true · said by A4 (first_hand) · heard by A3 · passed on A3→A49 at 15:00
+- 10:00 A3|A4 at PARISH_CHURCH · BLD-0005 use=warehouse · partial · said by A4 (first_hand) · heard by A3 · absorbed by A3
 - 15:00 A3|A49 at BLD-0003 · BLD-0005 use=warehouse · partial · said by A49 (first_hand) · heard by A3 · absorbed by A3
 - 16:00 A31|A32 at BLD-0037 · BLD-0037 use=house_and_bottega · true · said by A31 (first_hand) · heard by A32 · absorbed by A32
 - 16:00 A31|A32 at BLD-0037 · BLD-0039 vacant=yes · true · said by A32 (first_hand) · heard by A31 · absorbed by A31

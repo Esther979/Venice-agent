@@ -196,3 +196,20 @@ lesson goes into the report: a credibility rule inside the simulation (rank a he
 relation to the parcel, then by whether the speaker had it first-hand, then by the number of independent
 sources; never by recency) can pick the most likely source, but it cannot settle a disagreement about the
 category itself, which belongs to the truth table and its human review.
+
+## Correction, 2026-12-15 (a counting error in the two-hop measure, found by C)
+
+While drawing the error-chain view C read the five two-hop records of `results/spread.md` against the
+transcripts. In four of them the fact reappears in a later conversation of the hearer, but it is the *third*
+agent who says it, about a parcel that agent knows first-hand (A49 on BLD-0004, BLD-0005, BLD-0007); the hearer
+only listened twice. `spread.py` checked that the fact was in the later conversation's memory, not who said it.
+Fixed the same day: a fact is passed on only when `who_said` of the later line is the hearer; the other case is
+kept apart as `co_mentioned`. One genuine two-hop record remains in all 38 runs (min-partners 2, run 113312:
+A4 tells A3 at the church at 11:00 that BLD-0006 is a house, A3 repeats it to A49 at 15:00). The three
+level-3 runs hold none.
+
+Consequence for P11, judged on its pre-registered criterion: talked pairs per run 6.2 to 10.7 (holds), gain of
+talking 0.31 (holds), two-hop at level 3 pooled 0 (fails), so **P11 is refuted** as written. The criterion is not
+changed. The report states the two parts that hold, the one that fails, and that the only two-hop fact of the
+whole corpus occurred at level 2, so the frequency target does make facts travel further in one day, but not
+to a second hop with 15 agents.

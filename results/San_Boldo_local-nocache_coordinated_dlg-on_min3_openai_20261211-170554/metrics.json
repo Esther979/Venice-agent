@@ -228,7 +228,7 @@
     "contradicted_by_provenance": {},
     "contamination_share": null,
     "answers_checked": 46,
-    "two_hop": 2,
+    "two_hop": 0,
     "false_two_hop": 0,
     "corrections": {
       "false_facts_with_hearer": 0,

@@ -230,9 +230,9 @@
       "first_hand": 6
     },
     "false_origin": {},
-    "contradicted_answers": 4,
+    "contradicted_answers": 2,
     "contradicted_by_provenance": {
-      "first_hand": 4
+      "first_hand": 2
     },
     "contamination_share": 0.0,
     "answers_checked": 225,

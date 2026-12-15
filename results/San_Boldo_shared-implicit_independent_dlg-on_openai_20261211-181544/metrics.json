@@ -206,9 +206,9 @@
       "first_hand": 5
     },
     "false_origin": {},
-    "contradicted_answers": 16,
+    "contradicted_answers": 1,
     "contradicted_by_provenance": {
-      "first_hand": 16
+      "first_hand": 1
     },
     "contamination_share": 0.0,
     "answers_checked": 759,

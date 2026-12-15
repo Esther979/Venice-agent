@@ -198,9 +198,9 @@
     "false_facts_with_hearer": 1,
     "false_fact_rate_among_heard": 0.071,
     "false_facts_absorbed": 0,
-    "true_facts_absorbed": 2,
+    "true_facts_absorbed": 0,
     "false_absorption_rate": 0.0,
-    "true_absorption_rate": 0.154,
+    "true_absorption_rate": 0.0,
     "fidelity": 1.0,
     "heard_answers": 2,
     "origin": {
@@ -211,11 +211,9 @@
     "false_origin": {
       "first_hand_misread": 1
     },
-    "contradicted_answers": 1,
-    "contradicted_by_provenance": {
-      "first_hand": 1
-    },
-    "contamination_share": 0.0,
+    "contradicted_answers": 0,
+    "contradicted_by_provenance": {},
+    "contamination_share": null,
     "answers_checked": 77,
     "two_hop": 0,
     "false_two_hop": 0,

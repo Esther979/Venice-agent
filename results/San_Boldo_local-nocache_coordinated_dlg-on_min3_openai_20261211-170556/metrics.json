@@ -214,9 +214,9 @@
     "false_facts_with_hearer": 0,
     "false_fact_rate_among_heard": 0.0,
     "false_facts_absorbed": 0,
-    "true_facts_absorbed": 1,
+    "true_facts_absorbed": 0,
     "false_absorption_rate": null,
-    "true_absorption_rate": 0.143,
+    "true_absorption_rate": 0.0,
     "fidelity": 1.0,
     "heard_answers": 1,
     "origin": {

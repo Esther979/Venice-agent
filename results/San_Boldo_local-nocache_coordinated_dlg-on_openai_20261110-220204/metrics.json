@@ -211,20 +211,18 @@
     "false_facts_with_hearer": 0,
     "false_fact_rate_among_heard": 0.0,
     "false_facts_absorbed": 0,
-    "true_facts_absorbed": 3,
+    "true_facts_absorbed": 2,
     "false_absorption_rate": null,
-    "true_absorption_rate": 0.6,
+    "true_absorption_rate": 0.5,
     "fidelity": 1.0,
     "heard_answers": 3,
     "origin": {
       "first_hand": 9
     },
     "false_origin": {},
-    "contradicted_answers": 4,
-    "contradicted_by_provenance": {
-      "first_hand": 4
-    },
-    "contamination_share": 0.0,
+    "contradicted_answers": 0,
+    "contradicted_by_provenance": {},
+    "contamination_share": null,
     "answers_checked": 46,
     "two_hop": 0,
     "false_two_hop": 0,

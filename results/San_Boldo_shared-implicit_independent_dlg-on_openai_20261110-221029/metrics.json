@@ -218,11 +218,9 @@
       "first_hand": 2
     },
     "false_origin": {},
-    "contradicted_answers": 6,
-    "contradicted_by_provenance": {
-      "first_hand": 6
-    },
-    "contamination_share": 0.0,
+    "contradicted_answers": 0,
+    "contradicted_by_provenance": {},
+    "contamination_share": null,
     "answers_checked": 231,
     "two_hop": 0,
     "false_two_hop": 0,

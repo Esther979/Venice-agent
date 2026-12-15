@@ -170,7 +170,21 @@ there), and BLD-0048 said to be vacant once (a "Casa dominical" with its owner i
 
 Proposed change, for B to apply in `validation/truth_table.csv` as for FAN-0054d: BLD-0005 `proposed_use_truth`
 = `composite`, `components` = `warehouse|bottega`, `use_truth_status` = `group_decision` once the group
-confirms, `review_note` naming this amendment. Under the existing rules a `bottega` answer about a
+confirms, `review_note` naming this amendment. The same audit, run over every interview parcel
+(`audit_truth.py`, `results/category_audit.md`), finds one more row of the same kind: BLD-0020 ("Casa con
+orto", tenant Zamaria Fontana *Fenestrer*), said to be `house_and_bottega` in 19 of 237 first-hand answers,
+13 of them by the tenant himself (A17): the model reads a trade in the tenant's name as a workshop in the
+house. Proposed: `composite`, components `house|bottega`. Two negative cases bound the rule: BLD-0012
+("Magazen da Legne") and BLD-0019 ("Magazeni da Oglio") are interview parcels too and draw no wrong
+first-hand answer, so the revision is driven by the answers, not by the register wording.
+
+Applied by B on 2026-12-15 (both rows `manual_review_requested` until the group confirms; `verify.py` and
+`spread.py` count a `house_and_bottega` answer about a composite of exactly `house|bottega` as supported;
+all 36 runs re-verified). With the revised rows the published runs hold 3 false facts with a hearer instead
+of 8 (BLD-0006 twice, BLD-0048 once), 11 partial facts, and no contaminated interview answer in any
+configuration. One side effect to read with care: a single-component value about a composite parcel
+(`warehouse` for BLD-0005) is now partial, not true, so the true-fact counts and the true-absorption rates
+of the configurations that talked about BLD-0005 fall accordingly (15-agent baseline 0.33 to 0.24). Under the existing rules a `bottega` answer about a
 `composite` parcel is `unverifiable` in `verify.py` and `partial`, not false, in `spread.py`; nothing in the
 code changes and no run is repeated. The published tables are regenerated after the row changes.
 

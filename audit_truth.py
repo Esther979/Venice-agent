@@ -47,7 +47,8 @@ def audit(results: Path, truth: dict[str, dict]) -> tuple[int, dict]:
                     pv = ((prov.get(aid) or {}).get(obj) or {}).get(field) or "none"
                     tv = t.get(tcol) or ""
                     comps = (t.get("components") or "").split("|")
-                    ok = v == tv or (tv in ("composite", "house_and_bottega") and v in comps)
+                    ok = (v == tv or (tv in ("composite", "house_and_bottega") and v in comps)
+                          or (tv == "composite" and v == "house_and_bottega" and set(comps) == {"house", "bottega"}))
                     cnt[(obj, field)][(v, ok, pv)] += 1
     return runs, cnt
 

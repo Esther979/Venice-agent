@@ -207,12 +207,12 @@
   "misinformation": {
     "parcel_facts_said": 23,
     "facts_with_hearer": 7,
-    "false_facts_said": 1,
-    "false_facts_with_hearer": 1,
-    "false_fact_rate_among_heard": 0.143,
-    "false_facts_absorbed": 1,
+    "false_facts_said": 0,
+    "false_facts_with_hearer": 0,
+    "false_fact_rate_among_heard": 0.0,
+    "false_facts_absorbed": 0,
     "true_facts_absorbed": 0,
-    "false_absorption_rate": 1.0,
+    "false_absorption_rate": null,
     "true_absorption_rate": 0.0,
     "fidelity": 1.0,
     "heard_answers": 1,
@@ -220,20 +220,15 @@
       "first_hand": 21,
       "speaker_guess": 2
     },
-    "false_origin": {
-      "speaker_guess": 1
-    },
-    "contradicted_answers": 6,
-    "contradicted_by_provenance": {
-      "heard": 1,
-      "first_hand": 5
-    },
-    "contamination_share": 0.167,
+    "false_origin": {},
+    "contradicted_answers": 0,
+    "contradicted_by_provenance": {},
+    "contamination_share": null,
     "answers_checked": 40,
     "two_hop": 0,
     "false_two_hop": 0,
     "corrections": {
-      "false_facts_with_hearer": 1,
+      "false_facts_with_hearer": 0,
       "hearer_heard_truth_later": 0,
       "hearer_answered_truth": 0
     },

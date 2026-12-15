@@ -145,9 +145,9 @@
     zoomLimits();
   }
 
-  // Zoom and pan stay inside the city: zooming out stops when the whole city (city.json, 5% margin) fits the
+  // Zoom and pan stay inside the city: zooming out stops when the whole city (5% margin) fits the
   // map, zooming in stops when the typical spacing between parcels is a third of the map's short side (about
-  // one parcel and its neighbours), and dragging stops at the city's edge. Without city.json: 3x the parish.
+  // one parcel and its neighbours), and dragging stops at the city's edge. Without a base layer: 3x the parish.
   const ZOOM_MARGIN = 0.05, ZOOM_IN_SPACING = 1 / 3;
   function cityExtent() {
     if (S.city && !S.cityExtent) {
@@ -200,7 +200,7 @@
   }
   function useOf(uid) { return S.data.derived?.parcel_use?.[uid] || "other"; }
 
-  // ---- city base layer (canvas) -------------------------------------------------------------------------
+  // ---- base layer (canvas): the 1808 outlines, or grey register points when that file is missing -----------------
   let cityQueued = false;
   function drawCity() {
     if (cityQueued) return;
@@ -208,24 +208,48 @@
     requestAnimationFrame(() => {
       cityQueued = false;
       ctx.clearRect(0, 0, S.size.w, S.size.h);
-      const c = S.city;
-      if (!c || !S.base) return;
-      const here = c.parishes.indexOf(S.data.world.parish);
+      if (!S.base || !S.showCity) return;
       const css = getComputedStyle(document.documentElement);
-      if (!S.showCity) return;
+      const b = S.base, t = S.t, k = b.k * t.k, W = S.size.w, H = S.size.h;
+      // a point (x, y) in metres is on screen at (X + x * k, Y - y * k), as in screen()
+      const X = t.x + t.k * b.ox - b.cx * k, Y = t.y + t.k * b.oy + b.cy * k;
+      if (window.BaseMap?.ready()) {
+        window.BaseMap.draw(ctx, { x: X, y: Y, k, w: W, h: H, dpr: window.devicePixelRatio || 1 }, (name) => css.getPropertyValue(`--base-${name}`));
+        return;
+      }
+      const c = S.city;
+      if (!c) return;
+      const here = c.parishes.indexOf(S.data.world.parish);
       const s = clamp(0.07 * unit(), 1.2, 2);   // the base layer is context: keep it faint and small
-      const b = S.base, t = S.t, k = b.k * t.k;
-      const W = S.size.w, H = S.size.h;
       for (const [colour, wantHere] of [[css.getPropertyValue("--city"), false], [css.getPropertyValue("--city-here"), true]]) {
         ctx.fillStyle = colour;
         for (let i = 0; i < c.x.length; i++) {
           if ((c.p[i] === here) !== wantHere) continue;
-          const x = t.x + t.k * b.ox + (c.x[i] - b.cx) * k, y = t.y + t.k * b.oy - (c.y[i] - b.cy) * k;
+          const x = X + c.x[i] * k, y = Y - c.y[i] * k;
           if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
           ctx.fillRect(x - s / 2, y - s / 2, s, s);
         }
       }
     });
+  }
+  async function loadBase() {
+    try {
+      window.BaseMap.use(await getJSON("assets/basemap.json"));
+      S.cityExtent = window.BaseMap.extent();
+    } catch (err) {
+      console.warn(`No 1808 outlines (${err.message}): the map shows the register points of the city instead.`);
+      try { S.city = await getJSON("data/city.json"); } catch { return; }      // neither: the parish on a plain ground
+      S.cityExtent = null;
+    }
+    syncBase();
+    if (S.prep && S.view === "map") fit(); else zoomLimits();                  // the legend has grown
+    render();
+  }
+  /* What is said about the outlines appears only with them. */
+  function syncBase() {
+    const has = !!window.BaseMap?.ready();
+    $("map-source").hidden = !has;
+    document.querySelectorAll("#legend .base-row").forEach((r) => { r.hidden = !has || !S.showCity; });
   }
 
   // ---- map ------------------------------------------------------------------------------------------------
@@ -671,7 +695,8 @@
     svg.on("wheel.intro mousedown.intro touchstart.intro", () => svg.interrupt("intro"));
     svg.call(zoom).on("dblclick.zoom", null).on("click", () => { if (S.expanded.size) { S.expanded.clear(); render(); } });
     $("zoom-reset").onclick = () => { S.expanded.clear(); svg.interrupt("intro"); svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity); };
-    $("toggle-city").onchange = (e) => { S.showCity = e.target.checked; drawCity(); };
+    $("toggle-city").onchange = (e) => { S.showCity = e.target.checked; syncBase(); drawCity(); };
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawCity);      // a canvas keeps its old colours
     $("hour").oninput = (e) => setHour(+e.target.value);
     $("prev").onclick = () => setHour(S.hour - 1);
     $("next").onclick = () => setHour(S.hour + 1);
@@ -699,7 +724,7 @@
       return;
     }
     fillRunPicker();
-    getJSON("data/city.json").then((c) => { S.city = c; S.cityExtent = null; zoomLimits(); drawCity(); }).catch(() => {});
+    loadBase();                                    // not awaited: the pins do not wait for the outlines
     // Links, the back button and an address pasted into an open tab change the hash: follow it. (pushState and
     // replaceState in writeHash do not fire this.)
     window.addEventListener("hashchange", () => applyHash(readHash()));

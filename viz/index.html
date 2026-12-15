@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-Agent Interaction in Venice 1740</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-16.3">
+  <link rel="stylesheet" href="style.css?v=2026-12-16.4">
 </head>
 <body>
   <script>document.body.dataset.view = /^#?$|(^#|&)v=home(&|$)/.test(location.hash) ? "home" : "map";   // before the first paint</script>
@@ -82,9 +82,12 @@
           <div class="legend-row"><span class="dot hollow"></span>Synthesised</div>
           <div class="legend-row"><span class="swatch-line"></span>Mutual meeting</div>
           <div class="legend-row"><span class="swatch-line dashed"></span>Listed by one side only</div>
+          <div class="legend-row base-row first" hidden><span class="swatch-area building"></span>Building, 1808</div>
+          <div class="legend-row base-row" hidden><span class="swatch-area courtyard"></span>Courtyard, 1808</div>
+          <div class="legend-row base-row" hidden><span class="swatch-area water"></span>Water, 1808</div>
         </details>
 
-        <div class="map-note">Positions are approximate, located by hand</div>
+        <p class="overlay map-note"><span id="map-source" hidden>Outlines: <a href="https://doi.org/10.5281/zenodo.16761169">1808 Napoleonic cadastre</a> (di Lenardo et al. 2025, CC BY 4.0), not the 1740 plan. </span>Pins are placed by hand and do not identify a building.</p>
         <div class="map-controls">
           <button id="zoom-reset" aria-label="Back to the parish" title="Back to the parish">⌂</button>
           <label class="city-toggle"><input type="checkbox" id="toggle-city" checked> Base map</label>
@@ -277,6 +280,7 @@
   <script src="factors.js?v=2026-12-16.1"></script>
   <script src="cost.js?v=2026-12-15.2"></script>
   <script src="home.js?v=2026-12-16.1"></script>
-  <script src="app.js?v=2026-12-16.3"></script>
+  <script src="basemap.js?v=2026-12-16.1"></script>
+  <script src="app.js?v=2026-12-16.4"></script>
 </body>
 </html>

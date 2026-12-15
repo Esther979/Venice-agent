@@ -14,7 +14,7 @@ From the **repository root** (not from `viz/`):
 # 1. once: Python dependencies (export_viz.py imports world.py, which needs pandas)
 pip install -r requirements.txt
 
-# 2. optional, once: the land register, for the grey city base map behind the parish
+# 2. optional, once: the land register, for the grey points of the city (only drawn when the 1808 outlines are missing)
 git clone https://github.com/epfl-timemachine/venice-1740-landregister.git
 
 # 3. optional: B's verifier, for the verdict marks in the heatmap
@@ -65,7 +65,7 @@ Pick a run in the top bar. The captions above the top bar say what each item is;
 
 | Tab | Question | What is on it | Reads |
 |---|---|---|---|
-| **Map** | where everyone is, hour by hour | Every register record of the parish as a pin coloured by use, the parish church, agents as dots, mutual meetings as arcs, agents outside the parish in a box. A slider and a play button step through 06:00 to 21:00. Click an agent for its identity and its memory up to that hour; hover a pin for its register line. Zoom and drag stay inside the city. | `world`, `schedules`, `memories`, `city.json` |
+| **Map** | where everyone is, hour by hour | Every register record of the parish as a pin coloured by use, the parish church, agents as dots, mutual meetings as arcs, agents outside the parish in a box. A slider and a play button step through 06:00 to 21:00. Click an agent for its identity and its memory up to that hour; hover a pin for its register line. Zoom and drag stay inside the city. Behind the pins are the outlines of the 1808 cadastre, not the 1740 plan. | `world`, `schedules`, `memories`, `assets/basemap.json` |
 | **Dialogues** | what agents told each other | Every conversation, line by line, with the facts that entered memory and those the model listed but never said. Object ids in the text show their register line on hover. | `dialogues` |
 | **Protocol** | how agents schedule meetings | Coordinated mode only: what happened to every meeting written in the raw plans (kept, removed by repair, declined, aborted, dropped because it was set outside the parish, invitee not run), one row per agent in planning order with invitation arcs, and each agent's raw plan against its final schedule. | `trace`, `plans_raw`, `schedules` |
 | **Heatmap** | who knows what at the end of the day | Below, the end-of-day interview: agents by questions, coloured by answer, with the register's value on top (`validation/truth_table.csv`), a mark from `verify.py` on each answer (matches, does not match, cannot be checked) and a black bar on answers heard in a conversation. Above, a strip that follows one thing step by step: where a false statement about a building began, how a fact travelled that an agent had only heard, or, after a click on an answer, where that answer came from. | `interviews`, `verdicts`, `spread`, `derived` |
@@ -89,7 +89,7 @@ verify.py  ──► validation/verdicts.jsonl            optional, one verdict 
                      │
 export_viz.py ───────┴──► viz/data/<run>.json        one file per run: each source file under its own key,
                           viz/data/index.json        plus a few `derived` fields; one line per run with its cost
-                          viz/data/city.json         every register point of the city, for the base map
+                          viz/data/city.json         every register point of the city, used when the 1808 outlines are missing
 ```
 
 `export_viz.py` keeps the pipeline's field names and only ever adds fields, so the viewer and the pipeline can change
@@ -105,6 +105,8 @@ independently. The interface is described in `viz/PLAN.md`.
 | `story.js` | The steps of the strip above the heatmap, built from `spread` (records of `spread.py`) |
 | `terms.js` | Names of the runs and plain words for the codes in the data |
 | `home.js` | The home page, from `findings.json` |
+| `basemap.js` | The 1808 outlines behind the map |
+| `assets/` | `basemap.json` and `venice_blocks_1808.svg` (home page), made by `build_basemap.py` from [Venice 1808 Land Registers](https://doi.org/10.5281/zenodo.16761169) (di Lenardo et al. 2025, CC BY 4.0): projected, rounded to 0.1 m, and merged into blocks for the wide view |
 | `style.css` | All styles: five type levels (`--fs-1` to `--fs-5`), one side-panel width (`--side-w`), light and dark |
 | `PLAN.md` | Design and progress, step by step (in Chinese) |
 | `review.md` | Open fixes and polish, and the UX changes of 11-10 (in Chinese) |
@@ -119,5 +121,5 @@ When `app.js`, a view file or `style.css` changes, raise the `?v=` version on ev
 - **"viz/data/index.json not found":** run `python export_viz.py` from the repository root.
 - **Cost says "No run with cost figures":** `index.json` is from an older export; run `python export_viz.py` again.
 - **A new run is missing:** export again; your own runs in `runs/` need `--include-runs`.
-- **No grey city behind the parish:** the register is not cloned (step 2), so `city.json` was not written.
+- **Grey points instead of streets and canals:** `viz/assets/basemap.json` was not found or not readable; the console says why.
 - **No verdict marks in the heatmap:** run `python verify.py`, then `python export_viz.py`.

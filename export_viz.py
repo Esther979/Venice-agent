@@ -205,6 +205,12 @@ def index_line(data: dict) -> dict:
             "agents_in_world": m.get("population", {}).get("agents"),
             "agents_selected": agent_set(m),
             "cost": m.get("cost", {}),
+            # for the factors view, the blocks of metrics.json as they are
+            "misinformation": m.get("misinformation"), "interview_consistency": m.get("interview_consistency"),
+            "conversations": m.get("conversations"), "protocol": m.get("protocol"),
+            # facts told again by an agent that had only heard them (spread.py's passed_on)
+            "retold": [{"object": f["object"], "field": f["field"], "value": f["value"], "from": f["speaker"], **p}
+                       for f in data["spread"] for p in f["passed_on"]],
             "seconds_by_phase": run.get("seconds_by_phase_this_process"),
             "resumed": run.get("resumed")}
 

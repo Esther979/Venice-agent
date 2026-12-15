@@ -50,6 +50,8 @@
     return near.length ? `${aid} ${near.join(" and ")} on this street.` : "";
   }
 
+  const statement = (f) => `${f.object} ${claim(f.field, f.value)}`;
+
   // ---- steps ---------------------------------------------------------------------------------------------------
   function registerStep(uid, aid, given, field) {
     const p = S.prep.parcelBy.get(uid), gloss = T.gloss(p?.function);
@@ -230,5 +232,5 @@
     return kind === "retold" ? "In this run no agent told a fact about a building that it had only heard." : "No false statement about a building in this run.";
   }
 
-  window.Story = { init: (state) => { S = state; }, falseStories, falseCount, retoldStories, retoldCount, recorded, answerStory, nothing };
+  window.Story = { init: (state) => { S = state; }, falseStories, falseCount, retoldStories, retoldCount, recorded, answerStory, nothing, statement };
 })();

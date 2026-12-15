@@ -14,6 +14,7 @@
     dialogue: "What do agents tell each other?",
     protocol: "How do agents agree to meet?",
     heatmap: "Who knows what at the end of the day?",
+    factors: "What changes when the rules of meeting change?",
     cost: "What does a simulated day cost?",
   };
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-Agent Interaction in Venice 1740</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-16.2">
+  <link rel="stylesheet" href="style.css?v=2026-12-16.3">
 </head>
 <body>
   <script>document.body.dataset.view = /^#?$|(^#|&)v=home(&|$)/.test(location.hash) ? "home" : "map";   // before the first paint</script>
@@ -15,6 +15,7 @@
       <button role="tab" data-view="dialogue" aria-selected="false">Dialogues</button>
       <button role="tab" data-view="protocol" aria-selected="false">Protocol</button>
       <button role="tab" data-view="heatmap" aria-selected="false">Heatmap</button>
+      <button role="tab" data-view="factors" aria-selected="false">Factors</button>
       <button role="tab" data-view="cost" aria-selected="false">Cost</button>
     </nav>
   </header>
@@ -182,6 +183,12 @@
         <p class="dlg-empty" id="hm-empty" hidden>No interview in this run.</p>
       </div>
     </section>
+    <section class="view" id="view-factors" hidden>
+      <div class="fa">
+        <p class="cost-empty" id="fa-empty" hidden>No runs to compare: this page needs runs of the same chosen agents under at least two meeting rules.</p>
+        <div class="fa-grid" id="fa-grid"></div>
+      </div>
+    </section>
     <section class="view" id="view-cost" hidden>
       <div class="cost">
         <p class="cost-empty" id="cost-empty-all" hidden>No run with cost figures. Run export_viz.py again: index.json needs the cost fields.</p>
@@ -262,13 +269,14 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="terms.js?v=2026-12-16.1"></script>
+  <script src="terms.js?v=2026-12-16.2"></script>
   <script src="dialogue.js?v=2026-12-15.1"></script>
-  <script src="story.js?v=2026-12-16.1"></script>
+  <script src="story.js?v=2026-12-16.2"></script>
   <script src="heatmap.js?v=2026-12-16.1"></script>
   <script src="protocol.js?v=2026-12-15.1"></script>
+  <script src="factors.js?v=2026-12-16.1"></script>
   <script src="cost.js?v=2026-12-15.2"></script>
   <script src="home.js?v=2026-12-16.1"></script>
-  <script src="app.js?v=2026-12-16.2"></script>
+  <script src="app.js?v=2026-12-16.3"></script>
 </body>
 </html>

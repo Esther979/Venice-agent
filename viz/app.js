@@ -458,8 +458,10 @@
     const D = S.data, pick = $("run-picker");
     if (!D || S.view === "home") return;
     $("view-question").textContent = T.QUESTIONS[S.view];
-    $("run-about").textContent = T.aboutRun(D.metrics?.factors);
-    $("mock-banner").hidden = !D.run?.mock;
+    const oneRun = S.view !== "factors";           // the factors page compares runs and has no run to choose
+    pick.hidden = !oneRun;
+    $("run-about").textContent = oneRun ? T.aboutRun(D.metrics?.factors) : window.FactorsView?.about() || "";
+    $("mock-banner").hidden = !oneRun || !D.run?.mock;
     pick.value = D.run.name;
     pick.title = D.run.name;
   }
@@ -526,6 +528,7 @@
     if (S.view === "dialogue") window.DialogueView?.render();
     if (S.view === "heatmap") window.HeatmapView?.render();
     if (S.view === "protocol") window.ProtocolView?.render();
+    if (S.view === "factors") window.FactorsView?.render();
     if (S.view === "cost") window.CostView?.render();
   }
 
@@ -651,6 +654,7 @@
     window.DialogueView?.init(viewApi);
     window.HeatmapView?.init(viewApi);
     window.ProtocolView?.init(viewApi);
+    window.FactorsView?.init(viewApi);
     window.CostView?.init(viewApi);
     const first = readHash();
     if (wantsHome(first)) S.view = "home";

@@ -69,11 +69,12 @@ Pick a run in the top bar. The captions above the top bar say what each item is;
 | **Dialogues** | what agents told each other | Every conversation, line by line, with the facts that entered memory and those the model listed but never said. Object ids in the text show their register line on hover. | `dialogues` |
 | **Protocol** | how agents schedule meetings | Coordinated mode only: what happened to every meeting written in the raw plans (kept, removed by repair, declined, aborted, dropped because it was set outside the parish, invitee not run), one row per agent in planning order with invitation arcs, and each agent's raw plan against its final schedule. | `trace`, `plans_raw`, `schedules` |
 | **Heatmap** | who knows what at the end of the day | Below, the end-of-day interview: agents by questions, coloured by answer, with the register's value on top (`validation/truth_table.csv`), a mark from `verify.py` on each answer (matches, does not match, cannot be checked) and a black bar on answers heard in a conversation. Above, a strip that follows one thing step by step: where a false statement about a building began, how a fact travelled that an agent had only heard, or, after a click on an answer, where that answer came from. | `interviews`, `verdicts`, `spread`, `derived` |
+| **Factors** | what changes when the rules of meeting change | The pilot runs with the same 15 agents, side by side: no rule, asked for 2 or 3 partners, private houses closed. One dot per run, a bar for the mean. No run to choose on this page. The chart titles are conclusions written by hand in `factors.js`: check them after new runs (the console warns when the means no longer fit). | `index.json` (all runs) |
 | **Cost** | tokens and time per agent-day | Tokens per agent-day by phase with the cached part shown, the shared ÷ local ratio (P8), cache share, the cost of dialogue and of coordination, plan-phase timing with a full-parish estimate, a scale chart against parish size (P10) and the open run call by call. Only runs with the same model, agent set and parish are compared. | `index.json` (all runs), `trace` |
 
 The URL keeps the state, so a link opens the same run, hour, agent and tab, for example
 `http://localhost:8000/viz/#run=<run name>&h=12&a=A49&v=protocol`. Keys: `run`, `h` (hour), `a` (agent),
-`v` (`dialogue`, `protocol`, `heatmap`, `cost`; none means the map), `d` (dialogue), `c` (heatmap cell), `s` (heatmap strip: `false` or `retold`).
+`v` (`dialogue`, `protocol`, `heatmap`, `factors`, `cost`; none means the map), `d` (dialogue), `c` (heatmap cell), `s` (heatmap strip: `false` or `retold`).
 
 Runs from before 2026-11-09 have no `trace.jsonl`: the Protocol tab and the call-by-call chart say so instead of
 drawing. Pilot runs (fewer than all agents of the parish) are labelled as such; the viewer shows ratios against the
@@ -100,7 +101,7 @@ independently. The interface is described in `viz/PLAN.md`.
 |---|---|
 | `index.html` | Page skeleton: top bar, tabs, one section per view |
 | `app.js` | Loading, shared state, URL, top bar, time slider, map replay |
-| `dialogue.js`, `protocol.js`, `heatmap.js`, `cost.js` | One file per tab, each exposing `init`, `render`, `reset` |
+| `dialogue.js`, `protocol.js`, `heatmap.js`, `factors.js`, `cost.js` | One file per tab, each exposing `init`, `render` and, where it depends on the run, `reset` |
 | `story.js` | The steps of the strip above the heatmap, built from `spread` (records of `spread.py`) |
 | `terms.js` | Names of the runs and plain words for the codes in the data |
 | `home.js` | The home page, from `findings.json` |

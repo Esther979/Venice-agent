@@ -4867,9 +4867,9 @@
     "n_parcels": 133,
     "status_counts": {
       "draft_rule": 125,
-      "group_decision": 3,
+      "group_decision": 5,
       "manual_override": 1,
-      "manual_review_requested": 4
+      "manual_review_requested": 2
     },
     "use_truth_counts_by_parish": {
       "San Boldo": {

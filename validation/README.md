@@ -20,11 +20,11 @@ The truth-table builder imports `DWELL_MID` and `WORK_MID` from `world.py`. It m
 - Keep the answer explanation `warehouse = magazzino`. Do not add `magazen`; report the observed BLD-0005 mismatch without claiming its cause is proven.
 - `BLD-0044` keeps the rule-based `composite` label and a manual-review note. `BLD-0046` has no use truth because its MID is empty; its manual-review note is retained.
 
-## Pending San Boldo revisions
+## San Boldo revisions of 2026-12-14
 
-BLD-0005 and BLD-0020 are marked `manual_review_requested`. The archived run
-results can be validated directly with the checked-in truth table while the
-group reviews the two entries. The builder preserves these revisions.
+BLD-0005 and BLD-0020 are `composite` (components `warehouse|bottega` and `house|bottega`) after the
+category-boundary audit (`audit_truth.py`, `results/category_audit.md`, amendment of 2026-12-14 in
+`predictions.md`). Group decision 2026-12-15. The builder preserves these rows.
 
 ## Files
 

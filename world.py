@@ -342,7 +342,9 @@ def build_identities(world: World, cap: int = 6) -> None:
         a.relations = {k: v for k, v in rel.items() if v}
 
         ag = {x.id: x for x in world.agents}
-        parts = [f"{a.name} is an inhabitant of the parish of {world.parish}, Venice, in 1740"]
+        # 2026-12-15 (B's identity audit): a non-resident worker is not "an inhabitant of the parish".
+        parts = [f"{a.name} is an inhabitant of the parish of {world.parish}, Venice, in 1740" if a.home_uid else
+                 f"{a.name} works in the parish of {world.parish}, Venice, in 1740, and lives outside it"]
         if a.occupation:
             parts.append(f"the register names {a.name} as {a.occupation} ({OCCUPATIONS.get(a.occupation, '')})")
         if a.home_uid:
@@ -350,8 +352,6 @@ def build_identities(world: World, cap: int = 6) -> None:
             held = (f"rented from {a.landlord}" + (f" for a recorded annual rent of {a.rent:g}" if a.rent else "")
                     if a.tenure == "tenant" else "held by the household itself")
             parts.append(f"{a.name} lives in {p.uid} ({p.function or 'house'}, {p.place or 'no street given'}), {held}")
-        else:
-            parts.append(f"{a.name} lives outside the parish and comes to {world.parish} to work")
         for u in a.workplaces:
             if u != a.home_uid:
                 w = world.parcels[u]

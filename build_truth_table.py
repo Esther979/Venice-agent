@@ -23,10 +23,10 @@ OVERRIDES = {
     "FAN-0048": ("house", "house", "manual_override", "采用组内确认的 override=house；原文 Casa senza botega，MID 的 BOTTEGA,CASA 编码有误。"),
 }
 PENDING_USE_REVISIONS = {
-    "BLD-0005": ("composite", "warehouse|bottega", "manual_review_requested",
-                 "2026-12-14 audit: the register lists storage; the tenant and neighbours describe retail."),
-    "BLD-0020": ("composite", "house|bottega", "manual_review_requested",
-                 "2026-12-14 audit: the register lists Casa con orto; the model infers a workshop from the tenant's trade."),
+    "BLD-0005": ("composite", "warehouse|bottega", "group_decision",
+                 "2026-12-14 audit: the register lists storage; the tenant and neighbours describe retail. Group decision 2026-12-15."),
+    "BLD-0020": ("composite", "house|bottega", "group_decision",
+                 "2026-12-14 audit: the register lists Casa con orto; the model infers a workshop from the tenant's trade. Group decision 2026-12-15."),
 }
 MANUAL_REVIEW = {
     "BLD-0044": "规则结果为 composite（house + warehouse）；A 请求人工复核，保留复核标记。",

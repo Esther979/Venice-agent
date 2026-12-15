@@ -8,7 +8,8 @@ Writes viz/data/<run name>.json, one file per run, viz/data/index.json (one line
 viz/data/findings.json (the numbers of the home page: averages over the runs in results/, always over all of them).
 
 Field names are the ones run_day.py writes (see viz/PLAN.md): each source file becomes one key, named after the
-file, with its content unchanged. Only three things the pipeline does not export are computed, under `derived`.
+file, with its content unchanged. What the pipeline does not export is computed here: `derived` (places, categories,
+the truth table's values, what was said about the event) and `spread` (the parcel facts of spread.py, with the words).
 Fields are only ever added, never renamed.
 """
 from __future__ import annotations
@@ -20,7 +21,9 @@ import re
 from collections import Counter
 from pathlib import Path
 
+import spread
 import summarize
+from constraints import _stated
 from world import DWELL_MID, WORK_MID
 
 CHURCH, OUTSIDE = "PARISH_CHURCH", "OUTSIDE_PARISH"
@@ -90,6 +93,67 @@ def load_verdicts(path: Path) -> None:
     print(f"  verdicts: {sum(map(len, VERDICTS.values()))} rows for {len(VERDICTS)} runs from {path}")
 
 
+TRUTH: dict[str, dict] = {}                          # validation/truth_table.csv by parcel, loaded in main()
+EVENT_WORDS = re.compile(r"\b(feast|mass|procession|service|vespers|ubaldo)\b", re.I)
+
+
+def spread_facts(run: Path, data: dict) -> list[dict]:
+    """spread.py's record of every parcel fact stored after a conversation, with two additions for the heatmap's story:
+    `said`, the line spread.who_said attributes the fact to, and on false facts `planned`, the speaker's earlier plans
+    at that parcel which already mention a shop. `planned` is only looked for where the false value adds a shop: the
+    word is searched on its own, because the rule for house_and_bottega also wants the word "house" in the same plan.
+    Empty when nobody talked or the run did not record what was stored."""
+    result = spread.analyse(run, TRUTH) if TRUTH else None
+    if not result:
+        return []
+    by_key = {(f"{d['a']}|{d['b']}", d["hour"]): d for d in data["dialogues"]}
+    for f in result["facts"]:
+        d = by_key[(f["pair"], f["hour"])]
+        speaker, in_words = spread.who_said(d, f["object"], f["field"], f["value"])
+        f["said"] = next((l["text"] for l in d["lines"] if l.get("speaker") == speaker and f["object"] in l["text"]
+                          and (not in_words or _stated(f["field"], f["value"], l["text"].lower()))), None)
+        if f["verdict"] == "false":
+            has_shop = "bottega" in (TRUTH[f["object"]].get("components") or "")
+            adds_shop = f["field"] == "use" and "bottega" in f["value"] and not has_shop
+            slots = (data["schedules"].get(speaker) or {}).get("slots", []) if adds_shop else []
+            f["planned"] = [{"hour": s["hour"], "activity": s["activity"]} for s in slots
+                            if s["hour"] < f["hour"] and s["location"] == f["object"]
+                            and _stated("use", "bottega", (s.get("activity") or "").lower())]
+    return result["facts"]
+
+
+def event_said(data: dict) -> list[dict]:
+    """For every stored fact about the event, a line of that conversation that states it, by the rule run_day.py uses
+    to admit the fact (constraints.mention_supported). Several lines can; one that names the feast is preferred."""
+    event = ((data["shared_memory"] or {}).get("event") or {}).get("id")
+    out = []
+    for d in data["dialogues"]:
+        for fact in d.get("facts_in_memory") or []:
+            obj, rest = fact.split(" ", 1)
+            fld, val = rest.split("=", 1)
+            if obj != event:
+                continue
+            lines = [l for l in d["lines"] if _stated(fld, val, l["text"].lower())]
+            if lines:
+                line = next((l for l in lines if EVENT_WORDS.search(l["text"])), lines[0])
+                out.append({"pair": f"{d['a']}|{d['b']}", "hour": d["hour"], "field": fld, "value": val,
+                            "speaker": line["speaker"], "text": line["text"]})
+    return out
+
+
+def truth_of(uids: set[str]) -> dict[str, dict]:
+    """The group's truth table for these parcels (the heatmap's "Register says" row)."""
+    out = {}
+    for uid in sorted(uids & TRUTH.keys()):
+        r = TRUTH[uid]
+        use = r.get("proposed_use_truth")
+        out[uid] = {"use": None if use == "no_truth" else use or None,
+                    "components": [c for c in (r.get("components") or "").split("|") if c],
+                    "vacant": r.get("proposed_vacant_truth") or None,
+                    "status": r.get("use_truth_status") or None}
+    return out
+
+
 def export_run(run: Path) -> dict:
     data = {key: _load(run / name, default) for key, (name, default) in SOURCES.items()}
     if not data["world"]:
@@ -103,6 +167,13 @@ def export_run(run: Path) -> dict:
         "parcel_use": {p["uid"]: parcel_use(p) for p in parcels},
         "register_line": {p["uid"]: register_line(p) for p in parcels},
     }
+    asked = {o for o, kind in (data["interviews"].get("objects") or {}).items() if kind == "parcel"}
+    data["spread"] = spread_facts(run, data)
+    data["derived"]["truth"] = truth_of(asked | {f["object"] for f in data["spread"]})
+    if (data["metrics"].get("factors") or {}).get("knowledge") == "local":       # shared: everybody has every line
+        data["derived"]["given"] = {a["id"]: sorted(asked & spread.known_parcels(data["world"], a))
+                                    for a in data["world"]["agents"] if a["id"] in data["interviews"]["answers"]}
+    data["derived"]["event_said"] = event_said(data)
     data["verdicts"] = VERDICTS.get(run.name, [])      # rows of validation/verdicts.jsonl for this run (B's verify.py)
     data["run"] = {"name": run.name,
                    "mock": data["metrics"].get("backend") == "mock" or "_mock_" in run.name,
@@ -236,6 +307,11 @@ def main() -> None:
     ap.add_argument("--verdicts", default="validation/verdicts.jsonl", help="verify.py output (optional)")
     args = ap.parse_args()
     load_verdicts(Path(args.verdicts))
+    truth_table = Path(args.verdicts).parent / "truth_table.csv"
+    if truth_table.exists():
+        TRUTH.update(spread.load_truth(truth_table))
+    else:
+        print(f"  {truth_table} not found: no register values and no stories in the heatmap")
 
     dirs = [Path(r) for r in args.runs]
     if not dirs:

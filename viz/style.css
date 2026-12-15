@@ -361,64 +361,84 @@ body[data-view="dialogue"] .sidebar, body[data-view="heatmap"] .sidebar, body[da
 .tip-id { font-family: var(--mono); font-weight: 500; }
 
 /* ---- heatmap ---- */
-.hm { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w); }
-.hm-main { overflow: auto; padding: 12px 16px; min-width: 0; }
-.hm-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 4px; }
-.hm-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--fs-4); color: var(--ink-2); margin: 4px 0 10px; }
-.hm-legend > span { display: inline-flex; align-items: center; gap: 4px; }
-.sw { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 14px; border-radius: 3px; font-size: var(--fs-5); border: 0.5px solid var(--line); }
-.hm-scroll { overflow: visible; }   /* the panel (.hm-main) scrolls both ways; a scroller here would trap the sticky header */
-.hm-table { border-collapse: separate; border-spacing: 2px; font-size: var(--cell-fs, 12px); table-layout: fixed; --row-h: 24px; --cell-fs: 11px; }
-.hm-table th { font-weight: 500; text-align: left; white-space: nowrap; }
-.hm-table thead th { position: sticky; top: -12px; background: var(--bg); z-index: 2; box-shadow: 0 -2px 0 var(--bg), 0 2px 0 var(--bg), 2px 0 0 var(--bg); }
-.hm-table thead tr:nth-child(2) th { top: calc(var(--head1-h, 20px) - 12px); }
-.hm-table thead th.corner { z-index: 3; }
-.hm-table thead th.obj { font-family: var(--mono); font-size: calc(var(--cell-fs) * 1.02); overflow: hidden; text-overflow: ellipsis; text-align: center; border-bottom: 0.5px solid var(--line-strong); padding: 2px 4px; color: var(--ink-2); }
-.hm-table thead th.fld { font-size: calc(var(--cell-fs) * 0.95); overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); text-align: center; font-weight: 400; padding: 0 2px; }
-.hm-table .rowhead { padding-right: 8px; font-size: max(12px, var(--cell-fs)); overflow: hidden; text-overflow: ellipsis; position: sticky; left: 0; background: var(--bg); z-index: 1; }
-.hm-table .corner { position: sticky; left: 0; background: var(--bg); z-index: 1; }
-.talk-count { font-weight: 400; font-size: var(--fs-5); color: var(--ink-3); }
-.hm-table td { padding: 0; }
+.hm { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: auto; }
+.hm-story { flex: none; background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 16px 14px; }
+.hm-story-head { display: flex; align-items: center; gap: 8px 20px; }
+.hm-story-words { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.hm-story h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.hm-story-words p { margin: 0; font-size: var(--fs-3); color: var(--ink-2); }
+.hm-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.hm-modes button { padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel); color: var(--ink); font-size: var(--fs-3); white-space: nowrap; }
+.hm-modes button[aria-pressed="true"] { background: var(--start-bg); border-color: var(--start-bg); color: var(--start-ink); }
+/* one line of dots; each step draws its dot and the line to the next one */
+.hm-steps { display: flex; list-style: none; margin: 12px 0 0; padding: 0; }
+.hm-steps[hidden] { display: none; }
+.hm-steps li { --dot: var(--ink-2); flex: 1 1 0; min-width: 0; max-width: 440px; position: relative; padding: 21px 20px 0 0; }
+.hm-steps li::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--dot); background: var(--dot); }
+.hm-steps li:not(:last-child)::after { content: ""; position: absolute; left: 20px; right: 0; top: 6px; height: 2px; background: var(--line-strong); }
+.hm-steps .t-told { --dot: var(--agent); }
+.hm-steps .t-bad { --dot: var(--bad); }
+.hm-steps .t-end::before { background: var(--panel); }
+.hm-steps h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.hm-steps .t-bad h3 { color: var(--bad); }
+.hm-steps p { margin: 0; line-height: 1.42; color: var(--ink-2); overflow-wrap: anywhere; }
+.hm-steps .st-sub { font-size: var(--fs-4); color: var(--ink-3); margin: 1px 0 2px; }
+.hm-steps .st-text { font-size: var(--fs-3); }
+
+.hm-top { flex: none; padding: 12px 16px 0; }
+.hm-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 4px; }   /* also in the protocol and cost views */
+.hm-top .hm-bar { gap: 4px 18px; align-items: baseline; }
+.hm-top h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.hm-top .hm-bar p { flex: 1; min-width: 260px; margin: 0; font-size: var(--fs-3); color: var(--ink-2); }
+.hm-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--fs-4); color: var(--ink-2); margin: 4px 0 8px; }
+.hm-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.hm-legend span[hidden] { display: none; }
+#hm-legend-verdicts:not([hidden]) { gap: 4px 18px; flex-wrap: wrap; }
+.sw { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 14px; border-radius: 3px; font-size: var(--fs-5); border: 0.5px solid var(--line); box-sizing: border-box; }
+.hm-scroll { flex: 1 1 auto; min-height: 240px; overflow: auto; margin: 0 16px; padding-bottom: 12px; }
+.hm-scroll:has(+ #hm-empty:not([hidden])) { display: none; }
+#hm-empty { margin: 8px 16px; }
+.hm-table { width: 100%; min-width: 1180px; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--fs-4); }
+.hm-table th { font-weight: 400; text-align: left; white-space: nowrap; }
+.hm-table thead th, .hm-table thead td { position: sticky; background: var(--bg); z-index: 2; }
+.hm-table thead tr:first-child th { top: 0; padding: 2px 1px 4px; font-size: var(--fs-5); line-height: 1.35; color: var(--ink-2); vertical-align: middle; }
+.hm-table thead .q { text-align: center; }
+.hm-table thead .key-row th, .hm-table thead .key-row td { top: var(--head-h, 36px); padding: 2px 1px 4px; font-size: var(--fs-5); color: var(--ink-2); border-bottom: 1.5px solid var(--ink-2); }
+.hm-table .answer-key { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm-table th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; overflow: hidden; text-overflow: ellipsis; }
+.hm-table thead th:first-child { z-index: 3; }
+.hm-table tbody .rowhead { padding-left: 1px; }
+.talk-count { font-size: var(--fs-5); color: var(--ink-3); }
+.hm-table td.cell { padding: 1px; }
 .ans {
-  width: 100%; height: var(--row-h); padding: 0 3px; border: 1px solid transparent; border-radius: 3px; overflow: hidden; text-overflow: ellipsis;
-  font-size: var(--cell-fs); position: relative; text-align: center; white-space: nowrap; color: var(--ink);
+  display: block; width: 100%; height: 26px; box-sizing: border-box; padding: 0 3px; border: 1px solid transparent; border-radius: 3px;
+  font-size: var(--fs-4); position: relative; text-align: center; white-space: nowrap; color: var(--ink);
 }
-.ans.unknown { background: none; border: 0.5px dashed var(--line); color: var(--ink-3); }
+.ans-text { display: block; overflow: hidden; text-overflow: ellipsis; }
+.ans.unknown { background: none; border: 1px dashed var(--line); color: var(--ink-3); }
 .cat-0 { background: var(--cat-0); } .cat-1 { background: var(--cat-1); } .cat-2 { background: var(--cat-2); }
 .cat-3 { background: var(--cat-3); } .cat-4 { background: var(--cat-4); } .cat-5 { background: var(--cat-5); }
-.ans.focused { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ans.focused { outline: 2px solid var(--ink); outline-offset: 0; z-index: 1; }
 .v-supported { border: 1px solid var(--ink-2); }
 .v-contradicted { border: 2px solid var(--bad); }
 .v-unverifiable { border: 1px dotted var(--ink-2); }
-.vmark { position: absolute; top: 1px; right: 3px; font-size: max(9px, calc(var(--cell-fs) * 0.75)); line-height: 1; }
+.vmark { position: absolute; top: 1px; right: 2px; font-size: 9px; line-height: 1; }
 .v-contradicted .vmark { color: var(--bad); font-weight: 500; }
-/* heard: a filled corner and a letter, so it reads without colour and does not clash with the verdict border */
-.p-heard::before { content: ""; position: absolute; top: 0; left: 0; border-style: solid; border-width: max(8px, calc(var(--cell-fs) * 0.8)) max(8px, calc(var(--cell-fs) * 0.8)) 0 0; border-color: var(--ink) transparent transparent transparent; }
-.hmark { position: absolute; bottom: 1px; left: 3px; font-size: max(8px, calc(var(--cell-fs) * 0.62)); line-height: 1; font-weight: 600; color: var(--ink-2); }
-.sw.p-heard { position: relative; width: 16px; height: 14px; border-radius: 2px; border: 0.5px solid var(--line-strong); --cell-fs: 11px; overflow: hidden; }
-.prov-heard { font-weight: 500; }
 .sw.v-contradicted { color: var(--bad); }
-.key-row td.answer-key {
-  font-family: var(--mono); font-size: calc(var(--cell-fs) * 0.92); text-align: center; color: var(--ink-2);
-  border-bottom: 1.5px solid var(--ink-2); padding: 2px 2px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.key-row .rowhead { font-size: var(--fs-5); color: var(--ink-2); }
-.group-row th { font-size: max(11px, calc(var(--cell-fs) * 0.92)); color: var(--ink-3); font-weight: 400; padding: 8px 0 2px; }
-.hm-table tr.selected .rowhead button { font-weight: 500; text-decoration-thickness: 2px; }
-.hm-table tr.selected th.rowhead { box-shadow: inset 3px 0 0 var(--agent); }
-.hm-table tr.partner th.rowhead { box-shadow: inset 3px 0 0 var(--line-strong); }
+/* heard: a bar on the left, so it reads without colour and leaves the border to the comparison with the register */
+.p-heard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--ink); border-radius: 2px 0 0 2px; }
+.ans.p-heard { padding-left: 7px; }
+.sw.p-heard { position: relative; border: 1px solid var(--line-strong); }
+.group-row th { font-size: var(--fs-4); color: var(--ink-3); padding: 8px 0 2px; }
+.hm-table tr.selected .rowhead button { font-weight: 600; text-decoration-thickness: 2px; }
+.hm-table tr.selected th.rowhead { box-shadow: inset 3px 0 0 var(--agent); padding-left: 7px; }
+.hm-table tr.partner th.rowhead { box-shadow: inset 3px 0 0 var(--line-strong); padding-left: 7px; }
+.hm-table tfoot th { font-size: var(--fs-5); color: var(--ink-2); padding: 3px 0; }
 .hm-table tfoot td.stat {
-  font-size: var(--cell-fs); text-align: center; color: var(--ink-2); padding: 3px 0;
+  font-size: var(--fs-5); text-align: center; color: var(--ink-2); padding: 3px 0;
   background: linear-gradient(to top, var(--cat-5) calc(var(--x, 0) * 100%), transparent 0);
 }
 .hm-table tfoot tr:first-child td, .hm-table tfoot tr:first-child th { border-top: 1.5px solid var(--line-strong); padding-top: 4px; }
-.hm-detail { border-left: 0.5px solid var(--line); overflow-y: auto; padding: 12px 16px; background: var(--panel); font-size: var(--fs-3); }
-.hm-detail .side-label { font-size: var(--fs-5); }
-
-.hm-detail h3 { font-size: var(--fs-1); font-weight: 500; margin: 0; }
-.big-answer { font-size: var(--fs-1); font-weight: 500; margin: 4px 0 8px; }
-.hm-detail .card-text { overflow-wrap: anywhere; }
-.hm-detail .register-line { font-family: var(--mono); font-size: var(--fs-5); color: var(--ink-2); word-break: break-word; margin-bottom: 6px; }
 
 /* ---- protocol panel ---- */
 :root {
@@ -647,10 +667,14 @@ circle.pr-end-key.a-not_run, circle.pr-end-key.a-declared { fill: var(--bg); str
   .controls { flex-wrap: wrap; }
   #hour { order: 10; flex-basis: 100%; }
   #view-dialogue, #view-heatmap { height: auto; }
-  .hm { position: static; grid-template-columns: minmax(0, 1fr); }
-  .hm-main { overflow-x: auto; }
-  .hm-table thead th { position: static; }
-  .hm-detail { border-left: 0; border-top: 0.5px solid var(--line); }
+  .hm { position: static; }
+  .hm-story-head { flex-wrap: wrap; }
+  .hm-story-words { flex-basis: 100%; }
+  .hm-steps { flex-direction: column; gap: 12px; }       /* the line of dots runs down the page */
+  .hm-steps li { max-width: none; padding: 0 0 0 26px; }
+  .hm-steps li::before { top: 3px; }
+  .hm-steps li:not(:last-child)::after { left: 6px; right: auto; top: 22px; bottom: -10px; width: 2px; height: auto; }
+  .hm-scroll { flex: none; max-height: 80vh; }
   .dlg { position: static; grid-template-columns: minmax(0, 1fr); }
   .dlg-col { overflow: visible; }
   .dlg-list { border-right: 0; border-bottom: 0.5px solid var(--line); }

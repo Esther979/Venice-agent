@@ -27,6 +27,7 @@
     hour: 6, selected: null, hovered: null, view: "map",
     dialogue: null, dialogueFrom: null, focus: null, fact: null,   // dialogue panel
     cell: null,                                                    // heatmap: "agent|object|field"
+    story: null,                                                   // heatmap strip: "false" or "retold"; null: the cell, if any
     expanded: new Set(), playing: false, showCity: true, hovering: false, speed: 1, timer: null,
     t: d3.zoomIdentity, base: null, size: { w: 0, h: 0 },
   };
@@ -588,7 +589,7 @@
   // ---- URL hash -------------------------------------------------------------------------------------------
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d"), c: p.get("c") };
+    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d"), c: p.get("c"), s: p.get("s") };
   }
   function writeHash(newStep = false) {
     if (!S.data || S.view === "home") return;      // the home page is only opened by its address, which stays as it is
@@ -597,6 +598,7 @@
     if (S.view !== "map") p.set("v", S.view);
     if (S.view === "dialogue" && S.dialogue) p.set("d", S.dialogue);
     if (S.view === "heatmap" && S.cell) p.set("c", S.cell);
+    if (S.view === "heatmap" && S.story) p.set("s", S.story);
     history[newStep ? "pushState" : "replaceState"](null, "", `#${p}`);
   }
 
@@ -613,7 +615,7 @@
     S.hovered = null;
     S.expanded.clear();
     S.dialogue = opts.d || null; S.dialogueFrom = null; S.focus = null; S.fact = null;
-    S.cell = opts.c || null;
+    S.cell = opts.c || null; S.story = opts.s || null;
     window.DialogueView?.reset();
     window.HeatmapView?.reset();
     window.ProtocolView?.reset();
@@ -645,6 +647,7 @@
       redrawMapSide: () => { render(); renderSide(); },
     };
     T.init(S);
+    window.Story?.init(S);
     window.DialogueView?.init(viewApi);
     window.HeatmapView?.init(viewApi);
     window.ProtocolView?.init(viewApi);
@@ -708,11 +711,11 @@
     play(false);
     if (wantsHome(hsh)) { setView("home", true); return; }
     if (!S.data || (hsh.run && hsh.run !== S.data.run.name)) {
-      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v || "map", d: hsh.d, c: hsh.c });
+      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v || "map", d: hsh.d, c: hsh.c, s: hsh.s });
       return;
     }
     S.dialogue = hsh.d || S.dialogue;
-    S.cell = hsh.c || S.cell;
+    if (hsh.v === "heatmap") { S.cell = hsh.c; S.story = hsh.s; }
     setSelected(hsh.a && S.prep.agentBy.has(hsh.a) ? hsh.a : null, false);
     setHour(hsh.h ?? S.hour, false);
     setView(hsh.v || "map", true);

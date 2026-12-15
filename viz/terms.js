@@ -82,6 +82,26 @@
     return out.join(" ");
   }
 
+  // ---- the register's own words ------------------------------------------------------------------------------
+  /* English for the descriptions in the register (PP_Function) of San Boldo, for readers without Italian.
+     a pepian: on the ground floor; soler: an upper floor; dominical: kept by the owner. Others stay without a gloss. */
+  const GLOSS = {
+    "bottegha vuota": "an empty shop", "casa": "a house", "casa a pepian": "a house on the ground floor",
+    "casa a pepian e in soler": "a house on the ground floor and an upper floor", "casa a pepian vuota": "an empty house on the ground floor",
+    "casa con orto": "a house with a garden", "casa di residenza del pievano": "the house of the parish priest",
+    "casa dominical": "a house kept by its owner", "casa grande": "a large house", "casa grande in due soleri": "a large house on two floors",
+    "casa in due soleri": "a house on two floors", "casa in più solari": "a house on several floors", "casa in soler": "a house on an upper floor",
+    "casa vuota": "an empty house", "casa, e bottegha da tentor": "a house and a dyer's shop", "casetta": "a small house",
+    "casetta a pepian": "a small house on the ground floor", "luoco a pepian serve per scuola di devozione": "a ground-floor room used by a religious confraternity",
+    "magazen": "a warehouse", "magazen da legne": "a warehouse for wood", "magazen da salumi": "a warehouse for salted food",
+    "magazen e mezadi": "a warehouse and mezzanine rooms", "magazeni da oglio": "warehouses for oil", "palazzo": "a palace",
+    "palazzo dominical": "a palace kept by its owner", "palazzo soler di sopra": "the upper floor of a palace",
+  };
+  const gloss = (text) => GLOSS[String(text || "").trim().toLowerCase()] || null;
+  /* The uses of a parcel that has two in the truth table ("composite"), in a fixed order. */
+  const PART = [["warehouse", "store"], ["house", "house"], ["bottega", "shop"]];
+  const components = (truth) => PART.filter(([k]) => truth.components.includes(k)).map(([, w]) => w);
+
   // ---- codes in the data -------------------------------------------------------------------------------------
   const VALUE = { bottega: "shop", house_and_bottega: "house with shop", [CHURCH]: "the parish church", [OUTSIDE]: "outside the parish" };
   const USE = { casa: "house", bottega: "shop", mixed: "house with shop", magazzino: "warehouse", other: "other", vacant: "vacant" };
@@ -149,6 +169,6 @@
 
   window.Terms = {
     QUESTIONS, init: (state) => { S = state; }, factorsOf, runGroups, runName, aboutRun,
-    value, field, errorKind, eventName, dateText, useLabel, place, placeFull, capital, fact, memoryLine,
+    value, field, errorKind, eventName, dateText, useLabel, place, placeFull, capital, fact, memoryLine, gloss, components,
   };
 })();

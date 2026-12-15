@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-Agent Interaction in Venice 1740</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-16.1">
+  <link rel="stylesheet" href="style.css?v=2026-12-16.2">
 </head>
 <body>
   <script>document.body.dataset.view = /^#?$|(^#|&)v=home(&|$)/.test(location.hash) ? "home" : "map";   // before the first paint</script>
@@ -142,34 +142,44 @@
     </section>
     <section class="view" id="view-heatmap" hidden>
       <div class="hm">
-        <div class="hm-main" id="hm-main">
+        <section class="hm-story" id="hm-story" aria-labelledby="hm-story-title">
+          <div class="hm-story-head">
+            <div class="hm-story-words" aria-live="polite">
+              <h2 id="hm-story-title"></h2>
+              <p id="hm-story-sub"></p>
+            </div>
+            <button type="button" class="linklike" id="hm-next" hidden></button>
+            <div class="hm-modes" id="hm-modes" role="group" aria-label="What to follow"></div>
+          </div>
+          <ol class="hm-steps" id="hm-steps"></ol>
+        </section>
+        <div class="hm-top">
           <div class="hm-bar">
-            <div class="col-head">End-of-day interview</div>
+            <h2>All answers in the evening interview</h2>
+            <p id="hm-summary"></p>
             <label class="check">Order
               <select id="hm-order">
-                <option value="id">By agent id</option>
+                <option value="id">By agent number</option>
                 <option value="talk">By who talked to whom</option>
               </select>
             </label>
-            <label class="check" id="hm-verdicts-label"><input type="checkbox" id="hm-verdicts" checked> Verdicts from verify.py</label>
+            <label class="check" id="hm-verdicts-label"><input type="checkbox" id="hm-verdicts" checked> Compare with the register</label>
             <label class="check" id="hm-heard-label"><input type="checkbox" id="hm-heard" checked> Mark heard answers</label>
           </div>
-          <p class="hint" id="hm-summary"></p>
           <div class="hm-legend">
-            <span><span class="sw cat-0"></span>most common answer in the column</span>
+            <span><span class="sw cat-0"></span>most common answer</span>
             <span><span class="sw cat-1"></span><span class="sw cat-2"></span>other answers</span>
-            <span><span class="sw unknown">·</span>unknown</span>
-            <span id="hm-legend-heard" hidden><span class="sw p-heard"><span class="hmark">H</span></span>heard in a conversation</span>
+            <span><span class="sw unknown">·</span>does not know</span>
+            <span id="hm-legend-heard" hidden><span class="sw p-heard"></span>heard in a conversation</span>
             <span id="hm-legend-verdicts" hidden>
-              <span class="sw v-supported">✓</span>supported
-              <span class="sw v-contradicted">✗</span>contradicted
-              <span class="sw v-unverifiable">?</span>unverifiable
+              <span><span class="sw v-supported">✓</span>matches the register</span>
+              <span><span class="sw v-contradicted">✗</span>does not match</span>
+              <span><span class="sw v-unverifiable">?</span>cannot be checked</span>
             </span>
           </div>
-          <div class="hm-scroll"><table class="hm-table" id="hm-table"></table></div>
-          <p class="dlg-empty" id="hm-empty" hidden>No interview in this run.</p>
         </div>
-        <aside class="hm-detail" id="hm-detail"></aside>
+        <div class="hm-scroll" id="hm-scroll"><table class="hm-table" id="hm-table"></table></div>
+        <p class="dlg-empty" id="hm-empty" hidden>No interview in this run.</p>
       </div>
     </section>
     <section class="view" id="view-cost" hidden>
@@ -252,12 +262,13 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="terms.js?v=2026-12-15.1"></script>
+  <script src="terms.js?v=2026-12-16.1"></script>
   <script src="dialogue.js?v=2026-12-15.1"></script>
-  <script src="heatmap.js?v=2026-11-11.1"></script>
+  <script src="story.js?v=2026-12-16.1"></script>
+  <script src="heatmap.js?v=2026-12-16.1"></script>
   <script src="protocol.js?v=2026-12-15.1"></script>
   <script src="cost.js?v=2026-12-15.2"></script>
   <script src="home.js?v=2026-12-16.1"></script>
-  <script src="app.js?v=2026-12-16.1"></script>
+  <script src="app.js?v=2026-12-16.2"></script>
 </body>
 </html>

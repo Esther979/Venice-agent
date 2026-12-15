@@ -68,12 +68,12 @@ Pick a run in the top bar. The captions above the top bar say what each item is;
 | **Map** | where everyone is, hour by hour | Every register record of the parish as a pin coloured by use, the parish church, agents as dots, mutual meetings as arcs, agents outside the parish in a box. A slider and a play button step through 06:00 to 21:00. Click an agent for its identity and its memory up to that hour; hover a pin for its register line. Zoom and drag stay inside the city. | `world`, `schedules`, `memories`, `city.json` |
 | **Dialogues** | what agents told each other | Every conversation, line by line, with the facts that entered memory and those the model listed but never said. Object ids in the text show their register line on hover. | `dialogues` |
 | **Protocol** | how agents schedule meetings | Coordinated mode only: what happened to every meeting written in the raw plans (kept, removed by repair, declined, aborted, dropped because it was set outside the parish, invitee not run), one row per agent in planning order with invitation arcs, and each agent's raw plan against its final schedule. | `trace`, `plans_raw`, `schedules` |
-| **Heatmap** | who knows what at the end of the day | The end-of-day interview: agents by questions, coloured by answer, with agreement and coverage per column and, when `verify.py` has run, a supported / contradicted / unverifiable mark on each answer. Answers the agent heard in a conversation (`provenance` = `heard`) carry a corner mark; the side panel gives every answer's provenance (first-hand, heard, guess, imagined). | `interviews`, `verdicts` |
+| **Heatmap** | who knows what at the end of the day | Below, the end-of-day interview: agents by questions, coloured by answer, with the register's value on top (`validation/truth_table.csv`), a mark from `verify.py` on each answer (matches, does not match, cannot be checked) and a black bar on answers heard in a conversation. Above, a strip that follows one thing step by step: where a false statement about a building began, how a fact travelled that an agent had only heard, or, after a click on an answer, where that answer came from. | `interviews`, `verdicts`, `spread`, `derived` |
 | **Cost** | tokens and time per agent-day | Tokens per agent-day by phase with the cached part shown, the shared ÷ local ratio (P8), cache share, the cost of dialogue and of coordination, plan-phase timing with a full-parish estimate, a scale chart against parish size (P10) and the open run call by call. Only runs with the same model, agent set and parish are compared. | `index.json` (all runs), `trace` |
 
 The URL keeps the state, so a link opens the same run, hour, agent and tab, for example
 `http://localhost:8000/viz/#run=<run name>&h=12&a=A49&v=protocol`. Keys: `run`, `h` (hour), `a` (agent),
-`v` (`dialogue`, `protocol`, `heatmap`, `cost`; none means the map), `d` (dialogue), `c` (heatmap cell).
+`v` (`dialogue`, `protocol`, `heatmap`, `cost`; none means the map), `d` (dialogue), `c` (heatmap cell), `s` (heatmap strip: `false` or `retold`).
 
 Runs from before 2026-11-09 have no `trace.jsonl`: the Protocol tab and the call-by-call chart say so instead of
 drawing. Pilot runs (fewer than all agents of the parish) are labelled as such; the viewer shows ratios against the
@@ -101,6 +101,9 @@ independently. The interface is described in `viz/PLAN.md`.
 | `index.html` | Page skeleton: top bar, tabs, one section per view |
 | `app.js` | Loading, shared state, URL, top bar, time slider, map replay |
 | `dialogue.js`, `protocol.js`, `heatmap.js`, `cost.js` | One file per tab, each exposing `init`, `render`, `reset` |
+| `story.js` | The steps of the strip above the heatmap, built from `spread` (records of `spread.py`) |
+| `terms.js` | Names of the runs and plain words for the codes in the data |
+| `home.js` | The home page, from `findings.json` |
 | `style.css` | All styles: five type levels (`--fs-1` to `--fs-5`), one side-panel width (`--side-w`), light and dark |
 | `PLAN.md` | Design and progress, step by step (in Chinese) |
 | `review.md` | Open fixes and polish, and the UX changes of 11-10 (in Chinese) |

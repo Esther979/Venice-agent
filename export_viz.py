@@ -4,7 +4,8 @@
     python export_viz.py --include-runs        # results/ and the git-ignored runs/
     python export_viz.py runs/<name> ...       # chosen run directories
 
-Writes viz/data/<run name>.json, one file per run, and viz/data/index.json (one line per run, for the run picker).
+Writes viz/data/<run name>.json, one file per run, viz/data/index.json (one line per run, for the run picker) and
+viz/data/findings.json (the numbers of the home page: averages over the runs in results/, always over all of them).
 
 Field names are the ones run_day.py writes (see viz/PLAN.md): each source file becomes one key, named after the
 file, with its content unchanged. Only three things the pipeline does not export are computed, under `derived`.
@@ -13,10 +14,13 @@ Fields are only ever added, never renamed.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
+import summarize
 from world import DWELL_MID, WORK_MID
 
 CHURCH, OUTSIDE = "PARISH_CHURCH", "OUTSIDE_PARISH"
@@ -140,7 +144,6 @@ def export_city(tsv: Path, out: Path) -> None:
     if not tsv.exists():
         print(f"  {tsv} not found: city.json not written (clone venice-1740-landregister, see README)")
         return
-    import csv
     xs, ys, ps, parishes = [], [], [], {}
     with tsv.open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f, delimiter="\t"):
@@ -153,6 +156,74 @@ def export_city(tsv: Path, out: Path) -> None:
     city = {"crs": "EPSG:32633", "source": tsv.name, "parishes": list(parishes), "x": xs, "y": ys, "p": ps}
     (out / "city.json").write_text(json.dumps(city, separators=(",", ":")), encoding="utf-8")
     print(f"  city.json: {len(xs)} points, {len(parishes)} parishes")
+
+
+def _audit(path: Path, column: str) -> dict | None:
+    """Passed and total rows of one hand audit in validation/."""
+    if not path.exists():
+        return None
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        marks = Counter(row[column] for row in csv.DictReader(f, delimiter="\t"))
+    return {"passed": marks["pass"], "total": sum(marks.values())}
+
+
+def findings(results: Path, validation: Path) -> dict | None:
+    """The numbers of the home page. Averages, predictions and verdicts come from summarize.py unchanged: nothing is
+    judged here, only picked. The main series is the model with the most runs over the whole parish."""
+    runs = summarize.load_runs([str(results)], False)
+    groups = {k: summarize.aggregate(g) for k, g in summarize.group_runs(runs).items()}
+    full = Counter()
+    for (parish, model, agents, *_), a in groups.items():
+        if agents == "all":
+            full[(parish, model)] += a["n"]
+    if not full:
+        return None
+    parish, model = full.most_common(1)[0][0]
+    # the pilot: the agent sample of the same model with the most runs
+    samples = Counter()
+    for (p, m, agents, *_), a in groups.items():
+        if (p, m) == (parish, model) and agents != "all":
+            samples[agents] += a["n"]
+    sample = samples.most_common(1)[0][0] if samples else None
+    checks = summarize.load_validation(validation / "metrics.json")
+
+    def pick(agents, **factors):
+        key, a = summarize.one(summarize.find(groups, parish, model, agents, **factors))
+        if not a:
+            return None
+        return {**{k: v for k, v in a.items() if k != "_runs"}, "checks": checks.get(key)}
+
+    local = {"knowledge": "local", "mode": "coordinated", "dialogue": "on"}
+    coordinated = [a for _, a in summarize.find(groups, parish, model, "all", mode="coordinated")]
+    rows = {r["P"]: r for r in summarize.predictions_for_series(parish, model, "all", groups)}
+    if sample:          # these two were only run with the sample
+        pilot = {r["P"]: r for r in summarize.predictions_for_series(parish, model, sample, groups)}
+        rows.update({p: pilot[p] for p in ("P11", "P13") if rows[p]["verdict"].startswith("not run")})
+    rows.update({r["P"]: r for r in summarize.p10_rows(groups)[:1]})
+
+    # false statements about buildings made in conversations; the event is not in the register
+    chains = validation / "error_chains.jsonl"
+    errors = [json.loads(x) for x in chains.read_text(encoding="utf-8").splitlines() if x.strip()] if chains.exists() else []
+    errors = [e for e in errors if not str(e["object"]).startswith("EV")]
+    no_record = 0       # runs with dialogues from before the fact filter: what was stored is not recorded
+    for path in results.glob("*/dialogues.json"):
+        talks = _load(path, [])
+        no_record += bool(talks) and not any("facts_in_memory" in d for d in talks)
+
+    return {
+        "parish": parish, "model": model, "runs": len(runs), "runs_without_stored_facts": no_record,
+        "full": {"shared": pick("all", knowledge="shared", mode="coordinated", dialogue="on"), "local": pick("all", **local),
+                 "local_no_talk": pick("all", knowledge="local", mode="coordinated", dialogue="off"),
+                 "independent": pick("all", mode="independent")},
+        "repair": {"before": sum(a["violations_before"] for a in coordinated), "after": sum(a["violations_after"] for a in coordinated)},
+        "pilot": {"open": pick(sample, **local), "private": pick(sample, **local, access="private"),
+                  "partners_3": pick(sample, **local, min_partners=3)} if sample else None,
+        "errors": {"traced": sum(e.get("origin") is not None for e in errors), "untraced": sum(e.get("origin") is None for e in errors)},
+        "audits": {"interviews": _audit(validation / "interview_audit_sample.tsv", "audit_status"),
+                   "identities_archived": _audit(validation / "identity_audit.tsv", "archived_audit_result"),
+                   "identities_fixed": _audit(validation / "identity_audit.tsv", "audit_result")},
+        "predictions": sorted(rows.values(), key=lambda r: (int(re.sub(r"\D", "", r["P"])), r["P"])),
+    }
 
 
 def main() -> None:
@@ -187,6 +258,10 @@ def main() -> None:
     rows = sorted(index.values(), key=lambda r: (r["mock"], re.sub(r".*_(\d{8}-\d{6})$", r"\1", r["name"])))
     index_path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     export_city(Path(args.tsv), out)
+    home = findings(Path("results"), Path(args.verdicts).parent)
+    if home:
+        (out / "findings.json").write_text(json.dumps(home, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"  findings.json: {home['runs']} runs, {home['errors']['traced']} traced errors")
     print(f"Wrote {len(dirs)} run file(s) and {index_path} ({len(rows)} runs)")
 
 

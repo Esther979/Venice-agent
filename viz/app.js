@@ -11,6 +11,8 @@
   const HOURS = d3.range(6, 22);          // constraints.HOURS
   const TIME_VIEWS = new Set(["map", "dialogue"]);   // the only views that read S.hour, so the only ones with the time bar
   const T = window.Terms;
+  // the run shown when the link names none: the latest run of the whole parish
+  const DEFAULT_RUN = "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319";
   const GOLDEN = Math.PI * (3 - Math.sqrt(5));
   const STEP_MS = 1200;                   // one hour at 1x
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -227,7 +229,7 @@
 
   // ---- map ------------------------------------------------------------------------------------------------
   function render(animate = false) {
-    if (!S.prep || !S.base) return;
+    if (!S.prep || !S.base || S.view !== "map") return;       // hidden maps have no size; setView draws it when it opens
     drawCity();
     const P = S.prep, d = unit(), h = S.hour;
     const asPins = d >= 12;           // below this, pins would touch: dots until the user zooms in
@@ -453,6 +455,7 @@
   // ---- title bar, question line ---------------------------------------------------------------------------
   function renderLede() {
     const D = S.data, pick = $("run-picker");
+    if (!D || S.view === "home") return;
     $("view-question").textContent = T.QUESTIONS[S.view];
     $("run-about").textContent = T.aboutRun(D.metrics?.factors);
     $("mock-banner").hidden = !D.run?.mock;
@@ -482,9 +485,12 @@
       }
     });
   }
-  function setView(v) {
-    if (!(v in T.QUESTIONS)) v = "map";             // a link to a page this version does not have
+  /* Show a page. Opening another page adds a step to the browser history, unless the page comes from the address
+     itself (`fromLink`: a link, the back button, the first load): then the step is already there. */
+  function setView(v, fromLink = false) {
+    if (v !== "home" && !(v in T.QUESTIONS)) v = "map";      // a link to a page this version does not have
     const entering = S.view !== v;
+    if (entering && S.view === "home") homeScroll = window.scrollY;
     S.view = v;
     document.body.dataset.view = v;
     syncTabs(v);
@@ -497,8 +503,10 @@
     if (v === "map") { fit(); if (entering) introZoom(); else render(); }
     if (v === "dialogue" && entering) window.DialogueView?.onShow();
     refreshViews();
-    writeHash();
+    writeHash(entering && !fromLink);
+    if (entering) window.scrollTo(0, v === "home" ? homeScroll : 0);
   }
+  let homeScroll = 0;                              // coming back to the home page returns to where the reader was
   // Switching to the map tab: start at the widest zoom (the whole city on the base map), then fly to the parish
   // (the ⌂ view). Any zoom or drag by the user stops it where it is. Skipped when the system asks for less motion.
   const INTRO_DELAY_MS = 250, INTRO_MS = 1400;
@@ -513,6 +521,7 @@
       .call(zoom.transform, d3.zoomIdentity);
   }
   function refreshViews() {
+    if (S.view === "home") window.HomeView?.render();
     if (S.view === "dialogue") window.DialogueView?.render();
     if (S.view === "heatmap") window.HeatmapView?.render();
     if (S.view === "protocol") window.ProtocolView?.render();
@@ -581,20 +590,24 @@
     const p = new URLSearchParams(location.hash.slice(1));
     return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d"), c: p.get("c") };
   }
-  function writeHash() {
-    if (!S.data) return;
+  function writeHash(newStep = false) {
+    if (!S.data || S.view === "home") return;      // the home page is only opened by its address, which stays as it is
     const p = new URLSearchParams({ run: S.data.run.name, h: S.hour });
     if (S.selected) p.set("a", S.selected);
     if (S.view !== "map") p.set("v", S.view);
     if (S.view === "dialogue" && S.dialogue) p.set("d", S.dialogue);
     if (S.view === "heatmap" && S.cell) p.set("c", S.cell);
-    history.replaceState(null, "", `#${p}`);
+    history[newStep ? "pushState" : "replaceState"](null, "", `#${p}`);
   }
 
   // ---- loading --------------------------------------------------------------------------------------------
+  let loading = 0;
   async function loadRun(name, opts = {}) {
-    const row = S.index.find((r) => r.name === name) || S.index[0];
-    S.data = await getJSON(`data/${row.file}`);
+    const ticket = ++loading;
+    const row = S.index.find((r) => r.name === name) || S.index.find((r) => r.name === DEFAULT_RUN) || S.index[0];
+    const data = await getJSON(`data/${row.file}`);
+    if (ticket !== loading) return;                // another run was asked for in the meantime
+    S.data = data;
     S.prep = prepare(S.data);
     S.selected = opts.a && S.prep.agentBy.has(opts.a) ? opts.a : null;
     S.hovered = null;
@@ -611,7 +624,7 @@
     renderLede();
     renderTimebar();
     setHour(opts.h ?? 6, false);
-    if (opts.v && opts.v !== S.view) setView(opts.v);
+    if (opts.v && opts.v !== S.view) setView(opts.v, true);
   }
 
   const zoom = d3.zoom().scaleExtent([0.05, 40]).on("zoom", (ev) => { S.t = ev.transform; render(); });   // real limits: zoomLimits()
@@ -636,8 +649,14 @@
     window.HeatmapView?.init(viewApi);
     window.ProtocolView?.init(viewApi);
     window.CostView?.init(viewApi);
+    const first = readHash();
+    if (wantsHome(first)) S.view = "home";
+    window.HomeView?.init({ S, getJSON, defaultRun: DEFAULT_RUN });
     document.body.dataset.view = S.view;
     syncTabs(S.view);
+    $("brand").onclick = () => { homeScroll = 0; };
+    document.querySelector(".timebar").hidden = !TIME_VIEWS.has(S.view);
+    refreshViews();
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;
     $("legend").addEventListener("toggle", () => { if (S.prep) { fit(); render(); } });
@@ -667,29 +686,36 @@
     try {
       S.index = await getJSON("data/index.json");
     } catch (err) {
+      document.body.dataset.view = "map";
       document.querySelector(".layout").innerHTML =
         `<p class="muted" style="padding:2rem">viz/data/index.json not found. From the repository root run <code>python export_viz.py</code>, then <code>python -m http.server</code> and open /viz/.</p>`;
       return;
     }
     fillRunPicker();
     getJSON("data/city.json").then((c) => { S.city = c; S.cityExtent = null; zoomLimits(); drawCity(); }).catch(() => {});
-    const hsh = readHash();
-    await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
-    // a link pasted into an open tab only changes the hash: follow it (writeHash uses replaceState, which does not fire this)
+    // Links, the back button and an address pasted into an open tab change the hash: follow it. (pushState and
+    // replaceState in writeHash do not fire this.)
     window.addEventListener("hashchange", () => applyHash(readHash()));
+    const now = readHash();                        // read again: a link on the home page may have been used while the index was loading
+    if (!wantsHome(now)) { applyHash(now); return; }
+    await loadRun(null);                           // in the background, so that the map opens at once
   }
+
+  /* The home page has no run in its address. Links made before it existed have one and no page: they mean the map. */
+  function wantsHome(hsh) { return !hsh.run && (!hsh.v || hsh.v === "home") && !hsh.a && hsh.h == null; }
 
   async function applyHash(hsh) {
     play(false);
-    if (hsh.run && hsh.run !== S.data?.run.name) {
-      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
+    if (wantsHome(hsh)) { setView("home", true); return; }
+    if (!S.data || (hsh.run && hsh.run !== S.data.run.name)) {
+      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v || "map", d: hsh.d, c: hsh.c });
       return;
     }
     S.dialogue = hsh.d || S.dialogue;
     S.cell = hsh.c || S.cell;
     setSelected(hsh.a && S.prep.agentBy.has(hsh.a) ? hsh.a : null, false);
     setHour(hsh.h ?? S.hour, false);
-    setView(hsh.v || "map");
+    setView(hsh.v || "map", true);
   }
 
   window.__viz = S;   // for debugging in the console and for automated checks

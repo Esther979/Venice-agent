@@ -1,0 +1,314 @@
+=Introduction=
+==Motivation==
+
+Last year's FDH project, FDHSim, let one language-model agent live a day in Venice around 1740: it wrote what it did and thought, and a second model graded the text for narrative quality and historical coherence. One agent is a story. A parish is a population, and a population raises questions a single agent cannot: do its members hold the same picture of the same building and the same feast? When they talk, does what one knows reach the other, and does it arrive intact? And what does it cost to keep fifty people informed, compared with one?
+
+These questions matter beyond the simulation. The 1740 Catastici records who held which parcel, for what use and at what rent, and nothing else: no occupations, no movements, no conversations. A population model that is anchored to the register, line by line, is a way to ask what everyday knowledge of a neighbourhood could have looked like, and, as it turned out, a way to find places where the register's categories and the lived use of a building disagree.
+
+The mid-term review sharpened the question: not only whether agents are consistent, but where an error enters, which measures show that it travelled, which factors move meetings and knowledge, and what happens when agents are constrained in space.
+
+==Research aim and contribution==
+
+The project builds a pipeline that turns one parish of the 1740 register into one population of agents, runs it for one day, and measures three things against the register itself: '''consistency''' (pairwise agreement between agents' answers about shared objects), '''communication''' (what travels in conversations, how faithfully, and where errors begin) and '''cost''' (tokens per agent-day under shared or local knowledge). Every claim an agent makes is checked against the register by a separate verifier; nothing is graded by a language model.
+
+The contribution is methodological. Thirteen predictions were committed before the runs, each with a refutation criterion; three were refuted and the refutations are reported with the same weight as the confirmations. The pipeline, the verifier, the archived runs and a replay viewer are published so that every number in this report can be traced to a run file and to a register line.
+
+==Weekly progress==
+Three tracks ran in parallel: the pipeline and experiments (A), the truth table and verification (B), and the replay viewer (C). Dates are those of the repository's commits and archived runs.
+
+{| class="wikitable"
+! Week !! Dates !! What was done
+|-
+| 3 || 29 Sep – 3 Oct || Pipeline from register to interview runs end to end: world builder, identities from the register, shared memory, coordinated and independent planning, constraint checks, conversations with facts kept only if said, closed-answer interview. First six 5-agent days on the school model. Predictions P1–P10 written with refutation criteria before any further run.
+|-
+| 4–7 || 6 Oct – 2 Nov || No recorded work on the project.
+|-
+| 8 || 3 – 9 Nov || Pipeline: every call traced, runs resumable, conversations and interviews in parallel, agent selection, mixed-use parcels read from the register's category codes. Model changed to DeepSeek-V4.1-Flash and the predictions amended before the first run with it; 5-agent pilot of the four configurations. Viewer: map replay with time slider, dialogue panel, knowledge heatmap; verdict interface agreed with B.
+|-
+| 9 || 10 – 14 Nov || Pipeline: 15 agents chosen so that every street with an interview parcel is represented; three rounds of the four configurations (12 runs), answer provenance (first-hand, heard, guess) added and back-filled. Verification: truth table from the register, verifier over all 23 runs, Atlas records. Viewer: meeting protocol and cost views, merged to main, Netlify build. Mid-term presentation on 12 November: predictions judged on the 15-agent pilot.
+|-
+| 10–12 || 17 Nov – 5 Dec || Rethinking the mid-term feedback: how error propagation arises in the population, how to prove that something was passed on wrongly, and how the setting can limit propagation. These three questions became the design of the second half.
+|-
+| 13 || 8 – 12 Dec || 11 December: final-week plan with the division of work; pipeline v15 with the error-origin and misinformation measures, the partner target and the access rule; P11–P13 pre-registered and committed before the first run with them; 13 new runs the same day: partner target at two levels, access rule, and the first full-parish days (52 agents, four configurations). Viewer branch merged with main.
+|-
+| 14 || 15 – 19 Dec || Verification: all 38 runs re-verified, error chains, identity audit (18/20, then 20/20 after one template fix), normalisation audit (20/20) on the model's own answers, which the pipeline now stores. Truth table: category-boundary audit, two San Boldo rows revised by group decision, counts reported before and after. Two-hop count corrected after a transcript check; P11 re-judged. Data frozen on 15 December. Viewer: home page, error stories on the heatmap, factors page, 1808 base map. Report (17 Dec) and final presentation (18 Dec).
+|}
+
+Compared with the plan shown at the mid-term, the second and third parish (and with them P10), the 2025 text evaluator and a two-day run were dropped; the three review questions, the frequency and access factors and P11–P13 were added. Every change is dated in <code>predictions.md</code>.
+
+===Deliverables===
+* <code>run_day.py</code> and its modules: one command runs any parish for one day under any combination of factors, with a trace and resumable state.
+* <code>verify.py</code> and <code>validation/</code>: the register truth table, a verdict for every statement of every run, error chains and the two audits.
+* <code>spread.py</code>, <code>summarize.py</code>, <code>audit_truth.py</code>: the spread of facts, the predictions table with verdicts, and the category-boundary audit of the truth table.
+* <code>results/</code>: 38 archived runs with prompts, plans, transcripts, memories, interviews and traces.
+* The replay viewer (<code>viz/</code>): map replay, dialogues, meeting protocol, knowledge heatmap with error stories, factors and cost pages.
+* <code>predictions.md</code>: thirteen pre-registered predictions, their amendments and their verdicts.
+
+=Data & Assumptions=
+
+==Data sources==
+
+===The 1740 Catastici===
+''(B: the register, what a row holds, the San Boldo subset of 59 entries, how tenants and owners become agents, how the category codes PP_Function_MID and PP_Function_PROPERTY are read.)''
+
+===Events===
+''(B: the feast of the day per parish, its source, and why the event is the one object every agent is asked about.)''
+
+===Base map===
+''(C: the 1808 cadastre outlines used behind the map, with source and licence, and why pins are placed by hand.)''
+
+==Assumptions==
+''(B: what the model assumes and does not claim: one day, one parish, plausible rather than historical individuals, the register as truth, the fiscal category as use.)''
+
+==Truth table==
+''(B: how use and vacancy truth are derived per parcel, the status column, the three group decisions and the two San Boldo revisions of 15 December, and why a single-component answer about a composite parcel is unverifiable rather than wrong.)''
+
+=Methods=
+
+==From one agent to one population==
+
+The 2025 project (FDHSim, see References) simulated one Venetian at a time: a single agent wrote a narrative from a background text, and another language model graded the text on four criteria. Turning that agent into a population changes the question. A population can be ''inconsistent'': two agents can hold different pictures of the same building or the same feast. It can ''communicate'': what one agent knows can reach another, correctly or not. And it has a ''cost'' that grows with every inhabitant. The pipeline described here is built to measure these three things, and only these three, against an external truth: the 1740 land register (Catastici).
+
+The unit of experiment is '''one parish, one day'''. Every inhabitant named in the register of the parish of San Boldo becomes an agent (52 agents, 59 register entries). A run is one simulated day from 6:00 to 21:00: every agent plans its day, agents who agreed to meet hold a conversation, and in the evening every agent answers the same closed-answer interview about the same buildings and the same event. Nothing in the run is graded by a language model; every answer is compared with the register.
+
+[[File:Pipeline.png|700px|thumb|center|Figure A1: One simulated day. Shared memory or local register lines → sequential plans with a commit protocol → one constraint check and one repair → conversations in parallel → closed-answer interview → measures against the register.]]
+
+===Agents from the register===
+<code>world.py</code> reads the Catastici TSV and builds the parish: one parcel per register entry (use category, vacancy, owner, tenant, rent, street) and one agent per named tenant or owner-occupier. As in ''Generative Agents'' (Park et al. 2023), each agent is seeded with one paragraph of semicolon-separated statements. Here every statement comes from the register and nothing is invented: home, rent, working premises, landlord, co-tenants of the same landlord, neighbours on the same street. An agent whose only entry is a workplace is described as working in the parish and living outside it. The paragraph is deterministic text, not a model output, so it can be checked line by line against the register (B's identity audit, 20 of 20).
+
+What an agent knows is a run factor:
+* '''shared''' knowledge: every agent reads the whole register and one common description of the day's event, generated once and reused by all; this is the "shared memory" of the cost question;
+* '''local''' knowledge: an agent reads only the register lines of its own parcels and of the parcels on the same street (<code>known_parcels</code>), and knows the event only by its name. Everything else it must hear from someone or guess.
+
+===One day===
+The day runs in four phases (<code>run_day.py</code>):
+# '''Event.''' With shared knowledge, one call writes the common description of the day's feast (for San Boldo, Sant'Ubaldo, 16 May: place, start hour, activities). With local knowledge there is no such call; each agent imagines the event.
+# '''Plans, in sequence with a commit protocol.''' Agents plan one after another, hour by hour from 6 to 21, each slot a location id from the register, an activity and the people met. A meeting is real only if both agents are at the same place at the same hour. In ''coordinated'' mode an agent that lists a partner sends that partner an invitation; the partner, planning later, must either be there or not list the meeting; in ''independent'' mode nobody is told anything. Every plan goes through the constraint checker (<code>constraints.py</code>): unknown location ids, meetings that are not mutual, meetings outside the parish, too many partners and, since the access rule, meetings in a private house. A plan that fails gets exactly one repair call that lists the violations; what survives repair is dropped and logged.
+# '''Conversations.''' For every mutual meeting the model writes 4 to 8 lines between the two agents, who may speak only about parcels (by id) and the event, never about people, and only from what each of them knows. The same call lists the facts stated, with closed values (use, vacancy, event place, hour, kind). A listed fact enters both agents' memory only if a transcript line actually states it (<code>mention_supported</code>); facts the extraction step listed but nobody said are dropped and counted.
+# '''Interview.''' In the evening every agent answers the same questions about eight parcels and the event, with closed answers and "unknown" allowed. The answer is normalised to the closed vocabulary; since 15 December the model's own value is also stored for audit. Each answer carries a provenance set by the program, not by the agent: ''first-hand'' (the parcel was in the lines the agent was given), ''heard'' (a fact about it entered memory in a conversation), ''guess'' (neither), or ''unknown''.
+
+Every call, token and decision is written to a trace (<code>trace.jsonl</code>), and a run can be resumed from any point. A 52-agent day takes about 26 minutes on the school's inference server and 2.9 calls per agent-day.
+
+===Factors===
+{| class="wikitable"
+! Factor !! Levels !! What it changes
+|-
+| knowledge || shared / local || whole register and common event description in every prompt, or own street only
+|-
+| mode || coordinated / independent || invitations and the commit protocol on or off
+|-
+| dialogue || on / off || whether mutual meetings produce a conversation that enters memory
+|-
+| min-partners (12 Dec) || 0 / 2 / 3 || the plan prompt asks for at least N different partners in the day; falling short is counted, not repaired
+|-
+| access (12 Dec) || open / private || a private house (dwelling, no working use) is open only to its household; shops and warehouses to everyone 8:00–18:00; the church and the rest of the city always. Checked before commit, listed in the repair prompt, dropped in coordinated mode if it survives
+|}
+
+===Measures===
+All measures are computed from the run files, never by a model.
+* '''Consistency''': pairwise agreement between agents' interview answers, for the event and for parcels; separately for pairs that talked and pairs that did not.
+* '''Coverage''': share of parcel questions answered with something other than "unknown".
+* '''Protocol''': share of declared meetings that are mutual; violations before and after the one repair; meetings dropped and why.
+* '''Cost''': tokens per agent-day, cached and uncached, calls per agent-day, wall time per phase.
+* '''Register support''' (B's verifier, <code>verify.py</code>): every parcel statement in plans, conversations and interviews is ''supported'', ''contradicted'' or ''unverifiable'' against the truth table built from the register.
+* '''Spread''' (<code>spread.py</code>): every parcel fact that entered memory in a conversation is followed through three steps. ''Said'': who said it (the transcript line that names the parcel and carries a word for the value) and where the speaker had it from, which is the ''origin'' of an error: ''first-hand'' (own register line, correct value), ''first-hand misread'' (own line, wrong value), ''hearsay'' (heard earlier the same day), ''speaker guess'' (neither), ''extraction error'' (nobody said it). ''Absorbed'': a hearer who did not know the parcel first-hand gives that value in the interview. ''Passed on'': the hearer is the one who states it again to a third agent later in the day (two hops). From these come the misinformation measures: false-fact rate among facts with a hearer, absorption of false versus true facts, fidelity of heard answers, contamination share (contradicted answers whose provenance is heard), two-hop spread and corrections.
+
+==Experimental design==
+
+'''Pre-registration.''' Ten predictions (P1–P10) with explicit refutation criteria were committed to the repository before the first real run; three more (P11–P13) were committed on 11 December, after the mid-term review and before any run with the new factors. Every later change to the method or the truth table is recorded as a dated amendment next to the predictions, with the counts before and after (<code>predictions.md</code>). Three such amendments were needed and are reported with the results: P7b is a post-hoc restatement of P7; two rows of the truth table were revised after the results were seen; and the two-hop count was corrected after C read the transcripts.
+
+'''Scale.''' Runs went from 5 agents (connectivity and prompt checks, two models) to 15 agents chosen so that every street with an interview parcel is represented, to the full parish of 52. The pre-registered unit is three runs per configuration at 15 agents; the 52-agent runs, one or two per configuration, test whether the 15-agent verdicts hold at full scale. Runs of different models or agent sets are never pooled.
+
+{| class="wikitable"
+! Agents !! knowledge !! mode !! dialogue !! min-partners !! access !! runs
+|-
+| 15 || local || coordinated || off || 0 || open || 3
+|-
+| 15 || local || coordinated || on || 0 || open || 4
+|-
+| 15 || shared || coordinated || on || 0 || open || 3
+|-
+| 15 || shared || independent || on || 0 || open || 3
+|-
+| 15 || local || coordinated || on || 2 || open || 3
+|-
+| 15 || local || coordinated || on || 3 || open || 3
+|-
+| 15 || local || coordinated || on || 0 || private || 3
+|-
+| 52 || local || coordinated || off || 0 || open || 1
+|-
+| 52 || local || coordinated || on || 0 || open || 2
+|-
+| 52 || shared || coordinated || on || 0 || open || 1
+|-
+| 52 || shared || independent || on || 0 || open || 1
+|}
+
+'''Model and corpus.''' All reported runs use DeepSeek-V4.1-Flash on EPFL's inference server, reasoning off, temperature as served; 11 earlier 5-agent runs (DeepSeek and Mistral-Small) are archived but not used for verdicts. The corpus is 38 days, 222 conversations, 509 parcel facts stated in conversation of which 117 reached an agent who did not know the parcel first-hand, 21,495 verified statements, 1,699 model calls and 5.5 million tokens. Every run is archived in <code>results/</code> with its prompts, plans before and after repair, transcripts, memories, interviews and trace.
+
+==Truth table and verifier==
+''(B: <code>verify.py</code>: which statements are checked (plans, conversation facts, interviews), the supported / contradicted / unverifiable rule, normalisation of answers, private-house checks, the error-chain export and the Atlas records.)''
+
+==Replay viewer==
+''(C: what the viewer reads (<code>export_viz.py</code>, one file per run, never a model call), the six views and what each answers, the error-chain story on the heatmap, the factors page, and how it is deployed.)''
+
+=Results=
+
+==Predictions and verdicts==
+
+Measurements are means over the runs of a configuration; counts are pooled. The 15-agent column is the pre-registered test (n = 3 or 4); the 52-agent column is the full parish (n = 1 or 2). P11–P13 were run at 15 agents only.
+
+{| class="wikitable"
+! # !! Prediction !! Refuted if !! 15 agents !! 52 agents !! Verdict
+|-
+| P1 || Without coordination, declared meetings are mostly not mutual || mutual ≥ 0.20 || 0.05 (45 declared) || 0.06 (68) || holds
+|-
+| P2 || One repair round removes most pre-commit violations || after/before > 0.30 || 0.06 (97 → 6) || 0.03 (273 → 7) || holds
+|-
+| P3 || When each agent imagines the event, agents disagree about it || agreement ≥ 0.50 || 0.49 (903 pairs) || 0.51 (3,978 pairs, n = 1) || holds at 15, refuted at the margin at 52
+|-
+| P4 || One shared description makes the event consistent || agreement < 0.90 || 1.00 || 1.00 || holds
+|-
+| P5 || Parcels read from the shared register are answered consistently || agreement < 0.95 || 0.97 || 0.99 || holds
+|-
+| P6 || Pairs that talked agree more about the event than pairs that did not || gain < 0.15 || +0.32 (75 talked pairs) || +0.26 (174) || holds
+|-
+| P7 || Conversations raise coverage of parcel questions || gain < 0.05 || −0.03 || −0.07 || refuted
+|-
+| P7b (post hoc) || Conversations carry parcel facts to agents who did not know them, faithfully || < 1 fact per run or fidelity < 0.80 || 20 facts, fidelity 8/8 || 24 facts, fidelity 3/3 || holds
+|-
+| P8 || Shared memory costs more per agent-day than local knowledge || ratio < 1.5 || 1.86 (12,691 / 6,814 tokens) || 1.67 (13,229 / 7,926) || holds
+|-
+| P9 || An explicit cache serves ≥ 60% of prompt tokens || – || – || – || not applicable: the server has no explicit cache; its implicit cache serves 0.84
+|-
+| P10 || Prompt tokens per agent-day grow linearly with the number of register entries || – || – || – || not run: one parish only
+|-
+| P11 || Asking for more partners makes facts travel further || pairs < 1.5× baseline, or no two-hop fact, or gain < 0.10 || pairs 6.2 → 10.7; gain 0.31; two-hop 0 || – || refuted on the two-hop criterion
+|-
+| P12 || More facts per conversation are not more accurate facts || false rate (3+) < false rate (1) − 0.10, ≥ 20 facts per bin || 5 facts in the 1-fact bin || – || too few facts to say
+|-
+| P13 || With the access rule, talk concentrates at open premises and on the people who hold them || open places < 1.00, or top-3 seat share < 0.50, or conversations < half || 1.00; 0.42; 6.0 vs 6.2 || – || refuted on the seat-share criterion
+|}
+
+Of the thirteen pre-registered predictions, six hold, four are refuted (P3 only at full scale, P7, P11, P13) and three cannot be judged (P9, P10, P12). The post-hoc P7b holds. The refutations are the informative part and are discussed below.
+
+'''What the consistency results show.''' Without a common description, agents disagree about what the feast is and when it starts (field agreement 0.22 for the kind of event and 0.29 for the start hour at full scale); only the place is consistent, because the event is named after the parish church. One shared description removes the disagreement entirely, and one shared register makes parcel answers consistent to 0.97–0.99. Talking does part of the same work: pairs that talked agree on the event 0.26–0.32 more than pairs that did not, at both scales.
+
+'''What the coverage results show.''' P7 fails in the same direction at both scales: with conversations on, agents answer ''fewer'' parcel questions, not more (coverage 0.12 against 0.19 at 52 agents). The provenance labels explain why: with dialogue off the 52 agents guessed 92 answers, with dialogue on 67. Conversations give agents something real to say about a few parcels and make them less willing to fill the rest with guesses. The post-hoc P7b measures the real part: 20–24 parcel facts per configuration reached an agent who had not been given the parcel, and every heard answer repeated the heard value.
+
+==Where errors enter==
+
+The mid-term review asked where an error begins and which measures show that it travelled. Every one of the 509 parcel facts stated in a conversation was classified by the speaker's relation to the parcel.
+
+{| class="wikitable"
+! Origin of the stated fact !! Facts (38 runs) !! False among them
+|-
+| first-hand, correct || 492 || 0
+|-
+| first-hand, misread || 4 || 4
+|-
+| speaker guess || 12 || 0
+|-
+| hearsay (heard earlier that day) || 1 || 0
+|-
+| extraction error (nobody said it) || 0 || 0
+|}
+
+Three results follow.
+
+'''Conversations do not create errors; they amplify what the speaker brought.''' No false fact was fabricated by the fact-extraction step, and none came from hearsay. Every false fact in the corpus was said by an agent about a parcel it knew first-hand and misdescribed: BLD-0006, its own household, said three times to have a shop; BLD-0048, an owner-occupied house on its own street, described as standing "vacant of any tenant", which the fact-extraction step stored as empty (Figure A2). The twelve guesses about parcels the speaker did not know were all correct, and the one hearsay fact was true. The contamination share, contradicted interview answers whose provenance is "heard", is 0 in every configuration: no agent ended the day holding a false belief it had been told. Of the 117 facts that reached a hearer, the hearer repeated the value in the interview in every case where the parcel was asked about (fidelity 1.00).
+
+'''Half of the apparent errors were a category boundary, not a false belief.''' With the truth table as pre-registered, the corpus held 8 false facts. Five were BLD-0005, "Magazen da Salumi", coded MAGAZZINO and therefore ''warehouse'' in the truth table, said to be a ''bottega''. In the transcripts the tenant himself says he sells salami behind the counter and the neighbours call it the shop. A systematic audit (<code>audit_truth.py</code>) counts, for every interview parcel, how often agents who had the register line in front of them give a value the truth table rejects: BLD-0005 in 32% of 278 first-hand answers, and a second parcel, BLD-0020 ("Casa con orto", tenant Zamaria Fontana ''Fenestrer''), in 8%, mostly from the tenant, whom the model reads as a window-maker working at home. Two warehouses of firewood and oil on the same list drew no wrong answer, so the rule is driven by the answers, not by the wording "magazen". The group revised both rows to composite use on 15 December; both counts are reported. The simulation thus fed back on the register: where the fiscal category and the lived use of a building differ, the agents side with the lived use.
+
+'''Only one fact travelled two hops.''' In 38 days, one fact was heard and then repeated to a third agent by the hearer (a house on Nella Calesella, told at the church at 11:00 and passed on at 15:00). An earlier count of five was corrected when C read the transcripts: in four cases the fact reappeared in the hearer's later conversation but was said by the third agent about its own street. With one day and at most three partners, information in this parish moves one hop.
+
+[[File:Heatmap_story.png|800px|thumb|center|Figure A2: The viewer's heatmap for a 52-agent day: every agent's evening answer about eight parcels and the feast, marked first-hand, heard or guessed and checked against the register row. Clicking a false statement shows where it began and whom it reached.]]
+
+==Frequency and access==
+
+Two factors were added after the mid-term review to see what moves meetings and knowledge: how often agents talk, and where they may be.
+
+{| class="wikitable"
+! 15 agents, local knowledge, dialogue on !! baseline (n = 4) !! min-partners 2 (n = 3) !! min-partners 3 (n = 3) !! access private (n = 3)
+|-
+| conversations per day || 6.2 || 10.3 || 10.7 || 6.0
+|-
+| facts that reached a hearer || 20 || 30 || 32 || 5
+|-
+| false facts among them || 0 || 0 || 0 || 0
+|-
+| two-hop facts || 0 || 1 || 0 || 0
+|-
+| event agreement, talked − not talked || +0.32 || +0.34 || +0.31 || +0.35
+|-
+| conversations at open places (shop, warehouse, church) || 0.45 || 0.52 || 0.56 || 1.00
+|-
+| seat share of the three most-talking agents || 0.35 || 0.32 || 0.37 || 0.42
+|-
+| agents below the partner target || – || 26 of 45 || 39 of 45 || –
+|-
+| tokens per agent-day || 6,814 || 8,307 || 8,184 || 6,333
+|}
+
+'''A partner target raises the flow but not its reach.''' Asking every agent for at least two or three partners raises conversations by two thirds and the facts that reach a hearer by half, at a cost of 20% more tokens; the agreement gain of talking is unchanged. Most agents still fall short of the target, since a meeting needs the partner's plan too. The only two-hop fact of the corpus occurred at level 2, but level 3 produced none, so P11 fails its two-hop criterion as pre-registered.
+
+'''The access rule works as a constraint and fails as a prediction.''' With private houses closed, every conversation moves to a shop, a warehouse or the church, the number of conversations does not fall, and pre-commit violations fall from 11.5 to 3 per day: the agents comply at planning time. But talk does not concentrate on the shopkeepers (seat share 0.42, below the predicted 0.50), and the facts that reach a hearer fall from 20 to 5, because the parcel facts of this parish are exchanged when neighbours visit each other's houses. Closing the houses removes the flow of local knowledge without touching its quality.
+
+Taken together: neither factor changed the error rate, which was already near zero. They change how much information moves and where, not whether it is true.
+
+==Cost==
+
+Shared memory makes the population consistent at a price that grows with the register. With the whole register and the common description in every prompt, a 52-agent day costs 13,229 tokens per agent-day against 7,926 with local knowledge (ratio 1.67; 1.86 at 15 agents). The server's implicit cache absorbs 84% of the shared prompts' tokens, so the uncached ratio is lower (0.69), and the explicit-cache prediction P9 could not be tested on this server. Whether the shared cost grows linearly with the number of register entries (P10) needs a second parish and was not run. A 52-agent day costs about 26 minutes and 2.9 calls per agent-day; plans dominate (18 minutes, sequential), conversations and interviews run in parallel.
+
+==Validation results==
+''(B: the 21,495 verdicts over 38 runs with both denominators, the error chains, the identity audit 18/20 then 20/20, the normalisation audit 20/20, and the three private-house runs with no violation.)''
+
+==What the viewer shows==
+''(C: one screenshot per view with what a reader learns from it; the error story of Figure A2; the factors page.)''
+
+=Conclusion=
+
+==Quality assessment==
+What this project can and cannot validate was fixed before the runs. It does not claim that any agent behaved as the historical person did; it claims that every statement an agent makes can be checked against the register, and that the measures were stated before the data. Quality is assessed on four points.
+
+'''Pre-registration.''' Thirteen predictions with refutation criteria were committed before the runs they test. Six hold, four are refuted, three could not be judged. Every later change to the method is a dated amendment next to the predictions: a post-hoc restatement of P7, a revision of two truth-table rows after the results were seen (counts reported before and after), and a correction of the two-hop count found by a team member reading the transcripts. None of the refutations was removed by an amendment.
+
+'''External truth.''' Every parcel statement in plans, conversations and interviews is verified against the register (B). Supported rate 0.99–1.00 across configurations; the seven contradictions in 21,495 verdicts are the ones discussed in the Results.
+
+'''Audits of the instrument.''' Twenty identity paragraphs read against the register rows: 18/20 on the archived wording, 20/20 after one template fix. Twenty interview answers compared with the model's own words before normalisation: 20/20. Three runs under the access rule: no private-house slot or meeting in any final schedule.
+
+'''Reproducibility.''' Every run is archived with its prompts, model outputs and trace; every table in this report is regenerated by one command from those files.
+
+==Limitations==
+* '''One day, one parish, one model.''' All verdicts are for San Boldo, one simulated day, and DeepSeek-V4.1-Flash. Corrections and two-hop spread, both implemented, need more meetings than one day gives.
+* '''Few runs at full scale.''' The 52-agent configurations have one or two runs each. P3's 0.51 against a 0.50 threshold is a single day.
+* '''The interview window.''' The evening interview asks about eight of 59 parcels; most facts that travel fall outside it, so absorption is observed only where the window happens to look.
+* '''The register as truth.''' The truth table codes the fiscal category of a building. Where the lived use differs, as for the salami warehouse, the agents are "wrong" by the table and right about the street. Two such rows were revised; others may exist outside the interview parcels.
+* '''No credibility rule.''' An agent that hears two values for the same parcel has no rule to rank them. With one day this happened once.
+* '''Cost on one server.''' Token ratios are for the school's inference server with its implicit cache; the explicit-cache prediction could not be tested.
+
+==Future works==
+* '''More than one day.''' Let memory persist across days so that corrections and two-hop spread can occur; both measures exist and are zero or one in this corpus.
+* '''A credibility rule.''' Rank a heard value by the speaker's relation to the parcel, then by first-hand against hearsay, then by the number of independent sources; never by recency. The BLD-0005 case shows its limit: the most credible source, the tenant, is the one who disagrees with the register's category.
+* '''A second parish.''' San Fantin (74 entries) and San Giovanni Grisostomo (201 entries) have event entries already; running them tests P10, whether the shared-memory cost grows with the register.
+* '''Category guidance in the prompt.''' A one-line rule in the interview vocabulary ("a magazen that sells is still a warehouse") would remove the category-boundary disagreements at the source; it was not applied after the data freeze because it would make the archived runs incomparable.
+* '''Save the model's words everywhere.''' Interviews now keep the model's answer before normalisation; conversations and plans could do the same, so every audit has the original text.
+* '''Explicit cache.''' On a provider with prompt caching, test P9 as written: whether the shared register served from the cache removes most of the shared-memory cost.
+
+=References=
+* [https://github.com/epfl-timemachine/venice-1740-landregister ''1740 Catastici'' land register (EPFL Time Machine), TSV of 2026-05-12]
+* [https://github.com/NervzZ/FDHSimVenice ''FDHSim Venice'' – the 2025 single-agent FDH project this work builds on]
+* Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., Bernstein, M. S. (2023). ''Generative Agents: Interactive Simulacra of Human Behavior''. [https://doi.org/10.48550/arXiv.2304.03442 arXiv:2304.03442]
+* di Lenardo, I. et al. (2025). ''Venice 1808 Land Registers'', building outlines used as the viewer's base map (CC BY 4.0). [https://doi.org/10.5281/zenodo.16761169 doi:10.5281/zenodo.16761169], [https://github.com/epfl-timemachine/venice-1808-landregister GitHub]
+* DeepSeek-V4.1-Flash, served by EPFL's RCP inference service; Mistral-Small-3.2-24B for the early pilots.
+
+=Github Repository=
+[https://github.com/Esther979/Venice-agent GitHub Link]
+
+=Credits=
+
+'''Course: ''' Foundation of Digital Humanities (DH-405), EPFL </br>
+'''Professor:''' [http://people.epfl.ch/frederic.kaplan Frédéric Kaplan]</br>
+'''Supervisor: '''[http://people.epfl.ch/frederic.kaplan Frédéric Kaplan]</br>
+'''Authors: '''Jingmeng Xie (pipeline and experiments), Mingyuan Jin (verification and data), Xinyutong Zhang (viewer)

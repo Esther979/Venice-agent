@@ -49,19 +49,29 @@ Compared with the plan shown at the mid-term, the second and third parish (and w
 ==Data sources==
 
 ===The 1740 Catastici===
-''(B: the register, what a row holds, the San Boldo subset of 59 entries, how tenants and owners become agents, how the category codes PP_Function_MID and PP_Function_PROPERTY are read.)''
+
+The 1740 Venetian land register (Catastici) provides the parcel records for the simulation. A row links a stable parcel identifier (UID) to a place, a description of the property, and fields for the owner, tenant and rent where recorded. We use the 59 San Boldo entries to construct the parish world. <code>PP_Function_MID</code> records use categories, including combinations of uses, while <code>PP_Function_PROPERTY</code> supplies property attributes such as vacancy. [https://github.com/epfl-timemachine/venice-1740-landregister/blob/main/1740_Catastici_2026-05-12.tsv Catastici dataset]
+
+The population builder creates residents from named tenants of occupied dwellings and from owners recorded as occupying their own property. It attaches working premises to matching residents and gives unmatched workplace tenants a role as workers living outside the parish. These rules yield 52 agents for San Boldo. Each generated identity can be checked against its source parcel records. [https://github.com/Esther979/Venice-agent/blob/main/world.py world.py]
 
 ===Events===
-''(B: the feast of the day per parish, its source, and why the event is the one object every agent is asked about.)''
+
+The event calendar assigns a titular feast to each configured parish. The San Boldo experiments use the feast of Sant’Ubaldo on 16 May 1740. The event calendar also specifies the Feast of San Fantin on 24 July and the Feast of San Giovanni Grisostomo on 27 January. The repository records the feast calendar and parish dedication used to choose the date. The programme of the simulated feast is generated. The shared condition gives agents one common event description, while agents in the local condition form their own accounts. Asking every agent about the same event in the evening makes their answers directly comparable within a run. [https://github.com/Esther979/Venice-agent/blob/main/events.json Event calendar and source notes]
 
 ===Base map===
 ''(C: the 1808 cadastre outlines used behind the map, with source and licence, and why pins are placed by hand.)''
 
 ==Assumptions==
-''(B: what the model assumes and does not claim: one day, one parish, plausible rather than historical individuals, the register as truth, the fiscal category as use.)''
+
+Each run covers one parish and one simulated day. Register records anchor the agents’ identities and premises, while their routes, conversations and recollections are generated for the experiment. Verifiable parcel claims are assessed against the register-derived categories. These categories describe fiscal use, which can differ from how a building is described or used in everyday life. The two composite-use revisions address specific cases of that ambiguity.
 
 ==Truth table==
-''(B: how use and vacancy truth are derived per parcel, the status column, the three group decisions and the two San Boldo revisions of 15 December, and why a single-component answer about a composite parcel is unverifiable rather than wrong.)''
+
+The truth table contains 133 parcel rows across San Boldo and San Fantin, keyed by UID. The builder maps <code>PP_Function_MID</code> to a use label and, where applicable, a list of components. It codes vacancy from the <code>VUOTA</code> flag in <code>PP_Function_PROPERTY</code>. Each use label carries a review status, such as a rule-derived draft, a manual override, a request for manual review or a group decision. [https://github.com/Esther979/Venice-agent/blob/main/validation/truth_table.csv Truth table]
+
+Three earlier San Fantin group decisions concern FAN-0043 (house), FAN-0054d (composite shop and warehouse) and FAN-0061 (house and shop, with warehouse also listed as a component). On 15 December, the group adopted composite-use labels for two San Boldo parcels in the verification table. BLD-0005 combines warehouse and shop, reflecting the register’s warehouse category and the retail activity described in the simulated dialogue. BLD-0020 combines house and shop for verification purposes. Its register entry describes a house with a garden, and the workshop interpretation arose from the model’s reading of the tenant’s trade.
+
+An answer that names a single component of a composite use is marked unverifiable. A single valid component provides partial evidence and leaves the full use unresolved. The verifier accepts a combined house-and-shop answer when the composite consists of exactly those two components.
 
 =Methods=
 
@@ -145,10 +155,13 @@ All measures are computed from the run files, never by a model.
 | 52 || shared || independent || on || 0 || open || 1
 |}
 
-'''Model and corpus.''' All reported runs use DeepSeek-V4.1-Flash on EPFL's inference server, reasoning off, temperature as served; 11 earlier 5-agent runs (DeepSeek and Mistral-Small) are archived but not used for verdicts. The corpus is 38 days, 222 conversations, 509 parcel facts stated in conversation of which 117 reached an agent who did not know the parcel first-hand, 21,495 verified statements, 1,699 model calls and 5.5 million tokens. Every run is archived in <code>results/</code> with its prompts, plans before and after repair, transcripts, memories, interviews and trace.
+'''Model and corpus.''' All reported runs use DeepSeek-V4.1-Flash on EPFL's inference server, reasoning off, temperature as served; 11 earlier 5-agent runs (DeepSeek and Mistral-Small) are archived but not used for verdicts. The corpus is 38 days, 222 conversations, 509 parcel facts stated in conversation of which 117 reached an agent who did not know the parcel first-hand, 24,089 validation records, 1,699 model calls and 5.5 million tokens. Every run is archived in <code>results/</code> with its prompts, plans before and after repair, transcripts, memories, interviews and trace.
 
 ==Truth table and verifier==
-''(B: <code>verify.py</code>: which statements are checked (plans, conversation facts, interviews), the supported / contradicted / unverifiable rule, normalisation of answers, private-house checks, the error-chain export and the Atlas records.)''
+
+The verifier produces a row for each normalised interview answer, each dialogue fact retained in memory and each final schedule location. The pipeline normalises interview answers to the allowed values for each field. For the event type field (<code>kind</code>), it keeps the valid labels, removes duplicates, sorts them and joins them with plus signs, as in <code>mass+procession</code>. For older archives without a memory-facts field it falls back to dialogue mentions. A claim is supported when it matches the evidence, contradicted when it conflicts with determinate evidence, and unverifiable when the evidence is missing or partial. An unknown interview answer is recorded as no claim. Shared event answers are compared with the shared description and reported separately from register-backed results. [https://github.com/Esther979/Venice-agent/blob/main/verify.py verify.py]
+
+Schedule checks validate locations and flag forbidden visits or meeting requests in private houses in runs with the access rule enabled. The error-chain export joins contradicted dialogue claims to the available speaker, simulated time, listener evidence and interview verdicts. Every Atlas record is flagged as generated, and parcel records can be traced back to the source register UID. [https://github.com/Esther979/Venice-agent/tree/main/validation Validation outputs]
 
 ==Replay viewer==
 ''(C: what the viewer reads (<code>export_viz.py</code>, one file per run, never a model call), the six views and what each answers, the error-chain story on the heatmap, the factors page, and how it is deployed.)''
@@ -262,7 +275,20 @@ Taken together: neither factor changed the error rate, which was already near ze
 Shared memory makes the population consistent at a price that grows with the register. With the whole register and the common description in every prompt, a 52-agent day costs 13,229 tokens per agent-day against 7,926 with local knowledge (ratio 1.67; 1.86 at 15 agents). The server's implicit cache absorbs 84% of the shared prompts' tokens, so the uncached ratio is lower (0.69), and the explicit-cache prediction P9 could not be tested on this server. Whether the shared cost grows linearly with the number of register entries (P10) needs a second parish and was not run. A 52-agent day costs about 26 minutes and 2.9 calls per agent-day; plans dominate (18 minutes, sequential), conversations and interviews run in parallel.
 
 ==Validation results==
-''(B: the 21,495 verdicts over 38 runs with both denominators, the error chains, the identity audit 18/20 then 20/20, the normalisation audit 20/20, and the three private-house runs with no violation.)''
+
+The verifier produced 24,089 records across 38 archived runs, including 10,320 schedule-location checks. Among 10,913 register-backed records, 4,016 were supported, 8 were contradicted, 860 were unverifiable and 6,029 were recorded as no claim. [https://github.com/Esther979/Venice-agent/blob/main/validation/metrics.json Validation metrics]
+
+{| class="wikitable"
+! Register support measure !! Supported / eligible !! Rate
+|-
+| Determinate claims only || 4,016 / 4,024 || 99.8%
+|-
+| All asserted claims, including unverifiable || 4,016 / 4,884 || 82.2%
+|}
+
+Within the original 36 runs, the two use revisions reduced the number of contradicted register-backed dialogue facts written to memory from eight to three. Five earlier cases described BLD-0005 as a shop and became partial answers under the composite label. With the two additional runs included, the revised truth table leaves four such errors across 38 runs. Three concern BLD-0006 being described as a house with a shop, and one concerns BLD-0048 being described as vacant. The error chains record no confirmed uptake of those four claims. [https://github.com/Esther979/Venice-agent/blob/main/validation/error_chains.jsonl Error chains]
+
+The identity audit found 18 of 20 archived paragraphs consistent with the register. After a template fix clarified that A49 and A51 worked in San Boldo and lived outside the parish, all 20 regenerated paragraphs passed. The interview normalisation audit also passed 20 of 20 cases in the 52-agent run ending 20261215-112319. Ten parcel answers retained their original closed-vocabulary labels, and ten multi-label event answers retained every label when converted to plus-separated text. All three access-rule runs had zero private-house violations in their final schedules. [https://github.com/Esther979/Venice-agent/blob/main/validation/identity_audit.tsv Identity audit] [https://github.com/Esther979/Venice-agent/blob/main/validation/interview_audit_sample.tsv Interview audit]
 
 ==What the viewer shows==
 ''(C: one screenshot per view with what a reader learns from it; the error story of Figure A2; the factors page.)''
@@ -274,7 +300,7 @@ What this project can and cannot validate was fixed before the runs. It does not
 
 '''Pre-registration.''' Thirteen predictions with refutation criteria were committed before the runs they test. Six hold, four are refuted, three could not be judged. Every later change to the method is a dated amendment next to the predictions: a post-hoc restatement of P7, a revision of two truth-table rows after the results were seen (counts reported before and after), and a correction of the two-hop count found by a team member reading the transcripts. None of the refutations was removed by an amendment.
 
-'''External truth.''' Every parcel statement in plans, conversations and interviews is verified against the register (B). Supported rate 0.99–1.00 across configurations; the seven contradictions in 21,495 verdicts are the ones discussed in the Results.
+'''External truth.''' The verifier produced 24,089 records across 38 runs. For register-backed claims, it supported 4,016 of 4,024 determinate claims (99.8%) and 4,016 of 4,884 assertions when unverifiable claims are included (82.2%). Eight register-backed claims were contradicted. See [[#Validation results|Validation results]] for the counts and denominators.
 
 '''Audits of the instrument.''' Twenty identity paragraphs read against the register rows: 18/20 on the archived wording, 20/20 after one template fix. Twenty interview answers compared with the model's own words before normalisation: 20/20. Three runs under the access rule: no private-house slot or meeting in any final schedule.
 

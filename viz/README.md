@@ -58,6 +58,12 @@ python export_viz.py --include-runs
 
 Mock runs are marked in the top bar and are hidden in the Cost view unless "Include mock runs" is ticked.
 
+## Deploy (Netlify)
+
+`netlify.toml` in the repository root builds the viewer on Netlify: Netlify installs `requirements.txt`, then the
+build clones the land register, runs `verify.py` and `export_viz.py`, and publishes `viz/`. Every push to the
+production branch rebuilds the site, so new runs in `results/` show up without a manual export.
+
 ## What it shows
 
 Pick a run in the top bar. The captions above the top bar say what each item is; hover over the factor chips

@@ -1,0 +1,14 @@
+# Netlify build for the replay viewer in viz/.
+# Netlify installs requirements.txt (pandas and the rest) by itself before running the command.
+# The land register is cloned for the city base map; verify.py writes validation/verdicts.jsonl
+# for the heatmap; export_viz.py writes viz/data/, which is git-ignored and only exists in the build.
+[build]
+  command = """
+    ( [ -d venice-1740-landregister ] || git clone --depth 1 https://github.com/epfl-timemachine/venice-1740-landregister.git ) \
+    && python verify.py \
+    && python export_viz.py
+  """
+  publish = "viz"
+
+[build.environment]
+  PYTHON_VERSION = "3.13"

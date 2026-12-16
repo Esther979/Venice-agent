@@ -14,24 +14,26 @@ The project builds a pipeline that turns one parish of the 1740 register into on
 The contribution is methodological. Thirteen predictions were committed before the runs, each with a refutation criterion; three were refuted and the refutations are reported with the same weight as the confirmations. The pipeline, the verifier, the archived runs and a replay viewer are published so that every number in this report can be traced to a run file and to a register line.
 
 ==Weekly progress==
-Three tracks ran in parallel: the pipeline and experiments (A), the truth table and verification (B), and the replay viewer (C). Dates are those of the repository's commits and archived runs.
+Three tracks ran in parallel: the pipeline and experiments (A), the truth table and verification (B), and the replay viewer (C).
 
 {| class="wikitable"
-! Week !! Dates !! What was done
+! Week !! What was done
 |-
-| 3 || 29 Sep – 3 Oct || Pipeline from register to interview runs end to end: world builder, identities from the register, shared memory, coordinated and independent planning, constraint checks, conversations with facts kept only if said, closed-answer interview. First six 5-agent days on the school model. Predictions P1–P10 written with refutation criteria before any further run.
+| 3 || The parish is loaded from the register (San Boldo, 59 entries, 52 named people) and the day runs end to end: world builder, one identity per register row, shared memory built once, coordinated and independent day plans with symbolic constraint checks. Conversations and the closed-answer interview added, with facts kept only if actually said; the event question made multiple choice. Model chosen on the school server by a format check. Predictions P1–P10 written with refutation criteria and committed before the first real run. Six 5-agent days run as smoke tests.
 |-
-| 4–7 || 6 Oct – 2 Nov || No recorded work on the project.
+| 4 || Project proposal presented: the single-agent baseline of 2025, what a change of scale makes possible (demography, social dynamics, cost), and the one-parish, one-day design in six steps. Access to the school inference server lost when the key was blocked; the six smoke runs stay in <code>results/</code> but are not compared number for number with later runs.
 |-
-| 8 || 3 – 9 Nov || Pipeline: every call traced, runs resumable, conversations and interviews in parallel, agent selection, mixed-use parcels read from the register's category codes. Model changed to DeepSeek-V4.1-Flash and the predictions amended before the first run with it; 5-agent pilot of the four configurations. Viewer: map replay with time slider, dialogue panel, knowledge heatmap; verdict interface agreed with B.
+| 5–7 || No real runs while the server key was unavailable. Design rather than code: the three-track division of work (A pipeline and experiments, B truth table and verifier, C viewer), the verdict interface between pipeline and viewer, and the plan for the week-8 MVP.
 |-
-| 9 || 10 – 14 Nov || Pipeline: 15 agents chosen so that every street with an interview parcel is represented; three rounds of the four configurations (12 runs), answer provenance (first-hand, heard, guess) added and back-filled. Verification: truth table from the register, verifier over all 23 runs, Atlas records. Viewer: meeting protocol and cost views, merged to main, Netlify build. Mid-term presentation on 12 November: predictions judged on the 15-agent pilot.
+| 8 || Pipeline: every call traced, runs resumable, conversations and interviews in parallel, agent selection, mixed-use parcels read from the register's category codes. Model changed to DeepSeek-V4.1-Flash and the predictions amended before the first run with it; 5-agent pilot of the four configurations. Viewer: map replay with time slider, dialogue panel, knowledge heatmap; verdict interface agreed with B.
 |-
-| 10–12 || 17 Nov – 5 Dec || Rethinking the mid-term feedback: how error propagation arises in the population, how to prove that something was passed on wrongly, and how the setting can limit propagation. These three questions became the design of the second half.
+| 9 || Pipeline: 15 agents chosen so that every street with an interview parcel is represented; three rounds of the four configurations (12 runs), answer provenance (first-hand, heard, guess) added and back-filled. Verification: truth table from the register, verifier over all 23 runs, Atlas records. Viewer: meeting protocol and cost views, merged to main, Netlify build. Mid-term presentation: predictions judged on the 15-agent pilot.
 |-
-| 13 || 8 – 12 Dec || 11 December: final-week plan with the division of work; pipeline v15 with the error-origin and misinformation measures, the partner target and the access rule; P11–P13 pre-registered and committed before the first run with them; 13 new runs the same day: partner target at two levels, access rule, and the first full-parish days (52 agents, four configurations). Viewer branch merged with main.
+| 10–12 || Rethinking the mid-term feedback: how error propagation arises in the population, how to prove that something was passed on wrongly, and how the setting can limit propagation. These three questions became the design of the second half.
 |-
-| 14 || 15 – 19 Dec || Verification: all 38 runs re-verified, error chains, identity audit (18/20, then 20/20 after one template fix), normalisation audit (20/20) on the model's own answers, which the pipeline now stores. Truth table: category-boundary audit, two San Boldo rows revised by group decision, counts reported before and after. Two-hop count corrected after a transcript check; P11 re-judged. Data frozen on 15 December. Viewer: home page, error stories on the heatmap, factors page, 1808 base map. Report (17 Dec) and final presentation (18 Dec).
+| 13 || Final-week plan with the division of work; pipeline v15 with the error-origin and misinformation measures, the partner target and the access rule; P11–P13 pre-registered and committed before the first run with them; 13 new runs: partner target at two levels, access rule, and the first full-parish days (52 agents, four configurations). Viewer branch merged with main.
+|-
+| 14 || Verification: all 38 runs re-verified, error chains, identity audit (18/20, then 20/20 after one template fix), normalisation audit (20/20) on the model's own answers, which the pipeline now stores. Truth table: category-boundary audit, two San Boldo rows revised by group decision, counts reported before and after. Two-hop count corrected after a transcript check; P11 re-judged. Data frozen. Viewer: home page, error stories on the heatmap, factors page, 1808 base map. Report and final presentation.
 |}
 
 Compared with the plan shown at the mid-term, the second and third parish (and with them P10), the 2025 text evaluator and a two-day run were dropped; the three review questions, the frequency and access factors and P11–P13 were added. Every change is dated in <code>predictions.md</code>.

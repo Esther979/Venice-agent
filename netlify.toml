@@ -5,7 +5,7 @@
 [build]
   command = """
     ( [ -d venice-1740-landregister ] || git clone --depth 1 https://github.com/epfl-timemachine/venice-1740-landregister.git ) \
-    && python verify.py \
+    && python verify.py --results results --truth-table validation/truth_table.csv --out validation \
     && python export_viz.py
   """
   publish = "viz"

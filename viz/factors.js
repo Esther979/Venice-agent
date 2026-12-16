@@ -57,7 +57,9 @@
     const s = selection();
     if (!s) return "";
     const r = s.runs[0];
-    return `${s.runs.length} runs with ${r.agents_run} of the ${r.agents_in_world} agents. Each agent knows only its own street. `
+    // the home page counts every run, so say how these relate to it; not "all runs with 15 agents": there are more of those
+    const all = api.S.index.filter((x) => !x.mock).length;
+    return `${s.runs.length} of the ${all} runs: the same ${r.agents_run} of the ${r.agents_in_world} agents and the same settings, except for the meeting rule. Each agent knows only its own street. `
       + "One dot is one run, the bar is the mean. This is a pilot: results are shown, not tested.";
   }
 

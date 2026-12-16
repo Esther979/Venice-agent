@@ -19,19 +19,27 @@ Three tracks ran in parallel: the pipeline and experiments (A), the truth table 
 {| class="wikitable"
 ! Week !! What was done
 |-
-| 3 || The parish is loaded from the register (San Boldo, 59 entries, 52 named people) and the day runs end to end: world builder, one identity per register row, shared memory built once, coordinated and independent day plans with symbolic constraint checks. Conversations and the closed-answer interview added, with facts kept only if actually said; the event question made multiple choice. Model chosen on the school server by a format check. Predictions P1–P10 written with refutation criteria and committed before the first real run. Six 5-agent days run as smoke tests.
+| 3 || The 1740 register read and the parish of San Boldo chosen (59 entries, 52 named people). World builder: parcels, streets and places from the register; one identity per register row, with home and workplace. The day designed in six steps, from register to verification.
 |-
-| 4 || Project proposal presented: the single-agent baseline of 2025, what a change of scale makes possible (demography, social dynamics, cost), and the one-parish, one-day design in six steps. Access to the school inference server lost when the key was blocked; the six smoke runs stay in <code>results/</code> but are not compared number for number with later runs.
+| 4 || Project proposal presented: the single-agent baseline of 2025, what a change of scale makes possible (demography, social dynamics, cost), and the one-parish, one-day design. Shared memory built once for all agents; local memory as the alternative. Day plans, coordinated and independent, with symbolic constraint checks and one repair round.
 |-
-| 5–7 || No real runs while the server key was unavailable. Design rather than code: the three-track division of work (A pipeline and experiments, B truth table and verifier, C viewer), the verdict interface between pipeline and viewer, and the plan for the week-8 MVP.
+| 5 || Meetings and conversations: a meeting happens only when both sides commit; the dialogue is written into both memories, and a fact is kept only if it was actually said. Closed-answer interview on a fixed set of parcels and the feast; the event question made multiple choice.
+|-
+| 6 || Model chosen on the school inference server by a format check. Predictions P1–P10 written with refutation criteria and committed before any real run. First 5-agent days run as smoke tests of the whole pipeline.
+|-
+| 7 || Access to the school server lost and regained later; the smoke runs kept as tests only. Division of the three tracks fixed (A pipeline and experiments, B truth table and verifier, C viewer), the verdict interface between pipeline and viewer specified, and the week-8 MVP planned.
 |-
 | 8 || Pipeline: every call traced, runs resumable, conversations and interviews in parallel, agent selection, mixed-use parcels read from the register's category codes. Model changed to DeepSeek-V4.1-Flash and the predictions amended before the first run with it; 5-agent pilot of the four configurations. Viewer: map replay with time slider, dialogue panel, knowledge heatmap; verdict interface agreed with B.
 |-
 | 9 || Pipeline: 15 agents chosen so that every street with an interview parcel is represented; three rounds of the four configurations (12 runs), answer provenance (first-hand, heard, guess) added and back-filled. Verification: truth table from the register, verifier over all 23 runs, Atlas records. Viewer: meeting protocol and cost views, merged to main, Netlify build. Mid-term presentation: predictions judged on the 15-agent pilot.
 |-
-| 10–12 || Rethinking the mid-term feedback: how error propagation arises in the population, how to prove that something was passed on wrongly, and how the setting can limit propagation. These three questions became the design of the second half.
+| 10 || Mid-term feedback worked through. First question, errors: where does a wrong claim enter and how to prove it travelled. Design of the trace step: origin classes for every claim (first-hand, first-hand misread, hearsay, guess), fidelity and contamination measures.
 |-
-| 13 || Final-week plan with the division of work; pipeline v15 with the error-origin and misinformation measures, the partner target and the access rule; P11–P13 pre-registered and committed before the first run with them; 13 new runs: partner target at two levels, access rule, and the first full-parish days (52 agents, four configurations). Viewer branch merged with main.
+| 11 || Second question, frequency: what decides how much is exchanged. Design of the partner target in the planning step and of the measures that go with it (conversations per day, facts passed on, two-hop transfer). Verification plan for the new measures agreed with B.
+|-
+| 12 || Third question, space: what happens when a place cannot be entered. Design of the access rule for private houses and of the open-place and seat-share measures. P11–P13 drafted with refutation criteria. Viewer plan for the error stories and the factors page agreed with C.
+|-
+| 13 || Final-week plan with the division of work; pipeline v15 with the error-origin and misinformation measures, the partner target and the access rule; P11–P13 committed before the first run with them; 13 new runs: partner target at two levels, access rule, and the first full-parish days (52 agents, four configurations). Viewer branch merged with main.
 |-
 | 14 || Verification: all 38 runs re-verified, error chains, identity audit (18/20, then 20/20 after one template fix), normalisation audit (20/20) on the model's own answers, which the pipeline now stores. Truth table: category-boundary audit, two San Boldo rows revised by group decision, counts reported before and after. Two-hop count corrected after a transcript check; P11 re-judged. Data frozen. Viewer: home page, error stories on the heatmap, factors page, 1808 base map. Report and final presentation.
 |}

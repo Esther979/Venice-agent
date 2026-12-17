@@ -1,5 +1,6 @@
 /* Venice 1740 replay viewer: page skeleton, map replay, time slider (step 1); the dialogue panel is in dialogue.js,
    the knowledge heatmap in heatmap.js, the protocol trace in protocol.js, the cost view in cost.js.
+   Page questions, run names and the readable form of the data codes are in terms.js.
    Reads only the files export_viz.py writes (viz/data/). Field names follow run_day.py; see viz/PLAN.md.
    Nothing here assumes a parish, a number of agents or a number of parcels. */
 (() => {
@@ -8,6 +9,10 @@
   const CHURCH = "PARISH_CHURCH";
   const OUTSIDE = "OUTSIDE_PARISH";
   const HOURS = d3.range(6, 22);          // constraints.HOURS
+  const TIME_VIEWS = new Set(["map", "dialogue"]);   // the only views that read S.hour, so the only ones with the time bar
+  const T = window.Terms;
+  // the run shown when the link names none: the latest run of the whole parish
+  const DEFAULT_RUN = "San_Boldo_local-nocache_coordinated_dlg-on_openai_20261215-112319";
   const GOLDEN = Math.PI * (3 - Math.sqrt(5));
   const STEP_MS = 1200;                   // one hour at 1x
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -22,6 +27,7 @@
     hour: 6, selected: null, hovered: null, view: "map",
     dialogue: null, dialogueFrom: null, focus: null, fact: null,   // dialogue panel
     cell: null,                                                    // heatmap: "agent|object|field"
+    story: null,                                                   // heatmap strip: "false" or "retold"; null: the cell, if any
     expanded: new Set(), playing: false, showCity: true, hovering: false, speed: 1, timer: null,
     t: d3.zoomIdentity, base: null, size: { w: 0, h: 0 },
   };
@@ -139,9 +145,9 @@
     zoomLimits();
   }
 
-  // Zoom and pan stay inside the city: zooming out stops when the whole city (city.json, 5% margin) fits the
+  // Zoom and pan stay inside the city: zooming out stops when the whole city (5% margin) fits the
   // map, zooming in stops when the typical spacing between parcels is a third of the map's short side (about
-  // one parcel and its neighbours), and dragging stops at the city's edge. Without city.json: 3x the parish.
+  // one parcel and its neighbours), and dragging stops at the city's edge. Without a base layer: 3x the parish.
   const ZOOM_MARGIN = 0.05, ZOOM_IN_SPACING = 1 / 3;
   function cityExtent() {
     if (S.city && !S.cityExtent) {
@@ -193,9 +199,8 @@
       + `M${ri},${cy}a${ri},${ri} 0 1 0 ${-2 * ri},0a${ri},${ri} 0 1 0 ${2 * ri},0Z`;
   }
   function useOf(uid) { return S.data.derived?.parcel_use?.[uid] || "other"; }
-  const USE_LABEL = { casa: "house", bottega: "bottega", mixed: "house and workplace", magazzino: "warehouse", other: "other", vacant: "vacant" };
 
-  // ---- city base layer (canvas) -------------------------------------------------------------------------
+  // ---- base layer (canvas): the 1808 outlines, or grey register points when that file is missing -----------------
   let cityQueued = false;
   function drawCity() {
     if (cityQueued) return;
@@ -203,29 +208,53 @@
     requestAnimationFrame(() => {
       cityQueued = false;
       ctx.clearRect(0, 0, S.size.w, S.size.h);
-      const c = S.city;
-      if (!c || !S.base) return;
-      const here = c.parishes.indexOf(S.data.world.parish);
+      if (!S.base || !S.showCity) return;
       const css = getComputedStyle(document.documentElement);
-      if (!S.showCity) return;
+      const b = S.base, t = S.t, k = b.k * t.k, W = S.size.w, H = S.size.h;
+      // a point (x, y) in metres is on screen at (X + x * k, Y - y * k), as in screen()
+      const X = t.x + t.k * b.ox - b.cx * k, Y = t.y + t.k * b.oy + b.cy * k;
+      if (window.BaseMap?.ready()) {
+        window.BaseMap.draw(ctx, { x: X, y: Y, k, w: W, h: H, dpr: window.devicePixelRatio || 1 }, (name) => css.getPropertyValue(`--base-${name}`));
+        return;
+      }
+      const c = S.city;
+      if (!c) return;
+      const here = c.parishes.indexOf(S.data.world.parish);
       const s = clamp(0.07 * unit(), 1.2, 2);   // the base layer is context: keep it faint and small
-      const b = S.base, t = S.t, k = b.k * t.k;
-      const W = S.size.w, H = S.size.h;
       for (const [colour, wantHere] of [[css.getPropertyValue("--city"), false], [css.getPropertyValue("--city-here"), true]]) {
         ctx.fillStyle = colour;
         for (let i = 0; i < c.x.length; i++) {
           if ((c.p[i] === here) !== wantHere) continue;
-          const x = t.x + t.k * b.ox + (c.x[i] - b.cx) * k, y = t.y + t.k * b.oy - (c.y[i] - b.cy) * k;
+          const x = X + c.x[i] * k, y = Y - c.y[i] * k;
           if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
           ctx.fillRect(x - s / 2, y - s / 2, s, s);
         }
       }
     });
   }
+  async function loadBase() {
+    try {
+      window.BaseMap.use(await getJSON("assets/basemap.json"));
+      S.cityExtent = window.BaseMap.extent();
+    } catch (err) {
+      console.warn(`No 1808 outlines (${err.message}): the map shows the register points of the city instead.`);
+      try { S.city = await getJSON("data/city.json"); } catch { return; }      // neither: the parish on a plain ground
+      S.cityExtent = null;
+    }
+    syncBase();
+    if (S.prep && S.view === "map") fit(); else zoomLimits();                  // the legend has grown
+    render();
+  }
+  /* What is said about the outlines appears only with them. */
+  function syncBase() {
+    const has = !!window.BaseMap?.ready();
+    $("map-source").hidden = !has;
+    document.querySelectorAll("#legend .base-row").forEach((r) => { r.hidden = !has || !S.showCity; });
+  }
 
   // ---- map ------------------------------------------------------------------------------------------------
   function render(animate = false) {
-    if (!S.prep || !S.base) return;
+    if (!S.prep || !S.base || S.view !== "map") return;       // hidden maps have no size; setView draws it when it opens
     drawCity();
     const P = S.prep, d = unit(), h = S.hour;
     const asPins = d >= 12;           // below this, pins would touch: dots until the user zooms in
@@ -261,7 +290,7 @@
     cg.append("rect").attr("class", "church-mark").attr("x", -cs / 2).attr("y", -cs / 2).attr("width", cs).attr("height", cs).attr("rx", 1.5);
     cg.append("path").attr("class", "church-mark").attr("fill", "none")
       .attr("d", `M0,${-cs * 0.32}V${cs * 0.32}M${-cs * 0.22},${-cs * 0.08}H${cs * 0.22}`);
-    cg.append("title").text("Parish church (PARISH_CHURCH: not a register record; placed at the centroid of the records near the church)");
+    cg.append("title").text("Parish church (not a register record; placed at the centroid of the records near the church)");
 
     // agents: group by place at this hour, fixed slots, collapse crowded places into badges
     const groups = new Map(), outside = [];
@@ -273,20 +302,24 @@
     }
     const pos = new Map(), badges = [], expandedBg = [];
     const mutualHere = P.meetings[h].mutual;
+    // the church mark stays in sight: agents there stand around it, and their badge sits at its upper right corner
+    const br = clamp(0.5 * d, 8, 13), badgeOff = cs / 2 + br * 0.75;
+    const churchRoom = ((cs * 0.6 + ra + 2) / stepR) ** 2 - 0.5;         // slots left empty in the middle of the spiral
     for (const [loc, members] of groups) {
+      const atChurch = loc === CHURCH, room = atChurch ? Math.max(0, churchRoom) : 0;
       const [ax, ay] = screen(P.locXY.get(loc));
       const slotNow = P.slotOf[h];
       const maxSlot = d3.max(members, (a) => slotNow[a]);
-      const radius = stepR * Math.sqrt(maxSlot + 1.5) + ra;
+      const radius = stepR * Math.sqrt(maxSlot + 1.5 + room) + ra;
       const crowded = members.length > 1 && radius > 1.5 * d;
       // a selected agent is never hidden in a badge (e.g. restored from the URL, or opened from a dialogue)
       if (crowded && !S.expanded.has(loc) && !members.includes(S.selected)) {
-        badges.push({ loc, n: members.length, x: ax, y: ay, meet: mutualHere.some((m) => m[2] === loc) });
+        badges.push({ loc, n: members.length, x: ax + (atChurch ? badgeOff : 0), y: ay - (atChurch ? badgeOff : 0), meet: mutualHere.some((m) => m[2] === loc) });
         continue;
       }
       if (crowded) expandedBg.push({ loc, x: ax, y: ay, r: radius + ra });
       for (const aid of members) {
-        const i = slotNow[aid], rr = stepR * Math.sqrt(i + 0.5), th = i * GOLDEN;
+        const i = slotNow[aid], rr = stepR * Math.sqrt(i + 0.5 + room), th = i * GOLDEN;
         pos.set(aid, { x: ax + rr * Math.cos(th), y: ay + rr * Math.sin(th), top: crowded, ax, ay });
       }
     }
@@ -344,12 +377,11 @@
       })
         .on("click", (ev2, r) => { ev2.stopPropagation(); select(r.aid); });
       sel.select("circle").attr("r", ra);
-      sel.selectAll("title").data((r) => [r]).join("title").text((r) => `${r.aid} · ${P.agentBy.get(r.aid)?.name || ""} · ${P.slotAt[r.aid][h]?.activity || ""}`);
+      sel.selectAll("title").data((r) => [r]).join("title").text((r) => `${r.aid} · ${P.agentBy.get(r.aid)?.name || ""} · ${T.memoryLine(P.slotAt[r.aid][h]?.activity || "", r.aid)}`);
       (dur ? sel.transition().duration(dur).ease(d3.easeCubicInOut) : sel).attr("transform", (r) => `translate(${r.x},${r.y})`);
     }
 
     // badges for crowded places
-    const br = clamp(0.5 * d, 8, 13);
     const bg = L.badges.selectAll("g.badge").data(badges, (b) => b.loc).join((enter) => {
       const e = enter.append("g").attr("class", "badge");
       e.append("circle").attr("class", "body");
@@ -363,10 +395,9 @@
     bg.select("circle.body").attr("r", br);
     bg.select("text").text((b) => b.n);
     bg.select("circle.meet").attr("r", (b) => (b.meet ? 3 : 0)).attr("cx", br * 0.75).attr("cy", -br * 0.75);
-    bg.select("title").text((b) => `${b.loc}: ${b.n} agents${b.meet ? ", with a meeting" : ""}. Click to expand`);
+    bg.select("title").text((b) => `${T.capital(T.place(b.loc))}: ${b.n} agents${b.meet ? ", with a meeting" : ""}. Click to expand`);
 
     renderOutside(outside);
-    renderTopbarCount();
     S.lastUnit = d;
   }
 
@@ -375,7 +406,7 @@
     $("outside-box").querySelector(".overlay-title").textContent = `Outside the parish (${list.length})`;
     d3.select("#outside-dots").selectAll("button").data(list, (a) => a).join("button")
       .attr("class", (a) => `${P.agentBy.get(a)?.attested === false ? "hollow" : ""}${a === S.selected ? " selected" : ""}`)
-      .attr("title", (a) => `${a} · ${P.agentBy.get(a)?.name || ""} · ${P.slotAt[a][S.hour]?.activity || ""}`)
+      .attr("title", (a) => `${a} · ${P.agentBy.get(a)?.name || ""} · ${T.memoryLine(P.slotAt[a][S.hour]?.activity || "", a)}`)
       .attr("aria-label", (a) => `Select ${a}`)
       .on("click", (ev, a) => select(a));
   }
@@ -402,11 +433,16 @@
 
   function renderSide() {
     const P = S.prep, D = S.data;
+    if (!D) return;
     const evBox = $("side-event");
     evBox.replaceChildren(el("div", "side-label", "Event of the day"));
     const ev = D.shared_memory?.event;
-    if (ev) evBox.append(el("div", "side-title", `${ev.id} · ${ev.date}`), el("p", "identity", ev.name));
-    if (P.event) evBox.append(el("p", "muted", `Common description: ${P.event.location}, ${P.event.start_hour}:00–${P.event.end_hour}:00, ${String(P.event.kind).replace(/\+/g, " and ")}`));
+    if (ev) {
+      const about = /, (.+)$/.exec(ev.name)?.[1];                  // "titular saint of the parish church"
+      evBox.append(el("div", "side-title", T.eventName()),
+        el("p", "identity", `${T.dateText(ev.date)}.${about ? ` ${T.capital(about)} of ${D.world.parish}.` : ""}`));
+    }
+    if (P.event) evBox.append(el("p", "muted", `Common description: ${T.place(P.event.location)}, ${P.event.start_hour}:00–${P.event.end_hour}:00, ${String(P.event.kind).replace(/\+/g, " and ")}`));
     else evBox.append(el("p", "muted", "No common description (local knowledge): each agent imagines the event."));
 
     const aBox = $("side-agent");
@@ -419,10 +455,11 @@
       aBox.append(el("p", "identity", a.identity));
       aBox.append(el("div", "side-label", `Memory stream up to ${String(S.hour).padStart(2, "0")}:00, newest first`));
       const ul = el("ul", "memory");
+      const seen = new Set((a.identity || "").match(/\b[A-Z]{3}-\d+[a-z]?\b/g) || []);   // parcels the identity above already explains
       // newest first; entries of the same hour keep their reversed file order (a conversation after the plan slot)
       for (const [hh, text] of (D.memories?.[a.id] || []).filter(([hh]) => hh <= S.hour).reverse()) {
         const li = el("li");
-        li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(text));
+        li.append(el("span", "h", String(hh).padStart(2, "0")), document.createTextNode(T.memoryLine(text, a.id, seen)));
         const talk = /^talked with (\S+)/.exec(text);
         const k = talk && window.DialogueView?.keyForPair(a.id, talk[1]);
         if (k) {
@@ -441,47 +478,67 @@
     pBox.replaceChildren(el("div", "side-label", "Parcel under the pointer"));
     const p = S.hovered && P.parcelBy.get(S.hovered);
     if (!p) pBox.append(el("p", "muted", "Hover over a pin."));
-    else pBox.append(el("div", "mono", D.derived?.register_line?.[p.uid] || p.uid), el("p", "muted", `Display category: ${USE_LABEL[useOf(p.uid)] || useOf(p.uid)}`));
+    else pBox.append(el("div", "mono", D.derived?.register_line?.[p.uid] || p.uid), el("p", "muted", `Display category: ${T.useLabel(p.uid)}`));
   }
 
-  // ---- top bar, tabs ------------------------------------------------------------------------------------
-  function renderTopbar() {
-    const D = S.data, m = D.metrics || {}, f = m.factors || {};
-    $("parish-name").textContent = `${D.world.parish} 1740`;
-    d3.select("#factor-chips").selectAll("span").data([f.knowledge, f.mode, f.dialogue && `dialogue ${f.dialogue}`].filter(Boolean))
-      .join("span").attr("class", "chip").text((x) => x).attr("title", (x) => FACTOR_HELP[x] || null);
-    $("model-chip").textContent = (m.model || m.backend || "").split("/").pop();
-    $("mock-banner").hidden = !D.run?.mock;
-    $("run-picker").value = D.run.name;
+  // ---- title bar, question line ---------------------------------------------------------------------------
+  function renderLede() {
+    const D = S.data, pick = $("run-picker");
+    if (S.view === "home") return;
+    $("view-question").textContent = T.QUESTIONS[S.view];
+    const oneRun = S.view !== "factors";           // the factors page compares runs and has no run to choose
+    pick.hidden = !oneRun;
+    $("run-about").textContent = oneRun ? (D ? T.aboutRun(D.metrics?.factors) : "") : window.FactorsView?.about() || "";
+    $("mock-banner").hidden = !oneRun || !D?.run?.mock;
+    if (!D) return;                                // the first run could not be read: loadFailed says so
+    pick.value = D.run.name;
+    pick.title = D.run.name;
   }
-  // one line per experimental factor, shown on hover over the chips in the top bar
-  const FACTOR_HELP = {
-    shared: "Shared knowledge: every agent sees the whole parish register and one common description of the event",
-    local: "Local knowledge: each agent sees only its own street; the event is imagined by each agent",
-    coordinated: "Coordinated: agents plan one after another and answer each other's invitations",
-    independent: "Independent: agents plan alone; nobody checks a meeting",
-    "dialogue on": "Dialogue on: agents who meet talk, and the facts they say enter memory",
-    "dialogue off": "Dialogue off: meetings happen without conversation",
-  };
-  function renderTopbarCount() {
-    $("count-chip").textContent = `${S.prep.ran.length} / ${S.data.world.agents.length} agents run`;
+  function fillRunPicker() {
+    $("run-picker").replaceChildren(...T.runGroups(S.index).map((g) => {
+      const og = document.createElement("optgroup");
+      og.label = `${g.title} (${g.runs.length})`;
+      for (const r of g.runs) {
+        const o = el("option", null, r.label);
+        o.value = r.name;
+        o.title = r.name;
+        og.append(o);
+      }
+      return og;
+    }));
   }
-  // the selected tab and its one-line note (shown in the tab on wide screens, on its own line on phones)
   function syncTabs(v) {
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
-    $("tab-caption").textContent = document.querySelector(`.tabs button[data-view="${v}"] .tab-note`)?.textContent || "";
+    document.querySelectorAll(".tabs button").forEach((b) => {
+      const on = b.dataset.view === v;
+      b.setAttribute("aria-selected", String(on));
+      if (on) {                                    // on phones the tabs scroll sideways: keep the open one in sight
+        const bar = b.parentElement;
+        bar.scrollLeft = b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+      }
+    });
   }
-  function setView(v) {
+  /* Show a page. Opening another page adds a step to the browser history, unless the page comes from the address
+     itself (`fromLink`: a link, the back button, the first load): then the step is already there. */
+  function setView(v, fromLink = false) {
+    if (v !== "home" && !(v in T.QUESTIONS)) v = "map";      // a link to a page this version does not have
     const entering = S.view !== v;
+    if (entering && S.view === "home") homeScroll = window.scrollY;
     S.view = v;
     document.body.dataset.view = v;
     syncTabs(v);
+    renderLede();
+    const timed = TIME_VIEWS.has(v);
+    if (!timed && S.playing) play(false);
+    document.querySelector(".timebar").hidden = !timed;
     document.querySelectorAll(".view").forEach((s) => { s.hidden = s.id !== `view-${v}`; });
+    if (timed) renderTimebar();                     // its width is 0 while hidden: measure it again
     if (v === "map") { fit(); if (entering) introZoom(); else render(); }
     if (v === "dialogue" && entering) window.DialogueView?.onShow();
     refreshViews();
-    writeHash();
+    writeHash(entering && !fromLink);
+    if (entering) window.scrollTo(0, v === "home" ? homeScroll : 0);
   }
+  let homeScroll = 0;                              // coming back to the home page returns to where the reader was
   // Switching to the map tab: start at the widest zoom (the whole city on the base map), then fly to the parish
   // (the ⌂ view). Any zoom or drag by the user stops it where it is. Skipped when the system asks for less motion.
   const INTRO_DELAY_MS = 250, INTRO_MS = 1400;
@@ -496,9 +553,11 @@
       .call(zoom.transform, d3.zoomIdentity);
   }
   function refreshViews() {
+    if (S.view === "home") window.HomeView?.render();
     if (S.view === "dialogue") window.DialogueView?.render();
     if (S.view === "heatmap") window.HeatmapView?.render();
     if (S.view === "protocol") window.ProtocolView?.render();
+    if (S.view === "factors") window.FactorsView?.render();
     if (S.view === "cost") window.CostView?.render();
   }
 
@@ -511,6 +570,7 @@
     return (hh) => left + ((hh - 6) / 15) * width;
   }
   function renderTimebar() {
+    if (!S.prep || !TIME_VIEWS.has(S.view)) return;
     const P = S.prep, x = sliderGeometry();
     // two bars per hour, side by side: mutual meetings and dialogues (kept apart: one meeting can yield a dialogue)
     const rows = HOURS.flatMap((hh) => [
@@ -561,28 +621,41 @@
   // ---- URL hash -------------------------------------------------------------------------------------------
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d"), c: p.get("c") };
+    return { run: p.get("run"), h: p.has("h") ? +p.get("h") : null, a: p.get("a"), v: p.get("v"), d: p.get("d"), c: p.get("c"), s: p.get("s") };
   }
-  function writeHash() {
-    if (!S.data) return;
+  function writeHash(newStep = false) {
+    if (!S.data || S.view === "home") return;      // the home page is only opened by its address, which stays as it is
     const p = new URLSearchParams({ run: S.data.run.name, h: S.hour });
     if (S.selected) p.set("a", S.selected);
     if (S.view !== "map") p.set("v", S.view);
     if (S.view === "dialogue" && S.dialogue) p.set("d", S.dialogue);
     if (S.view === "heatmap" && S.cell) p.set("c", S.cell);
-    history.replaceState(null, "", `#${p}`);
+    if (S.view === "heatmap" && S.story) p.set("s", S.story);
+    history[newStep ? "pushState" : "replaceState"](null, "", `#${p}`);
   }
 
   // ---- loading --------------------------------------------------------------------------------------------
+  let loading = 0;
   async function loadRun(name, opts = {}) {
-    const row = S.index.find((r) => r.name === name) || S.index[0];
-    S.data = await getJSON(`data/${row.file}`);
+    const ticket = ++loading;
+    const row = S.index.find((r) => r.name === name) || S.index.find((r) => r.name === DEFAULT_RUN) || S.index[0];
+    let data;
+    try {
+      data = await getJSON(`data/${row.file}`);
+    } catch (err) {
+      if (ticket === loading) loadFailed(row.name, opts, err);
+      return;
+    }
+    if (ticket !== loading) return;                // another run was asked for in the meantime
+    notice(name && row.name !== name ? `The link asks for a run that is not here (${name}). Showing ${T.runName(row.name)} instead.` : "");
+    S.data = data;
     S.prep = prepare(S.data);
-    S.selected = opts.a && S.prep.agentBy.has(opts.a) ? opts.a : null;
+    // `a` comes from a link; `keep` is the agent selected in the run before, kept if it also ran here (pilots run 5 or 15)
+    S.selected = opts.a && S.prep.agentBy.has(opts.a) ? opts.a : S.prep.ran.includes(opts.keep) ? opts.keep : null;
     S.hovered = null;
     S.expanded.clear();
     S.dialogue = opts.d || null; S.dialogueFrom = null; S.focus = null; S.fact = null;
-    S.cell = opts.c || null;
+    S.cell = opts.c || null; S.story = opts.s || null;
     window.DialogueView?.reset();
     window.HeatmapView?.reset();
     window.ProtocolView?.reset();
@@ -590,10 +663,23 @@
     S.t = d3.zoomIdentity;
     svg.call(zoom.transform, d3.zoomIdentity);
     fit();
-    renderTopbar();
+    renderLede();
     renderTimebar();
     setHour(opts.h ?? 6, false);
-    if (opts.v && opts.v !== S.view) setView(opts.v);
+    if (opts.v && opts.v !== S.view) setView(opts.v, true);
+  }
+
+  function notice(text) {
+    $("load-notice").textContent = text;
+    $("load-notice").hidden = !text;
+  }
+  /* The run could not be read: say so, and go on showing the run that was open, if there was one. */
+  function loadFailed(name, opts, err) {
+    console.warn(`${name} could not be loaded: ${err.message}`);
+    if (S.view === "home" && !opts.v) return;      // loaded in the background: nobody asked for it yet
+    if (opts.v && (S.view === "home" || !S.data)) setView(opts.v, true);      // the page that was asked for; home has no notice
+    $("run-picker").value = S.data ? S.data.run.name : name;
+    notice(`${T.runName(name)} could not be loaded. ${S.data ? `Still showing ${T.runName(S.data.run.name)}.` : "Reload the page to try again, or choose another run."}`);
   }
 
   const zoom = d3.zoom().scaleExtent([0.05, 40]).on("zoom", (ev) => { S.t = ev.transform; render(); });   // real limits: zoomLimits()
@@ -609,16 +695,25 @@
   async function init() {
     const viewApi = {
       S, byId, CHURCH, OUTSIDE, setHour, setSelected, setView, writeHash,
-      useLabel: (uid) => USE_LABEL[useOf(uid)] || useOf(uid),
+      useLabel: T.useLabel,
       useOf,
       redrawMapSide: () => { render(); renderSide(); },
     };
+    T.init(S);
+    window.Story?.init(S);
     window.DialogueView?.init(viewApi);
     window.HeatmapView?.init(viewApi);
     window.ProtocolView?.init(viewApi);
+    window.FactorsView?.init(viewApi);
     window.CostView?.init(viewApi);
+    const first = readHash();
+    if (wantsHome(first)) S.view = "home";
+    window.HomeView?.init({ S, getJSON, defaultRun: DEFAULT_RUN });
     document.body.dataset.view = S.view;
     syncTabs(S.view);
+    $("brand").onclick = () => { homeScroll = 0; };
+    document.querySelector(".timebar").hidden = !TIME_VIEWS.has(S.view);
+    refreshViews();
     legendPins();
     if (window.matchMedia("(max-width: 900px)").matches) $("legend").open = false;
     $("legend").addEventListener("toggle", () => { if (S.prep) { fit(); render(); } });
@@ -626,17 +721,19 @@
     svg.on("wheel.intro mousedown.intro touchstart.intro", () => svg.interrupt("intro"));
     svg.call(zoom).on("dblclick.zoom", null).on("click", () => { if (S.expanded.size) { S.expanded.clear(); render(); } });
     $("zoom-reset").onclick = () => { S.expanded.clear(); svg.interrupt("intro"); svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity); };
-    $("toggle-city").onchange = (e) => { S.showCity = e.target.checked; drawCity(); };
+    $("toggle-city").onchange = (e) => { S.showCity = e.target.checked; syncBase(); drawCity(); };
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawCity);      // a canvas keeps its old colours
     $("hour").oninput = (e) => setHour(+e.target.value);
     $("prev").onclick = () => setHour(S.hour - 1);
     $("next").onclick = () => setHour(S.hour + 1);
     $("play").onclick = () => play(!S.playing);
     $("speed").onchange = (e) => { S.speed = +e.target.value; if (S.playing) play(true); };
-    $("run-picker").onchange = (e) => { play(false); loadRun(e.target.value, { h: S.hour }); };
+    $("run-picker").onchange = (e) => { play(false); loadRun(e.target.value, { h: S.hour, keep: S.selected }); };
     document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
     document.addEventListener("keydown", (e) => {
       const tag = e.target.tagName;
       if (tag === "SELECT" || (tag === "INPUT" && e.target.type !== "range")) return;
+      if (!TIME_VIEWS.has(S.view)) return;          // no time bar, so the keys must not move the hour unseen
       if (e.key === " ") { e.preventDefault(); play(!S.playing); }
       else if (e.key === "ArrowLeft" && tag !== "INPUT") setHour(S.hour - 1);
       else if (e.key === "ArrowRight" && tag !== "INPUT") setHour(S.hour + 1);
@@ -647,31 +744,36 @@
     try {
       S.index = await getJSON("data/index.json");
     } catch (err) {
+      document.body.dataset.view = "map";
       document.querySelector(".layout").innerHTML =
         `<p class="muted" style="padding:2rem">viz/data/index.json not found. From the repository root run <code>python export_viz.py</code>, then <code>python -m http.server</code> and open /viz/.</p>`;
       return;
     }
-    d3.select("#run-picker").selectAll("option").data(S.index).join("option")
-      .attr("value", (r) => r.name)
-      .text((r) => `${r.name.replace(/^[^_]+_[^_]+_/, "")}${r.mock ? " (mock)" : ""} · ${r.agents_run ?? "?"} agents`);
-    getJSON("data/city.json").then((c) => { S.city = c; S.cityExtent = null; zoomLimits(); drawCity(); }).catch(() => {});
-    const hsh = readHash();
-    await loadRun(hsh.run || S.index[0].name, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
-    // a link pasted into an open tab only changes the hash: follow it (writeHash uses replaceState, which does not fire this)
+    fillRunPicker();
+    loadBase();                                    // not awaited: the pins do not wait for the outlines
+    // Links, the back button and an address pasted into an open tab change the hash: follow it. (pushState and
+    // replaceState in writeHash do not fire this.)
     window.addEventListener("hashchange", () => applyHash(readHash()));
+    const now = readHash();                        // read again: a link on the home page may have been used while the index was loading
+    if (!wantsHome(now)) { applyHash(now); return; }
+    await loadRun(null);                           // in the background, so that the map opens at once
   }
+
+  /* The home page has no run in its address. Links made before it existed have one and no page: they mean the map. */
+  function wantsHome(hsh) { return !hsh.run && (!hsh.v || hsh.v === "home") && !hsh.a && hsh.h == null; }
 
   async function applyHash(hsh) {
     play(false);
-    if (hsh.run && hsh.run !== S.data?.run.name) {
-      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v, d: hsh.d, c: hsh.c });
+    if (wantsHome(hsh)) { setView("home", true); return; }
+    if (!S.data || (hsh.run && hsh.run !== S.data.run.name)) {
+      await loadRun(hsh.run, { h: hsh.h, a: hsh.a, v: hsh.v || "map", d: hsh.d, c: hsh.c, s: hsh.s });
       return;
     }
     S.dialogue = hsh.d || S.dialogue;
-    S.cell = hsh.c || S.cell;
+    if (hsh.v === "heatmap") { S.cell = hsh.c; S.story = hsh.s; }
     setSelected(hsh.a && S.prep.agentBy.has(hsh.a) ? hsh.a : null, false);
     setHour(hsh.h ?? S.hour, false);
-    setView(hsh.v || "map");
+    setView(hsh.v || "map", true);
   }
 
   window.__viz = S;   // for debugging in the console and for automated checks

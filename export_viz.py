@@ -4,19 +4,26 @@
     python export_viz.py --include-runs        # results/ and the git-ignored runs/
     python export_viz.py runs/<name> ...       # chosen run directories
 
-Writes viz/data/<run name>.json, one file per run, and viz/data/index.json (one line per run, for the run picker).
+Writes viz/data/<run name>.json, one file per run, viz/data/index.json (one line per run, for the run picker) and
+viz/data/findings.json (the numbers of the home page: averages over the runs in results/, always over all of them).
 
 Field names are the ones run_day.py writes (see viz/PLAN.md): each source file becomes one key, named after the
-file, with its content unchanged. Only three things the pipeline does not export are computed, under `derived`.
+file, with its content unchanged. What the pipeline does not export is computed here: `derived` (places, categories,
+the truth table's values, what was said about the event) and `spread` (the parcel facts of spread.py, with the words).
 Fields are only ever added, never renamed.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
+import spread
+import summarize
+from constraints import _stated
 from world import DWELL_MID, WORK_MID
 
 CHURCH, OUTSIDE = "PARISH_CHURCH", "OUTSIDE_PARISH"
@@ -86,6 +93,67 @@ def load_verdicts(path: Path) -> None:
     print(f"  verdicts: {sum(map(len, VERDICTS.values()))} rows for {len(VERDICTS)} runs from {path}")
 
 
+TRUTH: dict[str, dict] = {}                          # validation/truth_table.csv by parcel, loaded in main()
+EVENT_WORDS = re.compile(r"\b(feast|mass|procession|service|vespers|ubaldo)\b", re.I)
+
+
+def spread_facts(run: Path, data: dict) -> list[dict]:
+    """spread.py's record of every parcel fact stored after a conversation, with two additions for the heatmap's story:
+    `said`, the line spread.who_said attributes the fact to, and on false facts `planned`, the speaker's earlier plans
+    at that parcel which already mention a shop. `planned` is only looked for where the false value adds a shop: the
+    word is searched on its own, because the rule for house_and_bottega also wants the word "house" in the same plan.
+    Empty when nobody talked or the run did not record what was stored."""
+    result = spread.analyse(run, TRUTH) if TRUTH else None
+    if not result:
+        return []
+    by_key = {(f"{d['a']}|{d['b']}", d["hour"]): d for d in data["dialogues"]}
+    for f in result["facts"]:
+        d = by_key[(f["pair"], f["hour"])]
+        speaker, in_words = spread.who_said(d, f["object"], f["field"], f["value"])
+        f["said"] = next((l["text"] for l in d["lines"] if l.get("speaker") == speaker and f["object"] in l["text"]
+                          and (not in_words or _stated(f["field"], f["value"], l["text"].lower()))), None)
+        if f["verdict"] == "false":
+            has_shop = "bottega" in (TRUTH[f["object"]].get("components") or "")
+            adds_shop = f["field"] == "use" and "bottega" in f["value"] and not has_shop
+            slots = (data["schedules"].get(speaker) or {}).get("slots", []) if adds_shop else []
+            f["planned"] = [{"hour": s["hour"], "activity": s["activity"]} for s in slots
+                            if s["hour"] < f["hour"] and s["location"] == f["object"]
+                            and _stated("use", "bottega", (s.get("activity") or "").lower())]
+    return result["facts"]
+
+
+def event_said(data: dict) -> list[dict]:
+    """For every stored fact about the event, a line of that conversation that states it, by the rule run_day.py uses
+    to admit the fact (constraints.mention_supported). Several lines can; one that names the feast is preferred."""
+    event = ((data["shared_memory"] or {}).get("event") or {}).get("id")
+    out = []
+    for d in data["dialogues"]:
+        for fact in d.get("facts_in_memory") or []:
+            obj, rest = fact.split(" ", 1)
+            fld, val = rest.split("=", 1)
+            if obj != event:
+                continue
+            lines = [l for l in d["lines"] if _stated(fld, val, l["text"].lower())]
+            if lines:
+                line = next((l for l in lines if EVENT_WORDS.search(l["text"])), lines[0])
+                out.append({"pair": f"{d['a']}|{d['b']}", "hour": d["hour"], "field": fld, "value": val,
+                            "speaker": line["speaker"], "text": line["text"]})
+    return out
+
+
+def truth_of(uids: set[str]) -> dict[str, dict]:
+    """The group's truth table for these parcels (the heatmap's "Register says" row)."""
+    out = {}
+    for uid in sorted(uids & TRUTH.keys()):
+        r = TRUTH[uid]
+        use = r.get("proposed_use_truth")
+        out[uid] = {"use": None if use == "no_truth" else use or None,
+                    "components": [c for c in (r.get("components") or "").split("|") if c],
+                    "vacant": r.get("proposed_vacant_truth") or None,
+                    "status": r.get("use_truth_status") or None}
+    return out
+
+
 def export_run(run: Path) -> dict:
     data = {key: _load(run / name, default) for key, (name, default) in SOURCES.items()}
     if not data["world"]:
@@ -99,6 +167,13 @@ def export_run(run: Path) -> dict:
         "parcel_use": {p["uid"]: parcel_use(p) for p in parcels},
         "register_line": {p["uid"]: register_line(p) for p in parcels},
     }
+    asked = {o for o, kind in (data["interviews"].get("objects") or {}).items() if kind == "parcel"}
+    data["spread"] = spread_facts(run, data)
+    data["derived"]["truth"] = truth_of(asked | {f["object"] for f in data["spread"]})
+    if (data["metrics"].get("factors") or {}).get("knowledge") == "local":       # shared: everybody has every line
+        data["derived"]["given"] = {a["id"]: sorted(asked & spread.known_parcels(data["world"], a))
+                                    for a in data["world"]["agents"] if a["id"] in data["interviews"]["answers"]}
+    data["derived"]["event_said"] = event_said(data)
     data["verdicts"] = VERDICTS.get(run.name, [])      # rows of validation/verdicts.jsonl for this run (B's verify.py)
     data["run"] = {"name": run.name,
                    "mock": data["metrics"].get("backend") == "mock" or "_mock_" in run.name,
@@ -130,6 +205,12 @@ def index_line(data: dict) -> dict:
             "agents_in_world": m.get("population", {}).get("agents"),
             "agents_selected": agent_set(m),
             "cost": m.get("cost", {}),
+            # for the factors view, the blocks of metrics.json as they are
+            "misinformation": m.get("misinformation"), "interview_consistency": m.get("interview_consistency"),
+            "conversations": m.get("conversations"), "protocol": m.get("protocol"),
+            # facts told again by an agent that had only heard them (spread.py's passed_on)
+            "retold": [{"object": f["object"], "field": f["field"], "value": f["value"], "from": f["speaker"], **p}
+                       for f in data["spread"] for p in f["passed_on"]],
             "seconds_by_phase": run.get("seconds_by_phase_this_process"),
             "resumed": run.get("resumed")}
 
@@ -140,7 +221,6 @@ def export_city(tsv: Path, out: Path) -> None:
     if not tsv.exists():
         print(f"  {tsv} not found: city.json not written (clone venice-1740-landregister, see README)")
         return
-    import csv
     xs, ys, ps, parishes = [], [], [], {}
     with tsv.open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f, delimiter="\t"):
@@ -155,6 +235,74 @@ def export_city(tsv: Path, out: Path) -> None:
     print(f"  city.json: {len(xs)} points, {len(parishes)} parishes")
 
 
+def _audit(path: Path, column: str) -> dict | None:
+    """Passed and total rows of one hand audit in validation/."""
+    if not path.exists():
+        return None
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        marks = Counter(row[column] for row in csv.DictReader(f, delimiter="\t"))
+    return {"passed": marks["pass"], "total": sum(marks.values())}
+
+
+def findings(results: Path, validation: Path) -> dict | None:
+    """The numbers of the home page. Averages, predictions and verdicts come from summarize.py unchanged: nothing is
+    judged here, only picked. The main series is the model with the most runs over the whole parish."""
+    runs = summarize.load_runs([str(results)], False)
+    groups = {k: summarize.aggregate(g) for k, g in summarize.group_runs(runs).items()}
+    full = Counter()
+    for (parish, model, agents, *_), a in groups.items():
+        if agents == "all":
+            full[(parish, model)] += a["n"]
+    if not full:
+        return None
+    parish, model = full.most_common(1)[0][0]
+    # the pilot: the agent sample of the same model with the most runs
+    samples = Counter()
+    for (p, m, agents, *_), a in groups.items():
+        if (p, m) == (parish, model) and agents != "all":
+            samples[agents] += a["n"]
+    sample = samples.most_common(1)[0][0] if samples else None
+    checks = summarize.load_validation(validation / "metrics.json")
+
+    def pick(agents, **factors):
+        key, a = summarize.one(summarize.find(groups, parish, model, agents, **factors))
+        if not a:
+            return None
+        return {**{k: v for k, v in a.items() if k != "_runs"}, "checks": checks.get(key)}
+
+    local = {"knowledge": "local", "mode": "coordinated", "dialogue": "on"}
+    coordinated = [a for _, a in summarize.find(groups, parish, model, "all", mode="coordinated")]
+    rows = {r["P"]: r for r in summarize.predictions_for_series(parish, model, "all", groups)}
+    if sample:          # these two were only run with the sample
+        pilot = {r["P"]: r for r in summarize.predictions_for_series(parish, model, sample, groups)}
+        rows.update({p: pilot[p] for p in ("P11", "P13") if rows[p]["verdict"].startswith("not run")})
+    rows.update({r["P"]: r for r in summarize.p10_rows(groups)[:1]})
+
+    # false statements about buildings made in conversations; the event is not in the register
+    chains = validation / "error_chains.jsonl"
+    errors = [json.loads(x) for x in chains.read_text(encoding="utf-8").splitlines() if x.strip()] if chains.exists() else []
+    errors = [e for e in errors if not str(e["object"]).startswith("EV")]
+    no_record = 0       # runs with dialogues from before the fact filter: what was stored is not recorded
+    for path in results.glob("*/dialogues.json"):
+        talks = _load(path, [])
+        no_record += bool(talks) and not any("facts_in_memory" in d for d in talks)
+
+    return {
+        "parish": parish, "model": model, "runs": len(runs), "runs_without_stored_facts": no_record,
+        "full": {"shared": pick("all", knowledge="shared", mode="coordinated", dialogue="on"), "local": pick("all", **local),
+                 "local_no_talk": pick("all", knowledge="local", mode="coordinated", dialogue="off"),
+                 "independent": pick("all", mode="independent")},
+        "repair": {"before": sum(a["violations_before"] for a in coordinated), "after": sum(a["violations_after"] for a in coordinated)},
+        "pilot": {"open": pick(sample, **local), "private": pick(sample, **local, access="private"),
+                  "partners_3": pick(sample, **local, min_partners=3)} if sample else None,
+        "errors": {"traced": sum(e.get("origin") is not None for e in errors), "untraced": sum(e.get("origin") is None for e in errors)},
+        "audits": {"interviews": _audit(validation / "interview_audit_sample.tsv", "audit_status"),
+                   "identities_archived": _audit(validation / "identity_audit.tsv", "archived_audit_result"),
+                   "identities_fixed": _audit(validation / "identity_audit.tsv", "audit_result")},
+        "predictions": sorted(rows.values(), key=lambda r: (int(re.sub(r"\D", "", r["P"])), r["P"])),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="*", help="run directories (default: every directory in results/)")
@@ -165,6 +313,11 @@ def main() -> None:
     ap.add_argument("--verdicts", default="validation/verdicts.jsonl", help="verify.py output (optional)")
     args = ap.parse_args()
     load_verdicts(Path(args.verdicts))
+    truth_table = Path(args.verdicts).parent / "truth_table.csv"
+    if truth_table.exists():
+        TRUTH.update(spread.load_truth(truth_table))
+    else:
+        print(f"  {truth_table} not found: no register values and no stories in the heatmap")
 
     dirs = [Path(r) for r in args.runs]
     if not dirs:
@@ -187,6 +340,10 @@ def main() -> None:
     rows = sorted(index.values(), key=lambda r: (r["mock"], re.sub(r".*_(\d{8}-\d{6})$", r"\1", r["name"])))
     index_path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     export_city(Path(args.tsv), out)
+    home = findings(Path("results"), Path(args.verdicts).parent)
+    if home:
+        (out / "findings.json").write_text(json.dumps(home, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"  findings.json: {home['runs']} runs, {home['errors']['traced']} traced errors")
     print(f"Wrote {len(dirs)} run file(s) and {index_path} ({len(rows)} runs)")
 
 

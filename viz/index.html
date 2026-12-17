@@ -3,42 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Venice 1740 replay</title>
-  <link rel="stylesheet" href="style.css?v=2026-11-11.1">
+  <title>Multi-Agent Interaction in Venice 1740</title>
+  <link rel="stylesheet" href="style.css?v=2026-12-16.6">
 </head>
 <body>
-  <header class="topbar">
-    <div class="tb-field">
-      <span class="tb-label">Parish</span>
-      <strong class="brand" id="parish-name">Venice 1740</strong>
-    </div>
-    <div class="tb-field tb-run">
-      <label class="tb-label" for="run-picker">Run</label>
-      <select id="run-picker"></select>
-    </div>
-    <div class="tb-field">
-      <span class="tb-label">Knowledge · Mode · Dialogue</span>
-      <span class="chips" id="factor-chips"></span>
-    </div>
-    <div class="tb-field">
-      <span class="tb-label">Model</span>
-      <span class="chip" id="model-chip"></span>
-    </div>
-    <div class="tb-field">
-      <span class="tb-label">Agents</span>
-      <span class="chip" id="count-chip" title="Agents run / agents in the world"></span>
-    </div>
-    <span class="banner" id="mock-banner" hidden>Mock data: numbers are meaningless</span>
+  <script>document.body.dataset.view = /^#?$|(^#|&)v=home(&|$)/.test(location.hash) ? "home" : "map";   // before the first paint</script>
+  <header class="titlebar">
+    <a class="brand" id="brand" href="#v=home">Multi-Agent Interaction in Venice 1740</a>
+    <nav class="tabs" role="tablist" aria-label="Pages">
+      <button role="tab" data-view="map" aria-selected="true">Map</button>
+      <button role="tab" data-view="dialogue" aria-selected="false">Dialogues</button>
+      <button role="tab" data-view="protocol" aria-selected="false">Protocol</button>
+      <button role="tab" data-view="heatmap" aria-selected="false">Heatmap</button>
+      <button role="tab" data-view="factors" aria-selected="false">Factors</button>
+      <button role="tab" data-view="cost" aria-selected="false">Cost</button>
+    </nav>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-view="map" aria-selected="true" title="Where everyone is, hour by hour">Map <span class="tab-note">where everyone is, hour by hour</span></button>
-    <button role="tab" data-view="dialogue" aria-selected="false" title="What agents told each other">Dialogues <span class="tab-note">what agents told each other</span></button>
-    <button role="tab" data-view="protocol" aria-selected="false" title="How agents schedule meetings">Protocol <span class="tab-note">how agents schedule meetings</span></button>
-    <button role="tab" data-view="heatmap" aria-selected="false" title="Who knows what at the end of the day">Heatmap <span class="tab-note">who knows what at the end of the day</span></button>
-    <button role="tab" data-view="cost" aria-selected="false" title="Tokens and time per agent-day">Cost <span class="tab-note">tokens and time per agent-day</span></button>
-  </nav>
-  <p class="tab-caption" id="tab-caption" aria-live="polite"></p>
+  <div class="lede">
+    <h1 id="view-question">Where is everyone, hour by hour?</h1>
+    <label class="sr-only" for="run-picker">Run</label>
+    <select id="run-picker"></select>
+    <p id="run-about"></p>
+    <span class="banner" id="load-notice" role="alert" hidden></span>
+    <span class="banner" id="mock-banner" hidden>Mock data: numbers are meaningless</span>
+  </div>
+
+  <main class="home" id="view-home">
+    <section class="hero">
+      <div class="hero-blocks" id="hero-blocks" hidden></div>
+      <div class="hero-text">
+        <h1>Multi-Agent Interaction in Venice 1740</h1>
+        <p class="hero-question">What changes when one simulated Venetian becomes a whole parish? We ask whether 52 agents keep the same picture of their world, how facts and errors move between them, and what that costs.</p>
+        <p class="hero-names">Jingmeng Xie · Mingyuan Jin · Xinyutong Zhang</p>
+        <a class="hero-start" id="home-start" href="#v=map">Start simulation</a>
+      </div>
+      <button class="hero-down" id="home-down" type="button">Findings</button>
+      <p class="hero-credit" id="hero-credit" hidden>City blocks: <a href="https://doi.org/10.5281/zenodo.16761169">1808 cadastre</a> (di Lenardo et al. 2025, CC BY 4.0), not the 1740 plan</p>
+    </section>
+    <section class="home-col" id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title" tabindex="-1">Findings</h2>
+      <div id="home-findings"></div>
+    </section>
+    <section class="home-checks">
+      <div class="home-col" id="home-checks"></div>
+    </section>
+  </main>
 
   <main class="layout">
     <section class="view" id="view-map">
@@ -47,11 +57,11 @@
         <svg id="map-svg" role="img" aria-label="Parish map: register records and agent positions">
           <g id="layer-halo"></g>
           <g id="layer-parcels"></g>
-          <g id="layer-church"></g>
           <g id="layer-links"></g>
           <g id="layer-agents"></g>
           <g id="layer-badges"></g>
           <g id="layer-expanded"></g>
+          <g id="layer-church"></g>
         </svg>
         <div class="tooltip" id="tooltip" hidden></div>
 
@@ -63,8 +73,8 @@
         <details class="overlay legend" id="legend" open>
           <summary class="overlay-title">Legend</summary>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-casa" d=""/></svg>House</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>Bottega</div>
-          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>House and workplace</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-bottega" d=""/></svg>Shop</div>
+          <div class="legend-row"><svg width="12" height="14"><path class="pin use-mixed" d=""/></svg>House with shop</div>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-magazzino" d=""/></svg>Warehouse</div>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-other" d=""/></svg>Other</div>
           <div class="legend-row"><svg width="12" height="14"><path class="pin use-vacant" d=""/></svg>Vacant</div>
@@ -73,9 +83,12 @@
           <div class="legend-row"><span class="dot hollow"></span>Synthesised</div>
           <div class="legend-row"><span class="swatch-line"></span>Mutual meeting</div>
           <div class="legend-row"><span class="swatch-line dashed"></span>Listed by one side only</div>
+          <div class="legend-row base-row first" hidden><span class="swatch-area building"></span>Building, 1808</div>
+          <div class="legend-row base-row" hidden><span class="swatch-area courtyard"></span>Courtyard, 1808</div>
+          <div class="legend-row base-row" hidden><span class="swatch-area water"></span>Water, 1808</div>
         </details>
 
-        <div class="map-note">Positions are approximate, located by hand</div>
+        <p class="overlay map-note"><span id="map-source" hidden>Outlines: <a href="https://doi.org/10.5281/zenodo.16761169">1808 Napoleonic cadastre</a> (di Lenardo et al. 2025, CC BY 4.0), not the 1740 plan. </span>Pins are placed by hand and do not identify a building.</p>
         <div class="map-controls">
           <button id="zoom-reset" aria-label="Back to the parish" title="Back to the parish">⌂</button>
           <label class="city-toggle"><input type="checkbox" id="toggle-city" checked> Base map</label>
@@ -134,34 +147,50 @@
     </section>
     <section class="view" id="view-heatmap" hidden>
       <div class="hm">
-        <div class="hm-main" id="hm-main">
+        <section class="hm-story" id="hm-story" aria-labelledby="hm-story-title">
+          <div class="hm-story-head">
+            <div class="hm-story-words" aria-live="polite">
+              <h2 id="hm-story-title"></h2>
+              <p id="hm-story-sub"></p>
+            </div>
+            <button type="button" class="linklike" id="hm-next" hidden></button>
+            <div class="hm-modes" id="hm-modes" role="group" aria-label="What to follow"></div>
+          </div>
+          <ol class="hm-steps" id="hm-steps"></ol>
+        </section>
+        <div class="hm-top">
           <div class="hm-bar">
-            <div class="col-head">End-of-day interview</div>
+            <h2>All answers in the evening interview</h2>
+            <p id="hm-summary"></p>
             <label class="check">Order
               <select id="hm-order">
-                <option value="id">By agent id</option>
+                <option value="id">By agent number</option>
                 <option value="talk">By who talked to whom</option>
               </select>
             </label>
-            <label class="check" id="hm-verdicts-label"><input type="checkbox" id="hm-verdicts" checked> Verdicts from verify.py</label>
+            <label class="check" id="hm-verdicts-label"><input type="checkbox" id="hm-verdicts" checked> Compare with the register</label>
             <label class="check" id="hm-heard-label"><input type="checkbox" id="hm-heard" checked> Mark heard answers</label>
           </div>
-          <p class="hint" id="hm-summary"></p>
           <div class="hm-legend">
-            <span><span class="sw cat-0"></span>most common answer in the column</span>
+            <span><span class="sw cat-0"></span>most common answer</span>
             <span><span class="sw cat-1"></span><span class="sw cat-2"></span>other answers</span>
-            <span><span class="sw unknown">·</span>unknown</span>
-            <span id="hm-legend-heard" hidden><span class="sw p-heard"><span class="hmark">H</span></span>heard in a conversation</span>
+            <span><span class="sw unknown">·</span>does not know</span>
+            <span id="hm-legend-heard" hidden><span class="sw p-heard"></span>heard in a conversation</span>
             <span id="hm-legend-verdicts" hidden>
-              <span class="sw v-supported">✓</span>supported
-              <span class="sw v-contradicted">✗</span>contradicted
-              <span class="sw v-unverifiable">?</span>unverifiable
+              <span><span class="sw v-supported">✓</span>matches the register</span>
+              <span><span class="sw v-contradicted">✗</span>does not match</span>
+              <span><span class="sw v-unverifiable">?</span>cannot be checked</span>
             </span>
           </div>
-          <div class="hm-scroll"><table class="hm-table" id="hm-table"></table></div>
-          <p class="dlg-empty" id="hm-empty" hidden>No interview in this run.</p>
         </div>
-        <aside class="hm-detail" id="hm-detail"></aside>
+        <div class="hm-scroll" id="hm-scroll"><table class="hm-table" id="hm-table"></table></div>
+        <p class="dlg-empty" id="hm-empty" hidden>No interview in this run.</p>
+      </div>
+    </section>
+    <section class="view" id="view-factors" hidden>
+      <div class="fa">
+        <p class="cost-empty" id="fa-empty" hidden>No runs to compare: this page needs runs of the same chosen agents under at least two meeting rules.</p>
+        <div class="fa-grid" id="fa-grid"></div>
       </div>
     </section>
     <section class="view" id="view-cost" hidden>
@@ -194,7 +223,7 @@
                 <div id="cost-time"></div>
               </section>
               <section class="cost-panel">
-                <h2 class="col-head">Scale (P10)</h2>
+                <h2 class="col-head">Scale</h2>
                 <div id="cost-scale"></div>
               </section>
             </div>
@@ -244,10 +273,15 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-  <script src="dialogue.js?v=2026-11-10.1"></script>
-  <script src="heatmap.js?v=2026-11-11.1"></script>
-  <script src="protocol.js?v=2026-11-11.1"></script>
-  <script src="cost.js?v=2026-11-10.1"></script>
-  <script src="app.js?v=2026-11-12.1"></script>
+  <script src="terms.js?v=2026-12-16.2"></script>
+  <script src="dialogue.js?v=2026-12-15.1"></script>
+  <script src="story.js?v=2026-12-16.2"></script>
+  <script src="heatmap.js?v=2026-12-16.1"></script>
+  <script src="protocol.js?v=2026-12-16.1"></script>
+  <script src="factors.js?v=2026-12-16.2"></script>
+  <script src="cost.js?v=2026-12-15.2"></script>
+  <script src="home.js?v=2026-12-16.1"></script>
+  <script src="basemap.js?v=2026-12-16.1"></script>
+  <script src="app.js?v=2026-12-16.5"></script>
 </body>
 </html>

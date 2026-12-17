@@ -1,36 +1,30 @@
-/* Knowledge heatmap (viz/PLAN.md, step 5): the end-of-day interview, one row per agent, one column per question.
+/* Heatmap: above, the story strip (story.js) that follows one statement or one answer; below, the end-of-day interview,
+   one row per agent, one column per question.
    Colours show which agents gave the same answer; agreement and coverage come from interviews.json (A's numbers).
-   The answer key and the verdict borders come from B's verify.py (data.verdicts) or, for the event in shared mode,
-   from the common description. This view never decides what is true itself.
+   "Register says" is the group's truth table (data.derived.truth) or, for the event in shared mode, the common
+   description; the marks on the answers are verify.py's (data.verdicts). This view never decides what is true itself.
    Where each answer came from (provenance: first_hand / heard / guess / imagined / unknown) is A's label in
    interviews.json, or the same label on B's verdict rows for runs exported before interviews.json carried it. */
 (() => {
   "use strict";
 
   const FIELD_ORDER = ["use", "vacant", "location", "start_hour", "end_hour", "kind"];
-  const SHORT = {
-    house: "house", warehouse: "wareh.", bottega: "bott.", house_and_bottega: "h+bott.", school: "school",
-    other: "other", yes: "yes", no: "no", PARISH_CHURCH: "church", OUTSIDE_PARISH: "outside",
-    mass: "mass", procession: "proc.", market: "market", fair: "fair", shop: "shop", workshop: "wkshop",
+  // whole words in the cells; the widths give each kind of question the room its words need (per cent of the row)
+  const WORD = {
+    bottega: "shop", house_and_bottega: "house+shop", PARISH_CHURCH: "church", OUTSIDE_PARISH: "outside",
   };
+  const HEAD = { use: "use", vacant: "empty?", location: "where", start_hour: "starts", end_hour: "ends", kind: "what" };
+  const WIDTH = { rowhead: 7, use: 6.3, vacant: 3.2, location: 4.9, start_hour: 3.9, end_hour: 3.9, kind: 8.2 };
   const VERDICT_MARK = { supported: "✓", contradicted: "✗", unverifiable: "?" };
-  // run_day.py v13: first_hand = in the agent's own register lines (the whole register in shared mode);
-  // heard = a fact about it entered memory from a conversation; guess = neither; imagined = the event in local mode
-  const PROVENANCE = {
-    first_hand: "first-hand: in this agent's own register lines",
-    heard: "heard: a fact about it entered this agent's memory in a conversation",
-    guess: "guess: neither in its register lines nor heard",
-    imagined: "imagined: local mode has no common event description, and nothing was heard about it",
-    unknown: "answered unknown",
-  };
+  const VERDICT_WORDS = { supported: "matches the register", contradicted: "does not match", unverifiable: "cannot be checked" };
   const N_COLOURS = 6;                              // --cat-0 .. --cat-5 in style.css; rarer values share the last
 
+  const T = window.Terms, Story = window.Story;
   let api = null;
-  const ui = { order: "id", verdicts: true, heard: true };
+  const ui = { order: "id", verdicts: true, heard: true, story: 0 };      // story: which one, when a run has several
   let cache = { run: null };
 
   const $ = (id) => document.getElementById(id);
-  const hh = (h) => `${String(h).padStart(2, "0")}:00`;
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -38,13 +32,8 @@
     return e;
   }
   const isUnknown = (v) => v == null || v === "" || v === "unknown";
-  const short = (v) => {
-    const s = String(v);
-    if (SHORT[s]) return SHORT[s];
-    if (/^BLD-\d+$/.test(s)) return s.slice(4);
-    if (s.includes("+")) return s.split("+").map((x) => SHORT[x] || x.slice(0, 4)).join("+");
-    return s.length > 7 ? `${s.slice(0, 6)}…` : s;
-  };
+  const word = (v) => WORD[v] || (/^[A-Z]{3}-\d+[a-z]?$/.test(v) ? number(v) : String(v));
+  const number = (uid) => `No. ${+uid.replace(/^\D+/, "") || uid}`;      // BLD-0005 -> No. 5
 
   function index() {
     const S = api.S, D = S.data;
@@ -79,27 +68,16 @@
     for (const [aid, objs] of Object.entries(iv.provenance || {})) {
       for (const [obj, flds] of Object.entries(objs || {})) for (const [f, p] of Object.entries(flds || {})) prov.set(`${aid}|${obj}|${f}`, p);
     }
-    const provSource = prov.size ? "interviews.json" : null;
     if (!prov.size) for (const [k, v] of verdict) if (v.provenance) prov.set(k, v.provenance);
     const shared = D.shared_memory?.event_description || null;
     const eventId = D.shared_memory?.event?.id;
 
-    // who talked with whom (for grouping) and which dialogue facts each agent heard, per object.field
-    const talked = new Map(agents.map((a) => [a, new Set()]));
-    const heard = new Map();                         // "aid|obj.field" -> [{dialogue, values[]}]
+    // who talked with whom (for grouping) and how many conversations each agent had
+    const talked = new Map(agents.map((a) => [a, new Set()])), talks = new Map(agents.map((a) => [a, 0]));
     for (const d of D.dialogues || []) {
       talked.get(d.a)?.add(d.b);
       talked.get(d.b)?.add(d.a);
-      const facts = d.facts_in_memory
-        ? d.facts_in_memory.map((s) => { const sp = s.indexOf(" "), eq = s.indexOf("=", sp + 1); return { about: s.slice(0, sp), field: s.slice(sp + 1, eq), value: s.slice(eq + 1) }; })
-        : (d.mentions || []).map((m) => ({ about: String(m.about), field: String(m.field), value: String(m.value), raw: true }));
-      for (const f of facts) for (const aid of [d.a, d.b]) {
-        const k = `${aid}|${f.about}.${f.field}`;
-        const list = heard.get(k) || heard.set(k, []).get(k);
-        let item = list.find((x) => x.d === d);
-        if (!item) list.push(item = { d, values: [], raw: !!f.raw });
-        item.values.push(f.value);
-      }
+      for (const a of [d.a, d.b]) if (talks.has(a)) talks.set(a, talks.get(a) + 1);
     }
 
     // conversation groups: connected components of the talk graph
@@ -112,19 +90,26 @@
       while (stack.length) for (const b of talked.get(stack.pop()) || []) if (!groupOf.has(b)) { groupOf.set(b, g); stack.push(b); }
       g += 1;
     }
-    const heardCells = [...prov].filter(([, p]) => p === "heard").map(([k]) => k);
-    cache = { run: D.run.name, iv, agents, cols, verdict, evidence, shared, eventId, talked, heard, groupOf,
-              hasVerdicts: verdict.size > 0, prov, hasProv: prov.size > 0, heardCells,
-              provSource: provSource || (prov.size ? "verdicts.jsonl" : null) };
+    cache = { run: D.run.name, iv, agents, cols, verdict, evidence, shared, eventId, talked, talks, groupOf,
+              hasVerdicts: verdict.size > 0, prov, hasProv: prov.size > 0 };
     return cache;
   }
 
+  /* The row "Register says": {text, title} or null. */
   function answerKey(C, col) {
-    if (col.kind === "event" && C.shared && col.obj === C.eventId && C.shared[col.field] != null) {
-      return { value: String(C.shared[col.field]), source: "common description" };
+    if (col.kind === "event") {
+      const v = C.shared && col.obj === C.eventId ? C.shared[col.field] : null;
+      return v == null ? null : { text: word(String(v)), title: "From the description the model wrote for everybody. The register does not mention the feast." };
     }
-    if (C.evidence.has(col.key)) return { value: String(C.evidence.get(col.key)), source: "register (verify.py)" };
-    return null;
+    const t = api.S.data.derived?.truth?.[col.obj];
+    if (t && col.field === "vacant") return t.vacant && { text: t.vacant, title: "From the register" };
+    if (t?.use === "composite") {
+      const original = api.S.prep.parcelBy.get(col.obj)?.function;
+      return { text: T.components(t).join("+"), title: `Decided by our group on 15 December 2026. The register itself says “${original}”.` };
+    }
+    if (t) return t.use && { text: word(t.use), title: "From the register" };
+    const e = C.evidence.get(col.key);               // an export without the truth table
+    return e == null ? null : { text: word(String(e)), title: "From the register" };
   }
 
   function rowsInOrder(C) {
@@ -147,42 +132,41 @@
   // ---- table -------------------------------------------------------------------------------------------------------
   function renderTable(C) {
     const S = api.S, table = $("hm-table");
-    table.replaceChildren();
     if (!C.agents.length) {
       $("hm-empty").hidden = false;
+      table.replaceChildren();
       return;
     }
     $("hm-empty").hidden = true;
     const showV = ui.verdicts && C.hasVerdicts;
     const showH = ui.heard && C.hasProv;
 
-    // header: object row (merged over its fields) and field row
-    const thead = el("thead");
-    const r1 = el("tr"), r2 = el("tr");
-    r1.append(el("th", "corner", ""));
-    r2.append(el("th", "corner", "Agent"));
-    for (const [obj, cols] of d3.groups(C.cols, (c) => c.obj)) {
-      const th = el("th", "obj", obj);
-      th.colSpan = cols.length;
-      th.title = obj.startsWith("BLD-") ? (S.data.derived?.register_line?.[obj] || obj) : (S.data.shared_memory?.event?.name || obj);
-      r1.append(th);
-      for (const c of cols) r2.append(el("th", "fld", c.field.replace("_", " ")));
+    const thead = el("thead"), head = el("tr");
+    const corner = el("th", "corner", "Agent");
+    corner.scope = "col";
+    head.append(corner);
+    for (const c of C.cols) {
+      const th = el("th", "q");
+      th.scope = "col";
+      th.append(el("span", null, c.kind === "event" ? "Feast" : number(c.obj)), el("br"), el("span", null, HEAD[c.field] || T.field(c.field)));
+      th.title = c.kind === "event" ? T.eventName() : S.data.derived?.register_line?.[c.obj] || c.obj;
+      head.append(th);
     }
-    thead.append(r1, r2);
+    thead.append(head);
 
     const tbody = el("tbody");
-    // answer key row
+    // the register row stays visible with the header
     const keyRow = el("tr", "key-row");
-    const kh = el("th", "rowhead", "Answer key");
-    kh.title = "Register value from B's verify.py, or the common event description in shared mode. Blank: no answer key.";
+    const kh = el("th", "rowhead", "Register says");
+    kh.scope = "row";
     keyRow.append(kh);
     for (const c of C.cols) {
       const k = answerKey(C, c);
-      const td = el("td", "answer-key", k ? short(k.value) : "");
-      td.title = k ? `${k.value} · ${k.source}` : "No answer key for this question";
+      const td = el("td", "answer-key", k ? k.text : "–");
+      td.title = k ? k.title : c.kind === "event" ? "The register does not mention the feast" : "Nothing to compare with";
       keyRow.append(td);
     }
-    tbody.append(keyRow);
+    thead.append(keyRow);
 
     for (const row of rowsInOrder(C)) {
       if (row.header) {
@@ -203,8 +187,8 @@
       b.title = [a?.name, a?.tenure, a?.occupation].filter(Boolean).join(" · ");
       b.onclick = () => api.setSelected(S.selected === aid ? null : aid);
       th.append(b);
-      const n = C.talked.get(aid)?.size || 0;
-      if (n) th.append(el("span", "talk-count", ` · ${n} talk${n === 1 ? "" : "s"}`));
+      const n = C.talks.get(aid);
+      if (api.S.data.dialogues?.length) th.append(el("span", "talk-count", ` · ${n} talk${n === 1 ? "" : "s"}`));
       tr.append(th);
 
       for (const c of C.cols) {
@@ -214,7 +198,7 @@
         btn.type = "button";
         const unknown = isUnknown(v);
         btn.className = unknown ? "ans unknown" : `ans cat-${c.colour.get(String(v))}`;
-        btn.textContent = unknown ? "·" : short(v);
+        btn.append(el("span", "ans-text", unknown ? "·" : word(String(v))));
         const vd = C.verdict.get(`${aid}|${c.obj}|${c.field}`);
         const claim = vd && !unknown && vd.verdict !== "no_claim" && vd.reason !== "no_assertion_unknown";
         if (showV && claim) {
@@ -222,15 +206,23 @@
           btn.append(el("span", "vmark", VERDICT_MARK[vd.verdict] || ""));
         }
         const pv = C.prov.get(`${aid}|${c.obj}|${c.field}`);
-        if (showH && pv === "heard" && !unknown) {
-          btn.classList.add("p-heard");
-          btn.append(el("span", "hmark", "H"));
-        }
-        btn.title = `${aid} · ${c.obj} ${c.field}: ${unknown ? "unknown" : v}`
-          + `${pv && !unknown ? ` · ${pv.replace("_", "-")}` : ""}${showV && claim ? ` · ${vd.verdict} (${vd.reason})` : ""}`;
+        if (showH && pv === "heard" && !unknown) btn.classList.add("p-heard");
+        btn.title = `${aid}, ${c.kind === "event" ? "feast" : c.obj}, ${HEAD[c.field] || T.field(c.field)}: ${unknown ? "does not know" : word(String(v))}`
+          + `${pv === "heard" && !unknown ? ", heard in a conversation" : ""}${showV && claim ? `, ${VERDICT_WORDS[vd.verdict]}` : ""}`;
+        btn.setAttribute("aria-label", btn.title);
         const ck = `${aid}|${c.obj}|${c.field}`;
         if (S.cell === ck) btn.classList.add("focused");
-        btn.onclick = () => { S.cell = ck; api.setSelected(aid, false); api.writeHash(); render(); api.redrawMapSide(); };
+        if (S.cell === ck) btn.setAttribute("aria-pressed", "true");
+        btn.onclick = () => {
+          S.cell = ck;
+          S.story = null;
+          api.setSelected(aid, false);
+          api.writeHash();
+          render();
+          api.redrawMapSide();
+          $("hm-table").querySelector(".ans.focused")?.focus({ preventScroll: true });    // the table was drawn again
+          if (stacked()) $("hm-story").scrollIntoView({ block: "nearest" });
+        };
         td.append(btn);
         tr.append(td);
       }
@@ -239,8 +231,8 @@
 
     const tfoot = el("tfoot");
     for (const [label, prop, title] of [
-      ["Agreement", "pairwise_agreement", "Share of agent pairs with the same answer, among agents who answered (from interviews.json)"],
-      ["Coverage", "coverage", "Share of agents who gave an answer other than unknown"],
+      ["Same answer", "pairwise_agreement", "Share of pairs of agents with the same answer, among the agents who answered"],
+      ["Answered", "coverage", "Share of agents who gave an answer"],
     ]) {
       const tr = el("tr");
       const th = el("th", "rowhead", label);
@@ -248,153 +240,111 @@
       tr.append(th);
       for (const c of C.cols) {
         const x = c.stats?.[prop];
-        const td = el("td", "stat", x == null ? "–" : x.toFixed(2));
+        const td = el("td", "stat", x == null ? "–" : `${Math.round(x * 100)}%`);
         if (x != null) td.style.setProperty("--x", String(x));
         tr.append(td);
       }
       tfoot.append(tr);
     }
-    const colgroup = el("colgroup");
-    colgroup.append(el("col", "c-rowhead"));
-    for (let i = 0; i < C.cols.length; i += 1) colgroup.append(el("col", "c-cell"));
-    table.append(colgroup, thead, tbody, tfoot);
-    fit();
+    const colgroup = el("colgroup"), total = WIDTH.rowhead + d3.sum(C.cols, (c) => WIDTH[c.field] || WIDTH.location);
+    for (const w of [WIDTH.rowhead, ...C.cols.map((c) => WIDTH[c.field] || WIDTH.location)]) {
+      const col = el("col");
+      col.style.width = `${(w / total) * 100}%`;
+      colgroup.append(col);
+    }
+    const left = $("hm-scroll").scrollLeft, top = $("hm-scroll").scrollTop;
+    table.replaceChildren(colgroup, thead, tbody, tfoot);
+    $("hm-scroll").scrollTo(left, top);               // a click draws the table again: stay where the reader was
+    stick();
   }
 
-  /* Size the table from the space it has: columns share the width, rows share the height, text follows the cell.
-     Below the minimum cell size the table keeps that size and scrolls inside its box instead. */
-  function fit() {
-    const main = $("hm-main"), table = $("hm-table");
-    if (!main || !table || !table.rows.length || main.clientWidth === 0) return;
-    const n = Math.max(1, cache.cols?.length || 1);
-    const cs = getComputedStyle(main);
-    const availW = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8;
-    const gap = 2;
-    const rowheadW = Math.round(Math.min(150, Math.max(84, availW * 0.09)));
-    const colW = Math.floor(Math.min(140, Math.max(40, (availW - rowheadW) / n - gap)));
-    table.style.width = `${rowheadW + n * (colW + gap) + gap}px`;
-    table.querySelector("col.c-rowhead").style.width = `${rowheadW}px`;
-    table.querySelectorAll("col.c-cell").forEach((c) => { c.style.width = `${colW}px`; });
-
-    // rows: agent rows share what is left of the visible height after header, key, group and footer rows
-    const bodyRows = table.tBodies[0].querySelectorAll("tr:not(.key-row):not(.group-row)").length || 1;
-    const top = table.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop;
-    const fixed = (table.tHead?.offsetHeight || 0) + (table.tFoot?.offsetHeight || 0)
-      + [...table.tBodies[0].querySelectorAll("tr.key-row, tr.group-row")].reduce((s, r) => s + r.offsetHeight, 0);
-    const availH = main.clientHeight - top - fixed - parseFloat(cs.paddingBottom) - 8;
-    // on narrow screens the view grows with its content, so its height says nothing about the space: fixed rows
-    const stacked = window.matchMedia("(max-width: 900px)").matches;
-    // rows never get much taller than the cells are wide, so a few agents on a wide screen do not become slabs
-    const rowCap = Math.min(56, Math.max(24, colW * 0.6));
-    const rowH = stacked ? 28 : Math.round(Math.min(rowCap, Math.max(24, availH / bodyRows - gap)));
-    const fs = Math.min(16, Math.max(10.5, Math.min(colW * 0.24, rowH * 0.5)));
-    table.style.setProperty("--row-h", `${rowH}px`);
-    table.style.setProperty("--cell-fs", `${fs.toFixed(1)}px`);
-    // header rows stay visible when many agents scroll: the second header row sticks below the first
-    const r1 = table.tHead?.rows[0];
-    if (r1) table.style.setProperty("--head1-h", `${r1.offsetHeight + gap}px`);
+  // the register row sticks right below the header, whose height depends on the font
+  function stick() {
+    const h = $("hm-table").tHead?.rows[0]?.offsetHeight;
+    if (h) $("hm-table").style.setProperty("--head-h", `${h}px`);
   }
+  const stacked = () => window.matchMedia("(max-width: 900px)").matches;
 
-  // ---- detail of one cell ------------------------------------------------------------------------------------------
-  function renderDetail(C) {
-    const S = api.S, box = $("hm-detail");
-    box.replaceChildren();
-    if (!S.cell) {
-      box.append(el("p", "hint", "Click a cell to see the answer, the answer key and the dialogues where this agent heard about it."));
-      return;
-    }
-    const [aid, obj, field] = S.cell.split("|");
-    const col = C.cols.find((c) => c.obj === obj && c.field === field);
-    if (!col || !C.agents.includes(aid)) { S.cell = null; renderDetail(C); return; }
-    const a = S.prep.agentBy.get(aid);
-    const v = C.iv.answers[aid]?.[obj]?.[field];
-    box.append(el("div", "side-label", "Interview answer"));
-    box.append(el("h3", null, `${obj} · ${field.replace("_", " ")}`));
-    box.append(el("p", "card-text", [aid, a?.name, a?.occupation || a?.tenure].filter(Boolean).join(" · ")));
-    box.append(el("div", "big-answer", isUnknown(v) ? "unknown" : String(v)));
-    const pv = C.prov.get(S.cell);
-    box.append(el("div", "side-label", "Where the answer came from"));
-    box.append(el("p", `card-text${pv === "heard" ? " prov-heard" : ""}`,
-      pv ? (PROVENANCE[pv] || pv) : "Not recorded for this run (interviews.json has no provenance and no verdict row carries one)."));
+  // ---- the story strip ---------------------------------------------------------------------------------------------
+  function renderStory(C) {
+    const S = api.S;
+    const [aid, obj, field] = (S.cell || "").split("|");
+    if (S.cell && !(C.agents.includes(aid) && C.cols.some((c) => c.obj === obj && c.field === field))) S.cell = null;
+    const mode = S.story === "retold" ? "retold" : S.story === "false" || !S.cell ? "false" : "answer";
+    const stories = mode === "answer" ? [Story.answerStory(C, S.cell)] : mode === "retold" ? Story.retoldStories() : Story.falseStories();
+    const at = Math.min(ui.story, Math.max(0, stories.length - 1)), story = stories[at];
 
-    if (obj.startsWith("BLD-")) box.append(el("div", "register-line", S.data.derived?.register_line?.[obj] || obj));
-    const k = answerKey(C, col);
-    box.append(el("div", "side-label", "Answer key"));
-    box.append(el("p", "card-text", k ? `${k.value} (${k.source})` : "None: no register value, and no common description for this question."));
-    const vd = C.verdict.get(S.cell);
-    if (vd) {
-      box.append(el("div", "side-label", "verify.py"));
-      box.append(el("p", "card-text", `${vd.verdict} · ${vd.reason}`));
-    } else if (!C.hasVerdicts) {
-      box.append(el("p", "hint", "No verdicts loaded: run verify.py, then export_viz.py."));
-    }
-
-    // same answer from others
-    const same = isUnknown(v) ? [] : C.agents.filter((x) => x !== aid && String(C.iv.answers[x]?.[obj]?.[field]) === String(v));
-    box.append(el("div", "side-label", "Same answer"));
-    box.append(el("p", "card-text", isUnknown(v) ? "–" : same.length ? same.join(", ") : "Nobody else"));
-
-    // dialogues where this agent heard about it
-    const list = C.heard.get(`${aid}|${obj}.${field}`) || [];
-    box.append(el("div", "side-label", `Heard in dialogues (${list.length})`));
-    if (!list.length) box.append(el("p", "card-text", "No dialogue of this agent stored a fact about it."));
-    const ul = el("ul", "follow-list");
-    for (const item of list.sort((x, y) => x.d.hour - y.d.hour)) {
-      const other = item.d.a === aid ? item.d.b : item.d.a;
-      const li = el("li");
-      const b = el("button", "linklike", `${hh(item.d.hour)} with ${other}`);
+    const buttons = $("hm-modes"), count = (n) => (Story.recorded() ? ` (${n})` : "");   // not recorded is not zero
+    buttons.replaceChildren();
+    for (const [m, label] of [["answer", "Selected answer"], ["false", `False statements${count(Story.falseCount())}`], ["retold", `Retold facts${count(Story.retoldCount())}`]]) {
+      if (m === "answer" && !S.cell) continue;
+      const b = el("button", null, label);
       b.type = "button";
-      b.onclick = () => window.DialogueView?.open(`${item.d.a}|${item.d.b}|${item.d.hour}`, { jumpHour: true });
-      li.append(b, ` : ${item.values.join(", ")}${item.raw ? " (model's unchecked list)" : ""}`);
-      if (!isUnknown(v) && item.values.some((x) => String(x) === String(v))) li.append(el("span", "flag ok", "same as answer"));
-      ul.append(li);
+      b.setAttribute("aria-pressed", String(m === mode));
+      b.onclick = () => {
+        S.story = m === "answer" ? null : m;
+        ui.story = 0;
+        api.writeHash();
+        renderStory(C);
+        $("hm-modes").querySelector("[aria-pressed=true]")?.focus({ preventScroll: true });
+      };
+      buttons.append(b);
     }
-    box.append(ul);
+    $("hm-story-title").textContent = story ? story.title : Story.nothing(mode);
+    $("hm-story-sub").textContent = story ? story.sub : "Click an answer below to see where it came from.";
+    const next = $("hm-next");
+    next.hidden = stories.length < 2;
+    next.textContent = `Next (${at + 1} of ${stories.length})`;
+    next.onclick = () => { ui.story = (at + 1) % stories.length; renderStory(C); };
+    $("hm-steps").hidden = !story;
+    $("hm-steps").replaceChildren(...(story?.steps || []).map((st) => {
+      const li = el("li", `t-${st.tone}`);
+      li.append(el("h3", null, st.head));
+      if (st.sub) li.append(el("p", "st-sub", st.sub));
+      const p = el("p", "st-text", st.text);
+      if (st.dialogue) {
+        const b = el("button", "linklike", "Open dialogue");
+        b.type = "button";
+        b.onclick = () => window.DialogueView?.open(st.dialogue, { jumpHour: true });
+        p.append(st.text ? " " : "", b);
+      }
+      li.append(p);
+      return li;
+    }));
   }
 
   function renderControls(C) {
     $("hm-order").value = ui.order;
     $("hm-verdicts").checked = ui.verdicts && C.hasVerdicts;
     $("hm-verdicts").disabled = !C.hasVerdicts;
-    $("hm-verdicts-label").title = C.hasVerdicts ? "Borders from verify.py" : "No verdicts in this export: run verify.py, then export_viz.py";
+    $("hm-verdicts-label").title = C.hasVerdicts ? "" : "This export has no comparison with the register";
     $("hm-legend-verdicts").hidden = !(ui.verdicts && C.hasVerdicts);
     $("hm-heard").checked = ui.heard && C.hasProv;
     $("hm-heard").disabled = !C.hasProv;
-    $("hm-heard-label").title = C.hasProv
-      ? `Mark answers the agent heard in a conversation (provenance from ${C.provSource})`
-      : "This run has no answer provenance (interviews.json before v13, and no verdict row carries one)";
+    $("hm-heard-label").title = C.hasProv ? "" : "This early test did not record where answers came from";
     $("hm-legend-heard").hidden = !(ui.heard && C.hasProv);
-    const f = api.S.data.metrics?.interview_consistency || {};
-    const fmt = (x) => (x == null ? "–" : x.toFixed(2));
-    $("hm-summary").textContent = `${C.agents.length} agents · ${C.cols.length} questions · agreement: all ${fmt(f.agreement_all)}, `
-      + `talked ${fmt(f.agreement_talked)} (${f.pairs_talked ?? 0} pairs), not talked ${fmt(f.agreement_not_talked)} (${f.pairs_not_talked ?? 0} pairs)`
-      + (C.hasProv ? ` · ${C.heardCells.length} heard${heardVerdicts(C)}` : " · provenance not recorded");
-  }
-
-  // verdicts on the heard answers, e.g. " (5 supported, 2 contradicted)"; only claims, as on the cells
-  function heardVerdicts(C) {
-    if (!C.hasVerdicts || !C.heardCells.length) return "";
-    const n = d3.rollup(C.heardCells.map((k) => C.verdict.get(k)).filter((v) => v && v.verdict !== "no_claim"), (x) => x.length, (v) => v.verdict);
-    const parts = ["supported", "contradicted", "unverifiable"].filter((x) => n.get(x)).map((x) => `${n.get(x)} ${x}`);
-    return parts.length ? ` (${parts.join(", ")})` : "";
+    const f = api.S.data.metrics?.interview_consistency || {}, pct = (x) => `${Math.round(x * 100)}%`;
+    $("hm-summary").textContent = f.agreement_talked != null && f.agreement_not_talked != null
+      ? `Pairs that talked gave the same answer ${pct(f.agreement_talked)} of the time, other pairs ${pct(f.agreement_not_talked)}.`
+      : f.agreement_all != null ? `Pairs of agents gave the same answer ${pct(f.agreement_all)} of the time.` : "";
   }
 
   function render() {
     if (!api || !api.S.data || api.S.view !== "heatmap") return;
     const C = index();
     renderControls(C);
+    renderStory(C);                                  // first: it drops a selected cell this run does not have
     renderTable(C);
-    renderDetail(C);
   }
 
   function init(a) {
     api = a;
-    new ResizeObserver(() => { if (api.S.view === "heatmap") fit(); }).observe($("hm-main"));
+    new ResizeObserver(() => { if (api.S.view === "heatmap") stick(); }).observe($("hm-table"));
     $("hm-order").onchange = (e) => { ui.order = e.target.value; render(); };
     $("hm-verdicts").onchange = (e) => { ui.verdicts = e.target.checked; render(); };
     $("hm-heard").onchange = (e) => { ui.heard = e.target.checked; render(); };
   }
-  function reset() { cache = { run: null }; }
+  function reset() { cache = { run: null }; ui.story = 0; }
 
   window.HeatmapView = { init, render, reset };
 })();

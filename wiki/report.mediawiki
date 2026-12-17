@@ -327,9 +327,9 @@ The identity audit found 18 of 20 archived paragraphs consistent with the regist
 ==What the viewer shows==
 The tables above give totals. The viewer shows the single cases behind them. The map, protocol and cost figures come from the 52-agent runs; the dialogue and heatmap figures come from one 15-agent run with a partner target of two.
 
-'''Most talk happens at home.''' In the 52-agent run of Figure C1, 18 of the 31 conversations took place in a house, 10 at the church and 3 at a workplace. The other 52-agent run with local knowledge has the same pattern (16 of 27). This fits the drop in shared facts when private houses are closed (see [[#Frequency and access|Frequency and access]]).
+'''The access rule moves the talk out of the houses.''' The 52-agent runs have no access rule, so any agent may visit any house. In the run of Figure C1, 18 of the 31 conversations then take place in a house, 10 at the church and 3 at a workplace. The rule was tested with 15 agents only. It opens a private house to its own household alone, opens shops and warehouses to everyone from 8:00 to 18:00, and leaves the church open at all hours. Without the rule, 13 of 25 conversations in the 15-agent runs take place in a house; with it, none of 18 does. The talk moves to workplaces (13) and the church (5), while the number of conversations per run hardly changes, from 6.2 to 6.0 (see [[#Frequency and access|Frequency and access]]). Closed houses and opening hours were introduced together, so these runs cannot separate their effects.
 
-[[File:Viewer_map.png|800px|thumb|center|Figure C1: The map at 16:00 in a 52-agent run with local knowledge. Arcs are mutual meetings; the panel shows the identity and memory of the selected agent, A39.]]
+[[File:Viewer_map.png|800px|thumb|center|Figure C1: The map at 16:00 in a 52-agent run with local knowledge and no access rule. Arcs are mutual meetings; the panel shows the identity and memory of the selected agent, A39.]]
 
 '''Most meetings survive the protocol.''' In the same run the raw plans contain 100 meeting entries, counted once for each agent that lists one. Of these, 80 are kept, 17 are removed by the repair call and 3 are aborted. The 80 entries form 40 meetings but only 31 conversations, because 9 of them bring together a pair that has already talked.
 

@@ -507,6 +507,7 @@ body[data-view="dialogue"] .sidebar, body[data-view="heatmap"] .sidebar, body[da
 .f-declined { background: var(--f-declined); color: #fff; }
 .f-aborted { background: var(--f-aborted); }
 .f-outside { background: repeating-linear-gradient(45deg, var(--f-aborted) 0 3px, transparent 3px 6px); }
+.f-private { background: repeating-linear-gradient(0deg, var(--f-aborted) 0 2px, transparent 2px 5px); }
 .f-not_run { background: repeating-linear-gradient(135deg, var(--f-notrun) 0 4px, transparent 4px 7px); }
 .f-unexplained { background: var(--ink-3); }
 .pr-bar .f-declined { color: #fff; }
@@ -571,6 +572,7 @@ circle.pr-end-key.a-not_run, circle.pr-end-key.a-declared { fill: var(--bg); str
 .pr-changes .ch-declined { border-left-color: var(--f-declined); }
 .pr-changes .ch-aborted { border-left-color: var(--f-aborted); }
 .pr-changes .ch-outside { border-left-color: var(--f-aborted); border-left-style: dotted; }
+.pr-changes .ch-private { border-left-color: var(--f-aborted); border-left-style: double; }
 .pr-changes .ch-not_run { border-left-style: dashed; }
 .pr-changes .ch-added, .pr-changes .ch-moved { border-left-color: var(--agent); }
 .pr-why { color: var(--ink-2); }

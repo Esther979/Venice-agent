@@ -2,7 +2,7 @@
    Reads trace.jsonl (data.trace), the raw plans before coordination (data.plans_raw) and the final schedules.
    Every meeting written in a raw plan ends in exactly one state: kept, removed by the repair call, declined by the
    invitee, aborted (the partner had already planned and was elsewhere), dropped because it was set outside the parish,
-   or dropped because the invitee was not run.
+   dropped by the access rule (private houses closed), or dropped because the invitee was not run.
    The states come from trace events; "removed by repair" is what is left for an agent whose repair call parsed.
    Nothing here re-runs the protocol: it only lines up what run_day.py logged. */
 (() => {
@@ -22,6 +22,8 @@
     ["declined", "declined", "Declined: the invitee planned something else at that hour"],
     ["aborted", "aborted", "Aborted: the partner had already planned and was not there"],
     ["outside", "dropped: outside parish", "Dropped: the meeting was set outside the parish, which is the rest of the city, not a place"],
+    // run_day.py logs one event for both cases of the access rule: a private house, and a shop outside its opening hours
+    ["private", "dropped: private house", "Dropped by the access rule: the meeting was set in a private house of another household, or in a shop outside its opening hours"],
     ["not_run", "invitee not run", "The invitee is not in this run (agent sample): not a protocol failure"],
     ["unexplained", "unexplained", "Removed without a trace event or a repair call that explains it (for example a partner id that is not an agent)"],
   ];
@@ -64,7 +66,7 @@
     const rows = new Map();
     const row = (aid) => rows.get(aid) || rows.set(aid, {
       aid, order: 0, inN: null, plan: null, repair: null, before: null, after: null,
-      replies: { committed: [], declined: [] }, aborted: [], outside: [], sent: [], received: [], skipped: false,
+      replies: { committed: [], declined: [] }, aborted: [], outside: [], closed: [], sent: [], received: [], skipped: false,
       tStart: null, tEnd: null,
     }).get(aid);
     let tPrev = null, runStart = null;
@@ -109,6 +111,9 @@
       } else if (e.kind === "meeting_dropped_outside_parish") {
         // logged on the inviter's side after repair; no invitation is sent for it
         row(e.agent).outside.push({ with: d.with, hour: e.hour });
+      } else if (e.kind === "meeting_dropped_private_house") {
+        // the same for the access rule; only in runs with access = private
+        row(e.agent).closed.push({ with: d.with, hour: e.hour, location: d.location });
       } else if (e.kind === "invitation_to_agent_not_run") {
         // logged on the inviter's side; the invitee is detail.to
         const inv = pending(key(e.agent, d.to, e.hour));
@@ -130,6 +135,7 @@
     for (const r of ordered) {
       for (const a of r.aborted) reasons.set(key(r.aid, a.with, a.hour), { fate: "aborted", with: a.with });
       for (const o of r.outside) reasons.set(key(r.aid, o.with, o.hour), { fate: "outside", with: o.with });
+      for (const x of r.closed) reasons.set(key(r.aid, x.with, x.hour), { fate: "private", with: x.with, location: x.location });
       for (const dcl of r.replies.declined) reasons.set(key(dcl.with, r.aid, dcl.hour), { fate: "declined", by: r.aid, was_at: dcl.was_at });
     }
     for (const inv of invites) if (inv.outcome === "not_run") reasons.set(key(inv.from, inv.to, inv.hour), { fate: "not_run", to: inv.to });
@@ -152,6 +158,7 @@
           const c = { kind: fate, with: p };
           if (fate === "aborted") c.partnerAt = slotsByHour(fin[p])[h]?.location ?? null;
           if (fate === "declined") c.was_at = why.was_at;
+          if (fate === "private") c.location = why.location;
           changes.push(c);
         }
         for (const p of mb) if (!ma.has(p) && raw[r.aid]) { added++; changes.push({ kind: "added", with: p }); }
@@ -177,7 +184,7 @@
     }
 
     cache = {
-      run: D.run.name, hasTrace: trace.length > 0, coordinated, ordered, rowBy: rows, invites, declaredArcs,
+      run: D.run.name, hasTrace: trace.length > 0, coordinated, housesClosed: T.factorsOf(D.metrics?.factors).access === "private", ordered, rowBy: rows, invites, declaredArcs,
       fates, declared, added, diff, agentBy,
       notRunIds: [...new Set([...invites, ...declaredArcs].filter((i) => i.outcome === "not_run").map((i) => i.to))].sort(api.byId),
       planSecs: d3.sum(ordered, (r) => r.secs || 0),
@@ -218,7 +225,7 @@
     const legend = el("div", "pr-legend");
     for (const [k, lab, long] of FATE) {
       const n = C.fates[k];
-      if (!n && k === "unexplained") continue;
+      if (!n && (k === "unexplained" || (k === "private" && !C.housesClosed))) continue;   // a zero says something only where the rule applied
       if (n) {
         const seg = el("span", `pr-seg f-${k}`);
         seg.style.flexGrow = n;
@@ -267,7 +274,7 @@
       ["Before", "Errors in the plan, before repair"],
       ["Repair", "Tokens of the repair call; – when no repair was needed"],
       ["After", "Errors left after repair"],
-      ["Replies", "Answers to the invitations received: ✓ committed, ✗ declined; ≠ meetings with an agent who had already planned elsewhere (aborted); ⌂ meetings set outside the parish, dropped"],
+      ["Replies", "Answers to the invitations received: ✓ committed, ✗ declined; ≠ meetings with an agent who had already planned elsewhere (aborted); ⌂ meetings set outside the parish, dropped; ⊘ meetings dropped because the place was closed to one of the two"],
       ["Out", "Invitations sent to agents planning later"],
       ["Time", "Wall-clock time of this agent's planning step (plan call, checks, repair)"],
     ];
@@ -306,12 +313,14 @@
         if (r.replies.declined.length) bits.push(`✗${r.replies.declined.length}`);
         if (r.aborted.length) bits.push(`≠${r.aborted.length}`);
         if (r.outside.length) bits.push(`⌂${r.outside.length}`);
+        if (r.closed.length) bits.push(`⊘${r.closed.length}`);
         rp.textContent = bits.join(" ") || (r.inN ? "" : "–");
         rp.title = [
           ...r.replies.committed.map((x) => `✓ ${x.with} at ${hh(x.hour)}, ${T.place(x.location)}`),
           ...r.replies.declined.map((x) => `✗ ${x.with} at ${hh(x.hour)}: invited to ${T.place(x.location)}, was at ${x.was_at ? T.place(x.was_at) : "no slot"}`),
           ...r.aborted.map((x) => `≠ ${x.with} at ${hh(x.hour)}, ${T.place(x.location)}: ${x.with} had already planned and was not there`),
           ...r.outside.map((x) => `⌂ ${x.with} at ${hh(x.hour)}: set outside the parish, dropped`),
+          ...r.closed.map((x) => `⊘ ${x.with} at ${hh(x.hour)}, ${T.place(x.location)}: closed to one of the two, dropped`),
         ].join("\n");
         if (!bits.length) rp.classList.add("muted");
       } else { rp.textContent = "–"; rp.classList.add("muted"); }
@@ -475,6 +484,7 @@
       case "declined": return [`meeting with ${c.with}`, `declined by ${c.with}${c.was_at ? `, who was at ${T.place(c.was_at)}` : ""}`];
       case "aborted": return [`meeting with ${c.with}`, `aborted: ${c.with} had already planned${c.partnerAt ? ` and was at ${T.place(c.partnerAt)}` : ""}`];
       case "outside": return [`meeting with ${c.with}`, "dropped: set outside the parish, where no meeting can be held"];
+      case "private": return [`meeting with ${c.with}`, `dropped by the access rule: ${T.place(c.location)} was closed to one of the two`];
       case "not_run": return [`meeting with ${c.with}`, `invitee not run (${c.with} is not in this run)`];
       case "unexplained": return [`meeting with ${c.with}`, "removed, no trace event explains it"];
       case "added": return [`meeting with ${c.with}`, "added by repair"];

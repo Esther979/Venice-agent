@@ -69,7 +69,9 @@ The population builder creates residents from named tenants of occupied dwelling
 The event calendar assigns a titular feast to each configured parish. The San Boldo experiments use the feast of Sant’Ubaldo on 16 May 1740. The event calendar also specifies the Feast of San Fantin on 24 July and the Feast of San Giovanni Grisostomo on 27 January. The repository records the feast calendar and parish dedication used to choose the date. The programme of the simulated feast is generated. The shared condition gives agents one common event description, while agents in the local condition form their own accounts. Asking every agent about the same event in the evening makes their answers directly comparable within a run. [https://github.com/Esther979/Venice-agent/blob/main/events.json Event calendar and source notes]
 
 ===Base map===
-''(C: the 1808 cadastre outlines used behind the map, with source and licence, and why pins are placed by hand.)''
+The viewer draws the parish on building outlines from the Napoleonic cadastre of 1808, the ''Venice 1808 Land Registers'' dataset (di Lenardo et al. 2025, CC BY 4.0). Its water, street, courtyard, building and sottoportico shapes are projected to EPSG:32633, the coordinate system of the Catastici points, and rounded to 0.1 m. [https://github.com/Esther979/Venice-agent/blob/main/viz/assets/build_basemap.py build_basemap.py]
+
+The outlines give orientation only. They show the city 68 years after the register, not the plan of 1740. The pins come from the Catastici dataset, whose authors located each point by hand from the transcribed place description and their knowledge of the city. A pin therefore marks an approximate position. It is not linked to the 1808 building it falls on, and no measure in this report uses the outlines.
 
 ==Assumptions==
 
@@ -174,7 +176,29 @@ The verifier produces a row for each normalised interview answer, each dialogue 
 Schedule checks validate locations and flag forbidden visits or meeting requests in private houses in runs with the access rule enabled. The error-chain export joins contradicted dialogue claims to the available speaker, simulated time, listener evidence and interview verdicts. Every Atlas record is flagged as generated, and parcel records can be traced back to the source register UID. [https://github.com/Esther979/Venice-agent/tree/main/validation Validation outputs]
 
 ==Replay viewer==
-''(C: what the viewer reads (<code>export_viz.py</code>, one file per run, never a model call), the six views and what each answers, the error-chain story on the heatmap, the factors page, and how it is deployed.)''
+The replay viewer is a static web page (HTML, CSS and JavaScript with d3) that shows any archived run. It never calls a model. <code>export_viz.py</code> merges the files of each run into one JSON file and adds the truth table, the verifier's verdicts and the fact records of <code>spread.py</code>. The export keeps the pipeline's field names and only adds fields, so a value on screen can be traced to a file in <code>results/</code>. [https://github.com/Esther979/Venice-agent/tree/main/viz viz/]
+
+A home page states the main findings with their numbers and links each one to the view that shows it. Six views follow, each built around one question.
+
+{| class="wikitable"
+! View !! Question !! What it shows
+|-
+| Map || Where is everyone, hour by hour? || Register entries as pins, agents as dots and mutual meetings as arcs, from 6:00 to 21:00. Selecting an agent opens its identity and its memory up to that hour.
+|-
+| Dialogues || What do agents tell each other? || Every transcript, next to the facts stored in memory and the facts the model listed but nobody said.
+|-
+| Protocol || How do agents agree to meet? || What happened to each meeting in the raw plans: kept, removed by repair, declined, aborted or dropped. Coordinated runs only.
+|-
+| Heatmap || Who knows what at the end of the day? || Every interview answer, with the register's value and the verifier's verdict. Answers heard in a conversation carry a black bar.
+|-
+| Factors || What changes when the rules of meeting change? || The 13 comparable 15-agent runs side by side, one dot per run and a bar for the mean.
+|-
+| Cost || What does a simulated day cost? || Tokens per agent-day by phase, with the cached part marked, and the time per phase.
+|}
+
+A strip above the heatmap follows one false statement step by step: the register entry, the plan if the error was already there, each conversation that repeats it, and where it stops. The same strip follows a fact that was heard and told again. The address of the page stores the run, hour, agent and view, so a link opens exactly what its sender saw.
+
+The viewer is published on Netlify at [https://venice-1740-viewer.netlify.app venice-1740-viewer.netlify.app]. It can also be rebuilt from the repository with <code>verify.py</code> and <code>export_viz.py</code>; the steps are in the [https://github.com/Esther979/Venice-agent/blob/main/viz/README.md viewer README].
 
 =Results=
 
@@ -301,7 +325,33 @@ Within the original 36 runs, the two use revisions reduced the number of contrad
 The identity audit found 18 of 20 archived paragraphs consistent with the register. After a template fix clarified that A49 and A51 worked in San Boldo and lived outside the parish, all 20 regenerated paragraphs passed. The interview normalisation audit also passed 20 of 20 cases in the 52-agent run ending 20261215-112319. Ten parcel answers retained their original closed-vocabulary labels, and ten multi-label event answers retained every label when converted to plus-separated text. All three access-rule runs had zero private-house violations in their final schedules. [https://github.com/Esther979/Venice-agent/blob/main/validation/identity_audit.tsv Identity audit] [https://github.com/Esther979/Venice-agent/blob/main/validation/interview_audit_sample.tsv Interview audit]
 
 ==What the viewer shows==
-''(C: one screenshot per view with what a reader learns from it; the error story of Figure A2; the factors page.)''
+The tables above give totals. The viewer shows the single cases behind them. The map, protocol and cost figures come from the 52-agent runs; the dialogue and heatmap figures come from one 15-agent run with a partner target of two.
+
+'''Most talk happens at home.''' In the 52-agent run of Figure C1, 18 of the 31 conversations took place in a house, 10 at the church and 3 at a workplace. The other 52-agent run with local knowledge has the same pattern (16 of 27). This fits the drop in shared facts when private houses are closed (see [[#Frequency and access|Frequency and access]]).
+
+[[File:Viewer_map.png|800px|thumb|center|Figure C1: The map at 16:00 in a 52-agent run with local knowledge. Arcs are mutual meetings; the panel shows the identity and memory of the selected agent, A39.]]
+
+'''Most meetings survive the protocol.''' In the same run the raw plans contain 100 meeting entries, counted once for each agent that lists one. Of these, 80 are kept, 17 are removed by the repair call and 3 are aborted. The 80 entries form 40 meetings but only 31 conversations, because 9 of them bring together a pair that has already talked.
+
+[[File:Viewer_protocol.png|800px|thumb|center|Figure C2: The protocol view of the same run. The bar shows what became of every meeting in the raw plans; the table lists the agents in planning order.]]
+
+'''Three of the four false statements began in a plan, before anyone spoke.''' All three concern BLD-0006, registered as ''Casa in due soleri'', a house on two floors. In Figure C3 its tenant, A5, plans at 7:00 to check the stock "in the shop below the dwelling". No such shop is recorded. A5 mentions it to A49 at 9:00 and to A6 at 15:00. In another run A5 again plans a day around a shop and then tells A6 about it. The fourth case is different: A39 says its house "stands vacant of any tenant", and the fact was stored as ''empty'' (Figure A2). The origin table above counts all four as first-hand misread, because the speaker had the correct register line. The viewer adds the moment at which the error appears.
+
+[[File:Viewer_heatmap.png|800px|thumb|center|Figure C3: The heatmap with the error strip. The invented shop appears in A5's plan, is told twice and stops with two neighbours who already had the register line.]]
+
+'''The transcript shows what was said and what was stored.''' Figure C4 shows the 9:00 conversation. The shop at BLD-0006 enters both memories because A5 says it. The model also listed BLD-0005 as a shop, but no line says so, and the fact was not stored. The same conversation leaves two start hours for the feast, 10 and 11, in both memories.
+
+[[File:Viewer_dialogues.png|800px|thumb|center|Figure C4: The conversation between A49 and A5 at 9:00. Left, all conversations of the run; right, the facts stored and the fact listed but not said.]]
+
+'''More talk carries more facts, but few come back in the interview.''' Figure C5 compares runs rather than totals, since the baseline has four runs and the other conditions three. Facts that reach a new hearer rise from 5.0 per run to 10.0 and 10.7 with a partner target of two and three, and fall to 1.7 when private houses are closed. Hearers repeated 16 of these 87 facts in the interview, which asks about only eight parcels. The dots also show how much single runs differ: with a target of three, one run carries 18 facts and the other two carry 7 each.
+
+[[File:Viewer_factors.png|800px|thumb|center|Figure C5: The factors page. One dot is one run and the bar is the mean. With so few runs per condition, the page shows results and tests nothing.]]
+
+'''Shared memory reads more and recomputes less.''' A shared-memory day uses 13,229 tokens per agent against 7,926 with local knowledge. Without the tokens served from the cache, the order reverses: 3,131 against 4,548. The hatched parts of the bars in Figure C6 make this visible for each phase.
+
+[[File:Viewer_cost.png|800px|thumb|center|Figure C6: The cost view for the five 52-agent runs. Hatched parts were served from the server's cache.]]
+
+The viewer has limits of its own. It shows what the runs recorded and cannot explain why the model wrote it. The titles on the home and factors pages are conclusions written by hand; a check warns in the browser console when new data no longer support them.
 
 =Conclusion=
 
